@@ -7,10 +7,6 @@
 <title>Slanje emaila firmama</title>
 
 <style>
-
-  #emailForm {
-  display: none;
-}
 * {
   box-sizing: border-box;
 }
@@ -81,6 +77,10 @@ button:disabled {
   cursor: not-allowed;
 }
 
+#emailForm, #loginForm {
+  display: none;
+}
+
 #status {
   display: none;
   margin-top: 18px;
@@ -101,6 +101,14 @@ button:disabled {
   background: #fee2e2;
   color: #991b1b;
 }
+
+.sender-info {
+  padding: 12px;
+  background: #f3f5f9;
+  border-radius: 8px;
+  color: #344054;
+  margin-top: 12px;
+}
 </style>
 </head>
 
@@ -110,14 +118,59 @@ button:disabled {
 
 <h2>Slanje emaila firmama</h2>
 
-<p>
-Unesi podatke koje želiš poslati.
-Email će biti poslan tačno onako kako ga napišeš.
+<p id="description">
+Provjeravamo tvoju prijavu...
 </p>
+
+<!-- PRIJAVA NA ISTOJ STRANICI -->
+
+<form id="loginForm">
+
+<label>Email adresa</label>
+
+<div style="display:flex; align-items:center;">
+  <input
+    type="text"
+    id="loginEmail"
+    placeholder="Korisničko ime"
+    required
+    style="border-radius:8px 0 0 8px;"
+  >
+  <span style="
+    padding:14px 10px;
+    background:#f3f5f9;
+    border:1px solid #d0d5dd;
+    border-left:0;
+    border-radius:0 8px 8px 0;
+    white-space:nowrap;
+  ">@docbizhub.com</span>
+</div>
+
+<label>Lozinka</label>
+
+<input
+  type="password"
+  id="loginPassword"
+  placeholder="Unesi lozinku"
+  required
+>
+
+<button type="submit" id="loginButton">
+PRIJAVI SE
+</button>
+
+</form>
+
+<!-- FORMA ZA SLANJE EMAILA -->
 
 <form id="emailForm">
 
+<label>Email pošiljaoca</label>
+
+<div class="sender-info" id="senderInfo"></div>
+
 <label>Email primaoca (firma)</label>
+
 <input
   type="email"
   id="primalac"
@@ -125,15 +178,8 @@ Email će biti poslan tačno onako kako ga napišeš.
   required
 >
 
-<label>Email pošiljaoca</label>
-<input
-  type="email"
-  id="posiljalac"
-  placeholder="mxca@docbuzhzb.com"
-  required
->
-
 <label>Naslov emaila</label>
+
 <input
   type="text"
   id="subject"
@@ -142,6 +188,7 @@ Email će biti poslan tačno onako kako ga napišeš.
 >
 
 <label>Tekst emaila</label>
+
 <textarea
   id="tekst"
   placeholder="Napiši tačno šta želiš poslati firmi..."
@@ -160,85 +207,200 @@ POŠALJI EMAIL FIRMI
 
 <script type="module">
 
-// SUPABASE PODACI
-
-
-
-// NAZIV TVOJE EDGE FUNKCIJE
-   const SUPABASE_URL =
-      'https://uduwpvdjmanrgpumdrfh.supabase.co';
-
-
-    const SUPABASE_ANON_KEY =
-      'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InVkdXdwdmRqbWFucmdwdW1kcmZoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODQ4MTEwODQsImV4cCI6MjEwMDM4NzA4NH0.zdxIxiCJcaauEP1pm75d1-4YXO1Dn6tsAhZehFh2vsQ';
-
-const FUNCTION_NAME =
-  "SALJI_MAIL_FIRMAMA_BEZ_AI_GENERISANJA_PORUKA";
-
-// SUPABASE CLIENT
-
 import { createClient } from
 "https://esm.sh/@supabase/supabase-js@2";
+
+// SUPABASE PODACI
+
+const SUPABASE_URL =
+'https://uduwpvdjmanrgpumdrfh.supabase.co';
+
+const SUPABASE_ANON_KEY =
+'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJIUzI1NiIsInJlZiI6InVkdXdwdmRqbWFucmdwdW1kcmZoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODQ4MTEwODQsImV4cCI6MjEwMDM4NzA4NH0.zdxIxiCJcaauEP1pm75d1-4YXO1Dn6tsAhZehFh2vsQ';
+
+const FUNCTION_NAME =
+"SALJI_MAIL_FIRMAMA_BEZ_AI_GENERISANJA_PORUKA";
 
 const supabase = createClient(
   SUPABASE_URL,
   SUPABASE_ANON_KEY
 );
 
-const form = document.getElementById("emailForm");
-const button = document.getElementById("sendButton");
+// ELEMENTI
+
+const loginForm = document.getElementById("loginForm");
+const emailForm = document.getElementById("emailForm");
+
+const loginButton = document.getElementById("loginButton");
+const sendButton = document.getElementById("sendButton");
+
 const status = document.getElementById("status");
+const description = document.getElementById("description");
+
+// STATUS PORUKE
+
+function prikaziStatus(poruka, tip) {
+  status.className = tip;
+  status.textContent = poruka;
+}
+
+// PRIKAZ FORME ZA PRIJAVU
+
+function prikaziPrijavu() {
+
+  emailForm.style.display = "none";
+  loginForm.style.display = "block";
+
+  description.textContent =
+    "Prijavi se da bi mogao slati emailove firmama.";
+}
+
+// PRIKAZ FORME ZA SLANJE
+
+function prikaziSlanje(email) {
+
+  loginForm.style.display = "none";
+  emailForm.style.display = "block";
+
+  description.textContent =
+    "Prijavljen si. Sada možeš slati emailove firmama.";
+
+  document.getElementById("senderInfo").textContent =
+    email;
+}
+
 // AUTOMATSKA PROVJERA PRIJAVE PRI ULASKU
 
 async function provjeriPrijavu() {
 
-  const {
-    data: { session },
-    error
-  } = await supabase.auth.getSession();
+  try {
 
-  if (error || !session) {
+    const {
+      data: { session },
+      error
+    } = await supabase.auth.getSession();
 
-    // AUTOMATSKO PREUSMJERAVANJE NA PRIJAVU
-    window.location.replace("prijava.html");
+    if (error) {
+      throw error;
+    }
 
-    return;
+    if (session) {
+
+      prikaziSlanje(session.user.email);
+
+    } else {
+
+      prikaziPrijavu();
+
+    }
+
+  } catch (error) {
+
+    prikaziPrijavu();
+
+    prikaziStatus(
+      error.message || "Greška prilikom provjere prijave.",
+      "error"
+    );
+
   }
 
-  // KORISNIK JE PRIJAVLJEN
-  form.style.display = "block";
 }
 
-// ODMAH POKRENI PROVJERU
-provjeriPrijavu();
-// SLANJE
+// AUTOMATSKO POKRETANJE
 
-form.addEventListener("submit", async (event) => {
+provjeriPrijavu();
+
+
+// PRIJAVA KORISNIKA
+
+loginForm.addEventListener("submit", async (event) => {
 
   event.preventDefault();
 
   status.className = "";
-  status.style.display = "none";
+
+  const korisnickoIme =
+    document.getElementById("loginEmail").value.trim();
+
+  const lozinka =
+    document.getElementById("loginPassword").value;
+
+  if (!/^[a-zA-Z0-9._+-]+$/.test(korisnickoIme)) {
+
+    prikaziStatus(
+      "Unesi ispravno korisničko ime.",
+      "error"
+    );
+
+    return;
+  }
+
+  const email =
+    korisnickoIme + "@docbizhub.com";
+
+  loginButton.disabled = true;
+  loginButton.textContent = "PRIJAVA U TOKU...";
+
+  try {
+
+    const { data, error } =
+      await supabase.auth.signInWithPassword({
+        email: email,
+        password: lozinka
+      });
+
+    if (error) {
+      throw error;
+    }
+
+    // USPJESNA PRIJAVA
+
+    prikaziStatus(
+      "Uspješno si prijavljen!",
+      "success"
+    );
+
+    prikaziSlanje(data.user.email);
+
+    loginForm.reset();
+
+  } catch (error) {
+
+    prikaziStatus(
+      error.message || "Neispravni podaci za prijavu.",
+      "error"
+    );
+
+  } finally {
+
+    loginButton.disabled = false;
+    loginButton.textContent = "PRIJAVI SE";
+
+  }
+
+});
+
+
+// SLANJE EMAILA
+
+emailForm.addEventListener("submit", async (event) => {
+
+  event.preventDefault();
+
+  status.className = "";
 
   const primalac =
     document.getElementById("primalac").value.trim();
 
-const korisnickoIme =
-  document.getElementById("posiljalac").value.trim();
-
-const posiljalac =
-  korisnickoIme + "@docbizhub.com";
-
-const posiljalac =
-  korisnickoIme + "@docbizhub.com";
   const subject =
-    document.getElementById("subject").value;
+    document.getElementById("subject").value.trim();
 
   const tekst =
     document.getElementById("tekst").value;
 
-  button.disabled = true;
-  button.textContent = "SLANJE U TOKU...";
+  sendButton.disabled = true;
+  sendButton.textContent = "SLANJE U TOKU...";
 
   try {
 
@@ -250,10 +412,18 @@ const posiljalac =
     } = await supabase.auth.getSession();
 
     if (sessionError || !session) {
+
+      prikaziPrijavu();
+
       throw new Error(
-        "Moraš biti prijavljen da bi poslao email."
+        "Moraš se prijaviti prije slanja emaila."
       );
+
     }
+
+    // EMAIL PRIJAVLJENOG KORISNIKA
+
+    const posiljalac = session.user.email;
 
     // POZIV EDGE FUNKCIJE
 
@@ -285,27 +455,24 @@ const posiljalac =
       );
     }
 
-    // USPJESNO SLANJE
+    prikaziStatus(
+      "Email je uspješno poslan firmi: " + data.primalac,
+      "success"
+    );
 
-    status.className = "success";
-
-    status.textContent =
-      "Email je uspješno poslan firmi: " +
-      data.primalac;
-
-    form.reset();
+    emailForm.reset();
 
   } catch (error) {
 
-    status.className = "error";
-
-    status.textContent =
-      error.message || "Došlo je do greške.";
+    prikaziStatus(
+      error.message || "Došlo je do greške.",
+      "error"
+    );
 
   } finally {
 
-    button.disabled = false;
-    button.textContent = "POŠALJI EMAIL FIRMI";
+    sendButton.disabled = false;
+    sendButton.textContent = "POŠALJI EMAIL FIRMI";
 
   }
 
