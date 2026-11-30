@@ -1,34 +1,31 @@
+
 <!DOCTYPE html>
 <html lang="bs">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-  <title>DocBizHub | **DOCBIZHUB – Međunarodna B2B platforma za povezivanje kompanija širom svijeta**</title>
+  <title>DocBizHub | DOCBIZHUB – Međunarodna B2B platforma za povezivanje kompanija širom svijeta</title>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
     body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; background-color: #f4f6f9; color: #2b2d42; }
-    
-    /* Navigation Bar */
+
     header { background-color: #2b2d42; color: #fff; padding: 15px 5%; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 10px rgba(0,0,0,0.15); flex-wrap: wrap; gap: 15px; }
     .logo { font-size: 1.6rem; font-weight: bold; color: #fff; text-decoration: none; display: flex; align-items: center; gap: 8px; }
-    
+
     nav ul { display: flex; list-style: none; align-items: center; flex-wrap: wrap; gap: 15px; }
     nav ul li a { color: #fff; text-decoration: none; font-weight: 500; transition: color 0.3s; }
     nav ul li a:hover { color: #d90429; }
 
-    /* Language Switcher */
     .lang-select { background: #4f46e5; color: #fff; border: 1px solid #818cf8; padding: 6px 12px; border-radius: 20px; cursor: pointer; font-size: 0.9rem; outline: none; font-weight: bold; }
 
-    /* Hero Section */
     #hero { background: linear-gradient(rgba(43, 45, 66, 0.85), rgba(26, 28, 41, 0.9)), url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1350&q=80') center/cover no-repeat; color: #fff; text-align: center; padding: 130px 20px; }
     #hero h1 { font-size: 3.2rem; margin-bottom: 15px; font-weight: 800; }
     #hero p { font-size: 1.3rem; max-width: 750px; margin: 0 auto 35px auto; color: #cbd5e1; }
-    
-    /* Hero Buttons Container */
+
     .hero-buttons { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; margin-bottom: 15px; }
     .btn { padding: 14px 32px; font-size: 1.1rem; font-weight: bold; border-radius: 30px; text-decoration: none; transition: all 0.3s ease; cursor: pointer; border: none; display: inline-block; }
     .btn-primary { background-color: #d90429; color: #fff; box-shadow: 0 4px 15px rgba(217, 4, 41, 0.4); }
@@ -36,32 +33,42 @@
     .btn-secondary { background-color: transparent; color: #fff; border: 2px solid #fff; }
     .btn-secondary:hover { background-color: #fff; color: #2b2d42; transform: translateY(-3px); }
 
-    /* Common Section Layout */
     section { padding: 70px 20px; max-width: 1200px; margin: auto; }
     h2 { text-align: center; margin-bottom: 30px; color: #2b2d42; font-size: 2.2rem; position: relative; }
     h2::after { content: '📁'; font-size: 1.2rem; display: block; margin-top: 5px; }
 
-    /* Cards Grid */
     .grid-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; margin-top: 20px; }
     .card { background: #fff; padding: 30px; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); text-align: center; border-bottom: 4px solid #d90429; transition: transform 0.3s; }
     .card:hover { transform: translateY(-5px); }
     .card h3 { margin-bottom: 15px; color: #2b2d42; }
 
-    /* Reviews Section */
     .reviews-container { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; }
     .review-card { background: #fff; padding: 25px; border-radius: 15px; width: 320px; box-shadow: 0 4px 12px rgba(0,0,0,0.06); font-style: italic; border-left: 5px solid #4f46e5; }
     .review-card p { margin-bottom: 12px; color: #4a4e69; }
     .review-card strong { display: block; font-style: normal; color: #2b2d42; text-align: right; }
 
-    /* Contact Form */
     form { max-width: 600px; margin: auto; display: flex; flex-direction: column; background: #fff; padding: 35px; border-radius: 15px; box-shadow: 0 5px 20px rgba(0,0,0,0.05); }
     input, textarea { padding: 12px; margin-bottom: 15px; border-radius: 8px; border: 1px solid #ddd; font-size: 1rem; outline: none; }
     input:focus, textarea:focus { border-color: #d90429; }
 
     #formStatus { margin-top: 15px; text-align: center; font-weight: bold; font-size: 0.95rem; }
 
-    /* Footer */
     footer { background-color: #2b2d42; color: #fff; text-align: center; padding: 25px 0; margin-top: 50px; }
+
+    /* NOVI OCR DUGMIĆ U KARTICI */
+    .ocr-card {
+      border-bottom-color: #4f46e5;
+    }
+
+    .ocr-card .ocr-icon {
+      font-size: 48px;
+      margin-bottom: 15px;
+    }
+
+    .ocr-card .btn {
+      margin-top: 20px;
+      font-size: 1rem;
+    }
 
     @media (max-width: 768px) {
       header { flex-direction: column; gap: 15px; text-align: center; }
@@ -70,6 +77,7 @@
     }
   </style>
 </head>
+
 <body>
 
   <header>
@@ -93,21 +101,41 @@
   </header>
 
   <section id="hero">
-    <h1 data-i18n="hero_title">**DOCBIZHUB – Međunarodna B2B platforma za povezivanje kompanija širom svijeta**</h1>
+    <h1 data-i18n="hero_title">DOCBIZHUB – Međunarodna B2B platforma za povezivanje kompanija širom svijeta</h1>
     <p data-i18n="hero_desc">DOCBIZHUB je međunarodna B2B platforma koja povezuje kupce, dobavljače, proizvođače, distributere i pružaoce usluga, omogućavajući kompanijama da pronađu nove poslovne partnere, istraže mogućnosti saradnje i prošire svoje poslovanje na međunarodna tržišta.</p>
-    
-    <!-- Prvi red dugmadi: Prijava i Registracija -->
+
     <div class="hero-buttons">
       <a href="LOGIN.html" class="btn btn-primary" data-i18n="btn_login">Prijava</a>
       <a href="REGISTER.html" class="btn btn-secondary" data-i18n="btn_register">Registracija</a>
     </div>
 
-    <!-- Drugi red dugmadi: Dashboard i Pretraga -->
     <div class="hero-buttons">
       <a href="DASHBOARD.html" class="btn btn-secondary" data-i18n="btn_dashboard">Otvori Dashboard</a>
       <a href="PRETRAGA_INTERNET.html" class="btn btn-secondary" data-i18n="btn_search">Pretraga Tržišta</a>
     </div>
   </section>
+
+  <!-- NOVA OCR KARTICA - OTVARA POSTOJEĆI ZASEBNI HTML FAJL -->
+  <section id="ocr-tool">
+    <h2>📄 OCR dokumenti</h2>
+
+    <div class="grid-container">
+      <div class="card ocr-card">
+        <div class="ocr-icon">📑</div>
+        <h3>Automatsko skeniranje i prevođenje</h3>
+
+        <p>
+          Učitaj PDF dokument ili sliku, automatski prepoznaj tekst,
+          uređuj sadržaj i prevedi dokument na bosanski, engleski ili njemački jezik.
+        </p>
+
+        <a href="UPLOAD_DOKUMEANTA.html" class="btn btn-primary">
+          Otvori OCR alat
+        </a>
+      </div>
+    </div>
+  </section>
+  <!-- KRAJ NOVE OCR KARTICE -->
 
   <section id="about">
     <h2 data-i18n="about_title">O Našoj Platformi</h2>
@@ -179,7 +207,6 @@
   let tajmer;
 
   document.addEventListener("click", (event) => {
-    // Ne računaj klikove na dugmad, linkove i polja za unos.
     if (event.target.closest("a, button, input, textarea, select")) {
       return;
     }
@@ -193,7 +220,6 @@
     }
 
     zadnjiKlik = sada;
-
     clearTimeout(tajmer);
 
     if (brojKlikova >= 3) {
@@ -207,213 +233,216 @@
   });
 })();
 </script>
-  
-  <script>
-    // SUPABASE KONFIGURACIJA
-    const SUPABASE_URL = 'https://uduwpvdjmanrgpumdrfh.supabase.co';
-    const SUPABASE_ANON_KEY = 'sb_publishable_IfX6dxz-ILfYK_3VgelcMw_tYOX0y45';
-    const _supabase = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-    // 1. AUTOMATSKO HVATANJE I PAMĆENJE IZVORA KADA NEKO DOĐE PREKO LINKA
-    (function sacuvajDolazniIzvor() {
-      const params = new URLSearchParams(window.location.search);
-      const izvorIzUrl = params.get('izvor');
+<script>
+  // SUPABASE KONFIGURACIJA
+  const SUPABASE_URL = 'https://uduwpvdjmanrgpumdrfh.supabase.co';
+  const SUPABASE_ANON_KEY = 'sb_publishable_IfX6dxz-ILfYK_3VgelcMw_tYOX0y45';
+  const _supabase = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-      if (izvorIzUrl) {
-        localStorage.setItem('dolazni_izvor', izvorIzUrl);
-        console.log("Zapamćen dolazni izvor:", izvorIzUrl);
-      }
-    })();
+  // PAMĆENJE DOLAZNOG IZVORA
+  (function sacuvajDolazniIzvor() {
+    const params = new URLSearchParams(window.location.search);
+    const izvorIzUrl = params.get('izvor');
 
-    // Prijevodi stranice za DocBizHub
-    const translations = {
-      bs: {
-        nav_home: "Početna", nav_about: "O nama", nav_why: "Zašto mi", nav_reviews: "Iskustva", nav_contact: "Kontakt",
-        btn_login: "Prijava", btn_register: "Registracija",
-        hero_title: "Pametno Upravljanje Dokumentima i Pretraga",
-        hero_desc: "DocBizHub je vaša centralna platforma za brzu analizu, pretragu poslovnih resursa i naprednu saradnju uz podršku vještačke inteligencije.",
-        btn_dashboard: "Otvori Dashboard", btn_search: "Pretraga Tržišta",
-        about_title: "O Našoj Platformi",
-        about_text1: "DocBizHub je nastao s ciljem da olakša svakodnevne administrativne i poslovne procese. Naša platforma kombinuje moć moderne tehnologije, sigurnih baza podataka i vještačke inteligencije.",
-        about_text2: "Bilo da vodite mali biznis, tražite poslovne partnere ili želite da organizujete svoje dokumente na jednom mjestu, DocBizHub vam pruža sve alate za uspjeh.",
-        why_title: "Zašto Izabrati DocBizHub",
-        why_1_title: "⚡ Brza i Efikasna Pretraga", why_1_desc: "Napredni alati i asistenti omogućavaju vam da u sekundi pronađete tražene podatke i resurse.",
-        why_2_title: "🔒 Sigurnost Podataka", why_2_desc: "Vaši dokumenti i pretrage su zaštićeni uz naprednu Supabase enkripciju i zaštitu.",
-        why_3_title: "🤖 Pametna AI Integracija", why_3_desc: "Korištenje moćnih AI modela za automatsko generisanje ideja, analizu upita i rješavanje zadataka.",
-        reviews_title: "Iskustva Naših Korisnika",
-        rev_1_text: '"DocBizHub nam je uštedio stotine sati rada. Pretraga firmi i asistenti su nevjerovatno korisni!"',
-        rev_2_text: '"Izuzetno jednostavan interfejs i moćne funkcije. Sistem automatskog slanja upita adminu radi besprijekorno."',
-        rev_3_text: '"Platforma koja nudi sve na jednom mjestu. Topla preporuka svim preduzetnicima."',
-        contact_title: "Imate Pitanja? Kontaktirajte Nas",
-        ph_name: "Vaše ime", ph_email: "Vaš E-mail", ph_message: "Vaša poruka", btn_send: "Pošalji Upit",
-        footer_rights: "Sva prava zadržana."
-      },
-      en: {
-        nav_home: "Home", nav_about: "About Us", nav_why: "Why Us", nav_reviews: "Reviews", nav_contact: "Contact",
-        btn_login: "Login", btn_register: "Register",
-        hero_title: "Smart Document Management & Search",
-        hero_desc: "DocBizHub is your central platform for fast analysis, business resource search, and advanced AI-powered collaboration.",
-        btn_dashboard: "Open Dashboard", btn_search: "Market Search",
-        about_title: "About Our Platform",
-        about_text1: "DocBizHub was created to simplify everyday administrative and business processes. Our platform combines modern technology, secure databases, and artificial intelligence.",
-        about_text2: "Whether you run a small business, look for partners, or organize documents in one place, DocBizHub provides all tools for success.",
-        why_title: "Why Choose DocBizHub",
-        why_1_title: "⚡ Fast & Efficient Search", why_1_desc: "Advanced tools and assistants let you find requested data and resources in seconds.",
-        why_2_title: "🔒 Data Security", why_2_desc: "Your documents and searches are protected with advanced Supabase encryption.",
-        why_3_title: "🤖 Smart AI Integration", why_3_desc: "Using powerful AI models for automated idea generation, query analysis, and task resolution.",
-        reviews_title: "User Reviews",
-        rev_1_text: '"DocBizHub saved us hundreds of hours of work. Company search and assistants are incredibly useful!"',
-        rev_2_text: '"Extremely simple interface and powerful features. The automatic query submission to admin works flawlessly."',
-        rev_3_text: '"A platform that offers everything in one place. Highly recommended for all entrepreneurs."',
-        contact_title: "Have Questions? Contact Us",
-        ph_name: "Your Name", ph_email: "Your E-mail", ph_message: "Your Message", btn_send: "Send Inquiry",
-        footer_rights: "All rights reserved."
-      },
-      de: {
-        nav_home: "Startseite", nav_about: "Über uns", nav_why: "Warum wir", nav_reviews: "Bewertungen", nav_contact: "Kontakt",
-        btn_login: "Anmelden", btn_register: "Registrieren",
-        hero_title: "Intelligentes Dokumentenmanagement & Suche",
-        hero_desc: "DocBizHub ist Ihre zentrale Plattform für schnelle Analyse, Geschäftssuche und KI-gestützte Zusammenarbeit.",
-        btn_dashboard: "Dashboard Öffnen", btn_search: "Marktsuche",
-        about_title: "Über Unsere Plattform",
-        about_text1: "DocBizHub wurde entwickelt, um administrative und geschäftliche Prozesse zu vereinfachen. Unsere Plattform kombiniert moderne Technologie, sichere Datenbanken und Künstliche Intelligenz.",
-        about_text2: "Egal ob Sie ein kleines Unternehmen führen oder Dokumente an einem Ort organisieren möchten, DocBizHub bietet alle Werkzeuge.",
-        why_title: "Warum DocBizHub Wählen",
-        why_1_title: "⚡ Schnelle Suche", why_1_desc: "Fortschrittliche Tools und Assistenten helfen Ihnen, Daten in Sekundenschnelle zu finden.",
-        why_2_title: "🔒 Datensicherheit", why_2_desc: "Ihre Dokumente und Suchanfragen sind durch fortschrittliche Supabase-Verschlüsselung geschützt.",
-        why_3_title: "🤖 Intelligente KI-Integration", why_3_desc: "Nutzen Sie leistungsstarke KI-Modelle für automatisierte Analysen und Aufgabenlösungen.",
-        reviews_title: "Kundenbewertungen",
-        rev_1_text: '"DocBizHub hat uns hunderte Stunden Arbeit erspart. Die Firmensuche und Assistenten sind extrem nützlich!"',
-        rev_2_text: '"Äusserst einfache Benutzeroberfläche und leistungsstarke Funktionen. Das System funktioniert einwandfrei."',
-        rev_3_text: '"Eine Plattform, die alles an einem Ort bietet. Sehr zu empfehlen für alle Unternehmer."',
-        contact_title: "Haben Sie Fragen? Kontaktieren Sie uns",
-        ph_name: "Ihr Name", ph_email: "Ihre E-Mail", ph_message: "Ihre Nachricht", btn_send: "Anfrage Senden",
-        footer_rights: "Alle Rechte vorbehalten."
-      }
-    };
-
-    function changeLanguage(lang) {
-      document.querySelectorAll('[data-i18n]').forEach(el => {
-        const key = el.getAttribute('data-i18n');
-        if (translations[lang] && translations[lang][key]) el.textContent = translations[lang][key];
-      });
-
-      document.querySelectorAll('[data-i18n-ph]').forEach(el => {
-        const key = el.getAttribute('data-i18n-ph');
-        if (translations[lang] && translations[lang][key]) el.setAttribute('placeholder', translations[lang][key]);
-      });
+    if (izvorIzUrl) {
+      localStorage.setItem('dolazni_izvor', izvorIzUrl);
+      console.log("Zapamćen dolazni izvor:", izvorIzUrl);
     }
+  })();
 
-    // Funkcija za slanje kontakt poruke u Supabase bazu
-    async function handleContactSubmit(event) {
-      event.preventDefault();
-      
-      const ime = document.getElementById('contactName').value.trim();
-      const mail = document.getElementById('contactEmail').value.trim();
-      const poruka = document.getElementById('contactMessage').value.trim();
-      const statusDiv = document.getElementById('formStatus');
-
-      statusDiv.style.color = '#0056b3';
-      statusDiv.textContent = 'Slanje poruke u toku...';
-
-      try {
-        const { error } = await _supabase
-          .from('KONTAKT_PORUKE')
-          .insert([
-            { ime: ime, mail: mail, poruka: poruka, status: 'Nova' }
-          ]);
-
-        if (error) throw error;
-
-        statusDiv.style.color = 'green';
-        statusDiv.textContent = 'Vaša poruka je uspješno poslata! Odgovorit ćemo vam uskoro.';
-        document.getElementById('contactForm').reset();
-      } catch (err) {
-        statusDiv.style.color = 'red';
-        statusDiv.textContent = 'Došlo je do greške pri slanju: ' + err.message;
-      }
+  const translations = {
+    bs: {
+      nav_home: "Početna", nav_about: "O nama", nav_why: "Zašto mi", nav_reviews: "Iskustva", nav_contact: "Kontakt",
+      btn_login: "Prijava", btn_register: "Registracija",
+      hero_title: "Pametno Upravljanje Dokumentima i Pretraga",
+      hero_desc: "DocBizHub je vaša centralna platforma za brzu analizu, pretragu poslovnih resursa i naprednu saradnju uz podršku vještačke inteligencije.",
+      btn_dashboard: "Otvori Dashboard", btn_search: "Pretraga Tržišta",
+      about_title: "O Našoj Platformi",
+      about_text1: "DocBizHub je nastao s ciljem da olakša svakodnevne administrativne i poslovne procese. Naša platforma kombinuje moć moderne tehnologije, sigurnih baza podataka i vještačke inteligencije.",
+      about_text2: "Bilo da vodite mali biznis, tražite poslovne partnere ili želite da organizujete svoje dokumente na jednom mjestu, DocBizHub vam pruža sve alate za uspjeh.",
+      why_title: "Zašto Izabrati DocBizHub",
+      why_1_title: "⚡ Brza i Efikasna Pretraga", why_1_desc: "Napredni alati i asistenti omogućavaju vam da u sekundi pronađete tražene podatke i resurse.",
+      why_2_title: "🔒 Sigurnost Podataka", why_2_desc: "Vaši dokumenti i pretrage su zaštićeni uz naprednu Supabase enkripciju i zaštitu.",
+      why_3_title: "🤖 Pametna AI Integracija", why_3_desc: "Korištenje moćnih AI modela za automatsko generisanje ideja, analizu upita i rješavanje zadataka.",
+      reviews_title: "Iskustva Naših Korisnika",
+      rev_1_text: '"DocBizHub nam je uštedio stotine sati rada. Pretraga firmi i asistenti su nevjerovatno korisni!"',
+      rev_2_text: '"Izuzetno jednostavan interfejs i moćne funkcije. Sistem automatskog slanja upita adminu radi besprijekorno."',
+      rev_3_text: '"Platforma koja nudi sve na jednom mjestu. Topla preporuka svim preduzetnicima."',
+      contact_title: "Imate Pitanja? Kontaktirajte Nas",
+      ph_name: "Vaše ime", ph_email: "Vaš E-mail", ph_message: "Vaša poruka", btn_send: "Pošalji Upit",
+      footer_rights: "Sva prava zadržana."
+    },
+    en: {
+      nav_home: "Home", nav_about: "About Us", nav_why: "Why Us", nav_reviews: "Reviews", nav_contact: "Contact",
+      btn_login: "Login", btn_register: "Register",
+      hero_title: "Smart Document Management & Search",
+      hero_desc: "DocBizHub is your central platform for fast analysis, business resource search, and advanced AI-powered collaboration.",
+      btn_dashboard: "Open Dashboard", btn_search: "Market Search",
+      about_title: "About Our Platform",
+      about_text1: "DocBizHub was created to simplify everyday administrative and business processes. Our platform combines modern technology, secure databases, and artificial intelligence.",
+      about_text2: "Whether you run a small business, look for partners, or organize documents in one place, DocBizHub provides all tools for success.",
+      why_title: "Why Choose DocBizHub",
+      why_1_title: "⚡ Fast & Efficient Search", why_1_desc: "Advanced tools and assistants let you find requested data and resources in seconds.",
+      why_2_title: "🔒 Data Security", why_2_desc: "Your documents and searches are protected with advanced Supabase encryption.",
+      why_3_title: "🤖 Smart AI Integration", why_3_desc: "Using powerful AI models for automated idea generation, query analysis, and task resolution.",
+      reviews_title: "User Reviews",
+      rev_1_text: '"DocBizHub saved us hundreds of hours of work. Company search and assistants are incredibly useful!"',
+      rev_2_text: '"Extremely simple interface and powerful features. The automatic query submission to admin works flawlessly."',
+      rev_3_text: '"A platform that offers everything in one place. Highly recommended for all entrepreneurs."',
+      contact_title: "Have Questions? Contact Us",
+      ph_name: "Your Name", ph_email: "Your E-mail", ph_message: "Your Message", btn_send: "Send Inquiry",
+      footer_rights: "All rights reserved."
+    },
+    de: {
+      nav_home: "Startseite", nav_about: "Über uns", nav_why: "Warum wir", nav_reviews: "Bewertungen", nav_contact: "Kontakt",
+      btn_login: "Anmelden", btn_register: "Registrieren",
+      hero_title: "Intelligentes Dokumentenmanagement & Suche",
+      hero_desc: "DocBizHub ist Ihre zentrale Plattform für schnelle Analyse, Geschäftssuche und KI-gestützte Zusammenarbeit.",
+      btn_dashboard: "Dashboard Öffnen", btn_search: "Marktsuche",
+      about_title: "Über Unsere Plattform",
+      about_text1: "DocBizHub wurde entwickelt, um administrative und geschäftliche Prozesse zu vereinfachen. Unsere Plattform kombiniert moderne Technologie, sichere Datenbanken und Künstliche Intelligenz.",
+      about_text2: "Egal ob Sie ein kleines Unternehmen führen oder Dokumente an einem Ort organisieren möchten, DocBizHub bietet alle Werkzeuge.",
+      why_title: "Warum DocBizHub Wählen",
+      why_1_title: "⚡ Schnelle Suche", why_1_desc: "Fortschrittliche Tools und Assistenten helfen Ihnen, Daten in Sekundenschnelle zu finden.",
+      why_2_title: "🔒 Datensicherheit", why_2_desc: "Ihre Dokumente und Suchanfragen sind durch fortschrittliche Supabase-Verschlüsselung geschützt.",
+      why_3_title: "🤖 Intelligente KI-Integration", why_3_desc: "Nutzen Sie leistungsstarke KI-Modelle für automatisierte Analysen und Aufgabenlösungen.",
+      reviews_title: "Kundenbewertungen",
+      rev_1_text: '"DocBizHub hat uns hunderte Stunden Arbeit erspart. Die Firmensuche und Assistenten sind extrem nützlich!"',
+      rev_2_text: '"Äusserst einfache Benutzeroberfläche und leistungsstarke Funktionen. Das System funktioniert einwandfrei."',
+      rev_3_text: '"Eine Plattform, die alles an einem Ort bietet. Sehr zu empfehlen für alle Unternehmer."',
+      contact_title: "Haben Sie Fragen? Kontaktieren Sie uns",
+      ph_name: "Ihr Name", ph_email: "Ihre E-Mail", ph_message: "Ihre Nachricht", btn_send: "Anfrage Senden",
+      footer_rights: "Alle Rechte vorbehalten."
     }
-  </script>
+  };
 
-  <!-- ISKAČUĆI PROZOR ZA TROSTRUKI KLIK I KOPIRANJE TEKSTA -->
-  <div id="copyModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.6); z-index:10000; justify-content:center; align-items:center; padding:20px;">
-    <div style="background:#fff; width:100%; max-width:450px; padding:30px; border-radius:15px; text-align:center; box-shadow:0 10px 25px rgba(0,0,0,0.3); border-top:5px solid #d90429;">
-      <h3 style="color:#2b2d42; margin-bottom:15px;">🚀 Podijeli DocBizHub</h3>
-      <p style="color:#666; font-size:0.95rem; margin-bottom:15px;">Kliknuo si 3 puta! Kopiraj poruku i pozovi partnere na našu platformu:</p>
-      
-      <textarea id="shareText" style="width:100%; height:100px; padding:10px; border:1px solid #ddd; border-radius:8px; font-size:0.9rem; resize:none; margin-bottom:15px; outline:none; background:#f9f9f9;">Pozdrav! Pozivam te da posjetiš DocBizHub – centralnu platformu za pretragu provjerenih firmi, poslovnih resursa i sigurnu saradnju. Pogledaj ovdje: https://docbizhub.com</textarea>
-      
-      <div style="display:flex; flex-direction:column; gap:12px;">
-
-  <button onclick="kopirajTekst()"
-    style="width:100%; background:#d90429; color:white; border:none; padding:14px; border-radius:8px; font-weight:bold; cursor:pointer;">
-    📋 Kopiraj tekst
-  </button>
-
-  <button type="button"
-    onclick="window.open('https://cenu1122.github.io/SALJI_AKTIVACIJSKE_MAILVOE/', '_blank')"
-    style="width:100%; background:#16a34a; color:white; border:none; padding:14px; border-radius:8px; font-weight:bold; cursor:pointer;">
-    📧 OTVORI AKTIVACIJSKE EMAILOVE
-  </button>
-
-  <button onclick="zatvoriCopyModal()"
-    style="width:100%; background:#2b2d42; color:white; border:none; padding:14px; border-radius:8px; font-weight:bold; cursor:pointer;">
-    Zatvori
-  </button>
-
-</div>
-
-  <script>
-    // Praćenje trostrukog klika bilo gdje na stranici
-    let clickCount = 0;
-    let clickTimer = null;
-
-    document.addEventListener('click', function(e) {
-      if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.tagName === 'BUTTON' || e.target.tagName === 'SELECT') {
-        return;
-      }
-
-      clickCount++;
-      
-      if (clickCount === 1) {
-        clickTimer = setTimeout(function() {
-          clickCount = 0;
-        }, 600);
-      } else if (clickCount === 3) {
-        clearTimeout(clickTimer);
-        clickCount = 0;
-        otvoriCopyModal();
+  function changeLanguage(lang) {
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const key = el.getAttribute('data-i18n');
+      if (translations[lang] && translations[lang][key]) {
+        el.textContent = translations[lang][key];
       }
     });
 
-    function otvoriCopyModal() {
-      document.getElementById('copyModal').style.display = 'flex';
+    document.querySelectorAll('[data-i18n-ph]').forEach(el => {
+      const key = el.getAttribute('data-i18n-ph');
+      if (translations[lang] && translations[lang][key]) {
+        el.setAttribute('placeholder', translations[lang][key]);
+      }
+    });
+  }
+
+  async function handleContactSubmit(event) {
+    event.preventDefault();
+
+    const ime = document.getElementById('contactName').value.trim();
+    const mail = document.getElementById('contactEmail').value.trim();
+    const poruka = document.getElementById('contactMessage').value.trim();
+    const statusDiv = document.getElementById('formStatus');
+
+    statusDiv.style.color = '#0056b3';
+    statusDiv.textContent = 'Slanje poruke u toku...';
+
+    try {
+      const { error } = await _supabase
+        .from('KONTAKT_PORUKE')
+        .insert([
+          { ime: ime, mail: mail, poruka: poruka, status: 'Nova' }
+        ]);
+
+      if (error) throw error;
+
+      statusDiv.style.color = 'green';
+      statusDiv.textContent = 'Vaša poruka je uspješno poslata! Odgovorit ćemo vam uskoro.';
+      document.getElementById('contactForm').reset();
+    } catch (err) {
+      statusDiv.style.color = 'red';
+      statusDiv.textContent = 'Došlo je do greške pri slanju: ' + err.message;
+    }
+  }
+
+  // Postavi početni jezik
+  changeLanguage(document.getElementById('langSwitcher').value);
+</script>
+
+<!-- ISKAČUĆI PROZOR ZA TROSTRUKI KLIK -->
+<div id="copyModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.6); z-index:10000; justify-content:center; align-items:center; padding:20px;">
+  <div style="background:#fff; width:100%; max-width:450px; padding:30px; border-radius:15px; text-align:center; box-shadow:0 10px 25px rgba(0,0,0,0.3); border-top:5px solid #d90429;">
+    <h3 style="color:#2b2d42; margin-bottom:15px;">🚀 Podijeli DocBizHub</h3>
+    <p style="color:#666; font-size:0.95rem; margin-bottom:15px;">Kliknuo si 3 puta! Kopiraj poruku i pozovi partnere na našu platformu:</p>
+
+    <textarea id="shareText" style="width:100%; height:100px; padding:10px; border:1px solid #ddd; border-radius:8px; font-size:0.9rem; resize:none; margin-bottom:15px; outline:none; background:#f9f9f9;">Pozdrav! Pozivam te da posjetiš DocBizHub – centralnu platformu za pretragu provjerenih firmi, poslovnih resursa i sigurnu saradnju. Pogledaj ovdje: https://docbizhub.com</textarea>
+
+    <div style="display:flex; flex-direction:column; gap:12px;">
+      <button onclick="kopirajTekst()" style="width:100%; background:#d90429; color:white; border:none; padding:14px; border-radius:8px; font-weight:bold; cursor:pointer;">
+        📋 Kopiraj tekst
+      </button>
+
+      <button type="button" onclick="window.open('https://cenu1122.github.io/SALJI_AKTIVACIJSKE_MAILVOE/', '_blank')" style="width:100%; background:#16a34a; color:white; border:none; padding:14px; border-radius:8px; font-weight:bold; cursor:pointer;">
+        📧 OTVORI AKTIVACIJSKE EMAILOVE
+      </button>
+
+      <button onclick="zatvoriCopyModal()" style="width:100%; background:#2b2d42; color:white; border:none; padding:14px; border-radius:8px; font-weight:bold; cursor:pointer;">
+        Zatvori
+      </button>
+    </div>
+
+    <p id="copyStatus" style="margin-top:12px; font-weight:bold;"></p>
+  </div>
+</div>
+
+<script>
+  let clickCount = 0;
+  let clickTimer = null;
+
+  document.addEventListener('click', function(e) {
+    if (e.target.closest('a, button, input, textarea, select')) {
+      return;
     }
 
-    function zatvoriCopyModal() {
-      document.getElementById('copyModal').style.display = 'none';
-      document.getElementById('copyStatus').textContent = '';
-    }
+    clickCount++;
 
-    function kopirajTekst() {
-      const textarea = document.getElementById('shareText');
-      textarea.select();
-      textarea.setSelectionRange(0, 99999);
-
-      navigator.clipboard.writeText(textarea.value).then(() => {
-        const status = document.getElementById('copyStatus');
-        status.style.color = 'green';
-        status.textContent = 'Uspješno kopirano u clipboard! 🎉';
-        setTimeout(() => {
-          zatvoriCopyModal();
-        }, 1500);
-      }).catch(err => {
-        const status = document.getElementById('copyStatus');
-        status.style.color = 'red';
-        status.textContent = 'Greška pri kopiranju.';
-      });
+    if (clickCount === 1) {
+      clickTimer = setTimeout(function() {
+        clickCount = 0;
+      }, 600);
+    } else if (clickCount === 3) {
+      clearTimeout(clickTimer);
+      clickCount = 0;
+      otvoriCopyModal();
     }
-  </script>
+  });
+
+  function otvoriCopyModal() {
+    document.getElementById('copyModal').style.display = 'flex';
+  }
+
+  function zatvoriCopyModal() {
+    document.getElementById('copyModal').style.display = 'none';
+    document.getElementById('copyStatus').textContent = '';
+  }
+
+  function kopirajTekst() {
+    const textarea = document.getElementById('shareText');
+    textarea.select();
+    textarea.setSelectionRange(0, 99999);
+
+    navigator.clipboard.writeText(textarea.value).then(() => {
+      const status = document.getElementById('copyStatus');
+      status.style.color = 'green';
+      status.textContent = 'Uspješno kopirano u clipboard! 🎉';
+
+      setTimeout(() => {
+        zatvoriCopyModal();
+      }, 1500);
+    }).catch(() => {
+      const status = document.getElementById('copyStatus');
+      status.style.color = 'red';
+      status.textContent = 'Greška pri kopiranju.';
+    });
+  }
+</script>
 
 </body>
 </html>
