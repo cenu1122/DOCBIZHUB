@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DOCBIZHUB – Slanje i evidencija emailova</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    padding: 25px;
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+    color: #1e293b;
+}
+
+.container {
+    max-width: 1500px;
+    width: 100%;
+    margin: 35px auto;
+    background: white;
+    padding: 30px;
+    border-radius: 14px;
+    box-shadow: 0 5px 25px rgba(0,0,0,.08);
+}
+
+.logo {
+    text-align: center;
+    font-size: 30px;
+    font-weight: bold;
+    color: #123c69;
+}
+
+.subtitle {
+    text-align: center;
+    color: #64748b;
+    margin: 8px 0 30px;
+}
+
+h2, h3 { color: #123c69; }
+
+label {
+    display: block;
+    margin: 17px 0 7px;
+    font-weight: bold;
+}
+
+input, textarea, select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    font-size: 15px;
+    background: white;
+}
+
+select { max-width: 350px; }
+
+input:focus, textarea:focus, select:focus {
+    outline: 2px solid #93c5fd;
+    border-color: #2563eb;
+}
+
+textarea {
+    min-height: 180px;
+    resize: vertical;
+    line-height: 1.5;
+}
+
+button {
+    border: none;
+    padding: 13px 20px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+button:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
+
+.primary {
+    background: #123c69;
+    color: white;
+    width: 100%;
+    margin-top: 20px;
+}
+
+.primary:hover { background: #1d568e; }
+
+.secondary {
+    background: #e2e8f0;
+    color: #1e293b;
+    margin-top: 12px;
+}
+
+.logout {
+    background: #dc2626;
+    color: white;
+}
+
+.message {
+    padding: 12px;
+    margin-top: 15px;
+    border-radius: 7px;
+    display: none;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    line-height: 1.5;
+}
+
+.error {
+    display: block;
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.success {
+    display: block;
+    background: #dcfce7;
+    color: #166534;
+}
+
+.hidden { display: none !important; }
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 25px;
+}
+
+.diagnostic {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    padding: 15px;
+    border-radius: 8px;
+    margin-top: 20px;
+}
+
+.diagnostic pre {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.sender-info {
+    background: #eff6ff;
+    padding: 14px;
+    border-radius: 7px;
+    margin-top: 15px;
+    line-height: 1.7;
+}
+
+.history {
+    margin-top: 35px;
+    border-top: 2px solid #e2e8f0;
+    padding-top: 25px;
+}
+
+.history-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.history-count {
+    color: #64748b;
+    font-size: 14px;
+    margin: 12px 0;
+}
+
+.filters {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    background: #f8fafc;
+    padding: 15px;
+    border-radius: 8px;
+    margin-top: 15px;
+}
+
+.filter-group {
+    flex: 1;
+    min-width: 220px;
+}
+
+.filter-group label {
+    margin-top: 0;
+}
+
+.filter-group select {
+    max-width: 100%;
+}
+
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    margin-top: 15px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 1400px;
+    table-layout: fixed;
+}
+
+th, td {
+    padding: 12px;
+    border-bottom: 1px solid #e2e8f0;
+    text-align: left;
+    vertical-align: top;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+th {
+    background: #123c69;
+    color: white;
+}
+
+th:nth-child(1), td:nth-child(1) { width: 65px; }
+th:nth-child(2), td:nth-child(2) { width: 180px; }
+th:nth-child(3), td:nth-child(3) { width: 180px; }
+th:nth-child(4), td:nth-child(4) { width: 190px; }
+th:nth-child(5), td:nth-child(5) { width: 400px; }
+th:nth-child(6), td:nth-child(6) { width: 100px; }
+th:nth-child(7), td:nth-child(7) { width: 120px; }
+th:nth-child(8), td:nth-child(8) { width: 150px; }
+th:nth-child(9), td:nth-child(9) { width: 300px; }
+th:nth-child(10), td:nth-child(10) { width: 120px; }
+
+tr:hover td { background: #f8fafc; }
+
+.expandable-text {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+    line-height: 1.5;
+    max-height: 3em;
+    cursor: pointer;
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    padding: 8px;
+    transition: background .2s ease;
+}
+
+.expandable-text:hover {
+    background: #e0edff;
+    border-color: #93c5fd;
+}
+
+.expandable-text.expanded {
+    display: block;
+    -webkit-line-clamp: unset;
+    max-height: none;
+    overflow: visible;
+    background: #eff6ff;
+    border: 1px solid #93c5fd;
+    padding: 12px;
+}
+
+.status-label {
+    display: inline-block;
+    background: #dcfce7;
+    color: #166534;
+    padding: 5px 9px;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+.empty {
+    text-align: center;
+    color: #64748b;
+    padding: 25px;
+}
+
+@media(max-width:600px) {
+    body { padding: 12px; }
+    .container { margin: 10px auto; padding: 18px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="logo">DOCBIZHUB</div>
+<div class="subtitle">Upravljanje i slanje poslovnih emailova</div>
+
+<section id="loginPanel">
+<h2>Prijava na sistem</h2>
+<form id="loginForm">
+<label for="email">Email adresa</label>
+<input type="email" id="email" autocomplete="username" required>
+
+<label for="password">Lozinka</label>
+<input type="password" id="password" autocomplete="current-password" required>
+
+<button type="button" class="secondary" id="togglePassword">Prikaži lozinku</button>
+<button type="submit" class="primary" id="loginButton">Prijavi se</button>
+</form>
+
+<button type="button" class="secondary" id="resetButton">Zaboravljena lozinka?</button>
+<div id="loginMessage" class="message"></div>
+
+<div class="diagnostic">
+<h3>DOCBIZHUB – Sistemska dijagnostika</h3>
+<pre id="diagnosticMessage">Provjera sistema u toku...</pre>
+</div>
+</section>
+
+<section id="adminPanel" class="hidden">
+<div class="topbar">
+<div>
+<h2>Slanje poslovnih emailova</h2>
+<div id="userInfo"></div>
+</div>
+<button type="button" class="logout" id="logoutButton">Odjava</button>
+</div>
+
+<form id="offerForm">
+<label for="primalac">Email adresa primaoca</label>
+<input type="email" id="primalac" placeholder="firma@example.com" required>
+
+<div class="sender-info">
+<strong>Naziv pošiljaoca:</strong> info<br>
+<strong>Email pošiljaoca:</strong> info@docbizhub.com
+</div>
+
+<label for="subject">Naslov emaila</label>
+<input type="text" id="subject" placeholder="Naslov emaila" required>
+
+<label for="tekst">Tekst emaila</label>
+<textarea id="tekst" placeholder="Unesite tekst emaila..." required></textarea>
+
+<button type="button" class="secondary" id="previewButton">Pregled emaila</button>
+<button type="submit" class="primary" id="sendButton">Pošalji email</button>
+</form>
+
+<div id="status" class="message"></div>
+
+<div class="history">
+    <div class="history-toolbar">
+        <h2>Historija email komunikacije</h2>
+        <button type="button" class="secondary" id="refreshHistory">Osvježi historiju</button>
+    </div>
+
+    <div class="filters">
+        <div class="filter-group">
+            <label for="historyFilter">Filtriraj po email adresi:</label>
+            <select id="historyFilter">
+                <option value="info@docbizhub.com">info@docbizhub.com</option>
+                <option value="bosnaniless@docbizhub.com">bosnaniless@docbizhub.com</option>
+                <option value="ALL">Sve email adrese</option>
+            </select>
+        </div>
+
+        <div class="filter-group">
+            <label for="directionFilter">Vrsta email komunikacije:</label>
+            <select id="directionFilter">
+                <option value="ALL">Sve poruke</option>
+                <option value="OUT" selected>Odlazne poruke</option>
+                <option value="IN">Dolazne poruke</option>
+            </select>
+        </div>
+
+      <div class="filter-group">
+    <label for="statusFilter">Status poruke:</label>
+    <select id="statusFilter">
+        <option value="ALL">Svi statusi</option>
+    </select>
+</div>
+    
+
+    <div class="history-count" id="historyCount">Učitavanje...</div>
+    <div id="historyStatus" class="message"></div>
+
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Primalac</th>
+                    <th>Pošiljalac</th>
+                    <th>Naslov</th>
+                    <th>Sadržaj – klikni za tekst</th>
+                    <th>Tip</th>
+                    <th>Status</th>
+                    <th>Datum</th>
+                    <th>Detalji – klikni za tekst</th>
+                    <th>Odgovor na ID</th>
+                </tr>
+            </thead>
+            <tbody id="historyBody">
+                <tr>
+                    <td colspan="10" class="empty">Učitavanje emailova...</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+</section>
+</div>
+
+<script>
+(function DOCBIZHUB_APP() {
+"use strict";
+if (window.__DOCBIZHUB_APP_INITIALIZED__) return;
+window.__DOCBIZHUB_APP_INITIALIZED__ = true;
+
+const SUPABASE_URL = "https://uduwpvdjmanrgpumdrfh.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_IfX6dxz-ILfYK_3VgelcMw_tYOX0y45";
+const FUNCTION_NAME = "SALJI_MAIL-_FIRMAMA_bEZ_AI_gERNERISANJA_PORUKA";
+const SENDER_NAME = "info";
+const SENDER_EMAIL = "info@docbizhub.com";
+const KNOWN_EMAILS = ["info@docbizhub.com", "bosnaniless@docbizhub.com"];
+const HISTORY_TABLE = "MAILOVI_RESEND";
+
+if (!window.supabase || typeof window.supabase.createClient !== "function") {
+    document.body.innerHTML = "<h2>Supabase biblioteka nije učitana.</h2>";
+    return;
+}
+
+const originalFetch = window.fetch.bind(window);
+
+async function diagnosticFetch(input, init) {
+    const request = new Request(input, init);
+    const url = new URL(request.url);
+    if (!url.hostname.endsWith(".supabase.co")) return originalFetch(request);
+    try {
+        const response = await originalFetch(request);
+        return response;
+    } catch (error) {
+        throw error;
+    }
+}
+
+const DOCBIZ_SUPABASE = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
+    global: { fetch: diagnosticFetch },
+    auth: { autoRefreshToken: true, persistSession: true, detectSessionInUrl: true, storageKey: "docbizhub_auth_session" }
+});
+
+const $ = id => document.getElementById(id);
+
+const loginPanel = $("loginPanel");
+const adminPanel = $("adminPanel");
+const loginForm = $("loginForm");
+const offerForm = $("offerForm");
+const loginButton = $("loginButton");
+const sendButton = $("sendButton");
+const loginMessage = $("loginMessage");
+const status = $("status");
+const historyStatus = $("historyStatus");
+const passwordInput = $("password");
+const historyBody = $("historyBody");
+const historyCount = $("historyCount");
+
+function showError(element, message) {
+    element.textContent = message;
+    element.className = "message error";
+}
+
+function showSuccess(element, message) {
+    element.textContent = message;
+    element.className = "message success";
+}
+
+function clearMessage(element) {
+    element.textContent = "";
+    element.className = "message";
+}
+
+function addCell(row, value) {
+    const cell = document.createElement("td");
+    cell.textContent = (value === null || value === undefined || value === "") ? "—" : String(value);
+    row.appendChild(cell);
+    return cell;
+}
+
+function addHtmlExpandableCell(row, value) {
+    const cell = document.createElement("td");
+    const content = document.createElement("div");
+    content.className = "expandable-text";
+
+    const textVal = (value === null || value === undefined || value === "") ? "—" : String(value);
+
+    if (textVal.includes("<") && textVal.includes(">")) {
+        content.innerHTML = textVal;
+    } else {
+        content.textContent = textVal;
+    }
+
+    content.title = "Kliknite za prikaz kompletnog sadržaja";
+    content.addEventListener("click", function() {
+        this.classList.toggle("expanded");
+    });
+
+    cell.appendChild(content);
+    row.appendChild(cell);
+    return cell;
+}
+
+function formatDate(value) {
+    if (!value) return "—";
+    const date = new Date(value);
+    if (Number.isNaN(date.getTime())) return String(value);
+    return date.toLocaleString("bs-BA", { year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit" });
+}
+
+function showLogin() {
+    loginPanel.classList.remove("hidden");
+    adminPanel.classList.add("hidden");
+}
+
+function showAdmin(user) {
+    loginPanel.classList.add("hidden");
+    adminPanel.classList.remove("hidden");
+    $("userInfo").textContent = "Prijavljeni korisnik: " + (user.email || "");
+    loadHistory();
+}
+
+$("togglePassword").addEventListener("click", function() {
+    const hidden = passwordInput.type === "password";
+    passwordInput.type = hidden ? "text" : "password";
+    this.textContent = hidden ? "Sakrij lozinku" : "Prikaži lozinku";
+});
+
+loginForm.addEventListener("submit", async function(event) {
+    event.preventDefault();
+    clearMessage(loginMessage);
+    loginButton.disabled = true;
+    loginButton.textContent = "Prijava u toku...";
+    try {
+        const { data, error } = await DOCBIZ_SUPABASE.auth.signInWithPassword({
+            email: $("email").value.trim(),
+            password: passwordInput.value
+        });
+        if (error) throw error;
+        showAdmin(data.user);
+        showSuccess(status, "Uspješno ste prijavljeni.");
+    } catch (error) {
+        showError(loginMessage, "Prijava nije uspjela: " + error.message);
+    } finally {
+        loginButton.disabled = false;
+        loginButton.textContent = "Prijavi se";
+    }
+});
+
+$("resetButton").addEventListener("click", async function() {
+    const email = $("email").value.trim();
+    if (!email) {
+        showError(loginMessage, "Prvo unesite email adresu.");
+        return;
+    }
+    try {
+        const { error } = await DOCBIZ_SUPABASE.auth.resetPasswordForEmail(email, { redirectTo: window.location.origin });
+        if (error) throw error;
+        showSuccess(loginMessage, "Ako je email registrovan, dobit ćete poruku za promjenu lozinke.");
+    } catch (error) {
+        showError(loginMessage, "Greška: " + error.message);
+    }
+});
+
+$("previewButton").addEventListener("click", function() {
+    const primalac = $("primalac").value.trim();
+    const subject = $("subject").value.trim();
+    const tekst = $("tekst").value.trim();
+    if (!primalac || !subject || !tekst) {
+        showError(status, "Popunite sva polja.");
+        return;
+    }
+    alert("PREGLED EMAILA\n\nPošiljalac: " + SENDER_NAME + " <" + SENDER_EMAIL + ">\nPrimalac: " + primalac + "\n\nNaslov: " + subject + "\n\n" + tekst);
+});
+
+
+function normalizeStatus(value) {
+    return String(value ?? "").trim().toLocaleLowerCase("bs");
+}
+
+async function loadStatusOptions() {
+    const statusFilter = $("statusFilter");
+    const previousValue = statusFilter.value;
+
+    try {
+        const uniqueStatuses = new Map();
+        const pageSize = 1000;
+        let offset = 0;
+
+        while (true) {
+            const { data, error } = await DOCBIZ_SUPABASE
+                .from(HISTORY_TABLE)
+                .select("STATUS")
+                .range(offset, offset + pageSize - 1);
+
+            if (error) throw error;
+
+            const rows = data || [];
+
+            rows.forEach(mail => {
+                const originalStatus = String(mail.STATUS ?? "").trim();
+
+                if (!originalStatus) return;
+
+                const normalized = normalizeStatus(originalStatus);
+
+                if (!uniqueStatuses.has(normalized)) {
+                    uniqueStatuses.set(normalized, originalStatus);
+                }
+            });
+
+            if (rows.length < pageSize) break;
+
+            offset += pageSize;
+        }
+
+        // Sortiranje statusa abecedno
+        const statuses = [...uniqueStatuses.entries()]
+            .sort((a, b) => a[1].localeCompare(b[1], "bs"));
+
+        // Brisanje starih opcija
+        statusFilter.innerHTML = "";
+
+        // Opcija za sve statuse
+        const allOption = document.createElement("option");
+        allOption.value = "ALL";
+        allOption.textContent = "Svi statusi";
+        statusFilter.appendChild(allOption);
+
+        // Dodavanje jedinstvenih statusa
+        statuses.forEach(([normalized, original]) => {
+            const option = document.createElement("option");
+
+            option.value = normalized;
+            option.textContent = original;
+
+            statusFilter.appendChild(option);
+        });
+
+        // Vraćanje prethodno izabranog statusa
+        if ([...statusFilter.options].some(option =>
+            option.value === previousValue
+        )) {
+            statusFilter.value = previousValue;
+        } else {
+            statusFilter.value = "ALL";
+        }
+
+        console.log("Učitani jedinstveni statusi:", statuses);
+
+    } catch (error) {
+        console.error("GREŠKA PRI UČITAVANJU STATUSA:", error);
+        showError(
+            historyStatus,
+            "Greška pri učitavanju statusa: " + error.message
+        );
+    }
+}
+    
+async function loadHistory() {
+    clearMessage(historyStatus);
+
+    // Učitaj sve statuse iz baze bez duplikata
+    await loadStatusOptions();
+
+    historyBody.innerHTML = "";
+    historyCount.textContent = "Učitavanje emailova...";
+
+    try {
+        const selectedFilter = $("historyFilter").value;
+        const directionFilter = $("directionFilter").value;
+        const statusFilter = $("statusFilter").value;
+
+        const { data, error } = await DOCBIZ_SUPABASE
+            .from(HISTORY_TABLE)
+            .select("*")
+            .limit(500);
+
+        if (error) throw error;
+
+        let filteredData = data || [];
+
+        // 1. FILTER PO EMAIL ADRESI
+        if (selectedFilter !== "ALL") {
+            const email = selectedFilter.toLowerCase();
+            filteredData = filteredData.filter(mail => {
+                const primalac = String(mail.EMAIL_PRIMAOCA || "").toLowerCase();
+                const posiljalac = String(mail.EMAIL_POSILJAOCA || "").toLowerCase();
+                return primalac === email || posiljalac === email;
+            });
+        }
+
+        // 2. FILTER PO SMJERU (Odlazne / Dolazne)
+        if (directionFilter === "OUT") {
+            filteredData = filteredData.filter(mail => {
+                const posiljalac = String(mail.EMAIL_POSILJAOCA || "").toLowerCase();
+                if (selectedFilter !== "ALL") {
+                    return posiljalac === selectedFilter.toLowerCase();
+                }
+                return KNOWN_EMAILS.includes(posiljalac);
+            });
+        } else if (directionFilter === "IN") {
+            filteredData = filteredData.filter(mail => {
+                const primalac = String(mail.EMAIL_PRIMAOCA || "").toLowerCase();
+                if (selectedFilter !== "ALL") {
+                    return primalac === selectedFilter.toLowerCase();
+                }
+                return KNOWN_EMAILS.includes(primalac);
+            });
+        }
+
+        // 3. FILTER PO STATUSU (Neosjetljiv na velika/mala slova)
+        if (statusFilter !== "ALL") {
+    filteredData = filteredData.filter(mail => {
+        return normalizeStatus(mail.STATUS) === statusFilter;
+    });
+}
+
+        // SORTIRANJE PO DATUMU
+        filteredData.sort((a, b) => {
+            const dateA = new Date(a.CREATED_AT || 0).getTime();
+            const dateB = new Date(b.CREATED_AT || 0).getTime();
+            return dateB - dateA;
+        });
+
+        historyBody.innerHTML = "";
+
+        if (filteredData.length === 0) {
+            historyBody.innerHTML = '<tr><td colspan="10" class="empty">Nema pronađenih emailova za izabrane filtere.</td></tr>';
+            historyCount.textContent = "Pronađeno: 0 emailova";
+            return;
+        }
+
+        filteredData.forEach(mail => {
+            const row = document.createElement("tr");
+
+            addCell(row, mail.ID);
+            addCell(row, mail.EMAIL_PRIMAOCA);
+            addCell(row, mail.EMAIL_POSILJAOCA);
+            addCell(row, mail.NASLOV);
+
+            addHtmlExpandableCell(row, mail.SADRZAJ);
+
+            addCell(row, mail.TIP);
+
+            const statusCell = document.createElement("td");
+            const statusLabel = document.createElement("span");
+            statusLabel.className = "status-label";
+            statusLabel.textContent = mail.STATUS || "—";
+            statusCell.appendChild(statusLabel);
+            row.appendChild(statusCell);
+
+            addCell(row, formatDate(mail.CREATED_AT));
+
+            addHtmlExpandableCell(row, mail.DETALJI);
+
+            addCell(row, mail.ODGOVOR_NA_ID);
+
+            historyBody.appendChild(row);
+        });
+
+        historyCount.textContent = "Pronađeno: " + filteredData.length + " emailova.";
+
+    } catch (error) {
+        console.error("HISTORIJA GREŠKA:", error);
+        historyBody.innerHTML = '<tr><td colspan="10" class="empty">Greška pri učitavanju historije.</td></tr>';
+        historyCount.textContent = "Historija nije učitana.";
+        showError(historyStatus, "Greška pri učitavanju: " + error.message);
+    }
+}
+
+$("refreshHistory").addEventListener("click", loadHistory);
+$("historyFilter").addEventListener("change", loadHistory);
+$("directionFilter").addEventListener("change", loadHistory);
+$("statusFilter").addEventListener("change", loadHistory);
+
+offerForm.addEventListener("submit", async function(event) {
+    event.preventDefault();
+    clearMessage(status);
+
+    const primalac = $("primalac").value.trim();
+    const subject = $("subject").value.trim();
+    const tekst = $("tekst").value.trim();
+
+    if (!primalac || !subject || !tekst) {
+        showError(status, "Popunite sva polja.");
+        return;
+    }
+
+    sendButton.disabled = true;
+    sendButton.textContent = "Slanje u toku...";
+
+    try {
+        const { data, error } = await DOCBIZ_SUPABASE.functions.invoke(
+            FUNCTION_NAME,
+            {
+                body: {
+                    action: "POSALJI",
+                    primalac: primalac,
+                    posiljalac: SENDER_EMAIL,
+                    naziv_posiljaoca: SENDER_NAME,
+                    subject: subject,
+                    tekst: tekst
+                }
+            }
+        );
+
+        if (error) throw new Error(error.message);
+
+        showSuccess(status, "Email je uspješno poslan na: " + primalac);
+        offerForm.reset();
+        await loadHistory();
+    } catch (error) {
+        showError(status, "SLANJE NIJE USPJELO.\n\n" + error.message);
+    } finally {
+        sendButton.disabled = false;
+        sendButton.textContent = "Pošalji email";
+    }
+});
+
+$("logoutButton").addEventListener("click", async function() {
+    try {
+        await DOCBIZ_SUPABASE.auth.signOut();
+        showLogin();
+    } catch (error) {
+        showError(status, "Greška pri odjavi: " + error.message);
+    }
+});
+
+DOCBIZ_SUPABASE.auth.onAuthStateChange(function(event, session) {
+    if (session?.user) {
+        showAdmin(session.user);
+    } else {
+        showLogin();
+    }
+});
+
+async function initialize() {
+    try {
+        const { data } = await DOCBIZ_SUPABASE.auth.getSession();
+        if (data.session?.user) {
+            showAdmin(data.session.user);
+        } else {
+            showLogin();
+        }
+    } catch (error) {
+        showLogin();
+    }
+}
+
+initialize();
+
+})();
+</script>
+
+</body>
+</html>
