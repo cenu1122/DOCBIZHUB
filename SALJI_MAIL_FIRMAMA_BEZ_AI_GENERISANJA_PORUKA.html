@@ -445,14 +445,6 @@ emailForm.addEventListener("submit", async (event) => {
     prikaziStatus(
       error.message || "Došlo je do greške.",
       "error"
-    );
-
-  } finally {
-
-    sendButton.disabled = false;
-    sendButton.textContent = "POŠALJI EMAIL FIRMI";
-
-  }
 
 });
 
