@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="bs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DOCBIZHUB – Upload i OCR</title>
+<style>
+:root{font-family:Inter,Arial,sans-serif;color:#172033;background:#f4f7fb}
+*{box-sizing:border-box}body{margin:0;padding:32px 16px}
+.wrap{max-width:920px;margin:auto}.panel{background:#fff;border:1px solid #e3e9f2;border-radius:18px;padding:24px;box-shadow:0 12px 35px #1720330c}
+h1{margin:0 0 8px;font-size:28px}.muted{color:#64748b;line-height:1.55}
+.drop{margin:22px 0;border:2px dashed #9aabc2;border-radius:15px;padding:34px 18px;text-align:center;background:#f8fbff}
+.drop.drag{border-color:#2563eb;background:#eff6ff}.drop strong{display:block;font-size:18px;margin-bottom:8px}
+button,.filebtn{border:0;border-radius:10px;background:#1d4ed8;color:white;padding:11px 16px;font-weight:650;cursor:pointer}
+button:disabled{opacity:.5;cursor:wait}.secondary{background:#e8eef8;color:#20304a}
+input[type=file]{display:none}.actions{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.status{padding:12px;background:#f1f5f9;border-radius:10px;color:#334155;margin:14px 0;white-space:pre-wrap}
+textarea{width:100%;min-height:300px;border:1px solid #d6deea;border-radius:12px;padding:14px;font:14px/1.6 ui-monospace,monospace;resize:vertical}
+.row{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+progress{width:100%;height:10px}small{color:#64748b}
+@media(max-width:600px){.panel{padding:18px}h1{font-size:23px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <main class="panel">
+  <h1>DOCBIZHUB – Upload dokumenata i OCR</h1>
+  <p class="muted">Učitajte sliku ili dokument. Sistem će pokušati izdvojiti tekst, uključujući OCR za skenirane PDF-ove i fotografije.</p>
+  <div class="drop" id="drop">
+   <strong>Prevucite dokument ili sliku ovdje</strong>
+   <span class="muted">PDF, JPG, PNG, WEBP, TXT, DOCX i XLSX</span><br><br>
+   <label class="filebtn" for="files">Odaberi fajlove</label>
+   <input id="files" type="file" multiple accept=".pdf,.jpg,.jpeg,.png,.webp,.bmp,.txt,.docx,.xlsx">
+  </div>
+  <div class="row"><b>Jezik OCR-a</b>
+   <select id="lang" style="padding:9px;border:1px solid #d6deea;border-radius:9px">
+    <option value="eng">Engleski</option><option value="eng+deu">Engleski + njemački</option>
+    <option value="eng+hrv">Engleski + hrvatski (ako je model dostupan)</option>
+   </select>
+  </div>
+  <div class="status" id="status">Spremno za upload.</div>
+  <progress id="progress" value="0" max="100"></progress>
+  <div class="actions">
+   <button id="extract" disabled>Pokreni izdvajanje teksta</button>
+   <button class="secondary" id="copy">Kopiraj tekst</button>
+   <button class="secondary" id="download">Preuzmi TXT</button>
+   <button class="secondary" id="clear">Očisti</button>
+  </div>
+  <label for="output"><b>Prepoznati / izdvojeni tekst</b></label>
+  <textarea id="output" placeholder="Ovdje će se pojaviti tekst iz dokumenata..." spellcheck="false"></textarea>
+  <small>Napomena: OCR se izvršava u pregledniku. Kvalitet rezultata zavisi od rezolucije, jezika, rukopisa i kvaliteta skena.</small>
+ </main>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script>
+(() => {
+ const $ = id => document.getElementById(id);
+ const filesInput=$('files'), drop=$('drop'), status=$('status'), output=$('output');
+ let files=[];
+ if(window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+ function say(s){status.textContent=s}
+ filesInput.addEventListener('change',e=>setFiles([...e.target.files]));
+ function setFiles(list){files=list;say(files.length?`Odabrano fajlova: ${files.length}\n${files.map(f=>f.name).join('\n')}`:'Nije odabran nijedan fajl.');$('extract').disabled=!files.length}
+ ['dragenter','dragover'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add('drag')}));
+ ['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove('drag')}));
+ drop.addEventListener('drop',e=>setFiles([...e.dataTransfer.files]));
+
+ async function ocrImage(blob,label){
+   say(`OCR: ${label}\nUčitavanje jezičkog modela i prepoznavanje teksta...`);
+   const result=await Tesseract.recognize(blob,$('lang').value,{logger:m=>{
+     if(m.status)say(`OCR: ${label}\n${m.status}${m.progress!=null?' – '+Math.round(m.progress*100)+'%':''}`);
+     if(m.progress!=null)$('progress').value=Math.round(m.progress*100);
+   }});
+   return result.data.text||'';
+ }
+ async function pdfText(file){
+   const data=new Uint8Array(await file.arrayBuffer());
+   const pdf=await pdfjsLib.getDocument({data}).promise;
+   let all='';
+   for(let p=1;p<=pdf.numPages;p++){
+     say(`PDF ${file.name}: stranica ${p}/${pdf.numPages}`);
+     $('progress').value=Math.round((p-1)/pdf.numPages*100);
+     const page=await pdf.getPage(p);
+     const content=await page.getTextContent();
+     const extracted=content.items.map(x=>x.str).join(' ').trim();
+     if(extracted.length>30){all+=`\n\n--- Stranica ${p} ---\n${extracted}`;}
+     else{
+       const viewport=page.getViewport({scale:2});
+       const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');
+       canvas.width=viewport.width;canvas.height=viewport.height;
+       await page.render({canvasContext:ctx,viewport}).promise;
+       const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
+       const text=await ocrImage(blob,`${file.name} – stranica ${p}`);
+       all+=`\n\n--- Stranica ${p} (OCR) ---\n${text}`;
+     }
+   }
+   return all;
+ }
+ async function processFile(file){
+   const ext=file.name.split('.').pop().toLowerCase();
+   if(['jpg','jpeg','png','webp','bmp'].includes(ext))return await ocrImage(file,file.name);
+   if(ext==='pdf')return await pdfText(file);
+   if(ext==='txt')return await file.text();
+   if(ext==='docx'){
+     const result=await mammoth.extractRawText({arrayBuffer:await file.arrayBuffer()});
+     return result.value;
+   }
+   if(ext==='xlsx'){
+     const wb=XLSX.read(await file.arrayBuffer(),{type:'array'});
+     return wb.SheetNames.map(n=>`--- ${n} ---\n${XLSX.utils.sheet_to_csv(wb.Sheets[n])}`).join('\n\n');
+   }
+   throw new Error('Format nije podržan: '+ext);
+ }
+ $('extract').addEventListener('click',async()=>{
+   $('extract').disabled=true;$('progress').value=0;
+   const results=[];
+   try{
+     for(let i=0;i<files.length;i++){
+       const f=files[i];say(`Obrada fajla ${i+1}/${files.length}: ${f.name}`);
+       const text=await processFile(f);
+       results.push(`========== ${f.name} ==========\n${text}`);
+       $('progress').value=Math.round((i+1)/files.length*100);
+       output.value=results.join('\n\n') ;
+     }
+     say('Završeno. Tekst je spreman za pregled, kopiranje ili preuzimanje.');
+   }catch(err){say('Greška: '+(err.message||err));}
+   finally{$('extract').disabled=!files.length}
+ });
+ $('copy').addEventListener('click',async()=>{
+   if(!output.value)return say('Nema teksta za kopiranje.');
+   await navigator.clipboard.writeText(output.value);say('Tekst je kopiran.');
+ });
+ $('download').addEventListener('click',()=>{
+   if(!output.value)return say('Nema teksta za preuzimanje.');
+   const blob=new Blob([output.value],{type:'text/plain;charset=utf-8'});
+   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='docbizhub-izdvojeni-tekst.txt';a.click();URL.revokeObjectURL(a.href);
+ });
+ $('clear').addEventListener('click',()=>{files=[];filesInput.value='';output.value='';$('progress').value=0;$('extract').disabled=true;say('Spremno za upload.')});
+})();
+</script>
+</body>
+</html>
