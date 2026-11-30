@@ -142,32 +142,9 @@ Provjeravamo tvoju prijavu...
   required
 >
 
-<div style="display:flex; align-items:center;">
-  <input
-    type="text"
-    id="loginEmail"
-    placeholder="Korisničko ime"
-    required
-    style="border-radius:8px 0 0 8px;"
-  >
-  <span style="
-    padding:14px 10px;
-    background:#f3f5f9;
-    border:1px solid #d0d5dd;
-    border-left:0;
-    border-radius:0 8px 8px 0;
-    white-space:nowrap;
-  ">@docbizhub.com</span>
-</div>
 
-<label>Lozinka</label>
 
-<input
-  type="password"
-  id="loginPassword"
-  placeholder="Unesi lozinku"
-  required
->
+
 
 <button type="submit" id="loginButton">
 PRIJAVI SE
@@ -328,29 +305,18 @@ provjeriPrijavu();
 
 // PRIJAVA KORISNIKA
 
+
 loginForm.addEventListener("submit", async (event) => {
 
   event.preventDefault();
 
   status.className = "";
 
- const email =
-  document.getElementById("loginEmail").value.trim();
-
-const lozinka =
-  document.getElementById("loginPassword").value;
-
-const { data, error } =
-  await supabase.auth.signInWithPassword({
-    email: email,
-    password: lozinka
-  });
-
-    return;
-  }
-
   const email =
-    korisnickoIme + "@docbizhub.com";
+    document.getElementById("loginEmail").value.trim();
+
+  const lozinka =
+    document.getElementById("loginPassword").value;
 
   loginButton.disabled = true;
   loginButton.textContent = "PRIJAVA U TOKU...";
@@ -366,8 +332,6 @@ const { data, error } =
     if (error) {
       throw error;
     }
-
-    // USPJESNA PRIJAVA
 
     prikaziStatus(
       "Uspješno si prijavljen!",
@@ -395,6 +359,7 @@ const { data, error } =
 });
 
 
+  
 // SLANJE EMAILA
 
 emailForm.addEventListener("submit", async (event) => {
