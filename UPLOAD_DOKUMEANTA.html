@@ -1,146 +1,975 @@
+
 <!doctype html>
 <html lang="bs">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>DOCBIZHUB – Upload i OCR</title>
+<title>DOCBIZHUB – OCR i korisnički pristup</title>
+
 <style>
-:root{font-family:Inter,Arial,sans-serif;color:#172033;background:#f4f7fb}
-*{box-sizing:border-box}body{margin:0;padding:32px 16px}
-.wrap{max-width:920px;margin:auto}.panel{background:#fff;border:1px solid #e3e9f2;border-radius:18px;padding:24px;box-shadow:0 12px 35px #1720330c}
-h1{margin:0 0 8px;font-size:28px}.muted{color:#64748b;line-height:1.55}
-.drop{margin:22px 0;border:2px dashed #9aabc2;border-radius:15px;padding:34px 18px;text-align:center;background:#f8fbff}
-.drop.drag{border-color:#2563eb;background:#eff6ff}.drop strong{display:block;font-size:18px;margin-bottom:8px}
-button,.filebtn{border:0;border-radius:10px;background:#1d4ed8;color:white;padding:11px 16px;font-weight:650;cursor:pointer}
-button:disabled{opacity:.5;cursor:wait}.secondary{background:#e8eef8;color:#20304a}
-input[type=file]{display:none}.actions{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
-.status{padding:12px;background:#f1f5f9;border-radius:10px;color:#334155;margin:14px 0;white-space:pre-wrap}
-textarea{width:100%;min-height:300px;border:1px solid #d6deea;border-radius:12px;padding:14px;font:14px/1.6 ui-monospace,monospace;resize:vertical}
-.row{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
-progress{width:100%;height:10px}small{color:#64748b}
-@media(max-width:600px){.panel{padding:18px}h1{font-size:23px}}
+:root {
+  font-family: Inter, Arial, sans-serif;
+  color: #172033;
+  background: #f4f7fb;
+}
+* { box-sizing: border-box; }
+body { margin: 0; padding: 24px 14px; }
+.wrap { max-width: 1200px; margin: auto; }
+.panel {
+  background: white;
+  border: 1px solid #e3e9f2;
+  border-radius: 18px;
+  padding: 24px;
+  box-shadow: 0 12px 35px #1720330c;
+}
+h1 { margin: 0 0 8px; font-size: 26px; }
+.muted { color: #64748b; line-height: 1.55; }
+button, .filebtn {
+  border: 0;
+  border-radius: 10px;
+  background: #1d4ed8;
+  color: white;
+  padding: 11px 16px;
+  font-weight: 650;
+  cursor: pointer;
+}
+button:disabled { opacity: .5; cursor: wait; }
+.secondary { background: #e8eef8; color: #20304a; }
+input, select {
+  padding: 11px;
+  border: 1px solid #d6deea;
+  border-radius: 9px;
+  width: 100%;
+  font: inherit;
+}
+input[type=file] { display: none; }
+.actions, .row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.row { justify-content: space-between; }
+.actions { margin: 15px 0; }
+.status {
+  padding: 12px;
+  background: #f1f5f9;
+  border-radius: 10px;
+  color: #334155;
+  margin: 14px 0;
+  white-space: pre-wrap;
+}
+progress { width: 100%; height: 10px; }
+textarea {
+  width: 100%;
+  min-height: 260px;
+  border: 1px solid #d6deea;
+  border-radius: 12px;
+  padding: 14px;
+  font: 14px/1.6 Arial, sans-serif;
+  resize: vertical;
+}
+.drop {
+  margin: 22px 0;
+  border: 2px dashed #9aabc2;
+  border-radius: 15px;
+  padding: 34px 18px;
+  text-align: center;
+  background: #f8fbff;
+}
+.drop.drag { border-color: #2563eb; background: #eff6ff; }
+.drop strong { display: block; margin-bottom: 8px; font-size: 18px; }
+.preview-section {
+  margin-top: 25px;
+  border-top: 1px solid #e3e9f2;
+  padding-top: 20px;
+}
+.preview-area {
+  background: #e9eef5;
+  border-radius: 12px;
+  padding: 15px;
+  overflow: auto;
+  text-align: center;
+  min-height: 120px;
+}
+.document-page {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+  line-height: 0;
+  container-type: inline-size;
+  background: white;
+  box-shadow: 0 3px 15px #17203325;
+}
+.document-page img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+.ocr-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  line-height: normal;
+}
+.ocr-word {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  white-space: nowrap;
+  padding: 0 1px;
+  background: rgba(255,255,255,.9);
+  color: #111827;
+  border: 1px solid rgba(37,99,235,.35);
+  line-height: 1;
+  font-family: Arial, sans-serif;
+  pointer-events: auto;
+  cursor: text;
+  outline: none;
+}
+.ocr-word:focus {
+  background: #fff4bd;
+  border: 2px solid #2563eb;
+  z-index: 5;
+  overflow: visible;
+}
+.ocr-word.edited { background: rgba(219,234,254,.95); }
+.empty-preview { color: #64748b; padding: 35px 10px; line-height: 1.5; }
+.auth-panel { max-width: 460px; margin: 45px auto; }
+.auth-panel h1 { margin-bottom: 10px; }
+.auth-panel input { margin: 7px 0 12px; }
+.auth-message {
+  padding: 12px;
+  margin-top: 12px;
+  border-radius: 9px;
+  background: #f1f5f9;
+  white-space: pre-wrap;
+  color: #334155;
+}
+.userbar {
+  background: #eff6ff;
+  border: 1px solid #dbeafe;
+  padding: 12px;
+  border-radius: 10px;
+  margin: 15px 0;
+}
+.hidden { display: none !important; }
+small { color: #64748b; }
+@media(max-width:600px) {
+  .panel { padding: 17px; }
+  h1 { font-size: 22px; }
+  .preview-area { padding: 5px; }
+}
 </style>
 </head>
+
 <body>
 <div class="wrap">
- <main class="panel">
-  <h1>DOCBIZHUB – Upload dokumenata i OCR</h1>
-  <p class="muted">Učitajte sliku ili dokument. Sistem će pokušati izdvojiti tekst, uključujući OCR za skenirane PDF-ove i fotografije.</p>
-  <div class="drop" id="drop">
-   <strong>Prevucite dokument ili sliku ovdje</strong>
-   <span class="muted">PDF, JPG, PNG, WEBP, TXT, DOCX i XLSX</span><br><br>
-   <label class="filebtn" for="files">Odaberi fajlove</label>
-   <input id="files" type="file" multiple accept=".pdf,.jpg,.jpeg,.png,.webp,.bmp,.txt,.docx,.xlsx">
-  </div>
-  <div class="row"><b>Jezik OCR-a</b>
-   <select id="lang" style="padding:9px;border:1px solid #d6deea;border-radius:9px">
-    <option value="eng">Engleski</option><option value="eng+deu">Engleski + njemački</option>
-    <option value="eng+hrv">Engleski + hrvatski (ako je model dostupan)</option>
-   </select>
-  </div>
-  <div class="status" id="status">Spremno za upload.</div>
-  <progress id="progress" value="0" max="100"></progress>
+
+<!-- PRIJAVA I REGISTRACIJA -->
+<section id="authSection" class="panel auth-panel">
+  <h1>DOCBIZHUB</h1>
+  <p class="muted">Prijavite se ili napravite korisnički račun da biste pristupili OCR sistemu.</p>
+
   <div class="actions">
-   <button id="extract" disabled>Pokreni izdvajanje teksta</button>
-   <button class="secondary" id="copy">Kopiraj tekst</button>
-   <button class="secondary" id="download">Preuzmi TXT</button>
-   <button class="secondary" id="clear">Očisti</button>
+    <button id="showLogin">Prijava</button>
+    <button id="showRegister" class="secondary">Registracija</button>
   </div>
-  <label for="output"><b>Prepoznati / izdvojeni tekst</b></label>
-  <textarea id="output" placeholder="Ovdje će se pojaviti tekst iz dokumenata..." spellcheck="false"></textarea>
-  <small>Napomena: OCR se izvršava u pregledniku. Kvalitet rezultata zavisi od rezolucije, jezika, rukopisa i kvaliteta skena.</small>
- </main>
+
+  <div id="loginForm">
+    <h3>Prijava korisnika</h3>
+    <label>E-mail adresa</label>
+    <input id="loginEmail" type="email" autocomplete="email" placeholder="vas@email.com">
+
+    <label>Lozinka</label>
+    <input id="loginPassword" type="password" autocomplete="current-password" placeholder="Unesite lozinku">
+
+    <button id="loginButton" style="width:100%">Prijavi se</button>
+  </div>
+
+  <div id="registerForm" class="hidden">
+    <h3>Registracija novog korisnika</h3>
+    <label>E-mail adresa</label>
+    <input id="registerEmail" type="email" autocomplete="email" placeholder="vas@email.com">
+
+    <label>Lozinka</label>
+    <input id="registerPassword" type="password" autocomplete="new-password" placeholder="Najmanje 8 znakova">
+
+    <label>Ponovite lozinku</label>
+    <input id="registerPassword2" type="password" autocomplete="new-password" placeholder="Ponovite lozinku">
+
+    <button id="registerButton" style="width:100%">Napravi račun</button>
+  </div>
+
+  <div id="authMessage" class="auth-message">
+    Unesite podatke za prijavu.
+  </div>
+</section>
+
+<!-- OCR APLIKACIJA -->
+<main id="appSection" class="panel hidden">
+
+  <div class="row">
+    <div>
+      <h1>DOCBIZHUB – OCR dokumenti</h1>
+      <p class="muted">Korisnički prostor za obradu dokumenata.</p>
+    </div>
+    <button id="logoutButton" class="secondary">Odjava</button>
+  </div>
+
+  <div class="userbar">
+    <b>Prijavljeni korisnik:</b>
+    <span id="userEmail"></span>
+  </div>
+
+  <div class="drop" id="drop">
+    <strong>Prevucite dokument ili sliku ovdje</strong>
+    <span class="muted">PDF, JPG, PNG, WEBP, BMP, TXT, DOCX i XLSX</span>
+    <br><br>
+    <label class="filebtn" for="files">Odaberi fajlove</label>
+    <input id="files" type="file" multiple accept=".pdf,.jpg,.jpeg,.png,.webp,.bmp,.txt,.docx,.xlsx">
+  </div>
+
+  <div class="row">
+    <b>Jezik OCR-a</b>
+    <select id="lang" style="max-width:260px">
+      <option value="eng">Engleski</option>
+      <option value="eng+deu">Engleski + njemački</option>
+      <option value="eng+hrv">Engleski + hrvatski</option>
+    </select>
+  </div>
+
+  <div class="status" id="status">Prijava uspješna. Spremno za upload.</div>
+  <progress id="progress" value="0" max="100"></progress>
+
+  <div class="actions">
+    <button id="extract" disabled>Pokreni OCR</button>
+    <button id="copy" class="secondary">Kopiraj tekst</button>
+    <button id="download" class="secondary">Preuzmi TXT</button>
+    <button id="clear" class="secondary">Očisti</button>
+  </div>
+
+  <div class="preview-section">
+    <div class="row">
+      <b>Originalni dokument i OCR pregled</b>
+      <select id="documentSelect" disabled style="max-width:240px">
+        <option value="">Odaberi dokument</option>
+      </select>
+      <select id="pageSelect" disabled style="max-width:160px">
+        <option value="0">Stranica 1</option>
+      </select>
+    </div>
+
+    <div class="preview-area" id="previewArea">
+      <div class="empty-preview">Originalni dokument će se prikazati ovdje.</div>
+    </div>
+
+    <small>Kliknite na prepoznatu riječ da biste je uredili.</small>
+  </div>
+
+  <div style="margin-top:25px">
+    <label for="output"><b>Prepoznati i uređeni tekst</b></label>
+    <textarea id="output" placeholder="Ovdje će se pojaviti tekst iz dokumenata..." spellcheck="false"></textarea>
+  </div>
+
+  <p class="muted">
+    Originalni fajl se ne mijenja. OCR tekst je poseban sloj preko originala.
+    Trenutna verzija obrađuje dokumente u pregledniku, ali ih još ne sprema trajno na server.
+  </p>
+
+</main>
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+
 <script>
 (() => {
- const $ = id => document.getElementById(id);
- const filesInput=$('files'), drop=$('drop'), status=$('status'), output=$('output');
- let files=[];
- if(window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 
- function say(s){status.textContent=s}
- filesInput.addEventListener('change',e=>setFiles([...e.target.files]));
- function setFiles(list){files=list;say(files.length?`Odabrano fajlova: ${files.length}\n${files.map(f=>f.name).join('\n')}`:'Nije odabran nijedan fajl.');$('extract').disabled=!files.length}
- ['dragenter','dragover'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add('drag')}));
- ['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove('drag')}));
- drop.addEventListener('drop',e=>setFiles([...e.dataTransfer.files]));
+"use strict";
 
- async function ocrImage(blob,label){
-   say(`OCR: ${label}\nUčitavanje jezičkog modela i prepoznavanje teksta...`);
-   const result=await Tesseract.recognize(blob,$('lang').value,{logger:m=>{
-     if(m.status)say(`OCR: ${label}\n${m.status}${m.progress!=null?' – '+Math.round(m.progress*100)+'%':''}`);
-     if(m.progress!=null)$('progress').value=Math.round(m.progress*100);
-   }});
-   return result.data.text||'';
- }
- async function pdfText(file){
-   const data=new Uint8Array(await file.arrayBuffer());
-   const pdf=await pdfjsLib.getDocument({data}).promise;
-   let all='';
-   for(let p=1;p<=pdf.numPages;p++){
-     say(`PDF ${file.name}: stranica ${p}/${pdf.numPages}`);
-     $('progress').value=Math.round((p-1)/pdf.numPages*100);
-     const page=await pdf.getPage(p);
-     const content=await page.getTextContent();
-     const extracted=content.items.map(x=>x.str).join(' ').trim();
-     if(extracted.length>30){all+=`\n\n--- Stranica ${p} ---\n${extracted}`;}
-     else{
-       const viewport=page.getViewport({scale:2});
-       const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');
-       canvas.width=viewport.width;canvas.height=viewport.height;
-       await page.render({canvasContext:ctx,viewport}).promise;
-       const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
-       const text=await ocrImage(blob,`${file.name} – stranica ${p}`);
-       all+=`\n\n--- Stranica ${p} (OCR) ---\n${text}`;
-     }
-   }
-   return all;
- }
- async function processFile(file){
-   const ext=file.name.split('.').pop().toLowerCase();
-   if(['jpg','jpeg','png','webp','bmp'].includes(ext))return await ocrImage(file,file.name);
-   if(ext==='pdf')return await pdfText(file);
-   if(ext==='txt')return await file.text();
-   if(ext==='docx'){
-     const result=await mammoth.extractRawText({arrayBuffer:await file.arrayBuffer()});
-     return result.value;
-   }
-   if(ext==='xlsx'){
-     const wb=XLSX.read(await file.arrayBuffer(),{type:'array'});
-     return wb.SheetNames.map(n=>`--- ${n} ---\n${XLSX.utils.sheet_to_csv(wb.Sheets[n])}`).join('\n\n');
-   }
-   throw new Error('Format nije podržan: '+ext);
- }
- $('extract').addEventListener('click',async()=>{
-   $('extract').disabled=true;$('progress').value=0;
-   const results=[];
-   try{
-     for(let i=0;i<files.length;i++){
-       const f=files[i];say(`Obrada fajla ${i+1}/${files.length}: ${f.name}`);
-       const text=await processFile(f);
-       results.push(`========== ${f.name} ==========\n${text}`);
-       $('progress').value=Math.round((i+1)/files.length*100);
-       output.value=results.join('\n\n') ;
-     }
-     say('Završeno. Tekst je spreman za pregled, kopiranje ili preuzimanje.');
-   }catch(err){say('Greška: '+(err.message||err));}
-   finally{$('extract').disabled=!files.length}
- });
- $('copy').addEventListener('click',async()=>{
-   if(!output.value)return say('Nema teksta za kopiranje.');
-   await navigator.clipboard.writeText(output.value);say('Tekst je kopiran.');
- });
- $('download').addEventListener('click',()=>{
-   if(!output.value)return say('Nema teksta za preuzimanje.');
-   const blob=new Blob([output.value],{type:'text/plain;charset=utf-8'});
-   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='docbizhub-izdvojeni-tekst.txt';a.click();URL.revokeObjectURL(a.href);
- });
- $('clear').addEventListener('click',()=>{files=[];filesInput.value='';output.value='';$('progress').value=0;$('extract').disabled=true;say('Spremno za upload.')});
+const SUPABASE_URL = "https://uduwpvdjmanrgpumdrfh.supabase.co";
+
+/* Koristi se novi javni publishable ključ koji je dostavio vlasnik projekta. */
+const SUPABASE_ANON_KEY = "sb_publishable_IfX6dxz-ILfYK_3VgelcMw_tYOX0y45";
+
+const client = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_ANON_KEY
+);
+
+const $ = id => document.getElementById(id);
+
+let files = [];
+let documents = [];
+let currentDocument = 0;
+let currentPage = 0;
+
+if (window.pdfjsLib) {
+  pdfjsLib.GlobalWorkerOptions.workerSrc =
+    "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+}
+
+/* --------------------------------
+   AUTH – PRIJAVA I REGISTRACIJA
+-------------------------------- */
+
+function authMessage(message) {
+  $("authMessage").textContent = message;
+}
+
+function showLogin() {
+  $("loginForm").classList.remove("hidden");
+  $("registerForm").classList.add("hidden");
+  $("showLogin").classList.remove("secondary");
+  $("showRegister").classList.add("secondary");
+  authMessage("Unesite e-mail i lozinku.");
+}
+
+function showRegister() {
+  $("registerForm").classList.remove("hidden");
+  $("loginForm").classList.add("hidden");
+  $("showRegister").classList.remove("secondary");
+  $("showLogin").classList.add("secondary");
+  authMessage("Unesite podatke za kreiranje računa.");
+}
+
+$("showLogin").addEventListener("click", showLogin);
+$("showRegister").addEventListener("click", showRegister);
+
+function displayUser(user) {
+  $("authSection").classList.add("hidden");
+  $("appSection").classList.remove("hidden");
+  $("userEmail").textContent = user.email || "";
+  say("Prijava uspješna. Spremno za upload.");
+}
+
+function displayLoggedOut() {
+  $("appSection").classList.add("hidden");
+  $("authSection").classList.remove("hidden");
+  $("userEmail").textContent = "";
+  resetWorkspace();
+}
+
+$("loginButton").addEventListener("click", async () => {
+
+  const email = $("loginEmail").value.trim();
+  const password = $("loginPassword").value;
+
+  if (!email || !password) {
+    authMessage("Unesite e-mail i lozinku.");
+    return;
+  }
+
+  $("loginButton").disabled = true;
+  authMessage("Prijavljivanje...");
+
+  try {
+    const { data, error } = await client.auth.signInWithPassword({
+      email,
+      password
+    });
+
+    if (error) throw error;
+
+    displayUser(data.user);
+
+  } catch (error) {
+    authMessage("Greška pri prijavi: " + error.message);
+  } finally {
+    $("loginButton").disabled = false;
+  }
+});
+
+$("registerButton").addEventListener("click", async () => {
+
+  const email = $("registerEmail").value.trim();
+  const password = $("registerPassword").value;
+  const password2 = $("registerPassword2").value;
+
+  if (!email || !password || !password2) {
+    authMessage("Popunite sva polja.");
+    return;
+  }
+
+  if (password.length < 8) {
+    authMessage("Lozinka mora imati najmanje 8 znakova.");
+    return;
+  }
+
+  if (password !== password2) {
+    authMessage("Lozinke se ne podudaraju.");
+    return;
+  }
+
+  $("registerButton").disabled = true;
+  authMessage("Kreiranje korisničkog računa...");
+
+  try {
+
+    const { data, error } = await client.auth.signUp({
+      email,
+      password
+    });
+
+    if (error) throw error;
+
+    if (data.session && data.user) {
+      displayUser(data.user);
+    } else {
+      authMessage(
+        "Registracija je uspješna. Provjerite e-mail i potvrdite registraciju, " +
+        "a zatim se prijavite."
+      );
+      showLogin();
+    }
+
+  } catch (error) {
+    authMessage("Greška pri registraciji: " + error.message);
+  } finally {
+    $("registerButton").disabled = false;
+  }
+});
+
+$("logoutButton").addEventListener("click", async () => {
+
+  $("logoutButton").disabled = true;
+
+  try {
+    const { error } = await client.auth.signOut();
+    if (error) throw error;
+    displayLoggedOut();
+  } catch (error) {
+    say("Greška pri odjavi: " + error.message);
+  } finally {
+    $("logoutButton").disabled = false;
+  }
+});
+
+/* Provjera postojeće sesije prilikom otvaranja stranice. */
+
+async function checkSession() {
+
+  const { data, error } = await client.auth.getSession();
+
+  if (error) {
+    displayLoggedOut();
+    authMessage("Nije moguće provjeriti prijavu: " + error.message);
+    return;
+  }
+
+  if (data.session?.user) {
+    displayUser(data.session.user);
+  } else {
+    displayLoggedOut();
+  }
+}
+
+client.auth.onAuthStateChange((event, session) => {
+
+  if (session?.user) {
+    displayUser(session.user);
+  } else {
+    displayLoggedOut();
+  }
+
+});
+
+checkSession();
+
+/* --------------------------------
+   OCR I OBRADA DOKUMENATA
+-------------------------------- */
+
+function say(message) {
+  $("status").textContent = message;
+}
+
+function setFiles(list) {
+  files = list;
+
+  say(files.length
+    ? `Odabrano fajlova: ${files.length}\n${files.map(f => f.name).join("\n")}`
+    : "Nije odabran nijedan fajl."
+  );
+
+  $("extract").disabled = !files.length;
+}
+
+$("files").addEventListener("change", e => {
+  setFiles([...e.target.files]);
+});
+
+["dragenter", "dragover"].forEach(event => {
+  $("drop").addEventListener(event, e => {
+    e.preventDefault();
+    $("drop").classList.add("drag");
+  });
+});
+
+["dragleave", "drop"].forEach(event => {
+  $("drop").addEventListener(event, e => {
+    e.preventDefault();
+    $("drop").classList.remove("drag");
+  });
+});
+
+$("drop").addEventListener("drop", e => {
+  setFiles([...e.dataTransfer.files]);
+});
+
+function readDataURL(blob) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result);
+    reader.onerror = reject;
+    reader.readAsDataURL(blob);
+  });
+}
+
+function loadImage(src) {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.onload = () => resolve(img);
+    img.onerror = reject;
+    img.src = src;
+  });
+}
+
+async function ocrImage(blob, label) {
+
+  say("OCR obrada: " + label);
+
+  const imageURL = await readDataURL(blob);
+  const img = await loadImage(imageURL);
+
+  const result = await Tesseract.recognize(
+    blob,
+    $("lang").value,
+    {
+      logger: m => {
+        if (m.progress != null) {
+          $("progress").value = Math.round(m.progress * 100);
+          say("OCR: " + label + " – " + Math.round(m.progress * 100) + "%");
+        }
+      }
+    }
+  );
+
+  const words = (result.data.words || [])
+    .filter(w => w.text && w.bbox)
+    .map(w => ({
+      text: w.text,
+      originalText: w.text,
+      confidence: w.confidence || 0,
+      bbox: {
+        x0: w.bbox.x0,
+        y0: w.bbox.y0,
+        x1: w.bbox.x1,
+        y1: w.bbox.y1
+      }
+    }));
+
+  return {
+    imageURL,
+    width: img.naturalWidth,
+    height: img.naturalHeight,
+    words,
+    text: result.data.text || ""
+  };
+}
+
+function getOrderedWords(page) {
+
+  const sorted = [...page.words].sort((a, b) =>
+    a.bbox.y0 - b.bbox.y0 || a.bbox.x0 - b.bbox.x0
+  );
+
+  const rows = [];
+
+  for (const word of sorted) {
+
+    const centerY = (word.bbox.y0 + word.bbox.y1) / 2;
+    const wordHeight = word.bbox.y1 - word.bbox.y0;
+
+    let row = rows.find(r =>
+      Math.abs(r.centerY - centerY) < Math.max(8, wordHeight * .5)
+    );
+
+    if (!row) {
+      row = { centerY, words: [] };
+      rows.push(row);
+    }
+
+    row.words.push(word);
+  }
+
+  rows.sort((a, b) => a.centerY - b.centerY);
+
+  return rows.map(row => {
+    row.words.sort((a, b) => a.bbox.x0 - b.bbox.x0);
+    return row.words;
+  });
+}
+
+function pageText(page) {
+
+  if (!page.words.length) return page.text || "";
+
+  return getOrderedWords(page)
+    .map(row => row.map(w => w.text).join(" "))
+    .join("\n");
+}
+
+function buildDocumentText(doc) {
+
+  if (doc.pages?.length) {
+    return doc.pages.map((page, index) =>
+      `--- Stranica ${index + 1} ---\n${pageText(page)}`
+    ).join("\n\n");
+  }
+
+  return doc.text || "";
+}
+
+function updateOutput() {
+
+  $("output").value = documents.map(doc =>
+    `========== ${doc.name} ==========\n${buildDocumentText(doc)}`
+  ).join("\n\n");
+}
+
+async function processPDF(file) {
+
+  const data = new Uint8Array(await file.arrayBuffer());
+  const pdf = await pdfjsLib.getDocument({ data }).promise;
+  const pages = [];
+
+  for (let p = 1; p <= pdf.numPages; p++) {
+
+    say(`PDF ${file.name}: stranica ${p}/${pdf.numPages}`);
+
+    $("progress").value = Math.round((p - 1) / pdf.numPages * 100);
+
+    const page = await pdf.getPage(p);
+    const viewport = page.getViewport({ scale: 2 });
+
+    const canvas = document.createElement("canvas");
+    const ctx = canvas.getContext("2d");
+
+    canvas.width = viewport.width;
+    canvas.height = viewport.height;
+
+    await page.render({ canvasContext: ctx, viewport }).promise;
+
+    const blob = await new Promise(resolve =>
+      canvas.toBlob(resolve, "image/png")
+    );
+
+    if (!blob) throw new Error("Nije moguće obraditi PDF stranicu.");
+
+    const result = await ocrImage(blob, `${file.name} – stranica ${p}`);
+
+    pages.push({ ...result, pageNumber: p });
+  }
+
+  return { name: file.name, type: "pdf", pages };
+}
+
+async function processFile(file) {
+
+  const ext = file.name.split(".").pop().toLowerCase();
+
+  if (["jpg", "jpeg", "png", "webp", "bmp"].includes(ext)) {
+
+    const result = await ocrImage(file, file.name);
+
+    return {
+      name: file.name,
+      type: "image",
+      pages: [{ ...result, pageNumber: 1 }]
+    };
+  }
+
+  if (ext === "pdf") return await processPDF(file);
+
+  if (ext === "txt") {
+    return { name: file.name, type: "text", text: await file.text() };
+  }
+
+  if (ext === "docx") {
+    const result = await mammoth.extractRawText({
+      arrayBuffer: await file.arrayBuffer()
+    });
+    return { name: file.name, type: "text", text: result.value };
+  }
+
+  if (ext === "xlsx") {
+    const wb = XLSX.read(await file.arrayBuffer(), { type: "array" });
+    const text = wb.SheetNames.map(name =>
+      `--- ${name} ---\n` + XLSX.utils.sheet_to_csv(wb.Sheets[name])
+    ).join("\n\n");
+    return { name: file.name, type: "text", text };
+  }
+
+  throw new Error("Format nije podržan: " + ext);
+}
+
+/* --------------------------------
+   PREGLED DOKUMENATA
+-------------------------------- */
+
+function fillDocumentSelect() {
+
+  const select = $("documentSelect");
+  select.innerHTML = "";
+
+  documents.forEach((doc, index) => {
+    const option = document.createElement("option");
+    option.value = index;
+    option.textContent = doc.name;
+    select.appendChild(option);
+  });
+
+  select.disabled = !documents.length;
+}
+
+function fillPageSelect() {
+
+  const select = $("pageSelect");
+  const doc = documents[currentDocument];
+
+  select.innerHTML = "";
+
+  if (!doc?.pages?.length) {
+    select.disabled = true;
+    select.innerHTML = '<option value="0">Nema vizuelnih stranica</option>';
+    return;
+  }
+
+  doc.pages.forEach((page, index) => {
+    const option = document.createElement("option");
+    option.value = index;
+    option.textContent = `Stranica ${index + 1}`;
+    select.appendChild(option);
+  });
+
+  select.disabled = false;
+  select.value = currentPage;
+}
+
+function renderPreview() {
+
+  const doc = documents[currentDocument];
+  const area = $("previewArea");
+
+  area.innerHTML = "";
+
+  if (!doc) {
+    area.innerHTML = '<div class="empty-preview">Nema dokumenta.</div>';
+    return;
+  }
+
+  if (!doc.pages?.length) {
+    area.innerHTML =
+      '<div class="empty-preview">Za ovaj format dostupan je tekstualni prikaz, bez vizuelnog OCR sloja.</div>';
+    return;
+  }
+
+  const page = doc.pages[currentPage];
+  if (!page) return;
+
+  const wrapper = document.createElement("div");
+  wrapper.className = "document-page";
+
+  const img = document.createElement("img");
+  img.src = page.imageURL;
+  img.alt = "Originalni dokument";
+
+  const overlay = document.createElement("div");
+  overlay.className = "ocr-overlay";
+
+  wrapper.appendChild(img);
+  wrapper.appendChild(overlay);
+  area.appendChild(wrapper);
+
+  page.words.forEach((word, index) => {
+
+    const box = document.createElement("span");
+    const b = word.bbox;
+
+    box.className = "ocr-word";
+    box.contentEditable = "true";
+    box.spellcheck = false;
+    box.textContent = word.text;
+
+    box.style.left = (b.x0 / page.width * 100) + "%";
+    box.style.top = (b.y0 / page.height * 100) + "%";
+    box.style.width = Math.max((b.x1 - b.x0) / page.width * 100, .5) + "%";
+    box.style.height = Math.max((b.y1 - b.y0) / page.height * 100, .5) + "%";
+
+    const fontSize = (b.y1 - b.y0) / page.width * 100;
+    box.style.fontSize = `calc(${fontSize * .85} * 1cqw)`;
+
+    box.addEventListener("input", () => {
+      word.text = box.textContent;
+      box.classList.toggle("edited", word.text !== word.originalText);
+      updateOutput();
+    });
+
+    box.addEventListener("keydown", e => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        box.blur();
+      }
+    });
+
+    overlay.appendChild(box);
+  });
+}
+
+$("documentSelect").addEventListener("change", e => {
+  currentDocument = Number(e.target.value);
+  currentPage = 0;
+  fillPageSelect();
+  renderPreview();
+  updateOutput();
+});
+
+$("pageSelect").addEventListener("change", e => {
+  currentPage = Number(e.target.value);
+  renderPreview();
+});
+
+/* --------------------------------
+   POKRETANJE OCR-A
+-------------------------------- */
+
+$("extract").addEventListener("click", async () => {
+
+  $("extract").disabled = true;
+  $("progress").value = 0;
+
+  documents = [];
+  currentDocument = 0;
+  currentPage = 0;
+
+  try {
+
+    for (let i = 0; i < files.length; i++) {
+
+      const file = files[i];
+
+      say(`Obrada fajla ${i + 1}/${files.length}: ${file.name}`);
+
+      const doc = await processFile(file);
+      documents.push(doc);
+
+      updateOutput();
+      fillDocumentSelect();
+
+      currentDocument = documents.length - 1;
+      currentPage = 0;
+
+      $("documentSelect").value = currentDocument;
+
+      fillPageSelect();
+      renderPreview();
+
+      $("progress").value = Math.round((i + 1) / files.length * 100);
+    }
+
+    say("Završeno. Dokumenti su obrađeni.");
+
+  } catch (error) {
+    say("Greška: " + (error.message || error));
+  } finally {
+    $("extract").disabled = !files.length;
+  }
+});
+
+/* --------------------------------
+   KOPIRANJE I PREUZIMANJE
+-------------------------------- */
+
+$("copy").addEventListener("click", async () => {
+
+  if (!$("output").value) {
+    say("Nema teksta za kopiranje.");
+    return;
+  }
+
+  try {
+    await navigator.clipboard.writeText($("output").value);
+    say("Tekst je kopiran.");
+  } catch (error) {
+    $("output").select();
+    document.execCommand("copy");
+    say("Tekst je kopiran.");
+  }
+});
+
+$("download").addEventListener("click", () => {
+
+  if (!$("output").value) {
+    say("Nema teksta za preuzimanje.");
+    return;
+  }
+
+  const blob = new Blob(
+    [$("output").value],
+    { type: "text/plain;charset=utf-8" }
+  );
+
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+
+  a.href = url;
+  a.download = "docbizhub-izdvojeni-tekst.txt";
+  a.click();
+
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+});
+
+/* --------------------------------
+   RESET RADNOG PROSTORA
+-------------------------------- */
+
+function resetWorkspace() {
+
+  files = [];
+  documents = [];
+  currentDocument = 0;
+  currentPage = 0;
+
+  $("files").value = "";
+  $("output").value = "";
+  $("progress").value = 0;
+  $("extract").disabled = true;
+
+  $("documentSelect").innerHTML =
+    '<option value="">Odaberi dokument</option>';
+  $("documentSelect").disabled = true;
+
+  $("pageSelect").innerHTML =
+    '<option value="0">Stranica 1</option>';
+  $("pageSelect").disabled = true;
+
+  $("previewArea").innerHTML =
+    '<div class="empty-preview">Originalni dokument će se prikazati ovdje.</div>';
+}
+
+$("clear").addEventListener("click", () => {
+  resetWorkspace();
+  say("Spremno za upload.");
+});
+
 })();
 </script>
 </body>
