@@ -127,6 +127,20 @@ Provjeravamo tvoju prijavu...
 <form id="loginForm">
 
 <label>Email adresa</label>
+<input
+  type="email"
+  id="loginEmail"
+  placeholder="marko@docbizhub.com"
+  required
+>
+
+<label>Lozinka</label>
+<input
+  type="password"
+  id="loginPassword"
+  placeholder="Unesi lozinku"
+  required
+>
 
 <div style="display:flex; align-items:center;">
   <input
@@ -320,18 +334,17 @@ loginForm.addEventListener("submit", async (event) => {
 
   status.className = "";
 
-  const korisnickoIme =
-    document.getElementById("loginEmail").value.trim();
+ const email =
+  document.getElementById("loginEmail").value.trim();
 
-  const lozinka =
-    document.getElementById("loginPassword").value;
+const lozinka =
+  document.getElementById("loginPassword").value;
 
-  if (!/^[a-zA-Z0-9._+-]+$/.test(korisnickoIme)) {
-
-    prikaziStatus(
-      "Unesi ispravno korisničko ime.",
-      "error"
-    );
+const { data, error } =
+  await supabase.auth.signInWithPassword({
+    email: email,
+    password: lozinka
+  });
 
     return;
   }
