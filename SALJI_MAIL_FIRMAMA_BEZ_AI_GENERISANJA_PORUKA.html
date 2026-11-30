@@ -7,6 +7,10 @@
 <title>Slanje emaila firmama</title>
 
 <style>
+
+  #emailForm {
+  display: none;
+}
 * {
   box-sizing: border-box;
 }
@@ -184,7 +188,29 @@ const supabase = createClient(
 const form = document.getElementById("emailForm");
 const button = document.getElementById("sendButton");
 const status = document.getElementById("status");
+// AUTOMATSKA PROVJERA PRIJAVE PRI ULASKU
 
+async function provjeriPrijavu() {
+
+  const {
+    data: { session },
+    error
+  } = await supabase.auth.getSession();
+
+  if (error || !session) {
+
+    // AUTOMATSKO PREUSMJERAVANJE NA PRIJAVU
+    window.location.replace("prijava.html");
+
+    return;
+  }
+
+  // KORISNIK JE PRIJAVLJEN
+  form.style.display = "block";
+}
+
+// ODMAH POKRENI PROVJERU
+provjeriPrijavu();
 // SLANJE
 
 form.addEventListener("submit", async (event) => {
@@ -197,9 +223,14 @@ form.addEventListener("submit", async (event) => {
   const primalac =
     document.getElementById("primalac").value.trim();
 
-  const posiljalac =
-    document.getElementById("posiljalac").value.trim();
+const korisnickoIme =
+  document.getElementById("posiljalac").value.trim();
 
+const posiljalac =
+  korisnickoIme + "@docbizhub.com";
+
+const posiljalac =
+  korisnickoIme + "@docbizhub.com";
   const subject =
     document.getElementById("subject").value;
 
