@@ -122,7 +122,7 @@ button:disabled {
 Provjeravamo tvoju prijavu...
 </p>
 
-<!-- PRIJAVA NA ISTOJ STRANICI -->
+<!-- PRIJAVA -->
 
 <form id="loginForm">
 
@@ -142,10 +142,6 @@ Provjeravamo tvoju prijavu...
   required
 >
 
-
-
-
-
 <button type="submit" id="loginButton">
 PRIJAVI SE
 </button>
@@ -158,7 +154,9 @@ PRIJAVI SE
 
 <label>Email pošiljaoca</label>
 
-<div class="sender-info" id="senderInfo"></div>
+<div class="sender-info" id="senderInfo">
+info@docbizhub.com
+</div>
 
 <label>Email primaoca (firma)</label>
 
@@ -212,6 +210,10 @@ const SUPABASE_ANON_KEY =
 const FUNCTION_NAME =
 "SALJI_MAIL-_FIRMAMA_bEZ_AI_gERNERISANJA_PORUKA";
 
+// FIKSNA EMAIL ADRESA POŠILJAOCA
+
+const POSILJALAC_EMAIL = "info@docbizhub.com";
+
 const supabase = createClient(
   SUPABASE_URL,
   SUPABASE_ANON_KEY
@@ -248,7 +250,7 @@ function prikaziPrijavu() {
 
 // PRIKAZ FORME ZA SLANJE
 
-function prikaziSlanje(email) {
+function prikaziSlanje() {
 
   loginForm.style.display = "none";
   emailForm.style.display = "block";
@@ -257,7 +259,7 @@ function prikaziSlanje(email) {
     "Prijavljen si. Sada možeš slati emailove firmama.";
 
   document.getElementById("senderInfo").textContent =
-    email;
+    POSILJALAC_EMAIL;
 }
 
 // AUTOMATSKA PROVJERA PRIJAVE PRI ULASKU
@@ -277,7 +279,7 @@ async function provjeriPrijavu() {
 
     if (session) {
 
-      prikaziSlanje(session.user.email);
+      prikaziSlanje();
 
     } else {
 
@@ -302,9 +304,7 @@ async function provjeriPrijavu() {
 
 provjeriPrijavu();
 
-
 // PRIJAVA KORISNIKA
-
 
 loginForm.addEventListener("submit", async (event) => {
 
@@ -338,7 +338,7 @@ loginForm.addEventListener("submit", async (event) => {
       "success"
     );
 
-    prikaziSlanje(data.user.email);
+    prikaziSlanje();
 
     loginForm.reset();
 
@@ -358,8 +358,6 @@ loginForm.addEventListener("submit", async (event) => {
 
 });
 
-
-  
 // SLANJE EMAILA
 
 emailForm.addEventListener("submit", async (event) => {
@@ -399,9 +397,9 @@ emailForm.addEventListener("submit", async (event) => {
 
     }
 
-    // EMAIL PRIJAVLJENOG KORISNIKA
+    // FIKSNI EMAIL POŠILJAOCA
 
-    const posiljalac = session.user.email;
+    const posiljalac = POSILJALAC_EMAIL;
 
     // POZIV EDGE FUNKCIJE
 
@@ -440,7 +438,6 @@ emailForm.addEventListener("submit", async (event) => {
 
     emailForm.reset();
 
- 
   } catch (error) {
 
     prikaziStatus(
@@ -456,7 +453,6 @@ emailForm.addEventListener("submit", async (event) => {
   }
 
 });
-
 
 </script>
 
