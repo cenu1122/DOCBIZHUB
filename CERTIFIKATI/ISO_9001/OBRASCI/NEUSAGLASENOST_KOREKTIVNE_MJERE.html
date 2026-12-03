@@ -1,0 +1,478 @@
+
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEUSAGLAŠENOSTI I KOREKTIVNE MJERE | DocBizHub</title>
+<style>
+:root {
+    --primary: #1769aa;
+    --dark: #172b4d;
+    --bg: #f3f6fa;
+    --border: #dce3ec;
+    --muted: #64748b;
+}
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: var(--bg);
+    color: var(--dark);
+}
+header {
+    background: white;
+    padding: 18px 5%;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+.logo { font-size: 21px; font-weight: bold; }
+.logo span { color: var(--primary); }
+header a {
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: bold;
+}
+main {
+    max-width: 1000px;
+    margin: 30px auto;
+    padding: 0 16px;
+}
+.card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 25px;
+    margin-bottom: 20px;
+}
+h1 { margin: 0 0 8px; font-size: 27px; }
+h2 { font-size: 18px; margin: 0 0 18px; }
+.description {
+    color: var(--muted);
+    line-height: 1.5;
+    margin-bottom: 22px;
+}
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+.field.full { grid-column: 1 / -1; }
+label {
+    font-size: 13px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+input, select, textarea {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    font: inherit;
+    background: white;
+}
+textarea { min-height: 95px; resize: vertical; }
+.notice {
+    background: #eff6ff;
+    border-left: 4px solid var(--primary);
+    padding: 12px 15px;
+    border-radius: 5px;
+    color: #294c70;
+    font-size: 13px;
+    line-height: 1.5;
+}
+.actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+button {
+    border: 0;
+    border-radius: 7px;
+    padding: 12px 17px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 14px;
+}
+.primary { background: var(--primary); color: white; }
+.secondary { background: #e8eef5; color: var(--dark); }
+footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+    padding: 20px;
+}
+@media(max-width:650px) {
+    .grid { grid-template-columns: 1fr; }
+    .field.full { grid-column: auto; }
+    .card { padding: 18px; }
+}
+@media print {
+    body { background: white; }
+    header, .actions, footer, .notice { display: none !important; }
+    main { margin: 0; max-width: none; padding: 0; }
+    .card { border: 0; padding: 0; }
+    input, select, textarea {
+        border: 1px solid #999;
+        color: black;
+    }
+}
+</style>
+</head>
+<body>
+
+<header>
+    <div class="logo">DocBiz<span>Hub</span></div>
+    <a href="../index.html">← NAZAD NA ISO 9001</a>
+</header>
+
+<main>
+
+<section class="card">
+    <h1>IZVJEŠTAJ O NEUSAGLAŠENOSTI I KOREKTIVNIM MJERAMA</h1>
+    <p class="description">
+        Evidencija utvrđene neusaglašenosti, njenog uzroka,
+        preduzetih aktivnosti i provjere efikasnosti korektivnih mjera.
+    </p>
+    <div class="notice">
+        Neusaglašenost se prvo evidentira i kontroliše. Nakon toga se,
+        kada je potrebno, analiziraju uzroci i određuju korektivne mjere
+        kako bi se spriječilo ponavljanje problema.
+    </div>
+</section>
+
+<form id="nonconformityForm">
+
+<section class="card">
+    <h2>1. OSNOVNI PODACI O NEUSAGLAŠENOSTI</h2>
+    <div class="grid">
+        <div class="field">
+            <label for="reportNumber">BROJ IZVJEŠTAJA *</label>
+            <input id="reportNumber" required>
+        </div>
+        <div class="field">
+            <label for="reportDate">DATUM EVIDENTIRANJA *</label>
+            <input type="date" id="reportDate" required>
+        </div>
+        <div class="field">
+            <label for="discoveryDate">DATUM UTVRĐIVANJA</label>
+            <input type="date" id="discoveryDate">
+        </div>
+        <div class="field">
+            <label for="source">IZVOR UTVRĐIVANJA</label>
+            <select id="source">
+                <option value="">ODABERITE</option>
+                <option>INTERNI AUDIT</option>
+                <option>EKSTERNI AUDIT</option>
+                <option>REKLAMACIJA KUPCA</option>
+                <option>REDOVNA KONTROLA</option>
+                <option>PROCES RADA</option>
+                <option>ISPORUKA PROIZVODA</option>
+                <option>DRUGO</option>
+            </select>
+        </div>
+        <div class="field">
+            <label for="department">ODJELJENJE / PROCES</label>
+            <input id="department">
+        </div>
+        <div class="field">
+            <label for="reportedBy">OSOBA KOJA JE PRIJAVILA</label>
+            <input id="reportedBy">
+        </div>
+    </div>
+</section>
+
+<section class="card">
+    <h2>2. OPIS NEUSAGLAŠENOSTI</h2>
+    <div class="grid">
+        <div class="field">
+            <label for="category">VRSTA NEUSAGLAŠENOSTI</label>
+            <select id="category">
+                <option value="">ODABERITE</option>
+                <option>PROIZVOD</option>
+                <option>USLUGA</option>
+                <option>PROCES</option>
+                <option>DOKUMENTACIJA</option>
+                <option>OPREMA</option>
+                <option>LJUDSKI RESURSI</option>
+                <option>DRUGO</option>
+            </select>
+        </div>
+        <div class="field">
+            <label for="severity">ZNAČAJ / OZBILJNOST</label>
+            <select id="severity">
+                <option value="">ODABERITE</option>
+                <option>NIZAK</option>
+                <option>SREDNJI</option>
+                <option>VISOK</option>
+                <option>KRITIČAN</option>
+            </select>
+        </div>
+        <div class="field full">
+            <label for="description">DETALJAN OPIS NEUSAGLAŠENOSTI *</label>
+            <textarea id="description" required
+            placeholder="Opišite šta nije ispunjeno, gdje je problem nastao i kako je otkriven..."></textarea>
+        </div>
+        <div class="field full">
+            <label for="requirement">ZAHTJEV KOJI NIJE ISPUNJEN</label>
+            <textarea id="requirement"
+            placeholder="Navedite interni zahtjev, ugovor, specifikaciju ili relevantni zahtjev standarda..."></textarea>
+        </div>
+        <div class="field full">
+            <label for="evidence">DOKAZI O NEUSAGLAŠENOSTI</label>
+            <textarea id="evidence"
+            placeholder="Navedite zapisnike, fotografije, dokumente, mjerenja ili druge dokaze..."></textarea>
+        </div>
+    </div>
+</section>
+
+<section class="card">
+    <h2>3. HITNE MJERE I KONTROLA PROBLEMA</h2>
+    <div class="grid">
+        <div class="field full">
+            <label for="containment">ODMAH PREDUZETE MJERE</label>
+            <textarea id="containment"
+            placeholder="Npr. zaustavljanje procesa, izdvajanje neispravnog proizvoda ili obavještavanje kupca..."></textarea>
+        </div>
+        <div class="field">
+            <label for="containmentOwner">ODGOVORNA OSOBA</label>
+            <input id="containmentOwner">
+        </div>
+        <div class="field">
+            <label for="containmentDate">DATUM PREDUZIMANJA MJERA</label>
+            <input type="date" id="containmentDate">
+        </div>
+        <div class="field full">
+            <label for="impact">UTICAJ NA KUPCA / PROCES / PROIZVOD</label>
+            <textarea id="impact"></textarea>
+        </div>
+    </div>
+</section>
+
+<section class="card">
+    <h2>4. ANALIZA OSNOVNOG UZROKA</h2>
+    <div class="grid">
+        <div class="field">
+            <label for="analysisOwner">OSOBA ODGOVORNA ZA ANALIZU</label>
+            <input id="analysisOwner">
+        </div>
+        <div class="field">
+            <label for="analysisDate">DATUM ANALIZE</label>
+            <input type="date" id="analysisDate">
+        </div>
+        <div class="field full">
+            <label for="analysisMethod">METODA ANALIZE</label>
+            <select id="analysisMethod">
+                <option value="">ODABERITE</option>
+                <option>5 ZAŠTO</option>
+                <option>ISHIKAWA DIJAGRAM</option>
+                <option>ANALIZA PROCESA</option>
+                <option>DRUGA METODA</option>
+            </select>
+        </div>
+        <div class="field full">
+            <label for="analysis">REZULTAT ANALIZE</label>
+            <textarea id="analysis"
+            placeholder="Opišite tok analize i šta je utvrđeno..."></textarea>
+        </div>
+        <div class="field full">
+            <label for="rootCause">UTVRĐENI OSNOVNI UZROK</label>
+            <textarea id="rootCause"
+            placeholder="Navedite stvarni uzrok nastanka neusaglašenosti..."></textarea>
+        </div>
+        <div class="field full">
+            <label for="similarIssues">POSTOJI LI MOGUĆNOST PONAVLJANJA NA DRUGIM MJESTIMA?</label>
+            <textarea id="similarIssues"
+            placeholder="Navedite druge procese, proizvode ili lokacije na koje problem može uticati..."></textarea>
+        </div>
+    </div>
+</section>
+
+<section class="card">
+    <h2>5. PLAN KOREKTIVNIH MJERA</h2>
+    <div class="grid">
+        <div class="field full">
+            <label for="correctiveActions">OPIS KOREKTIVNIH MJERA</label>
+            <textarea id="correctiveActions"
+            placeholder="Navedite šta treba promijeniti da bi se uklonio osnovni uzrok..."></textarea>
+        </div>
+        <div class="field">
+            <label for="actionOwner">ODGOVORNA OSOBA</label>
+            <input id="actionOwner">
+        </div>
+        <div class="field">
+            <label for="actionDeadline">ROK ZA REALIZACIJU</label>
+            <input type="date" id="actionDeadline">
+        </div>
+        <div class="field">
+            <label for="resources">POTREBNI RESURSI</label>
+            <input id="resources">
+        </div>
+        <div class="field">
+            <label for="actionStatus">STATUS REALIZACIJE</label>
+            <select id="actionStatus">
+                <option value="">ODABERITE</option>
+                <option>NIJE ZAPOČETO</option>
+                <option>U TOKU</option>
+                <option>ZAVRŠENO</option>
+                <option>ODGOĐENO</option>
+            </select>
+        </div>
+    </div>
+</section>
+
+<section class="card">
+    <h2>6. PROVJERA EFIKASNOSTI KOREKTIVNIH MJERA</h2>
+    <div class="grid">
+        <div class="field">
+            <label for="verificationDate">DATUM PROVJERE</label>
+            <input type="date" id="verificationDate">
+        </div>
+        <div class="field">
+            <label for="verifiedBy">PROVJERU IZVRŠIO</label>
+            <input id="verifiedBy">
+        </div>
+        <div class="field">
+            <label for="effectivenessStatus">REZULTAT PROVJERE</label>
+            <select id="effectivenessStatus">
+                <option value="">ODABERITE</option>
+                <option>EFIKASNE</option>
+                <option>DJELIMIČNO EFIKASNE</option>
+                <option>NEEFIKASNE</option>
+                <option>ČEKA SE PROVJERA</option>
+            </select>
+        </div>
+        <div class="field">
+            <label for="repeat">DA LI SE PROBLEM PONOVIO?</label>
+            <select id="repeat">
+                <option value="">ODABERITE</option>
+                <option>DA</option>
+                <option>NE</option>
+                <option>NIJE MOGUĆE UTVRDITI</option>
+            </select>
+        </div>
+        <div class="field full">
+            <label for="verificationNotes">ZAPAŽANJA I DOKAZI O EFIKASNOSTI</label>
+            <textarea id="verificationNotes"></textarea>
+        </div>
+    </div>
+</section>
+
+<section class="card">
+    <h2>7. ZATVARANJE NEUSAGLAŠENOSTI</h2>
+    <div class="grid">
+        <div class="field">
+            <label for="finalStatus">KONAČNI STATUS</label>
+            <select id="finalStatus">
+                <option value="OTVORENA">OTVORENA</option>
+                <option>U OBRADI</option>
+                <option>ČEKA SE PROVJERA</option>
+                <option>ZATVORENA</option>
+            </select>
+        </div>
+        <div class="field">
+            <label for="closingDate">DATUM ZATVARANJA</label>
+            <input type="date" id="closingDate">
+        </div>
+        <div class="field">
+            <label for="closedBy">ODGOVORNA OSOBA ZA ZATVARANJE</label>
+            <input id="closedBy">
+        </div>
+        <div class="field">
+            <label for="approvedBy">ODOBRIO</label>
+            <input id="approvedBy">
+        </div>
+        <div class="field full">
+            <label for="finalNotes">ZAVRŠNE NAPOMENE</label>
+            <textarea id="finalNotes"></textarea>
+        </div>
+    </div>
+
+    <div class="actions">
+        <button type="submit" class="primary">SAČUVAJ OBRAZAC</button>
+        <button type="button" class="secondary" onclick="window.print()">ŠTAMPAJ / PDF</button>
+        <button type="button" class="secondary" onclick="resetForm()">OČISTI OBRAZAC</button>
+    </div>
+    <p id="message" aria-live="polite"></p>
+</section>
+
+</form>
+</main>
+
+<footer>DocBizHub · ISO 9001 · Neusaglašenosti i korektivne mjere</footer>
+
+<script>
+const STORAGE_KEY = 'docbizhub_iso9001_nonconformity';
+const form = document.getElementById('nonconformityForm');
+const message = document.getElementById('message');
+
+document.getElementById('reportNumber').value =
+    'NEU-' + new Date().getFullYear() + '-001';
+
+document.getElementById('reportDate').value =
+    new Date().toISOString().slice(0, 10);
+
+function loadForm() {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (!saved) return;
+
+    try {
+        const values = JSON.parse(saved);
+        Object.keys(values).forEach(id => {
+            const field = document.getElementById(id);
+            if (field) field.value = values[id];
+        });
+    } catch (error) {
+        console.error('Greška pri učitavanju obrasca:', error);
+    }
+}
+
+form.addEventListener('submit', function(event) {
+    event.preventDefault();
+
+    if (!form.reportValidity()) return;
+
+    const values = {};
+    form.querySelectorAll('input, textarea, select').forEach(field => {
+        if (field.id) values[field.id] = field.value;
+    });
+
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(values));
+
+    message.textContent =
+        'OBRAZAC JE USPJEŠNO SAČUVAN U OVOM PREGLEDNIKU.';
+    message.style.color = 'green';
+});
+
+function resetForm() {
+    if (!confirm('DA LI SIGURNO ŽELITE OBRISATI SVE UNESENE PODATKE?')) {
+        return;
+    }
+
+    form.reset();
+    localStorage.removeItem(STORAGE_KEY);
+
+    document.getElementById('reportNumber').value =
+        'NEU-' + new Date().getFullYear() + '-001';
+
+    document.getElementById('reportDate').value =
+        new Date().toISOString().slice(0, 10);
+
+    message.textContent = 'OBRAZAC JE OČIŠĆEN.';
+}
+
+loadForm();
+</script>
+
+</body>
+</html>
