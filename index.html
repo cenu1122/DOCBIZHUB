@@ -2,7 +2,7 @@
 <!DOCTYPE html>
 <html lang="bs">
 <head>
-  <meta charset="UTF-8">
+  <meta     ="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
   <title>DocBizHub | DOCBIZHUB – Međunarodna B2B platforma za povezivanje kompanija širom svijeta</title>
@@ -251,71 +251,107 @@
     }
   })();
 
-  const translations = {
-    bs: {
-      nav_home: "Početna", nav_about: "O nama", nav_why: "Zašto mi", nav_reviews: "Iskustva", nav_contact: "Kontakt",
-      btn_login: "Prijava", btn_register: "Registracija",
-      hero_title: "Pametno Upravljanje Dokumentima i Pretraga",
-      hero_desc: "DocBizHub je vaša centralna platforma za brzu analizu, pretragu poslovnih resursa i naprednu saradnju uz podršku vještačke inteligencije.",
-      btn_dashboard: "Otvori Dashboard", btn_search: "Pretraga Tržišta",
-      about_title: "O Našoj Platformi",
-      about_text1: "DocBizHub je nastao s ciljem da olakša svakodnevne administrativne i poslovne procese. Naša platforma kombinuje moć moderne tehnologije, sigurnih baza podataka i vještačke inteligencije.",
-      about_text2: "Bilo da vodite mali biznis, tražite poslovne partnere ili želite da organizujete svoje dokumente na jednom mjestu, DocBizHub vam pruža sve alate za uspjeh.",
-      why_title: "Zašto Izabrati DocBizHub",
-      why_1_title: "⚡ Brza i Efikasna Pretraga", why_1_desc: "Napredni alati i asistenti omogućavaju vam da u sekundi pronađete tražene podatke i resurse.",
-      why_2_title: "🔒 Sigurnost Podataka", why_2_desc: "Vaši dokumenti i pretrage su zaštićeni uz naprednu Supabase enkripciju i zaštitu.",
-      why_3_title: "🤖 Pametna AI Integracija", why_3_desc: "Korištenje moćnih AI modela za automatsko generisanje ideja, analizu upita i rješavanje zadataka.",
-      reviews_title: "Iskustva Naših Korisnika",
-      rev_1_text: '"DocBizHub nam je uštedio stotine sati rada. Pretraga firmi i asistenti su nevjerovatno korisni!"',
-      rev_2_text: '"Izuzetno jednostavan interfejs i moćne funkcije. Sistem automatskog slanja upita adminu radi besprijekorno."',
-      rev_3_text: '"Platforma koja nudi sve na jednom mjestu. Topla preporuka svim preduzetnicima."',
-      contact_title: "Imate Pitanja? Kontaktirajte Nas",
-      ph_name: "Vaše ime", ph_email: "Vaš E-mail", ph_message: "Vaša poruka", btn_send: "Pošalji Upit",
-      footer_rights: "Sva prava zadržana."
-    },
-    en: {
-      nav_home: "Home", nav_about: "About Us", nav_why: "Why Us", nav_reviews: "Reviews", nav_contact: "Contact",
-      btn_login: "Login", btn_register: "Register",
-      hero_title: "Smart Document Management & Search",
-      hero_desc: "DocBizHub is your central platform for fast analysis, business resource search, and advanced AI-powered collaboration.",
-      btn_dashboard: "Open Dashboard", btn_search: "Market Search",
-      about_title: "About Our Platform",
-      about_text1: "DocBizHub was created to simplify everyday administrative and business processes. Our platform combines modern technology, secure databases, and artificial intelligence.",
-      about_text2: "Whether you run a small business, look for partners, or organize documents in one place, DocBizHub provides all tools for success.",
-      why_title: "Why Choose DocBizHub",
-      why_1_title: "⚡ Fast & Efficient Search", why_1_desc: "Advanced tools and assistants let you find requested data and resources in seconds.",
-      why_2_title: "🔒 Data Security", why_2_desc: "Your documents and searches are protected with advanced Supabase encryption.",
-      why_3_title: "🤖 Smart AI Integration", why_3_desc: "Using powerful AI models for automated idea generation, query analysis, and task resolution.",
-      reviews_title: "User Reviews",
-      rev_1_text: '"DocBizHub saved us hundreds of hours of work. Company search and assistants are incredibly useful!"',
-      rev_2_text: '"Extremely simple interface and powerful features. The automatic query submission to admin works flawlessly."',
-      rev_3_text: '"A platform that offers everything in one place. Highly recommended for all entrepreneurs."',
-      contact_title: "Have Questions? Contact Us",
-      ph_name: "Your Name", ph_email: "Your E-mail", ph_message: "Your Message", btn_send: "Send Inquiry",
-      footer_rights: "All rights reserved."
-    },
-    de: {
-      nav_home: "Startseite", nav_about: "Über uns", nav_why: "Warum wir", nav_reviews: "Bewertungen", nav_contact: "Kontakt",
-      btn_login: "Anmelden", btn_register: "Registrieren",
-      hero_title: "Intelligentes Dokumentenmanagement & Suche",
-      hero_desc: "DocBizHub ist Ihre zentrale Plattform für schnelle Analyse, Geschäftssuche und KI-gestützte Zusammenarbeit.",
-      btn_dashboard: "Dashboard Öffnen", btn_search: "Marktsuche",
-      about_title: "Über Unsere Plattform",
-      about_text1: "DocBizHub wurde entwickelt, um administrative und geschäftliche Prozesse zu vereinfachen. Unsere Plattform kombiniert moderne Technologie, sichere Datenbanken und Künstliche Intelligenz.",
-      about_text2: "Egal ob Sie ein kleines Unternehmen führen oder Dokumente an einem Ort organisieren möchten, DocBizHub bietet alle Werkzeuge.",
-      why_title: "Warum DocBizHub Wählen",
-      why_1_title: "⚡ Schnelle Suche", why_1_desc: "Fortschrittliche Tools und Assistenten helfen Ihnen, Daten in Sekundenschnelle zu finden.",
-      why_2_title: "🔒 Datensicherheit", why_2_desc: "Ihre Dokumente und Suchanfragen sind durch fortschrittliche Supabase-Verschlüsselung geschützt.",
-      why_3_title: "🤖 Intelligente KI-Integration", why_3_desc: "Nutzen Sie leistungsstarke KI-Modelle für automatisierte Analysen und Aufgabenlösungen.",
-      reviews_title: "Kundenbewertungen",
-      rev_1_text: '"DocBizHub hat uns hunderte Stunden Arbeit erspart. Die Firmensuche und Assistenten sind extrem nützlich!"',
-      rev_2_text: '"Äusserst einfache Benutzeroberfläche und leistungsstarke Funktionen. Das System funktioniert einwandfrei."',
-      rev_3_text: '"Eine Plattform, die alles an einem Ort bietet. Sehr zu empfehlen für alle Unternehmer."',
-      contact_title: "Haben Sie Fragen? Kontaktieren Sie uns",
-      ph_name: "Ihr Name", ph_email: "Ihre E-Mail", ph_message: "Ihre Nachricht", btn_send: "Anfrage Senden",
-      footer_rights: "Alle Rechte vorbehalten."
-    }
-  };
+  
+const translations = {
+  bs: {
+    nav_home: "Početna", nav_about: "O nama", nav_why: "Zašto mi", nav_reviews: "Iskustva", nav_contact: "Kontakt",
+    btn_login: "Prijava", btn_register: "Registracija",
+
+    hero_title: "Povežite se sa poslovnim svijetom. Upravljajte dokumentima pametnije.",
+    hero_desc: "DocBizHub je međunarodna B2B platforma koja povezuje kompanije, proizvođače, dobavljače i poslovne partnere, uz pametno upravljanje dokumentima i poslovnim certifikatima.",
+
+    btn_dashboard: "Otvori Dashboard", btn_search: "Pretraga tržišta",
+
+    about_title: "O DocBizHub platformi",
+    about_text1: "DocBizHub razvijamo kao međunarodnu digitalnu B2B platformu koja pojednostavljuje povezivanje kompanija, pronalaženje poslovnih partnera i upravljanje poslovnom dokumentacijom.",
+    about_text2: "Naš cilj je omogućiti kompanijama jednostavniji pristup međunarodnom tržištu, efikasniju organizaciju dokumenata i praktičnije upravljanje postojećim poslovnim certifikatima.",
+
+    why_title: "Zašto izabrati DocBizHub",
+    why_1_title: "🌍 Međunarodno B2B povezivanje",
+    why_1_desc: "Pronađite kompanije, proizvođače, dobavljače, distributere i nove poslovne partnere na međunarodnom tržištu.",
+
+    why_2_title: "📁 Pametno upravljanje dokumentima",
+    why_2_desc: "Učitajte, organizujte i obrađujte poslovne dokumente uz moderne alate za OCR i digitalno upravljanje.",
+
+    why_3_title: "📜 Upravljanje poslovnim certifikatima",
+    why_3_desc: "Sačuvajte postojeće poslovne certifikate i koristite ih ponovo u vlastitim poslovnim obrascima i dokumentaciji.",
+
+    reviews_title: "Iskustva naših korisnika",
+    rev_1_text: '"DocBizHub nam je uštedio mnogo vremena u organizaciji poslovnih dokumenata."',
+    rev_2_text: '"Jednostavnije upravljanje poslovnom dokumentacijom i pristup korisnim poslovnim alatima."',
+    rev_3_text: '"Platforma sa velikim potencijalom za međunarodno poslovno povezivanje."',
+
+    contact_title: "Imate pitanja? Kontaktirajte nas",
+    ph_name: "Vaše ime", ph_email: "Vaš E-mail", ph_message: "Vaša poruka", btn_send: "Pošalji upit",
+    footer_rights: "Sva prava zadržana."
+  },
+
+  en: {
+    nav_home: "Home", nav_about: "About Us", nav_why: "Why Us", nav_reviews: "Reviews", nav_contact: "Contact",
+    btn_login: "Login", btn_register: "Register",
+
+    hero_title: "Connect with the Business World. Manage Documents Smarter.",
+    hero_desc: "DocBizHub is an international B2B platform connecting companies, manufacturers, suppliers and business partners, with smart document and business certificate management.",
+
+    btn_dashboard: "Open Dashboard", btn_search: "Market Search",
+
+    about_title: "About DocBizHub",
+    about_text1: "DocBizHub is being developed as an international digital B2B platform designed to simplify business networking, partner discovery and business document management.",
+    about_text2: "Our goal is to help companies access international markets, organize their documents more efficiently and manage their existing business certificates with ease.",
+
+    why_title: "Why Choose DocBizHub",
+    why_1_title: "🌍 Global B2B Networking",
+    why_1_desc: "Discover companies, manufacturers, suppliers, distributors and new business partners in international markets.",
+
+    why_2_title: "📁 Smart Document Management",
+    why_2_desc: "Upload, organize and process business documents using modern OCR and digital document management tools.",
+
+    why_3_title: "📜 Business Certificate Management",
+    why_3_desc: "Store your existing business certificates and reuse them in your own business forms and documentation.",
+
+    reviews_title: "User Experiences",
+    rev_1_text: '"DocBizHub has helped us save time when organizing business documents."',
+    rev_2_text: '"Simpler business document management and access to useful business tools."',
+    rev_3_text: '"A platform with great potential for international business networking."',
+
+    contact_title: "Have Questions? Contact Us",
+    ph_name: "Your Name", ph_email: "Your E-mail", ph_message: "Your Message", btn_send: "Send Inquiry",
+    footer_rights: "All rights reserved."
+  },
+
+  de: {
+    nav_home: "Startseite", nav_about: "Über uns", nav_why: "Warum wir", nav_reviews: "Erfahrungen", nav_contact: "Kontakt",
+    btn_login: "Anmelden", btn_register: "Registrieren",
+
+    hero_title: "Vernetzen Sie sich mit der Geschäftswelt. Verwalten Sie Dokumente intelligenter.",
+    hero_desc: "DocBizHub ist eine internationale B2B-Plattform, die Unternehmen, Hersteller, Lieferanten und Geschäftspartner verbindet und intelligentes Dokumenten- und Unternehmenszertifikatsmanagement bietet.",
+
+    btn_dashboard: "Dashboard öffnen", btn_search: "Marktsuche",
+
+    about_title: "Über DocBizHub",
+    about_text1: "DocBizHub wird als internationale digitale B2B-Plattform entwickelt, um Geschäftskontakte, die Suche nach Geschäftspartnern und die Verwaltung von Geschäftsdokumenten zu vereinfachen.",
+    about_text2: "Unser Ziel ist es, Unternehmen den Zugang zu internationalen Märkten zu erleichtern, die Dokumentenorganisation zu verbessern und die Verwaltung bestehender Unternehmenszertifikate zu vereinfachen.",
+
+    why_title: "Warum DocBizHub wählen",
+    why_1_title: "🌍 Internationale B2B-Vernetzung",
+    why_1_desc: "Finden Sie Unternehmen, Hersteller, Lieferanten, Händler und neue Geschäftspartner auf internationalen Märkten.",
+
+    why_2_title: "📁 Intelligentes Dokumentenmanagement",
+    why_2_desc: "Laden Sie Geschäftsdokumente hoch, organisieren und bearbeiten Sie diese mit modernen OCR- und digitalen Verwaltungstools.",
+
+    why_3_title: "📜 Verwaltung von Unternehmenszertifikaten",
+    why_3_desc: "Speichern Sie Ihre bestehenden Unternehmenszertifikate und verwenden Sie diese erneut in Ihren eigenen Geschäftsformularen und Unterlagen.",
+
+    reviews_title: "Erfahrungen unserer Nutzer",
+    rev_1_text: '"DocBizHub hat uns geholfen, bei der Organisation von Geschäftsdokumenten Zeit zu sparen."',
+    rev_2_text: '"Einfachere Verwaltung von Geschäftsdokumenten und Zugang zu nützlichen Geschäftswerkzeugen."',
+    rev_3_text: '"Eine Plattform mit großem Potenzial für internationale Geschäftskontakte."',
+
+    contact_title: "Haben Sie Fragen? Kontaktieren Sie uns",
+    ph_name: "Ihr Name", ph_email: "Ihre E-Mail", ph_message: "Ihre Nachricht", btn_send: "Anfrage senden",
+    footer_rights: "Alle Rechte vorbehalten."
+  }
+};
 
   function changeLanguage(lang) {
     document.querySelectorAll('[data-i18n]').forEach(el => {
