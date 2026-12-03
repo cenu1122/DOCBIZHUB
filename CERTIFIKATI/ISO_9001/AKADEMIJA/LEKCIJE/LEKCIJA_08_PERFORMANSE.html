@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lekcija 8 – Vrednovanje performansi | DocBizHub Akademija</title>
+<style>
+:root {
+    --navy: #10243a;
+    --blue: #1769aa;
+    --green: #15966b;
+    --light: #f3f7fb;
+    --text: #263445;
+    --muted: #64748b;
+    --border: #dce5ee;
+}
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: var(--light);
+    color: var(--text);
+    line-height: 1.7;
+}
+header {
+    background: linear-gradient(120deg, #10243a, #1769aa);
+    color: white;
+    padding: 35px 20px;
+}
+.header-inner, main {
+    max-width: 1050px;
+    margin: auto;
+}
+header .brand {
+    font-size: 14px;
+    letter-spacing: 1.5px;
+    color: #a9d8ff;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+header h1 { margin: 12px 0 8px; font-size: 32px; }
+header p { margin: 0; color: #dceeff; }
+.lesson-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+}
+.lesson-meta span {
+    background: rgba(255,255,255,.13);
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+}
+main { padding: 28px 18px 50px; }
+.card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 25px;
+    margin-bottom: 20px;
+    box-shadow: 0 3px 12px rgba(20,45,70,.04);
+}
+h2 { color: var(--navy); margin-top: 0; font-size: 23px; }
+h3 { color: var(--blue); margin-bottom: 8px; }
+p { margin-top: 8px; }
+.example, .tip, .warning {
+    padding: 14px 17px;
+    margin: 15px 0;
+    border-radius: 5px;
+}
+.example { background: #edf6ff; border-left: 4px solid var(--blue); }
+.tip { background: #edfaf4; border-left: 4px solid var(--green); }
+.warning { background: #fff7e8; border-left: 4px solid #e6a23c; }
+ul, ol { padding-left: 23px; }
+li { margin-bottom: 6px; }
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 15px 0;
+    font-size: 14px;
+}
+th, td {
+    border: 1px solid var(--border);
+    padding: 10px;
+    text-align: left;
+    vertical-align: top;
+}
+th { background: #edf3f8; color: var(--navy); }
+.question {
+    padding: 17px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    margin: 15px 0;
+}
+.question p { font-weight: bold; margin-top: 0; }
+.question label {
+    display: block;
+    padding: 7px 9px;
+    cursor: pointer;
+    border-radius: 5px;
+}
+.question label:hover { background: #f1f6fb; }
+button {
+    background: var(--blue);
+    color: white;
+    border: 0;
+    border-radius: 7px;
+    padding: 12px 20px;
+    font-size: 15px;
+    cursor: pointer;
+    font-weight: bold;
+}
+button:hover { background: #10558d; }
+#result {
+    margin-top: 18px;
+    padding: 16px;
+    border-radius: 8px;
+    display: none;
+}
+.navigation {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 25px;
+}
+.navigation a {
+    text-decoration: none;
+    color: white;
+    background: var(--navy);
+    padding: 11px 16px;
+    border-radius: 7px;
+    font-weight: bold;
+}
+.navigation a:hover { background: var(--blue); }
+footer {
+    text-align: center;
+    padding: 25px;
+    color: var(--muted);
+    font-size: 13px;
+}
+@media(max-width:650px) {
+    header h1 { font-size: 25px; }
+    .card { padding: 18px; }
+    table { font-size: 12px; }
+    th, td { padding: 7px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+    <div class="header-inner">
+        <div class="brand">DocBizHub Akademija</div>
+        <h1>Lekcija 8: Vrednovanje performansi</h1>
+        <p>ISO 9001:2015 – Tačka 9: Vrednovanje performansi</p>
+        <div class="lesson-meta">
+            <span>Modul 8</span>
+            <span>Napredak: 8. lekcija</span>
+            <span>Procijenjeno vrijeme: 40–50 minuta</span>
+        </div>
+    </div>
+</header>
+
+<main>
+
+<section class="card">
+    <h2>1. Uvod u vrednovanje performansi</h2>
+    <p>
+        Organizacija može imati definisane procese, osposobljene zaposlenike,
+        odgovarajuću opremu i dokumentovane informacije. Međutim, kako može
+        znati da li sistem upravljanja kvalitetom zaista daje očekivane rezultate?
+    </p>
+    <p>
+        Odgovor je kroz praćenje, mjerenje, analizu i vrednovanje performansi.
+        Upravo se time bavi tačka 9 standarda ISO 9001:2015.
+    </p>
+    <p>
+        Organizacija mora pratiti rezultate svojih procesa, provjeravati
+        zadovoljstvo kupaca, provoditi interne revizije i preispitivati
+        sistem upravljanja kvalitetom.
+    </p>
+    <div class="example">
+        <strong>Primjer:</strong> Firma proizvodi PVC i aluminijsku stolariju.
+        Može tvrditi da proizvodi kvalitetne prozore, ali tek praćenjem
+        reklamacija, rokova isporuke, rezultata završne kontrole i povratnih
+        informacija kupaca može procijeniti koliko je njen sistem uspješan.
+    </div>
+    <p>Tačka 9 obuhvata tri glavne cjeline:</p>
+    <ol>
+        <li>Praćenje, mjerenje, analiza i vrednovanje – 9.1</li>
+        <li>Interna revizija – 9.2</li>
+        <li>Preispitivanje od strane rukovodstva – 9.3</li>
+    </ol>
+</section>
+
+<section class="card">
+    <h2>2. Praćenje, mjerenje, analiza i vrednovanje – tačka 9.1</h2>
+    <p>
+        Organizacija mora odrediti šta treba pratiti i mjeriti, koje metode
+        će koristiti, kada će provoditi praćenje i mjerenje te kada će
+        analizirati i vrednovati rezultate.
+    </p>
+    <p>
+        Nije dovoljno samo prikupljati podatke. Organizacija mora razumjeti
+        šta ti podaci govore o kvalitetu proizvoda, usluga i procesa.
+    </p>
+
+    <h3>2.1. Šta organizacija treba pratiti?</h3>
+    <ul>
+        <li>usklađenost proizvoda i usluga sa zahtjevima;</li>
+        <li>zadovoljstvo kupaca;</li>
+        <li>performanse i efektivnost sistema upravljanja kvalitetom;</li>
+        <li>da li se planirane aktivnosti provode na odgovarajući način;</li>
+        <li>efektivnost aktivnosti poduzetih za upravljanje rizicima i prilikama;</li>
+        <li>performanse eksternih dobavljača;</li>
+        <li>potrebu za poboljšanjem sistema upravljanja kvalitetom.</li>
+    </ul>
+
+    <h3>2.2. Primjeri pokazatelja kvaliteta</h3>
+    <table>
+        <tr><th>Pokazatelj</th><th>Šta pokazuje?</th></tr>
+        <tr><td>Broj reklamacija</td><td>Koliko kupaca prijavljuje probleme.</td></tr>
+        <tr><td>Procenat neusklađenih proizvoda</td><td>Koliki dio proizvodnje ne ispunjava zahtjeve.</td></tr>
+        <tr><td>Pravovremena isporuka</td><td>Koliko se narudžbi isporučuje u dogovorenom roku.</td></tr>
+        <tr><td>Zadovoljstvo kupaca</td><td>Kako kupci ocjenjuju proizvode i usluge.</td></tr>
+        <tr><td>Performanse dobavljača</td><td>Koliko dobavljači ispunjavaju zahtjeve kvaliteta i rokova.</td></tr>
+        <tr><td>Efektivnost procesa</td><td>Da li procesi ostvaruju planirane rezultate.</td></tr>
+    </table>
+
+    <div class="example">
+        <strong>Primjer:</strong> Ako je cilj firme da najmanje 95% narudžbi
+        isporuči na vrijeme, organizacija može svakog mjeseca izračunati
+        procenat pravovremeno isporučenih narudžbi i uporediti rezultat
+        sa postavljenim ciljem.
+    </div>
+
+    <h3>2.3. Razlika između praćenja i mjerenja</h3>
+    <p>
+        Praćenje podrazumijeva posmatranje stanja ili napretka procesa,
+        dok mjerenje podrazumijeva utvrđivanje vrijednosti ili količine
+        neke karakteristike.
+    </p>
+    <table>
+        <tr><th>Praćenje</th><th>Mjerenje</th></tr>
+        <tr><td>Praćenje toka narudžbe kroz proizvodnju.</td><td>Mjerenje dimenzije gotovog prozora.</td></tr>
+        <tr><td>Praćenje statusa reklamacija.</td><td>Izračunavanje broja reklamacija mjesečno.</td></tr>
+        <tr><td>Praćenje rada dobavljača.</td><td>Izračunavanje procenta zakašnjelih isporuka.</td></tr>
+    </table>
+
+    <h3>2.4. Analiza i vrednovanje podataka</h3>
+    <p>
+        Nakon prikupljanja podataka organizacija treba analizirati rezultate
+        kako bi utvrdila trendove, odstupanja, probleme i mogućnosti za
+        poboljšanje.
+    </p>
+    <p>Za analizu se mogu koristiti:</p>
+    <ul>
+        <li>tabele i grafikoni;</li>
+        <li>mjesečni izvještaji;</li>
+        <li>analiza reklamacija;</li>
+        <li>upoređivanje planiranih i ostvarenih rezultata;</li>
+        <li>analiza trendova;</li>
+        <li>statističke metode, kada su odgovarajuće.</li>
+    </ul>
+    <div class="tip">
+        ISO 9001 ne propisuje jedan obavezni način izračunavanja svih
+        pokazatelja. Organizacija treba izabrati metode koje su primjerene
+        njenim procesima, ciljevima i potrebama.
+    </div>
+</section>
+
+<section class="card">
+    <h2>3. Zadovoljstvo kupaca – tačka 9.1.2</h2>
+    <p>
+        Jedan od najvažnijih pokazatelja uspješnosti sistema upravljanja
+        kvalitetom jeste zadovoljstvo kupaca.
+    </p>
+    <p>
+        Organizacija mora pratiti percepciju kupaca o tome u kojoj mjeri
+        su ispunjene njihove potrebe i očekivanja.
+    </p>
+
+    <h3>3.1. Kako se može pratiti zadovoljstvo kupaca?</h3>
+    <ul>
+        <li>anketama zadovoljstva;</li>
+        <li>povratnim informacijama kupaca;</li>
+        <li>analizom reklamacija i prigovora;</li>
+        <li>razgovorima sa kupcima;</li>
+        <li>ponovljenim narudžbama;</li>
+        <li>analizom izgubljenih kupaca i razloga prekida saradnje;</li>
+        <li>praćenjem pohvala i negativnih komentara.</li>
+    </ul>
+
+    <div class="example">
+        <strong>Primjer:</strong> Firma nakon završene ugradnje stolarije
+        kontaktira kupca i traži povratnu informaciju o kvalitetu proizvoda,
+        profesionalnosti zaposlenika, urednosti radova i poštovanju rokova.
+    </div>
+
+    <h3>3.2. Primjer ankete zadovoljstva kupaca</h3>
+    <table>
+        <tr><th>Pitanje</th><th>Ocjena</th></tr>
+        <tr><td>Da li je proizvod ispunio vaša očekivanja?</td><td>1–5</td></tr>
+        <tr><td>Da li je ispoštovan dogovoreni rok?</td><td>1–5</td></tr>
+        <tr><td>Kako ocjenjujete komunikaciju sa firmom?</td><td>1–5</td></tr>
+        <tr><td>Kako ocjenjujete kvalitet ugradnje?</td><td>1–5</td></tr>
+        <tr><td>Da li biste ponovo koristili naše usluge?</td><td>Da / Ne</td></tr>
+    </table>
+    <p>
+        Ocjene i komentari mogu se analizirati mjesečno, kvartalno ili
+        u drugim intervalima koje organizacija odredi.
+    </p>
+
+    <h3>3.3. Šta uraditi kada su kupci nezadovoljni?</h3>
+    <ol>
+        <li>Prikupiti informacije o razlogu nezadovoljstva.</li>
+        <li>Analizirati da li je problem pojedinačan ili se ponavlja.</li>
+        <li>Utvrditi gdje je došlo do odstupanja.</li>
+        <li>Poduzeti odgovarajuće aktivnosti.</li>
+        <li>Pratiti da li su aktivnosti dale rezultate.</li>
+    </ol>
+    <div class="warning">
+        Nije dovoljno samo evidentirati reklamaciju. Organizacija treba
+        koristiti informacije o zadovoljstvu kupaca kako bi procijenila
+        uspješnost procesa i prepoznala mogućnosti za poboljšanje.
+    </div>
+</section>
+
+<section class="card">
+    <h2>4. Analiza i vrednovanje performansi – tačka 9.1.3</h2>
+    <p>
+        Organizacija mora analizirati i vrednovati odgovarajuće podatke
+        i informacije koji proizlaze iz praćenja i mjerenja.
+    </p>
+    <p>Analiza treba obuhvatiti najmanje sljedeće oblasti:</p>
+    <ul>
+        <li>usklađenost proizvoda i usluga;</li>
+        <li>stepen zadovoljstva kupaca;</li>
+        <li>performanse i efektivnost sistema upravljanja kvalitetom;</li>
+        <li>da li je planiranje efektivno provedeno;</li>
+        <li>efektivnost aktivnosti za upravljanje rizicima i prilikama;</li>
+        <li>performanse eksternih dobavljača;</li>
+        <li>potrebu za poboljšanjem sistema upravljanja kvalitetom.</li>
+    </ul>
+
+    <h3>Primjer mjesečnog izvještaja</h3>
+    <table>
+        <tr><th>Pokazatelj</th><th>Cilj</th><th>Ostvareno</th><th>Ocjena</th></tr>
+        <tr><td>Pravovremena isporuka</td><td>95%</td><td>91%</td><td>Ispod cilja</td></tr>
+        <tr><td>Reklamacije</td><td>Najviše 5</td><td>8</td><td>Ispod cilja</td></tr>
+        <tr><td>Zadovoljstvo kupaca</td><td>4,5/5</td><td>4,7/5</td><td>Ostvaren cilj</td></tr>
+        <tr><td>Neusklađeni proizvodi</td><td>Najviše 2%</td><td>1,5%</td><td>Ostvaren cilj</td></tr>
+    </table>
+    <p>
+        Na osnovu ovih podataka rukovodstvo može zaključiti da je potrebno
+        poboljšati pravovremenu isporuku i smanjiti broj reklamacija,
+        iako je zadovoljstvo kupaca iznad planiranog nivoa.
+    </p>
+</section>
+
+<section class="card">
+    <h2>5. Interna revizija – tačka 9.2</h2>
+    <p>
+        Interna revizija predstavlja sistematsku, nezavisnu i dokumentovanu
+        aktivnost kojom se prikupljaju dokazi i objektivno procjenjuje
+        da li su ispunjeni kriteriji revizije.
+    </p>
+    <p>
+        Cilj interne revizije nije traženje krivca. Cilj je provjeriti
+        da li sistem upravljanja kvalitetom ispunjava zahtjeve standarda,
+        vlastite zahtjeve organizacije i da li se efektivno provodi.
+    </p>
+
+    <h3>5.1. Zašto se provodi interna revizija?</h3>
+    <ul>
+        <li>da se provjeri usklađenost sa ISO 9001;</li>
+        <li>da se provjeri primjena internih pravila i postupaka;</li>
+        <li>da se utvrde neusklađenosti;</li>
+        <li>da se prepoznaju mogućnosti za poboljšanje;</li>
+        <li>da se provjeri efektivnost procesa;</li>
+        <li>da se rukovodstvu pruže pouzdane informacije o stanju sistema.</li>
+    </ul>
+
+    <h3>5.2. Program interne revizije</h3>
+    <p>
+        Organizacija mora planirati, uspostaviti, provoditi i održavati
+        program revizije koji uključuje učestalost, metode, odgovornosti,
+        zahtjeve planiranja i izvještavanje.
+    </p>
+    <p>Pri planiranju programa uzimaju se u obzir:</p>
+    <ul>
+        <li>važnost procesa;</li>
+        <li>promjene koje utiču na organizaciju;</li>
+        <li>rezultati prethodnih revizija;</li>
+        <li>rizici povezani sa procesima;</li>
+        <li>performanse i značaj pojedinih aktivnosti.</li>
+    </ul>
+    <div class="example">
+        <strong>Primjer:</strong> Ako je u prethodnoj reviziji utvrđeno
+        da proizvodnja često koristi zastarjele radne upute, organizacija
+        može planirati dodatnu provjeru upravljanja dokumentovanim
+        informacijama i procesa proizvodnje.
+    </div>
+
+    <h3>5.3. Faze interne revizije</h3>
+    <table>
+        <tr><th>Faza</th><th>Šta se radi?</th></tr>
+        <tr><td>1. Planiranje</td><td>Određuju se cilj, obim, kriteriji i termin revizije.</td></tr>
+        <tr><td>2. Priprema</td><td>Pregledaju se dokumenti i pripremaju pitanja.</td></tr>
+        <tr><td>3. Provođenje</td><td>Razgovori, posmatranje aktivnosti i pregled zapisa.</td></tr>
+        <tr><td>4. Utvrđivanje nalaza</td><td>Upoređuju se dokazi sa kriterijima revizije.</td></tr>
+        <tr><td>5. Izvještavanje</td><td>Priprema se izvještaj o rezultatima revizije.</td></tr>
+        <tr><td>6. Praćenje</td><td>Provjeravaju se poduzete aktivnosti i njihova efektivnost.</td></tr>
+    </table>
+
+    <h3>5.4. Nezavisnost i objektivnost revizora</h3>
+    <p>
+        Revizori moraju provoditi reviziju objektivno i nepristrasno.
+        Kada je moguće, revizori ne bi trebali provjeravati vlastiti rad.
+    </p>
+    <div class="tip">
+        Internu reviziju mogu provoditi osposobljeni zaposlenici organizacije
+        ili vanjske osobe. Standard zahtijeva objektivnost i nepristrasnost,
+        a ne određenu vrstu zaposlenja revizora.
+    </div>
+
+    <h3>5.5. Nalazi interne revizije</h3>
+    <p>Tokom revizije mogu se utvrditi:</p>
+    <ul>
+        <li><strong>Usklađenost:</strong> zahtjev je ispunjen.</li>
+        <li><strong>Neusklađenost:</strong> postoji dokaz da zahtjev nije ispunjen.</li>
+        <li><strong>Prilika za poboljšanje:</strong> postoji mogućnost da se proces unaprijedi.</li>
+    </ul>
+    <div class="example">
+        <strong>Primjer neusklađenosti:</strong> Organizacija je definisala
+        da se završna kontrola mora evidentirati, ali revizor utvrđuje da
+        se za dio proizvoda ne čuvaju nikakvi zapisi o provedenoj kontroli.
+    </div>
+
+    <h3>5.6. Izvještaj o internoj reviziji</h3>
+    <p>Izvještaj obično sadrži:</p>
+    <ul>
+        <li>datum i predmet revizije;</li>
+        <li>obim i kriterije revizije;</li>
+        <li>ime revizora;</li>
+        <li>pregled provedenih aktivnosti;</li>
+        <li>utvrđene nalaze i dokaze;</li>
+        <li>zaključak revizije;</li>
+        <li>potrebne aktivnosti i odgovornosti, kada su određene.</li>
+    </ul>
+    <p>
+        Organizacija mora čuvati dokumentovane informacije kao dokaz
+        provođenja programa revizije i rezultata revizije.
+    </p>
+</section>
+
+<section class="card">
+    <h2>6. Preispitivanje od strane rukovodstva – tačka 9.3</h2>
+    <p>
+        Najviše rukovodstvo mora u planiranim intervalima preispitivati
+        sistem upravljanja kvalitetom kako bi osiguralo njegovu stalnu
+        prikladnost, adekvatnost, efektivnost i usklađenost sa strateškim
+        pravcem organizacije.
+    </p>
+    <p>
+        Ova aktivnost omogućava rukovodstvu da sagleda rezultate sistema,
+        donese odluke i osigura resurse potrebne za poboljšanje.
+    </p>
+
+    <h3>6.1. Ulazni elementi preispitivanja</h3>
+    <p>
+        Tokom preispitivanja rukovodstvo mora razmotriti relevantne
+        informacije, uključujući:
+    </p>
+    <ul>
+        <li>status aktivnosti iz prethodnih preispitivanja;</li>
+        <li>promjene internih i eksternih pitanja relevantnih za sistem;</li>
+        <li>informacije o performansama i efektivnosti sistema;</li>
+        <li>zadovoljstvo kupaca i povratne informacije relevantnih zainteresovanih strana;</li>
+        <li>stepen ostvarenja ciljeva kvaliteta;</li>
+        <li>performanse procesa i usklađenost proizvoda i usluga;</li>
+        <li>neusklađenosti i korektivne aktivnosti;</li>
+        <li>rezultate praćenja i mjerenja;</li>
+        <li>rezultate revizija;</li>
+        <li>performanse eksternih dobavljača;</li>
+        <li>adekvatnost resursa;</li>
+        <li>efektivnost aktivnosti za upravljanje rizicima i prilikama;</li>
+        <li>mogućnosti za poboljšanje.</li>
+    </ul>
+
+    <h3>6.2. Izlazni elementi preispitivanja</h3>
+    <p>
+        Preispitivanje mora rezultirati odlukama i aktivnostima koje se
+        odnose na:
+    </p>
+    <ul>
+        <li>mogućnosti za poboljšanje;</li>
+        <li>potrebu za izmjenama sistema upravljanja kvalitetom;</li>
+        <li>potrebu za resursima.</li>
+    </ul>
+    <div class="example">
+        <strong>Primjer:</strong> Rukovodstvo analizira rezultate i zaključuje
+        da je broj reklamacija povećan zbog nedovoljne završne kontrole.
+        Donosi odluku o dodatnoj obuci zaposlenika, izmjeni načina kontrole
+        i nabavci odgovarajućeg mjernog alata.
+    </div>
+
+    <h3>6.3. Zapisnik o preispitivanju</h3>
+    <p>
+        Organizacija mora čuvati dokumentovane informacije kao dokaz
+        rezultata preispitivanja od strane rukovodstva.
+    </p>
+    <p>Zapisnik može sadržavati:</p>
+    <ul>
+        <li>datum održavanja sastanka;</li>
+        <li>učesnike;</li>
+        <li>razmatrane ulazne informacije;</li>
+        <li>analizu ostvarenih ciljeva;</li>
+        <li>zaključke rukovodstva;</li>
+        <li>odluke o poboljšanju;</li>
+        <li>odgovorne osobe i rokove;</li>
+        <li>potrebe za dodatnim resursima.</li>
+    </ul>
+    <div class="tip">
+        Standard ne propisuje da se preispitivanje mora održavati jednom
+        godišnje. Organizacija određuje planirane intervale prema svojim
+        potrebama, promjenama i načinu upravljanja sistemom.
+    </div>
+</section>
+
+<section class="card">
+    <h2>7. Razlika između interne revizije i preispitivanja rukovodstva</h2>
+    <p>
+        Ove dvije aktivnosti su povezane, ali imaju različitu svrhu.
+    </p>
+    <table>
+        <tr><th>Interna revizija</th><th>Preispitivanje rukovodstva</th></tr>
+        <tr><td>Provjerava usklađenost i efektivnost procesa.</td><td>Procjenjuje ukupnu prikladnost, adekvatnost i efektivnost sistema.</td></tr>
+        <tr><td>Provode je kompetentni i objektivni revizori.</td><td>Provodi ga najviše rukovodstvo.</td></tr>
+        <tr><td>Rezultat je izvještaj o reviziji i nalazi.</td><td>Rezultat su odluke i aktivnosti rukovodstva.</td></tr>
+        <tr><td>Može obuhvatiti određeni proces ili organizacijsku jedinicu.</td><td>Razmatra sistem upravljanja kvalitetom u cjelini.</td></tr>
+    </table>
+    <div class="example">
+        <strong>Jednostavno objašnjenje:</strong> Interna revizija provjerava
+        da li se sistem provodi kako je predviđeno. Preispitivanje rukovodstva
+        procjenjuje da li sistem daje odgovarajuće rezultate i šta treba
+        promijeniti ili poboljšati.
+    </div>
+</section>
+
+<section class="card">
+    <h2>8. Praktičan primjer – analiza rezultata firme</h2>
+    <p>
+        Firma koja proizvodi stolariju prati rezultate tokom jednog kvartala.
+        Utvrđeni su sljedeći podaci:
+    </p>
+    <table>
+        <tr><th>Pokazatelj</th><th>Planirani cilj</th><th>Rezultat</th><th>Zaključak</th></tr>
+        <tr><td>Pravovremena isporuka</td><td>95%</td><td>89%</td><td>Potrebno poboljšanje</td></tr>
+        <tr><td>Reklamacije</td><td>Najviše 5 mjesečno</td><td>9 mjesečno</td><td>Potrebna analiza uzroka</td></tr>
+        <tr><td>Zadovoljstvo kupaca</td><td>4,5/5</td><td>4,2/5</td><td>Ispod cilja</td></tr>
+        <tr><td>Neusklađeni proizvodi</td><td>Najviše 2%</td><td>3,1%</td><td>Potrebna kontrola procesa</td></tr>
+        <tr><td>Dobavljači</td><td>90% isporuka na vrijeme</td><td>94%</td><td>Ostvaren cilj</td></tr>
+    </table>
+    <p>
+        Na osnovu rezultata organizacija može:
+    </p>
+    <ol>
+        <li>analizirati uzroke kašnjenja isporuka;</li>
+        <li>ispitati razloge povećanja reklamacija;</li>
+        <li>provjeriti efikasnost završne kontrole;</li>
+        <li>razmotriti dodatnu obuku zaposlenika;</li>
+        <li>donijeti odluke na preispitivanju rukovodstva;</li>
+        <li>naknadno provjeriti da li su poduzete aktivnosti dale rezultate.</li>
+    </ol>
+</section>
+
+<section class="card">
+    <h2>9. Najčešće greške u primjeni tačke 9</h2>
+    <ul>
+        <li>Organizacija ne definiše šta treba pratiti i mjeriti.</li>
+        <li>Prikupljaju se podaci, ali se ne analiziraju.</li>
+        <li>Ne prati se zadovoljstvo kupaca.</li>
+        <li>Pokazatelji kvaliteta nisu povezani sa ciljevima.</li>
+        <li>Interna revizija se provodi samo formalno.</li>
+        <li>Revizori provjeravaju vlastiti rad bez osigurane objektivnosti.</li>
+        <li>Nalazi interne revizije se ne prate do završetka aktivnosti.</li>
+        <li>Rukovodstvo ne razmatra rezultate sistema.</li>
+        <li>Sa preispitivanja ne proizlaze konkretne odluke.</li>
+        <li>Ne čuvaju se dokazi o rezultatima revizija i preispitivanja.</li>
+    </ul>
+    <div class="warning">
+        Vrednovanje performansi ne smije biti samo priprema izvještaja
+        za audit. Njegova svrha je da organizacija na osnovu činjenica
+        razumije svoje rezultate i donosi kvalitetnije odluke.
+    </div>
+</section>
+
+<section class="card">
+    <h2>10. Sažetak lekcije</h2>
+    <ul>
+        <li><strong>9.1:</strong> Organizacija prati, mjeri, analizira i vrednuje performanse sistema.</li>
+        <li><strong>9.1.2:</strong> Prati se percepcija kupaca o tome u kojoj mjeri su ispunjene njihove potrebe i očekivanja.</li>
+        <li><strong>9.1.3:</strong> Analiziraju se podaci o kvalitetu, procesima, dobavljačima i efektivnosti sistema.</li>
+        <li><strong>9.2:</strong> Interna revizija provjerava usklađenost i efektivnost sistema.</li>
+        <li><strong>9.3:</strong> Rukovodstvo preispituje sistem i donosi odluke o poboljšanju i resursima.</li>
+    </ul>
+    <div class="tip">
+        Najvažnija poruka: ono što organizacija ne prati i ne analizira
+        teško može sistematski poboljšavati.
+    </div>
+</section>
+
+<section class="card">
+    <h2>11. Praktični zadatak</h2>
+    <p>
+        Zamislite da ste odgovorni za sistem upravljanja kvalitetom u firmi
+        koja proizvodi PVC i aluminijsku stolariju.
+    </p>
+    <p>Pripremite prijedlog vrednovanja performansi koji obuhvata:</p>
+    <ol>
+        <li>Navedite pet pokazatelja koje biste pratili u organizaciji.</li>
+        <li>Odredite jedan mjerljiv cilj za svaki pokazatelj.</li>
+        <li>Objasnite kako biste pratili zadovoljstvo kupaca.</li>
+        <li>Pripremite kratak plan interne revizije jednog procesa.</li>
+        <li>Navedite najmanje pet dokumenata ili dokaza koje bi revizor pregledao.</li>
+        <li>Navedite informacije koje biste predstavili rukovodstvu na preispitivanju.</li>
+        <li>Predložite tri odluke koje bi rukovodstvo moglo donijeti na osnovu rezultata.</li>
+    </ol>
+    <div class="tip">
+        <strong>Cilj zadatka:</strong> Pokazati da razumijete kako organizacija
+        koristi podatke, revizije i odluke rukovodstva za procjenu efektivnosti
+        sistema upravljanja kvalitetom.
+    </div>
+</section>
+
+<section class="card" id="test">
+    <h2>12. Provjera znanja – test lekcije 8</h2>
+    <p>
+        Test sadrži pet pitanja. Za prolaz je potrebno ostvariti najmanje
+        4 tačna odgovora od ukupno 5.
+    </p>
+
+    <form id="quizForm">
+        <div class="question">
+            <p>1. Koji je osnovni cilj praćenja i mjerenja prema tački 9.1?</p>
+            <label><input type="radio" name="q1" value="0"> Samo prikupljanje što većeg broja dokumenata</label>
+            <label><input type="radio" name="q1" value="1"> Dobijanje informacija o performansama i efektivnosti sistema</label>
+            <label><input type="radio" name="q1" value="2"> Zamjena svih operativnih kontrola</label>
+        </div>
+
+        <div class="question">
+            <p>2. Šta organizacija mora pratiti u vezi sa kupcima?</p>
+            <label><input type="radio" name="q2" value="0"> Samo broj izdatih faktura</label>
+            <label><input type="radio" name="q2" value="1"> Percepciju kupaca o tome u kojoj mjeri su ispunjene njihove potrebe i očekivanja</label>
+            <label><input type="radio" name="q2" value="2"> Samo broj zaposlenika koji rade sa kupcima</label>
+        </div>
+
+        <div class="question">
+            <p>3. Koja je svrha interne revizije?</p>
+            <label><input type="radio" name="q3" value="0"> Pronaći zaposlenika kojeg treba kazniti</label>
+            <label><input type="radio" name="q3" value="1"> Provjeriti da li sistem ispunjava zahtjeve i da li se efektivno provodi</label>
+            <label><input type="radio" name="q3" value="2"> Zamijeniti preispitivanje rukovodstva</label>
+        </div>
+
+        <div class="question">
+            <p>4. Ko je odgovoran za preispitivanje sistema upravljanja kvalitetom prema tački 9.3?</p>
+            <label><input type="radio" name="q4" value="0"> Isključivo vanjski dobavljač</label>
+            <label><input type="radio" name="q4" value="1"> Samo interni revizor</label>
+            <label><input type="radio" name="q4" value="2"> Najviše rukovodstvo</label>
+        </div>
+
+        <div class="question">
+            <p>5. Šta treba biti rezultat preispitivanja rukovodstva?</p>
+            <label><input type="radio" name="q5" value="0"> Odluke i aktivnosti o poboljšanju, izmjenama sistema i potrebnim resursima</label>
+            <label><input type="radio" name="q5" value="1"> Samo lista prisutnih na sastanku</label>
+            <label><input type="radio" name="q5" value="2"> Samo arhiviranje prethodnih izvještaja</label>
+        </div>
+
+        <button type="button" onclick="checkQuiz()">Završi test</button>
+    </form>
+
+    <div id="result"></div>
+</section>
+
+<nav class="navigation">
+    <a href="LEKCIJA_07_OPERACIJA.html">← Prethodna lekcija</a>
+    <a href="../OBUKA.html">Početna akademije</a>
+    <a href="LEKCIJA_09_POBOLJSANJE.html">Sljedeća lekcija →</a>
+</nav>
+
+</main>
+
+<footer>
+    DocBizHub Akademija | ISO 9001:2015 | Lekcija 8 – Vrednovanje performansi
+</footer>
+
+<script>
+function checkQuiz() {
+    const answers = {
+        q1: "1",
+        q2: "1",
+        q3: "1",
+        q4: "2",
+        q5: "0"
+    };
+
+    let score = 0;
+    let unanswered = [];
+
+    for (let q in answers) {
+        const selected = document.querySelector('input[name="' + q + '"]:checked');
+
+        if (!selected) {
+            unanswered.push(q);
+        } else if (selected.value === answers[q]) {
+            score
