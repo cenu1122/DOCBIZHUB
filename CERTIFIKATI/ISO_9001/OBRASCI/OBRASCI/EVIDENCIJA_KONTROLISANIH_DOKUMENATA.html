@@ -1,0 +1,928 @@
+
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Evidencija kontrolisanih dokumenata | DocBizHub</title>
+
+<style>
+:root {
+    --blue: #1769aa;
+    --dark: #16324f;
+    --light: #f3f7fb;
+    --border: #dce5ee;
+    --text: #263746;
+    --muted: #687887;
+    --green: #16834a;
+    --red: #c0392b;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 24px;
+    background: var(--light);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+}
+
+.container {
+    max-width: 1250px;
+    margin: auto;
+}
+
+.header {
+    background: linear-gradient(135deg, #12395c, #1976b9);
+    color: white;
+    padding: 28px;
+    border-radius: 14px;
+    margin-bottom: 22px;
+}
+
+.header h1 {
+    margin: 0 0 10px;
+    font-size: 26px;
+}
+
+.header p {
+    margin: 0;
+    line-height: 1.6;
+    opacity: .92;
+}
+
+.navigation {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+a.back {
+    color: var(--blue);
+    text-decoration: none;
+    font-weight: bold;
+    padding: 10px 0;
+}
+
+.card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 22px;
+    margin-bottom: 20px;
+    box-shadow: 0 3px 12px rgba(20, 50, 80, .04);
+}
+
+.card h2 {
+    color: var(--dark);
+    font-size: 19px;
+    margin: 0 0 18px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.field.full {
+    grid-column: 1 / -1;
+}
+
+label {
+    font-size: 12px;
+    font-weight: bold;
+    color: #41576b;
+    text-transform: uppercase;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 11px 12px;
+    border: 1px solid #ccd8e3;
+    border-radius: 7px;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    color: var(--text);
+    background: white;
+}
+
+textarea {
+    min-height: 85px;
+    resize: vertical;
+}
+
+input:focus, select:focus, textarea:focus {
+    outline: 2px solid rgba(23, 105, 170, .15);
+    border-color: var(--blue);
+}
+
+.buttons {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
+button {
+    border: 0;
+    border-radius: 7px;
+    padding: 11px 16px;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.primary {
+    background: var(--blue);
+    color: white;
+}
+
+.secondary {
+    background: #e8eef4;
+    color: var(--dark);
+}
+
+.success {
+    background: var(--green);
+    color: white;
+}
+
+.danger {
+    background: #fdecea;
+    color: var(--red);
+}
+
+.small {
+    padding: 7px 10px;
+    font-size: 12px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.stat {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px;
+}
+
+.stat strong {
+    display: block;
+    font-size: 25px;
+    color: var(--blue);
+    margin-bottom: 5px;
+}
+
+.stat span {
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.search-row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 15px;
+}
+
+.search-row input,
+.search-row select {
+    max-width: 300px;
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 950px;
+}
+
+th {
+    background: #edf3f8;
+    color: #344d63;
+    font-size: 11px;
+    text-align: left;
+    padding: 12px 10px;
+    text-transform: uppercase;
+    border-bottom: 1px solid var(--border);
+}
+
+td {
+    padding: 11px 10px;
+    border-bottom: 1px solid #edf0f3;
+    font-size: 13px;
+    vertical-align: middle;
+}
+
+tr:hover td {
+    background: #fafcff;
+}
+
+.status {
+    display: inline-block;
+    padding: 5px 8px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.status.active {
+    background: #e4f5eb;
+    color: #147341;
+}
+
+.status.old {
+    background: #fff0dc;
+    color: #9a5a00;
+}
+
+.status.inactive {
+    background: #fce9e7;
+    color: #ad3025;
+}
+
+.empty {
+    text-align: center;
+    color: var(--muted);
+    padding: 30px;
+}
+
+.notice {
+    background: #eef6fc;
+    border-left: 4px solid var(--blue);
+    padding: 13px 15px;
+    border-radius: 5px;
+    color: #38556e;
+    font-size: 13px;
+    line-height: 1.6;
+    margin-bottom: 18px;
+}
+
+.footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+    padding: 20px;
+}
+
+@media(max-width: 800px) {
+    body {
+        padding: 12px;
+    }
+
+    .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 520px) {
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .header h1 {
+        font-size: 21px;
+    }
+
+    .card {
+        padding: 15px;
+    }
+}
+
+@media print {
+    body {
+        padding: 0;
+        background: white;
+    }
+
+    .navigation,
+    .form-card,
+    .buttons,
+    .search-row,
+    .actions,
+    .footer {
+        display: none !important;
+    }
+
+    .container {
+        max-width: 100%;
+    }
+
+    .card, .stat {
+        box-shadow: none;
+        border: 1px solid #ccc;
+    }
+
+    .header {
+        background: white;
+        color: black;
+        border: 1px solid #ccc;
+    }
+
+    table {
+        min-width: 0;
+    }
+
+    th, td {
+        font-size: 9px;
+        padding: 6px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="navigation">
+        <a class="back" href="../index.html">← NAZAD NA ISO 9001</a>
+        <span style="font-size:12px;color:#687887;padding:10px 0;">
+            DOCBIZHUB | ISO 9001
+        </span>
+    </div>
+
+    <header class="header">
+        <h1>EVIDENCIJA KONTROLISANIH DOKUMENATA</h1>
+        <p>
+            Centralna evidencija procedura, radnih uputstava, obrazaca,
+            pravilnika i drugih dokumenata sistema upravljanja kvalitetom.
+        </p>
+    </header>
+
+    <div class="notice">
+        <strong>Namjena obrasca:</strong> Evidentiranje dokumenata,
+        njihovih oznaka, verzija, datuma odobravanja, odgovornih osoba
+        i statusa važenja. Organizacija definiše vlastiti način
+        označavanja, odobravanja i revizije dokumenata.
+    </div>
+
+    <div class="stats">
+        <div class="stat">
+            <strong id="totalCount">0</strong>
+            <span>UKUPNO DOKUMENATA</span>
+        </div>
+
+        <div class="stat">
+            <strong id="activeCount">0</strong>
+            <span>VAŽEĆI DOKUMENTI</span>
+        </div>
+
+        <div class="stat">
+            <strong id="reviewCount">0</strong>
+            <span>ZA PREGLED</span>
+        </div>
+
+        <div class="stat">
+            <strong id="inactiveCount">0</strong>
+            <span>POVUČENI DOKUMENTI</span>
+        </div>
+    </div>
+
+    <section class="card form-card">
+        <h2 id="formTitle">UNOS NOVOG DOKUMENTA</h2>
+
+        <form id="documentForm">
+
+            <input type="hidden" id="editId">
+
+            <div class="grid">
+
+                <div class="field">
+                    <label for="company">NAZIV ORGANIZACIJE</label>
+                    <input id="company" required placeholder="Naziv firme">
+                </div>
+
+                <div class="field">
+                    <label for="code">OZNAKA DOKUMENTA</label>
+                    <input id="code" required placeholder="Npr. PR-001">
+                </div>
+
+                <div class="field">
+                    <label for="title">NAZIV DOKUMENTA</label>
+                    <input id="title" required placeholder="Naziv dokumenta">
+                </div>
+
+                <div class="field">
+                    <label for="type">VRSTA DOKUMENTA</label>
+                    <select id="type" required>
+                        <option value="">Odaberite vrstu</option>
+                        <option>PROCEDURA</option>
+                        <option>RADNO UPUTSTVO</option>
+                        <option>OBRAZAC</option>
+                        <option>PRAVILNIK</option>
+                        <option>PLAN</option>
+                        <option>POLITIKA</option>
+                        <option>EKSTERNI DOKUMENT</option>
+                        <option>OSTALO</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="version">VERZIJA / REVIZIJA</label>
+                    <input id="version" required placeholder="Npr. 01 ili 1.0">
+                </div>
+
+                <div class="field">
+                    <label for="department">ODJEL / PROCES</label>
+                    <input id="department" placeholder="Npr. Proizvodnja">
+                </div>
+
+                <div class="field">
+                    <label for="createdDate">DATUM IZRADE</label>
+                    <input type="date" id="createdDate">
+                </div>
+
+                <div class="field">
+                    <label for="approvalDate">DATUM ODOBRAVANJA</label>
+                    <input type="date" id="approvalDate">
+                </div>
+
+                <div class="field">
+                    <label for="reviewDate">DATUM SLJEDEĆEG PREGLEDA</label>
+                    <input type="date" id="reviewDate">
+                </div>
+
+                <div class="field">
+                    <label for="author">IZRADIO DOKUMENT</label>
+                    <input id="author" placeholder="Ime i prezime">
+                </div>
+
+                <div class="field">
+                    <label for="approvedBy">ODOBRIO DOKUMENT</label>
+                    <input id="approvedBy" placeholder="Ime i prezime">
+                </div>
+
+                <div class="field">
+                    <label for="location">MJESTO ČUVANJA</label>
+                    <input id="location" placeholder="Npr. Digitalna arhiva">
+                </div>
+
+                <div class="field">
+                    <label for="status">STATUS DOKUMENTA</label>
+                    <select id="status" required>
+                        <option value="VAŽEĆI">VAŽEĆI</option>
+                        <option value="U PRIPREMI">U PRIPREMI</option>
+                        <option value="POVUČEN">POVUČEN</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="distribution">DISTRIBUCIJA</label>
+                    <select id="distribution">
+                        <option value="DIGITALNO">DIGITALNO</option>
+                        <option value="ŠTAMPANO">ŠTAMPANO</option>
+                        <option value="DIGITALNO I ŠTAMPANO">DIGITALNO I ŠTAMPANO</option>
+                    </select>
+                </div>
+
+                <div class="field full">
+                    <label for="notes">NAPOMENE / OPIS IZMJENA</label>
+                    <textarea id="notes" placeholder="Unesite napomene, razlog izmjene ili druge važne informacije..."></textarea>
+                </div>
+
+            </div>
+
+            <div class="buttons">
+                <button type="submit" class="primary" id="saveButton">
+                    SAČUVAJ DOKUMENT
+                </button>
+
+                <button type="button" class="secondary" onclick="resetForm()">
+                    OČISTI POLJA
+                </button>
+            </div>
+
+        </form>
+    </section>
+
+    <section class="card">
+        <h2>REGISTAR KONTROLISANIH DOKUMENATA</h2>
+
+        <div class="search-row">
+            <input
+                type="search"
+                id="search"
+                placeholder="Pretraži oznaku ili naziv dokumenta..."
+                oninput="renderDocuments()"
+            >
+
+            <select id="filterStatus" onchange="renderDocuments()">
+                <option value="">SVI STATUSI</option>
+                <option value="VAŽEĆI">VAŽEĆI</option>
+                <option value="U PRIPREMI">U PRIPREMI</option>
+                <option value="POVUČEN">POVUČEN</option>
+            </select>
+
+            <select id="filterType" onchange="renderDocuments()">
+                <option value="">SVE VRSTE</option>
+                <option value="PROCEDURA">PROCEDURA</option>
+                <option value="RADNO UPUTSTVO">RADNO UPUTSTVO</option>
+                <option value="OBRAZAC">OBRAZAC</option>
+                <option value="PRAVILNIK">PRAVILNIK</option>
+                <option value="PLAN">PLAN</option>
+                <option value="POLITIKA">POLITIKA</option>
+                <option value="EKSTERNI DOKUMENT">EKSTERNI DOKUMENT</option>
+                <option value="OSTALO">OSTALO</option>
+            </select>
+        </div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>OZNAKA</th>
+                        <th>NAZIV DOKUMENTA</th>
+                        <th>VRSTA</th>
+                        <th>VERZIJA</th>
+                        <th>ODJEL / PROCES</th>
+                        <th>ODOBRENO</th>
+                        <th>SLJEDEĆI PREGLED</th>
+                        <th>STATUS</th>
+                        <th class="actions">AKCIJE</th>
+                    </tr>
+                </thead>
+
+                <tbody id="documentTable">
+                    <tr>
+                        <td colspan="9" class="empty">
+                            Nema evidentiranih dokumenata.
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="buttons">
+            <button class="success" onclick="exportJSON()">
+                IZVEZI EVIDENCIJU (JSON)
+            </button>
+
+            <button class="secondary" onclick="window.print()">
+                ŠTAMPAJ / SAČUVAJ PDF
+            </button>
+
+            <button class="secondary" onclick="exportCSV()">
+                IZVEZI U CSV
+            </button>
+        </div>
+    </section>
+
+    <div class="footer">
+        DOCBIZHUB · ISO 9001 · EVIDENCIJA KONTROLISANIH DOKUMENATA
+    </div>
+
+</div>
+
+<script>
+const STORAGE_KEY = "docbizhub_iso9001_controlled_documents";
+
+let documents = [];
+try {
+    documents = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+    if (!Array.isArray(documents)) documents = [];
+} catch (error) {
+    documents = [];
+}
+
+const companyInput = document.getElementById("company");
+
+try {
+    const savedCompany = localStorage.getItem("docbizhub_company");
+    if (savedCompany) companyInput.value = savedCompany;
+} catch (error) {
+    console.warn("Podaci o organizaciji nisu dostupni.");
+}
+
+function saveToStorage() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(documents));
+}
+
+function value(id) {
+    return document.getElementById(id).value.trim();
+}
+
+function escapeHTML(text) {
+    return String(text ?? "").replace(/[&<>"']/g, function(char) {
+        return {
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#039;"
+        }[char];
+    });
+}
+
+function resetForm() {
+    document.getElementById("documentForm").reset();
+    document.getElementById("editId").value = "";
+    document.getElementById("formTitle").textContent =
+        "UNOS NOVOG DOKUMENTA";
+    document.getElementById("saveButton").textContent =
+        "SAČUVAJ DOKUMENT";
+
+    try {
+        const savedCompany = localStorage.getItem("docbizhub_company");
+        if (savedCompany) companyInput.value = savedCompany;
+    } catch (error) {}
+}
+
+document.getElementById("documentForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const editId = value("editId");
+
+    const documentData = {
+        id: editId || String(Date.now()),
+        company: value("company"),
+        code: value("code"),
+        title: value("title"),
+        type: value("type"),
+        version: value("version"),
+        department: value("department"),
+        createdDate: value("createdDate"),
+        approvalDate: value("approvalDate"),
+        reviewDate: value("reviewDate"),
+        author: value("author"),
+        approvedBy: value("approvedBy"),
+        location: value("location"),
+        status: value("status"),
+        distribution: value("distribution"),
+        notes: value("notes"),
+        updatedAt: new Date().toISOString()
+    };
+
+    const duplicate = documents.find(function(item) {
+        return item.code.toLowerCase() === documentData.code.toLowerCase()
+            && item.id !== editId;
+    });
+
+    if (duplicate) {
+        alert("Dokument sa ovom oznakom već postoji. Unesite drugu oznaku.");
+        return;
+    }
+
+    if (editId) {
+        const index = documents.findIndex(item => item.id === editId);
+        if (index !== -1) {
+            documents[index] = documentData;
+        }
+    } else {
+        documents.push(documentData);
+    }
+
+    saveToStorage();
+    resetForm();
+    renderDocuments();
+
+    alert(editId
+        ? "Dokument je uspješno ažuriran."
+        : "Dokument je uspješno evidentiran.");
+});
+
+function getReviewStatus(item) {
+    if (!item.reviewDate || item.status === "POVUČEN") return "";
+
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+
+    const review = new Date(item.reviewDate + "T00:00:00");
+    const difference = Math.ceil((review - today) / 86400000);
+
+    if (difference < 0) return "ISTEKAO ROK";
+    if (difference <= 30) return "USKORO PREGLED";
+    return "";
+}
+
+function renderDocuments() {
+    const tbody = document.getElementById("documentTable");
+    const search = value("search").toLowerCase();
+    const statusFilter = value("filterStatus");
+    const typeFilter = value("filterType");
+
+    const filtered = documents.filter(function(item) {
+        const matchesSearch =
+            item.code.toLowerCase().includes(search) ||
+            item.title.toLowerCase().includes(search);
+
+        const matchesStatus =
+            !statusFilter || item.status === statusFilter;
+
+        const matchesType =
+            !typeFilter || item.type === typeFilter;
+
+        return matchesSearch && matchesStatus && matchesType;
+    });
+
+    if (!filtered.length) {
+        tbody.innerHTML = `
+            <tr>
+                <td colspan="9" class="empty">
+                    Nema dokumenata koji odgovaraju pretrazi.
+                </td>
+            </tr>`;
+    } else {
+        tbody.innerHTML = filtered.map(function(item) {
+            let statusClass = "active";
+
+            if (item.status === "POVUČEN") statusClass = "inactive";
+            if (item.status === "U PRIPREMI") statusClass = "old";
+
+            const reviewWarning = getReviewStatus(item);
+
+            return `
+                <tr>
+                    <td><strong>${escapeHTML(item.code)}</strong></td>
+                    <td>${escapeHTML(item.title)}</td>
+                    <td>${escapeHTML(item.type)}</td>
+                    <td>${escapeHTML(item.version)}</td>
+                    <td>${escapeHTML(item.department)}</td>
+                    <td>${escapeHTML(item.approvalDate || "-")}</td>
+                    <td>
+                        ${escapeHTML(item.reviewDate || "-")}
+                        ${reviewWarning
+                            ? `<br><small style="color:#c0392b;font-weight:bold;">${escapeHTML(reviewWarning)}</small>`
+                            : ""}
+                    </td>
+                    <td>
+                        <span class="status ${statusClass}">
+                            ${escapeHTML(item.status)}
+                        </span>
+                    </td>
+                    <td class="actions">
+                        <button class="small secondary"
+                            onclick="editDocument('${item.id}')">
+                            UREDI
+                        </button>
+                        <button class="small danger"
+                            onclick="deleteDocument('${item.id}')">
+                            OBRIŠI
+                        </button>
+                    </td>
+                </tr>`;
+        }).join("");
+    }
+
+    updateStats();
+}
+
+function updateStats() {
+    document.getElementById("totalCount").textContent =
+        documents.length;
+
+    document.getElementById("activeCount").textContent =
+        documents.filter(item => item.status === "VAŽEĆI").length;
+
+    document.getElementById("inactiveCount").textContent =
+        documents.filter(item => item.status === "POVUČEN").length;
+
+    document.getElementById("reviewCount").textContent =
+        documents.filter(item => {
+            return item.status === "VAŽEĆI" &&
+                ["ISTEKAO ROK", "USKORO PREGLED"].includes(getReviewStatus(item));
+        }).length;
+}
+
+function editDocument(id) {
+    const item = documents.find(document => document.id === id);
+    if (!item) return;
+
+    const fields = [
+        "company", "code", "title", "type", "version",
+        "department", "createdDate", "approvalDate",
+        "reviewDate", "author", "approvedBy", "location",
+        "status", "distribution", "notes"
+    ];
+
+    fields.forEach(function(field) {
+        document.getElementById(field).value = item[field] || "";
+    });
+
+    document.getElementById("editId").value = item.id;
+    document.getElementById("formTitle").textContent =
+        "IZMJENA EVIDENTIRANOG DOKUMENTA";
+    document.getElementById("saveButton").textContent =
+        "SAČUVAJ IZMJENE";
+
+    window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function deleteDocument(id) {
+    const item = documents.find(document => document.id === id);
+    if (!item) return;
+
+    if (!confirm("Da li ste sigurni da želite obrisati dokument " + item.code + "?")) {
+        return;
+    }
+
+    documents = documents.filter(document => document.id !== id);
+    saveToStorage();
+    renderDocuments();
+}
+
+function exportJSON() {
+    const data = {
+        naziv: "Evidencija kontrolisanih dokumenata",
+        organizacija: companyInput.value,
+        datumIzvoza: new Date().toISOString(),
+        dokumenti: documents
+    };
+
+    downloadFile(
+        JSON.stringify(data, null, 2),
+        "evidencija_kontrolisanih_dokumenata.json",
+        "application/json"
+    );
+}
+
+function exportCSV() {
+    const headers = [
+        "OZNAKA",
+        "NAZIV DOKUMENTA",
+        "VRSTA",
+        "VERZIJA",
+        "ODJEL / PROCES",
+        "DATUM IZRADE",
+        "DATUM ODOBRAVANJA",
+        "DATUM SLJEDEĆEG PREGLEDA",
+        "IZRADIO",
+        "ODOBRIO",
+        "MJESTO ČUVANJA",
+        "STATUS",
+        "DISTRIBUCIJA",
+        "NAPOMENE"
+    ];
+
+    const fields = [
+        "code", "title", "type", "version", "department",
+        "createdDate", "approvalDate", "reviewDate",
+        "author", "approvedBy", "location", "status",
+        "distribution", "notes"
+    ];
+
+    const rows = documents.map(item =>
+        fields.map(field => csvCell(item[field])).join(";")
+    );
+
+    const csv = "\uFEFF" + [
+        headers.map(csvCell).join(";"),
+        ...rows
+    ].join("\r\n");
+
+    downloadFile(
+        csv,
+        "evidencija_kontrolisanih_dokumenata.csv",
+        "text/csv;charset=utf-8"
+    );
+}
+
+function csvCell(value) {
+    return '"' + String(value ?? "").replace(/"/g, '""') + '"';
+}
+
+function downloadFile(content, filename, mimeType) {
+    const blob = new Blob([content], { type: mimeType });
+    const url = URL.createObjectURL(blob);
+
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = filename;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    URL.revokeObjectURL(url);
+}
+
+renderDocuments();
+</script>
+
+</body>
+</html>
