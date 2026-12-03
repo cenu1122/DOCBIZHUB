@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lekcija 6 – Podrška | DocBizHub Akademija</title>
+<style>
+:root {
+    --navy: #10243a;
+    --blue: #1769aa;
+    --green: #15966b;
+    --light: #f3f7fb;
+    --text: #263445;
+    --muted: #64748b;
+    --border: #dce5ee;
+}
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: var(--light);
+    color: var(--text);
+    line-height: 1.7;
+}
+header {
+    background: linear-gradient(120deg, #10243a, #1769aa);
+    color: white;
+    padding: 35px 20px;
+}
+.header-inner, main {
+    max-width: 1050px;
+    margin: auto;
+}
+header .brand {
+    font-size: 14px;
+    letter-spacing: 1.5px;
+    color: #a9d8ff;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+header h1 {
+    margin: 12px 0 8px;
+    font-size: 32px;
+}
+header p { margin: 0; color: #dceeff; }
+.lesson-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+}
+.lesson-meta span {
+    background: rgba(255,255,255,.13);
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+}
+main { padding: 28px 18px 50px; }
+.card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 25px;
+    margin-bottom: 20px;
+    box-shadow: 0 3px 12px rgba(20,45,70,.04);
+}
+h2 { color: var(--navy); margin-top: 0; font-size: 23px; }
+h3 { color: var(--blue); margin-bottom: 8px; }
+p { margin-top: 8px; }
+.example {
+    background: #edf6ff;
+    border-left: 4px solid var(--blue);
+    padding: 14px 17px;
+    margin: 15px 0;
+    border-radius: 5px;
+}
+.tip {
+    background: #edfaf4;
+    border-left: 4px solid var(--green);
+    padding: 14px 17px;
+    margin: 15px 0;
+    border-radius: 5px;
+}
+.warning {
+    background: #fff7e8;
+    border-left: 4px solid #e6a23c;
+    padding: 14px 17px;
+    margin: 15px 0;
+    border-radius: 5px;
+}
+ul, ol { padding-left: 23px; }
+li { margin-bottom: 6px; }
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 15px 0;
+    font-size: 14px;
+}
+th, td {
+    border: 1px solid var(--border);
+    padding: 10px;
+    text-align: left;
+    vertical-align: top;
+}
+th { background: #edf3f8; color: var(--navy); }
+.question {
+    padding: 17px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    margin: 15px 0;
+}
+.question p { font-weight: bold; margin-top: 0; }
+.question label {
+    display: block;
+    padding: 7px 9px;
+    cursor: pointer;
+    border-radius: 5px;
+}
+.question label:hover { background: #f1f6fb; }
+button {
+    background: var(--blue);
+    color: white;
+    border: 0;
+    border-radius: 7px;
+    padding: 12px 20px;
+    font-size: 15px;
+    cursor: pointer;
+    font-weight: bold;
+}
+button:hover { background: #10558d; }
+#result {
+    margin-top: 18px;
+    padding: 16px;
+    border-radius: 8px;
+    display: none;
+}
+.navigation {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 25px;
+}
+.navigation a {
+    text-decoration: none;
+    color: white;
+    background: var(--navy);
+    padding: 11px 16px;
+    border-radius: 7px;
+    font-weight: bold;
+}
+.navigation a:hover { background: var(--blue); }
+footer {
+    text-align: center;
+    padding: 25px;
+    color: var(--muted);
+    font-size: 13px;
+}
+.small { color: var(--muted); font-size: 14px; }
+@media(max-width:650px) {
+    header h1 { font-size: 25px; }
+    .card { padding: 18px; }
+    table { font-size: 12px; }
+    th, td { padding: 7px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+    <div class="header-inner">
+        <div class="brand">DocBizHub Akademija</div>
+        <h1>Lekcija 6: Podrška sistemu upravljanja kvalitetom</h1>
+        <p>ISO 9001:2015 – Tačka 7: Podrška</p>
+        <div class="lesson-meta">
+            <span>Modul 6</span>
+            <span>Napredak: 6. lekcija</span>
+            <span>Procijenjeno vrijeme: 35–45 minuta</span>
+        </div>
+    </div>
+</header>
+
+<main>
+
+<section class="card">
+    <h2>1. Uvod u podršku sistema upravljanja kvalitetom</h2>
+    <p>
+        Sistem upravljanja kvalitetom ne može uspješno funkcionisati samo na osnovu
+        procedura, pravilnika i ciljeva. Organizaciji su potrebni odgovarajući resursi,
+        osposobljeni zaposlenici, jasna komunikacija i pouzdane informacije.
+    </p>
+    <p>
+        Upravo se ovim pitanjima bavi tačka 7 standarda ISO 9001:2015 – Podrška.
+        Ona definiše šta organizacija treba osigurati kako bi njeni procesi mogli
+        funkcionisati i kako bi se isporučivali proizvodi i usluge koji ispunjavaju
+        zahtjeve kupaca.
+    </p>
+    <div class="example">
+        <strong>Primjer:</strong> Firma koja proizvodi PVC i aluminijsku stolariju
+        može imati dobro definisane postupke proizvodnje. Međutim, ako nema
+        osposobljene radnike, ispravne mašine, odgovarajući alat i dostupne tehničke
+        nacrte, kvalitet proizvoda neće biti stabilan.
+    </div>
+    <p>Tačka 7 obuhvata pet glavnih oblasti:</p>
+    <ol>
+        <li>Resursi</li>
+        <li>Kompetentnost</li>
+        <li>Svijest</li>
+        <li>Komunikacija</li>
+        <li>Dokumentovane informacije</li>
+    </ol>
+</section>
+
+<section class="card">
+    <h2>2. Resursi – tačka 7.1</h2>
+    <p>
+        Organizacija mora odrediti i osigurati resurse potrebne za uspostavljanje,
+        provođenje, održavanje i stalno poboljšavanje sistema upravljanja kvalitetom.
+    </p>
+    <p>Resursi uključuju ljude, infrastrukturu, radno okruženje, opremu za mjerenje
+       i znanje organizacije.</p>
+
+    <h3>2.1. Ljudi – tačka 7.1.2</h3>
+    <p>
+        Organizacija mora osigurati dovoljan broj osoba potrebnih za efikasno
+        provođenje procesa i upravljanje sistemom kvaliteta.
+    </p>
+    <div class="example">
+        <strong>Primjer iz proizvodnje:</strong> Ako firma ima narudžbe za 100 prozora
+        sedmično, a raspolaže sa samo jednim zaposlenikom koji obavlja ključnu fazu
+        proizvodnje, može doći do kašnjenja, preopterećenja i grešaka.
+    </div>
+    <p>Organizacija treba razmotriti:</p>
+    <ul>
+        <li>broj zaposlenika potreban za obavljanje poslova;</li>
+        <li>raspodjelu odgovornosti i zadataka;</li>
+        <li>zamjene za ključne pozicije;</li>
+        <li>opterećenje zaposlenika i kontinuitet rada.</li>
+    </ul>
+
+    <h3>2.2. Infrastruktura – tačka 7.1.3</h3>
+    <p>
+        Infrastruktura obuhvata objekte, opremu, alate, transportna sredstva,
+        informacione sisteme i druge elemente potrebne za odvijanje procesa.
+    </p>
+    <table>
+        <tr><th>Vrsta infrastrukture</th><th>Primjer</th></tr>
+        <tr><td>Objekti</td><td>Proizvodna hala, skladište, kancelarija</td></tr>
+        <tr><td>Oprema</td><td>Mašine za rezanje, bušilice, CNC uređaji</td></tr>
+        <tr><td>Transport</td><td>Dostavna vozila, viljuškari</td></tr>
+        <tr><td>IT sistemi</td><td>Računari, poslovni softver, mreža</td></tr>
+        <tr><td>Komunikacija</td><td>Telefoni, e-mail, internet</td></tr>
+    </table>
+    <div class="tip">
+        Infrastruktura mora biti održavana u stanju koje omogućava stabilno
+        odvijanje procesa. To podrazumijeva planiranje održavanja i reagovanje
+        na kvarove.
+    </div>
+
+    <h3>2.3. Okruženje za odvijanje procesa – tačka 7.1.4</h3>
+    <p>
+        Organizacija mora osigurati odgovarajuće okruženje potrebno za odvijanje
+        procesa i postizanje usklađenosti proizvoda i usluga.
+    </p>
+    <p>Okruženje može uključivati:</p>
+    <ul>
+        <li>fizičke uslove – temperaturu, osvjetljenje, ventilaciju i čistoću;</li>
+        <li>ergonomske uslove – prilagođenost radnih mjesta;</li>
+        <li>psihološke i socijalne uslove – radnu atmosferu, saradnju i smanjenje stresa;</li>
+        <li>sigurnost i urednost radnog prostora.</li>
+    </ul>
+    <div class="example">
+        <strong>Primjer:</strong> Ako se određeni materijali moraju skladištiti
+        u kontrolisanim uslovima, neodgovarajuća temperatura ili vlaga mogu
+        uticati na njihova svojstva i kasniji kvalitet proizvoda.
+    </div>
+
+    <h3>2.4. Resursi za praćenje i mjerenje – tačka 7.1.5</h3>
+    <p>
+        Kada organizacija koristi mjerenja za provjeru usklađenosti proizvoda
+        i usluga sa zahtjevima, mora osigurati odgovarajuće resurse za praćenje
+        i mjerenje.
+    </p>
+    <p>Primjeri takvih resursa su:</p>
+    <ul>
+        <li>digitalna pomična mjerila;</li>
+        <li>mjerne trake i šabloni;</li>
+        <li>vaga;</li>
+        <li>termometri;</li>
+        <li>mjerni uređaji za kontrolu dimenzija i drugih karakteristika.</li>
+    </ul>
+    <p>
+        Mjerni resursi moraju biti prikladni za konkretnu namjenu i održavani
+        kako bi rezultati mjerenja bili pouzdani.
+    </p>
+    <div class="warning">
+        <strong>Važno:</strong> Kalibracija nije automatski obavezna za svaki alat
+        i svaki mjerni uređaj. Sljedivost mjerenja mora se osigurati kada je
+        zahtjev za sljedivošću relevantan ili kada je organizacija smatra
+        neophodnom za pouzdanost rezultata.
+    </div>
+    <p>
+        Kada je mjerna sljedivost potrebna, oprema se kalibrira ili verificira
+        u odgovarajućim intervalima ili prije upotrebe, prema odgovarajućim
+        mjernim etalonima. Ako takvi etaloni ne postoje, osnov za kalibraciju
+        ili verifikaciju treba dokumentovati.
+    </p>
+
+    <h3>2.5. Organizacijsko znanje – tačka 7.1.6</h3>
+    <p>
+        Organizacija mora odrediti znanje potrebno za odvijanje procesa i
+        postizanje usklađenosti proizvoda i usluga. To znanje mora održavati
+        i učiniti dostupnim u potrebnoj mjeri.
+    </p>
+    <p>Organizacijsko znanje može biti:</p>
+    <ul>
+        <li>iskustvo dugogodišnjih zaposlenika;</li>
+        <li>tehničke upute i radna iskustva;</li>
+        <li>specifikacije materijala;</li>
+        <li>znanje o kupcima i njihovim zahtjevima;</li>
+        <li>iskustva iz reklamacija i ranijih projekata;</li>
+        <li>informacije o tehnologiji i promjenama na tržištu.</li>
+    </ul>
+    <div class="example">
+        <strong>Primjer:</strong> Iskusni majstor zna kako pravilno podesiti
+        mašinu da bi se izbjegla oštećenja profila. Ako napusti firmu, organizacija
+        može izgubiti važno znanje ukoliko ga nije prenijela na druge zaposlenike
+        ili sačuvala u odgovarajućim uputama.
+    </div>
+</section>
+
+<section class="card">
+    <h2>3. Kompetentnost zaposlenika – tačka 7.2</h2>
+    <p>
+        Organizacija mora osigurati da osobe koje obavljaju poslove koji utiču
+        na performanse i efektivnost sistema upravljanja kvalitetom budu kompetentne.
+    </p>
+    <p>
+        Kompetentnost predstavlja sposobnost primjene znanja i vještina za
+        postizanje očekivanih rezultata.
+    </p>
+    <h3>Kako organizacija osigurava kompetentnost?</h3>
+    <ol>
+        <li>Određuje kompetencije potrebne za svako radno mjesto.</li>
+        <li>Osigurava da zaposlenici imaju odgovarajuće obrazovanje, obuku ili iskustvo.</li>
+        <li>Po potrebi provodi aktivnosti za sticanje potrebnih kompetencija.</li>
+        <li>Provjerava efektivnost poduzetih aktivnosti.</li>
+        <li>Čuva odgovarajuće dokumentovane informacije kao dokaz kompetentnosti.</li>
+    </ol>
+    <div class="example">
+        <strong>Primjer:</strong> Zaposlenik koji upravlja CNC mašinom mora imati
+        potrebna znanja i vještine za sigurno korištenje mašine, podešavanje
+        parametara i prepoznavanje grešaka u radu.
+    </div>
+
+    <h3>Primjeri dokaza kompetentnosti</h3>
+    <ul>
+        <li>diplome i certifikati;</li>
+        <li>evidencije o završenim obukama;</li>
+        <li>dokazi o radnom iskustvu;</li>
+        <li>rezultati praktične provjere znanja;</li>
+        <li>zapisnici o osposobljavanju na radnom mjestu.</li>
+    </ul>
+    <div class="tip">
+        ISO 9001 ne propisuje jedan obavezni obrazac za evidenciju obuka.
+        Organizacija bira način dokazivanja kompetentnosti koji odgovara
+        njenim procesima i rizicima. Bitno je da može pokazati da su osobe
+        kompetentne za poslove koje obavljaju.
+    </div>
+
+    <h3>Obuka nije isto što i kompetentnost</h3>
+    <p>
+        Činjenica da je zaposlenik prisustvovao obuci ne znači automatski
+        da je stekao potrebnu kompetentnost. Organizacija treba procijeniti
+        da li je obuka bila efektivna.
+    </p>
+    <div class="example">
+        <strong>Primjer:</strong> Zaposlenik je prošao obuku za kontrolu dimenzija
+        proizvoda. Nakon obuke, nadređeni provjerava da li zaposlenik pravilno
+        koristi mjerni alat i tačno evidentira rezultate.
+    </div>
+</section>
+
+<section class="card">
+    <h2>4. Svijest zaposlenika – tačka 7.3</h2>
+    <p>
+        Organizacija mora osigurati da osobe koje rade pod njenom kontrolom
+        budu svjesne važnih aspekata sistema upravljanja kvalitetom.
+    </p>
+    <p>Zaposlenici trebaju biti svjesni:</p>
+    <ul>
+        <li>politike kvaliteta;</li>
+        <li>ciljeva kvaliteta koji su relevantni za njihov rad;</li>
+        <li>svog doprinosa efektivnosti sistema upravljanja kvalitetom;</li>
+        <li>posljedica neispunjavanja zahtjeva sistema kvaliteta.</li>
+    </ul>
+    <div class="example">
+        <strong>Primjer:</strong> Radnik na završnoj kontroli treba razumjeti
+        zašto je važno provjeriti dimenzije, izgled i funkcionalnost proizvoda.
+        Ako preskoči kontrolu, neispravan proizvod može biti isporučen kupcu.
+    </div>
+    <p>
+        Svijest se može razvijati kroz razgovore, interne sastanke, obuke,
+        upute, oglasne table i svakodnevno rukovođenje.
+    </p>
+    <div class="warning">
+        Nije dovoljno da zaposlenik samo potpiše izjavu da je upoznat sa
+        politikom kvaliteta. Važno je da razumije šta politika i ciljevi
+        znače za njegov posao.
+    </div>
+</section>
+
+<section class="card">
+    <h2>5. Komunikacija – tačka 7.4</h2>
+    <p>
+        Organizacija mora odrediti internu i eksternu komunikaciju relevantnu
+        za sistem upravljanja kvalitetom.
+    </p>
+    <p>Potrebno je odrediti:</p>
+    <ul>
+        <li>o čemu se komunicira;</li>
+        <li>kada se komunicira;</li>
+        <li>s kim se komunicira;</li>
+        <li>kako se komunicira;</li>
+        <li>ko je odgovoran za komunikaciju.</li>
+    </ul>
+
+    <h3>Interna komunikacija</h3>
+    <p>Ona se odvija unutar organizacije, između zaposlenika i organizacijskih jedinica.</p>
+    <div class="example">
+        Primjeri interne komunikacije:
+        <ul>
+            <li>proizvodnja obavještava nabavku o nedostatku materijala;</li>
+            <li>kontrola kvaliteta prijavljuje neusklađen proizvod;</li>
+            <li>rukovodilac obavještava zaposlenike o promjeni radnih uputa;</li>
+            <li>prodaja prenosi proizvodnji posebne zahtjeve kupca.</li>
+        </ul>
+    </div>
+
+    <h3>Eksterna komunikacija</h3>
+    <p>Ona se odvija sa stranama izvan organizacije.</p>
+    <div class="example">
+        Primjeri eksterne komunikacije:
+        <ul>
+            <li>komunikacija sa kupcima o njihovim zahtjevima;</li>
+            <li>komunikacija sa dobavljačima o kvalitetu materijala;</li>
+            <li>obavještavanje kupca o kašnjenju isporuke;</li>
+            <li>komunikacija sa vanjskim servisom za održavanje opreme.</li>
+        </ul>
+    </div>
+    <p>
+        Dobra komunikacija smanjuje nesporazume, greške, kašnjenja i rizik
+        od isporuke proizvoda ili usluge koji ne ispunjavaju zahtjeve.
+    </p>
+</section>
+
+<section class="card">
+    <h2>6. Dokumentovane informacije – tačka 7.5</h2>
+    <p>
+        Dokumentovane informacije predstavljaju informacije koje organizacija
+        mora kontrolisati i održavati, zajedno sa medijem na kojem se nalaze.
+        Mogu biti u papirnom ili elektronskom obliku.
+    </p>
+    <p>
+        Dokumentovane informacije obuhvataju informacije koje standard zahtijeva,
+        ali i one koje organizacija smatra potrebnim za efektivnost sistema.
+    </p>
+
+    <h3>6.1. Šta mogu biti dokumentovane informacije?</h3>
+    <ul>
+        <li>politika kvaliteta;</li>
+        <li>ciljevi kvaliteta;</li>
+        <li>radne upute i tehničke specifikacije;</li>
+        <li>zapisi o obukama i kompetentnosti;</li>
+        <li>rezultati kontrola i mjerenja;</li>
+        <li>evidencije reklamacija;</li>
+        <li>zapisi o održavanju opreme;</li>
+        <li>dokazi o provođenju određenih procesa.</li>
+    </ul>
+
+    <h3>6.2. Kreiranje i ažuriranje – tačka 7.5.2</h3>
+    <p>
+        Kada organizacija kreira ili ažurira dokumentovane informacije,
+        treba osigurati odgovarajuću identifikaciju, format i pregled
+        i odobravanje njihove prikladnosti.
+    </p>
+    <p>Primjer identifikacije dokumenta:</p>
+    <table>
+        <tr><th>Podatak</th><th>Primjer</th></tr>
+        <tr><td>Naziv</td><td>Uputstvo za završnu kontrolu proizvoda</td></tr>
+        <tr><td>Oznaka</td><td>UP-KV-04</td></tr>
+        <tr><td>Verzija</td><td>02</td></tr>
+        <tr><td>Datum</td><td>15.03.2026.</td></tr>
+        <tr><td>Odobrio</td><td>Rukovodilac kvaliteta</td></tr>
+    </table>
+
+    <h3>6.3. Kontrola dokumentovanih informacija – tačka 7.5.3</h3>
+    <p>
+        Dokumentovane informacije moraju biti dostupne i prikladne za upotrebu
+        tamo gdje su potrebne, te odgovarajuće zaštićene.
+    </p>
+    <p>Organizacija treba kontrolisati:</p>
+    <ul>
+        <li>distribuciju i pristup dokumentima;</li>
+        <li>način čuvanja i zaštitu od gubitka ili oštećenja;</li>
+        <li>čuvanje čitljivosti i razumljivosti;</li>
+        <li>izmjene i verzije dokumenata;</li>
+        <li>rokove čuvanja i način odlaganja dokumenata.</li>
+    </ul>
+    <div class="example">
+        <strong>Primjer:</strong> Ako je radnik u proizvodnji koristio staru
+        verziju radne upute, može napraviti proizvod prema zastarjelim
+        dimenzijama. Zato organizacija mora osigurati da su važeće upute
+        dostupne na mjestu korištenja, a zastarjele verzije odgovarajuće
+        kontrolisane.
+    </div>
+    <div class="tip">
+        Dokumentovane informacije mogu se čuvati u registratorima, na serveru,
+        u poslovnom softveru ili drugom odgovarajućem sistemu. ISO 9001 ne
+        zahtijeva da organizacija ima poseban kvalitetni priručnik niti
+        proceduru za svaki proces.
+    </div>
+</section>
+
+<section class="card">
+    <h2>7. Praktičan primjer – firma za proizvodnju stolarije</h2>
+    <p>
+        Posmatrajmo firmu koja proizvodi PVC i aluminijsku stolariju.
+        Kako bi ispunila zahtjeve tačke 7 standarda ISO 9001, firma može
+        organizovati podršku na sljedeći način:
+    </p>
+    <table>
+        <tr><th>Oblast</th><th>Primjena u firmi</th></tr>
+        <tr><td>Resursi</td><td>Osigurane mašine, alat, radni prostor i dovoljan broj radnika.</td></tr>
+        <tr><td>Infrastruktura</td><td>Planirano održavanje mašina i opreme.</td></tr>
+        <tr><td>Okruženje</td><td>Uredna, osvijetljena i organizovana proizvodna hala.</td></tr>
+        <tr><td>Mjerenje</td><td>Odgovarajući mjerni alati i provjere njihove pouzdanosti.</td></tr>
+        <tr><td>Znanje</td><td>Tehničke upute i prenos iskustva između zaposlenika.</td></tr>
+        <tr><td>Kompetentnost</td><td>Osposobljavanje radnika za rad na mašinama.</td></tr>
+        <tr><td>Svijest</td><td>Zaposlenici razumiju važnost kvaliteta i svoje odgovornosti.</td></tr>
+        <tr><td>Komunikacija</td><td>Pravovremena razmjena informacija između prodaje i proizvodnje.</td></tr>
+        <tr><td>Dokumentacija</td><td>Važeće radne upute, evidencije kontrole i zapisi o obukama.</td></tr>
+    </table>
+</section>
+
+<section class="card">
+    <h2>8. Najčešće greške u primjeni tačke 7</h2>
+    <ul>
+        <li>Ne postoji pregled potrebnih resursa za procese.</li>
+        <li>Mašine i oprema se održavaju tek nakon kvara.</li>
+        <li>Zaposlenici rade poslove za koje nisu osposobljeni.</li>
+        <li>Obuke se provode bez provjere njihove efektivnosti.</li>
+        <li>Zaposlenici ne razumiju ciljeve kvaliteta i svoj doprinos.</li>
+        <li>Informacije između odjela nisu pravovremene.</li>
+        <li>Koriste se zastarjele verzije radnih uputa.</li>
+        <li>Dokumenti nisu zaštićeni od gubitka ili neovlaštenih izmjena.</li>
+        <li>Znanje ključnih zaposlenika nije preneseno niti sačuvano.</li>
+    </ul>
+    <div class="warning">
+        Važno je razumjeti da cilj ISO 9001 nije stvaranje što većeg broja
+        dokumenata. Cilj je osigurati da ljudi, oprema, znanje i informacije
+        podržavaju stabilno i efektivno odvijanje procesa.
+    </div>
+</section>
+
+<section class="card">
+    <h2>9. Sažetak lekcije</h2>
+    <p>
+        Tačka 7 standarda ISO 9001:2015 osigurava podršku potrebnu za
+        funkcionisanje sistema upravljanja kvalitetom.
+    </p>
+    <ul>
+        <li><strong>Resursi:</strong> organizacija osigurava ljude, infrastrukturu, okruženje, mjerne resurse i znanje.</li>
+        <li><strong>Kompetentnost:</strong> zaposlenici moraju imati potrebna znanja i vještine.</li>
+        <li><strong>Svijest:</strong> zaposlenici trebaju razumjeti politiku, ciljeve i svoj doprinos kvalitetu.</li>
+        <li><strong>Komunikacija:</strong> važne informacije moraju pravovremeno stići do odgovarajućih osoba.</li>
+        <li><strong>Dokumentovane informacije:</strong> dokumenti i zapisi moraju biti odgovarajuće kreirani, dostupni i kontrolisani.</li>
+    </ul>
+</section>
+
+<section class="card">
+    <h2>10. Praktični zadatak</h2>
+    <p>
+        Zamislite da ste odgovorni za sistem upravljanja kvalitetom u firmi
+        koja proizvodi aluminijsku i PVC stolariju.
+    </p>
+    <p>Pripremite kratak pregled podrške sistema kvaliteta koji obuhvata:</p>
+    <ol>
+        <li>Navedite najmanje pet resursa potrebnih za proizvodnju.</li>
+        <li>Odredite kompetencije potrebne za operatera mašine za rezanje profila.</li>
+        <li>Objasnite kako ćete provjeriti da li je obuka zaposlenika bila efektivna.</li>
+        <li>Navedite tri informacije koje zaposlenici moraju znati o kvalitetu.</li>
+        <li>Opišite kako ćete organizovati komunikaciju između prodaje i proizvodnje.</li>
+        <li>Navedite pet dokumenata ili zapisa koje biste koristili u sistemu kvaliteta.</li>
+        <li>Objasnite kako ćete spriječiti korištenje zastarjelih radnih uputa.</li>
+    </ol>
+    <div class="tip">
+        <strong>Cilj zadatka:</strong> Pokazati da razumijete kako se zahtjevi
+        tačke 7 mogu primijeniti u svakodnevnom radu organizacije.
+    </div>
+</section>
+
+<section class="card" id="test">
+    <h2>11. Provjera znanja – test lekcije 6</h2>
+    <p>
+        Test sadrži pet pitanja. Za prolaz je potrebno ostvariti najmanje
+        4 tačna odgovora od ukupno 5.
+    </p>
+
+    <form id="quizForm">
+        <div class="question">
+            <p>1. Šta obuhvata tačka 7 standarda ISO 9001:2015?</p>
+            <label><input type="radio" name="q1" value="0"> Samo finansijske resurse</label>
+            <label><input type="radio" name="q1" value="1"> Resurse, kompetentnost, svijest, komunikaciju i dokumentovane informacije</label>
+            <label><input type="radio" name="q1" value="2"> Samo kontrolu gotovih proizvoda</label>
+        </div>
+
+        <div class="question">
+            <p>2. Šta predstavlja kompetentnost zaposlenika?</p>
+            <label><input type="radio" name="q2" value="0"> Samo broj godina radnog staža</label>
+            <label><input type="radio" name="q2" value="1"> Sposobnost primjene znanja i vještina za postizanje rezultata</label>
+            <label><input type="radio" name="q2" value="2"> Samo prisustvo na obuci</label>
+        </div>
+
+        <div class="question">
+            <p>3. Šta organizacija treba uraditi nakon obuke zaposlenika?</p>
+            <label><input type="radio" name="q3" value="0"> Pretpostaviti da je zaposlenik automatski kompetentan</label>
+            <label><input type="radio" name="q3" value="1"> Provjeriti efektivnost obuke i stečenu kompetentnost</label>
+            <label><input type="radio" name="q3" value="2"> Odmah ukinuti nadzor nad radom zaposlenika</label>
+        </div>
+
+        <div class="question">
+            <p>4. Šta je primjer eksterne komunikacije?</p>
+            <label><input type="radio" name="q4" value="0"> Razgovor između dva radnika u proizvodnji</label>
+            <label><input type="radio" name="q4" value="1"> Razmjena informacija između prodaje i proizvodnje</label>
+            <label><input type="radio" name="q4" value="2"> Komunikacija sa dobavljačem o kvalitetu materijala</label>
+        </div>
+
+        <div class="question">
+            <p>5. Zašto je važno kontrolisati dokumentovane informacije?</p>
+            <label><input type="radio" name="q5" value="0"> Da bi se spriječilo korištenje zastarjelih ili neodobrenih dokumenata</label>
+            <label><input type="radio" name="q5" value="1"> Da bi svaki zaposlenik imao neograničen pristup svim dokumentima</label>
+            <label><input type="radio" name="q5" value="2"> Da bi se svi dokumenti morali štampati</label>
+        </div>
+
+        <button type="button" onclick="checkQuiz()">Završi test</button>
+    </form>
+
+    <div id="result"></div>
+</section>
+
+<nav class="navigation">
+    <a href="LEKCIJA_05_PLANIRANJE.html">← Prethodna lekcija</a>
+    <a href="../OBUKA.html">Početna akademije</a>
+    <a href="LEKCIJA_07_OPERACIJA.html">Sljedeća lekcija →</a>
+</nav>
+
+</main>
+
+<footer>
+    DocBizHub Akademija | ISO 9001:2015 | Lekcija 6 – Podrška
+</footer>
+
+<script>
+function checkQuiz() {
+    const answers = {
+        q1: "1",
+        q2: "1",
+        q3: "1",
+        q4: "2",
+        q5: "0"
+    };
+
+    let score = 0;
+    let unanswered = [];
+
+    for (let q in answers) {
+        const selected = document.querySelector('input[name="' + q + '"]:checked');
+
+        if (!selected) {
+            unanswered.push(q);
+        } else if (selected.value === answers[q]) {
+            score++;
+        }
+    }
+
+    const result = document.getElementById("result");
+    result.style.display = "block";
+
+    if (unanswered.length > 0) {
+        result.style.background = "#fff7e8";
+        result.style.color = "#805600";
+        result.innerHTML = "<strong>Niste odgovorili na sva pitanja.</strong><br>Odgovorite na svih pet pitanja prije završetka testa.";
+        return;
+    }
+
+    if (score >= 4) {
+        localStorage.setItem("dbh_lesson_06_passed", "true");
+        result.style.background = "#edfaf4";
+        result.style.color = "#126b4d";
+        result.innerHTML =
+            "<strong>Čestitamo! Uspješno ste završili lekciju 6.</strong><br>" +
+            "Vaš rezultat: " + score + "/5 tačnih odgovora.<br>" +
+            "Lekcija je označena kao završena u ovom pregledniku.";
+    } else {
+        result.style.background = "#fff0f0";
+        result.style.color = "#a32626";
+        result.innerHTML =
+            "<strong>Test nije položen.</strong><br>" +
+            "Vaš rezultat: " + score + "/5 tačnih odgovora.<br>" +
+            "Potrebno je ostvariti najmanje 4 tačna odgovora. Ponovo pregledajte lekciju i pokušajte.";
+    }
+
+    result.scrollIntoView({ behavior: "smooth", block: "center" });
+}
+</script>
+
+</body>
+</html>
