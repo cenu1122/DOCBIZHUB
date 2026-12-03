@@ -1,0 +1,599 @@
+
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DocBizHub ISO 9001 Akademija</title>
+<style>
+:root {
+  --blue:#245ce5;
+  --dark:#14243a;
+  --bg:#f3f6fb;
+  --green:#16835d;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:var(--bg);
+  color:#263449;
+  line-height:1.6;
+}
+header{
+  background:var(--dark);
+  color:white;
+  padding:30px 20px;
+  text-align:center;
+}
+header h1{margin:5px 0;font-size:30px}
+header p{color:#d6e0ef}
+.container{
+  max-width:1100px;
+  margin:25px auto;
+  padding:15px;
+  display:grid;
+  grid-template-columns:280px 1fr;
+  gap:20px;
+}
+.sidebar,.lesson{
+  background:white;
+  border-radius:14px;
+  padding:22px;
+  box-shadow:0 3px 15px #0000000b;
+}
+.sidebar h3{margin-top:0}
+.module{
+  display:block;
+  width:100%;
+  text-align:left;
+  padding:12px;
+  margin:6px 0;
+  border:0;
+  border-radius:8px;
+  background:#f0f3f9;
+  cursor:pointer;
+  font-size:14px;
+}
+.module.active{
+  background:#dce8ff;
+  color:#1748b5;
+  font-weight:bold;
+}
+.progress{
+  height:10px;
+  background:#e5eaf2;
+  border-radius:10px;
+  overflow:hidden;
+  margin:10px 0;
+}
+.progress-bar{
+  height:100%;
+  width:0;
+  background:var(--green);
+}
+h2{color:var(--dark)}
+h3{color:var(--blue)}
+.box{
+  background:#eef4ff;
+  padding:16px;
+  border-left:4px solid var(--blue);
+  border-radius:8px;
+  margin:20px 0;
+}
+.question{
+  border:1px solid #ddd;
+  padding:18px;
+  border-radius:10px;
+  margin-top:25px;
+}
+.option{
+  display:block;
+  padding:10px;
+  margin:8px 0;
+  background:#f5f7fa;
+  border-radius:7px;
+  cursor:pointer;
+}
+button.action{
+  background:var(--blue);
+  color:white;
+  border:0;
+  padding:12px 18px;
+  border-radius:8px;
+  cursor:pointer;
+  margin:5px;
+}
+button.action:disabled{
+  opacity:.4;
+  cursor:not-allowed;
+}
+.result{font-weight:bold;margin-top:12px}
+footer{
+  text-align:center;
+  padding:25px;
+  color:#64748b;
+  font-size:13px;
+}
+@media(max-width:750px){
+  .container{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>DocBizHub</h1>
+  <h2 style="color:white">ISO 9001 Akademija</h2>
+  <p>Online edukacija za sistem upravljanja kvalitetom</p>
+  <p>Uči vlastitim tempom – kad god imaš vremena.</p>
+</header>
+
+<div class="container">
+
+<aside class="sidebar">
+  <h3>Tvoja akademija</h3>
+  <p>Napredak: <span id="percent">0%</span></p>
+  <div class="progress">
+    <div class="progress-bar" id="bar"></div>
+  </div>
+  <div id="modules"></div>
+</aside>
+
+<main class="lesson" id="content"></main>
+
+</div>
+
+<footer>
+  DocBizHub © 2026 |
+  Edukativni materijal – nije službeni ISO standard niti certifikat.
+</footer>
+
+<script>
+const lessons = [
+
+{
+title:"1. Uvod u ISO 9001",
+text:`
+<h3>Šta je ISO 9001?</h3>
+<p>ISO 9001 je međunarodni standard koji definiše
+zahtjeve za sistem upravljanja kvalitetom.</p>
+
+<p>Njegov cilj je pomoći firmama da:</p>
+<ul>
+<li>Razumiju potrebe kupaca.</li>
+<li>Kontrolišu svoje poslovne procese.</li>
+<li>Smanje greške.</li>
+<li>Poboljšavaju kvalitet proizvoda i usluga.</li>
+<li>Kontinuirano unapređuju poslovanje.</li>
+</ul>
+
+<h3>Primjer iz proizvodne firme</h3>
+<p>Firma proizvodi metalne konstrukcije.
+Kupac naručuje 100 komada.</p>
+<p>ISO sistem pomaže firmi da kontroliše
+nabavku materijala, proizvodnju, kontrolu
+i isporuku.</p>
+`,
+task:"Zadatak: Navedi tri procesa koja postoje u jednoj proizvodnoj firmi.",
+question:"Šta ISO 9001 definiše?",
+answers:[
+"Zahtjeve za sistem upravljanja kvalitetom",
+"Cijene proizvoda",
+"Plate zaposlenika"
+],
+correct:0
+},
+
+{
+title:"2. Principi upravljanja kvalitetom",
+text:`
+<h3>Osnovni principi</h3>
+<ul>
+<li>Fokus na kupca.</li>
+<li>Vođstvo.</li>
+<li>Uključenost ljudi.</li>
+<li>Procesni pristup.</li>
+<li>Kontinuirano poboljšavanje.</li>
+<li>Odlučivanje na osnovu dokaza.</li>
+<li>Upravljanje odnosima.</li>
+</ul>
+<h3>Primjer</h3>
+<p>Ako kupci stalno prijavljuju kašnjenje
+isporuke, firma treba analizirati uzrok
+i unaprijediti proces.</p>
+`,
+task:"Navedi jedan način na koji firma može poboljšati zadovoljstvo kupaca.",
+question:"Šta je fokus ISO 9001 sistema?",
+answers:[
+"Samo povećanje proizvodnje",
+"Zadovoljstvo kupaca i kvalitet",
+"Samo smanjenje broja zaposlenih"
+],
+correct:1
+},
+
+{
+title:"3. Kontekst organizacije",
+text:`
+<h3>Razumijevanje firme</h3>
+<p>Firma mora razumjeti svoje poslovno okruženje.</p>
+<p>Potrebno je analizirati:</p>
+<ul>
+<li>Unutrašnje faktore.</li>
+<li>Vanjske faktore.</li>
+<li>Tržište.</li>
+<li>Kupce.</li>
+<li>Dobavljače.</li>
+<li>Zakonske zahtjeve.</li>
+</ul>
+<h3>Zainteresovane strane</h3>
+<p>To mogu biti kupci, zaposlenici, vlasnici,
+dobavljači i regulatorna tijela.</p>
+`,
+task:"Napiši pet zainteresovanih strana jedne firme.",
+question:"Ko može biti zainteresovana strana?",
+answers:[
+"Samo direktor",
+"Kupci, zaposlenici i dobavljači",
+"Samo vlasnik"
+],
+correct:1
+},
+
+{
+title:"4. Vođstvo",
+text:`
+<h3>Uloga rukovodstva</h3>
+<p>Rukovodstvo mora pokazati odgovornost
+za funkcionisanje sistema kvaliteta.</p>
+<p>Njegove obaveze uključuju:</p>
+<ul>
+<li>Definisanje politike kvaliteta.</li>
+<li>Postavljanje ciljeva kvaliteta.</li>
+<li>Obezbjeđivanje resursa.</li>
+<li>Dodjeljivanje odgovornosti.</li>
+<li>Praćenje rezultata.</li>
+</ul>
+<h3>Politika kvaliteta</h3>
+<p>Politika kvaliteta predstavlja opredjeljenje
+organizacije za kvalitet i poboljšavanje.</p>
+`,
+task:"Napiši primjer jedne kratke politike kvaliteta.",
+question:"Ko ima ključnu odgovornost za sistem kvaliteta?",
+answers:[
+"Najviše rukovodstvo",
+"Samo kupac",
+"Eksterni auditor"
+],
+correct:0
+},
+
+{
+title:"5. Planiranje i rizici",
+text:`
+<h3>Rizici i prilike</h3>
+<p>Firma mora razmotriti šta može uticati
+na ostvarivanje planiranih rezultata.</p>
+<p>Primjeri rizika:</p>
+<ul>
+<li>Kašnjenje dobavljača.</li>
+<li>Kvar mašine.</li>
+<li>Nedostatak stručnih radnika.</li>
+<li>Greške u proizvodnji.</li>
+</ul>
+<h3>Ciljevi kvaliteta</h3>
+<p>Primjer cilja: smanjiti broj reklamacija
+za 20% u narednih šest mjeseci.</p>
+`,
+task:"Navedi jedan rizik i jednu mjeru za njegovo smanjenje.",
+question:"Koji je dobar cilj kvaliteta?",
+answers:[
+"Raditi bolje",
+"Smanjiti reklamacije sa 12 na 8",
+"Nikada ne imati greške"
+],
+correct:1
+},
+
+{
+title:"6. Podrška i dokumentacija",
+text:`
+<h3>Potrebni resursi</h3>
+<p>Firma mora obezbijediti potrebne ljude,
+opremu, infrastrukturu i znanje.</p>
+<h3>Dokumentovane informacije</h3>
+<p>Dokumentacija može obuhvatiti:</p>
+<ul>
+<li>Politiku kvaliteta.</li>
+<li>Procedure.</li>
+<li>Radne upute.</li>
+<li>Obrasce.</li>
+<li>Evidencije.</li>
+</ul>
+<p>Dokumenti moraju biti kontrolisani,
+a njihove izmjene pravilno evidentirane.</p>
+`,
+task:"Nabroji pet dokumenata koji bi mogli biti potrebni u proizvodnoj firmi.",
+question:"Zašto se kontrolišu verzije dokumenata?",
+answers:[
+"Da se koriste važeće informacije",
+"Da dokumenti budu duži",
+"Da se izbjegne kontrola"
+],
+correct:0
+},
+
+{
+title:"7. Operativno upravljanje",
+text:`
+<h3>Kontrola poslovnih procesa</h3>
+<p>Firma mora planirati i kontrolisati
+aktivnosti kojima isporučuje proizvode
+ili usluge.</p>
+<p>To uključuje:</p>
+<ul>
+<li>Pregled zahtjeva kupaca.</li>
+<li>Kontrolu nabavke.</li>
+<li>Kontrolu dobavljača.</li>
+<li>Proizvodnju.</li>
+<li>Kontrolu proizvoda.</li>
+<li>Isporuku.</li>
+</ul>
+<h3>Neusaglašen proizvod</h3>
+<p>Proizvod koji ne ispunjava zahtjeve mora
+se identifikovati i kontrolisati kako ne bi
+bio nenamjerno isporučen.</p>
+`,
+task:"Opiši kako bi firma postupila kada otkrije neispravan proizvod.",
+question:"Šta treba uraditi s neusaglašenim proizvodom?",
+answers:[
+"Isporučiti ga",
+"Identifikovati i kontrolisati ga",
+"Ignorisati problem"
+],
+correct:1
+},
+
+{
+title:"8. Praćenje i interni audit",
+text:`
+<h3>Praćenje kvaliteta</h3>
+<p>Firma treba pratiti rezultate svojih procesa.</p>
+<p>Primjeri pokazatelja:</p>
+<ul>
+<li>Broj reklamacija.</li>
+<li>Broj neispravnih proizvoda.</li>
+<li>Kašnjenja isporuke.</li>
+<li>Zadovoljstvo kupaca.</li>
+</ul>
+<h3>Interni audit</h3>
+<p>Interni audit je sistematska provjera
+da li sistem ispunjava definisane kriterije
+i da li djelotvorno funkcioniše.</p>
+<p>Auditor treba biti objektivan i nepristrasan.</p>
+`,
+task:"Napiši tri pitanja koja bi postavio tokom audita proizvodnje.",
+question:"Koja je svrha internog audita?",
+answers:[
+"Traženje krivca",
+"Provjera usklađenosti i djelotvornosti sistema",
+"Izdavanje certifikata"
+],
+correct:1
+},
+
+{
+title:"9. Korektivne mjere",
+text:`
+<h3>Šta je neusaglašenost?</h3>
+<p>Neusaglašenost nastaje kada zahtjev
+nije ispunjen.</p>
+<h3>Kako postupiti?</h3>
+<ol>
+<li>Identifikovati problem.</li>
+<li>Zaustaviti ili kontrolisati posljedice.</li>
+<li>Analizirati uzrok.</li>
+<li>Definisati korektivnu mjeru.</li>
+<li>Provjeriti djelotvornost mjere.</li>
+</ol>
+<h3>Primjer</h3>
+<p>Ako se pogrešna dimenzija proizvoda
+stalno ponavlja, potrebno je pronaći uzrok,
+a ne samo popravljati svaki komad.</p>
+`,
+task:"Opiši jednu neusaglašenost i predloži korektivnu mjeru.",
+question:"Šta je cilj korektivne mjere?",
+answers:[
+"Ukloniti uzrok problema i spriječiti ponavljanje",
+"Samo popuniti obrazac",
+"Sakriti problem"
+],
+correct:0
+},
+
+{
+title:"10. Priprema za certifikaciju",
+text:`
+<h3>Priprema firme</h3>
+<p>Prije certifikacijskog audita firma treba
+provjeriti da li sistem stvarno funkcioniše.</p>
+<p>Važno je:</p>
+<ul>
+<li>Provjeriti dokumentaciju.</li>
+<li>Provesti interne audite.</li>
+<li>Razmotriti rezultate sistema.</li>
+<li>Obraditi neusaglašenosti.</li>
+<li>Pripremiti zaposlenike.</li>
+</ul>
+<h3>Certifikacijsko tijelo</h3>
+<p>Certifikat izdaje nezavisno certifikacijsko
+tijelo nakon odgovarajuće procjene.</p>
+<p>DocBizHub može pomoći firmi u učenju
+i pripremi, ali sam pristup platformi
+ne predstavlja ISO certifikaciju.</p>
+`,
+task:"Napravi listu pet stvari koje bi provjerio prije certifikacijskog audita.",
+question:"Ko izdaje ISO 9001 certifikat?",
+answers:[
+"Konsultant",
+"Nezavisno certifikacijsko tijelo",
+"Online akademija"
+],
+correct:1
+}
+
+];
+
+let current = 0;
+
+let completed = JSON.parse(
+  localStorage.getItem("dbh_completed") || "[]"
+);
+
+function renderModules(){
+ const nav=document.getElementById("modules");
+ nav.innerHTML="";
+
+ lessons.forEach((lesson,index)=>{
+  const button=document.createElement("button");
+  button.className="module"+
+    (current===index?" active":"");
+
+  button.textContent=
+    (completed.includes(index)?"✓ ":"")+
+    lesson.title;
+
+  button.onclick=()=>{
+    current=index;
+    render();
+  };
+
+  nav.appendChild(button);
+ });
+
+ const percent=Math.round(
+  completed.length/lessons.length*100
+ );
+
+ document.getElementById("percent").textContent=
+   percent+"%";
+
+ document.getElementById("bar").style.width=
+   percent+"%";
+}
+
+function render(){
+ renderModules();
+
+ const lesson=lessons[current];
+
+ document.getElementById("content").innerHTML=`
+  <h2>${lesson.title}</h2>
+
+  ${lesson.text}
+
+  <div class="box">
+   <h3>Praktični zadatak</h3>
+   <p>${lesson.task}</p>
+  </div>
+
+  <div class="question">
+   <h3>Provjera znanja</h3>
+   <p><strong>${lesson.question}</strong></p>
+
+   ${lesson.answers.map((answer,index)=>`
+    <label class="option">
+     <input type="radio"
+      name="answer"
+      value="${index}">
+     ${answer}
+    </label>
+   `).join("")}
+
+   <button class="action" onclick="checkAnswer()">
+    Provjeri odgovor
+   </button>
+
+   <div id="result" class="result"></div>
+  </div>
+
+  <div style="margin-top:25px">
+   <button class="action"
+    onclick="completeLesson()">
+    Označi lekciju završenom
+   </button>
+
+   <button class="action"
+    onclick="previousLesson()"
+    ${current===0?"disabled":""}>
+    Prethodna
+   </button>
+
+   <button class="action"
+    onclick="nextLesson()"
+    ${current===lessons.length-1?"disabled":""}>
+    Sljedeća
+   </button>
+  </div>
+ `;
+}
+
+function checkAnswer(){
+ const selected=document.querySelector(
+  'input[name="answer"]:checked'
+ );
+
+ const result=document.getElementById("result");
+
+ if(!selected){
+  result.textContent="Izaberi odgovor.";
+  result.style.color="#b45309";
+  return;
+ }
+
+ const correct=Number(selected.value)===
+   lessons[current].correct;
+
+ result.textContent=correct
+   ?"Tačan odgovor! Odlično!"
+   :"Odgovor nije tačan. Pokušaj ponovo.";
+
+ result.style.color=correct
+   ?"green":"red";
+}
+
+function completeLesson(){
+ if(!completed.includes(current)){
+  completed.push(current);
+ }
+
+ localStorage.setItem(
+  "dbh_completed",
+  JSON.stringify(completed)
+ );
+
+ render();
+
+ alert("Napredak je sačuvan!");
+}
+
+function nextLesson(){
+ if(current<lessons.length-1){
+  current++;
+  render();
+ }
+}
+
+function previousLesson(){
+ if(current>0){
+  current--;
+  render();
+ }
+}
+
+render();
+</script>
+
+</body>
+</html>
