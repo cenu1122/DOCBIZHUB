@@ -1,10 +1,10 @@
-
 <!DOCTYPE html>
 <html lang="bs">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DocBizHub ISO 9001 Akademija</title>
+
 <style>
 :root {
   --blue:#245ce5;
@@ -12,38 +12,46 @@
   --bg:#f3f6fb;
   --green:#16835d;
 }
-*{box-sizing:border-box}
-body{
+
+* { box-sizing:border-box; }
+
+body {
   margin:0;
   font-family:Arial,sans-serif;
   background:var(--bg);
   color:#263449;
   line-height:1.6;
 }
-header{
+
+header {
   background:var(--dark);
   color:white;
   padding:30px 20px;
   text-align:center;
 }
-header h1{margin:5px 0;font-size:30px}
-header p{color:#d6e0ef}
-.container{
-  max-width:1100px;
+
+header h1 { margin:5px 0;font-size:30px; }
+header p { color:#d6e0ef; }
+
+.container {
+  max-width:1200px;
   margin:25px auto;
   padding:15px;
   display:grid;
-  grid-template-columns:280px 1fr;
+  grid-template-columns:290px 1fr;
   gap:20px;
 }
-.sidebar,.lesson{
+
+.sidebar,.lesson {
   background:white;
   border-radius:14px;
   padding:22px;
   box-shadow:0 3px 15px #0000000b;
 }
-.sidebar h3{margin-top:0}
-.module{
+
+.sidebar h3 { margin-top:0; }
+
+.module {
   display:block;
   width:100%;
   text-align:left;
@@ -54,40 +62,51 @@ header p{color:#d6e0ef}
   background:#f0f3f9;
   cursor:pointer;
   font-size:14px;
+  color:#263449;
 }
-.module.active{
+
+.module:hover { background:#e3eafa; }
+
+.module.active {
   background:#dce8ff;
   color:#1748b5;
   font-weight:bold;
 }
-.progress{
+
+.progress {
   height:10px;
   background:#e5eaf2;
   border-radius:10px;
   overflow:hidden;
   margin:10px 0;
 }
-.progress-bar{
+
+.progress-bar {
   height:100%;
   width:0;
   background:var(--green);
+  transition:width .3s;
 }
-h2{color:var(--dark)}
-h3{color:var(--blue)}
-.box{
+
+h2 { color:var(--dark); }
+h3 { color:var(--blue); }
+
+.box {
   background:#eef4ff;
   padding:16px;
   border-left:4px solid var(--blue);
   border-radius:8px;
   margin:20px 0;
 }
-.question{
+
+.question {
   border:1px solid #ddd;
   padding:18px;
   border-radius:10px;
   margin-top:25px;
 }
-.option{
+
+.option {
   display:block;
   padding:10px;
   margin:8px 0;
@@ -95,7 +114,10 @@ h3{color:var(--blue)}
   border-radius:7px;
   cursor:pointer;
 }
-button.action{
+
+.option:hover { background:#e9eff9; }
+
+button.action {
   background:var(--blue);
   color:white;
   border:0;
@@ -104,22 +126,86 @@ button.action{
   cursor:pointer;
   margin:5px;
 }
-button.action:disabled{
+
+button.action:hover { background:#1748b5; }
+
+button.action:disabled {
   opacity:.4;
   cursor:not-allowed;
 }
-.result{font-weight:bold;margin-top:12px}
-footer{
+
+.result {
+  font-weight:bold;
+  margin-top:12px;
+}
+
+.lesson-links {
+  margin-top:22px;
+  border-top:1px solid #e5eaf2;
+  padding-top:15px;
+}
+
+.lesson-links h3 {
+  font-size:16px;
+  margin-bottom:12px;
+}
+
+.lesson-link {
+  display:block;
+  padding:10px 12px;
+  margin:6px 0;
+  background:#f0f3f9;
+  border-radius:8px;
+  color:#263449;
+  text-decoration:none;
+  font-size:13px;
+  transition:.2s;
+}
+
+.lesson-link:hover {
+  background:#dce8ff;
+  color:#1748b5;
+}
+
+.lesson-link.final {
+  background:#e5f5ed;
+  color:#16835d;
+  font-weight:bold;
+  margin-top:14px;
+}
+
+.lesson-link.final:hover {
+  background:#d2eddf;
+}
+
+.nav-button {
+  display:inline-block;
+  background:#16835d;
+  color:white;
+  padding:12px 18px;
+  border-radius:8px;
+  text-decoration:none;
+  font-weight:bold;
+  margin:5px;
+}
+
+.nav-button:hover { background:#106746; }
+
+footer {
   text-align:center;
   padding:25px;
   color:#64748b;
   font-size:13px;
 }
-@media(max-width:750px){
-  .container{grid-template-columns:1fr}
+
+@media(max-width:750px) {
+  .container { grid-template-columns:1fr; }
+  header h1 { font-size:25px; }
+  .sidebar,.lesson { padding:17px; }
 }
 </style>
 </head>
+
 <body>
 
 <header>
@@ -131,16 +217,77 @@ footer{
 
 <div class="container">
 
-<aside class="sidebar">
-  <h3>Tvoja akademija</h3>
-  <p>Napredak: <span id="percent">0%</span></p>
-  <div class="progress">
-    <div class="progress-bar" id="bar"></div>
-  </div>
-  <div id="modules"></div>
-</aside>
+  <aside class="sidebar">
 
-<main class="lesson" id="content"></main>
+    <h3>Tvoja akademija</h3>
+
+    <p>Napredak: <span id="percent">0%</span></p>
+
+    <div class="progress">
+      <div class="progress-bar" id="bar"></div>
+    </div>
+
+    <div id="modules"></div>
+
+    <div class="lesson-links">
+
+      <h3>Kompletne ISO 9001 lekcije</h3>
+
+      <a class="lesson-link"
+         href="LEKCIJE/LEKCIJA_01_UVOD.html">
+         01 – Uvod u ISO 9001
+      </a>
+
+      <a class="lesson-link"
+         href="LEKCIJE/LEKCIJA_02_PRINCIPI.html">
+         02 – Principi upravljanja kvalitetom
+      </a>
+
+      <a class="lesson-link"
+         href="LEKCIJE/LEKCIJA_03_KONTEKST.html">
+         03 – Kontekst organizacije
+      </a>
+
+      <a class="lesson-link"
+         href="LEKCIJE/LEKCIJA_04_VODJSTVO.html">
+         04 – Vođstvo
+      </a>
+
+      <a class="lesson-link"
+         href="LEKCIJE/LEKCIJA_05_PLANIRANJE.html">
+         05 – Planiranje
+      </a>
+
+      <a class="lesson-link"
+         href="LEKCIJE/LEKCIJA_06_PODRSKA.html">
+         06 – Podrška
+      </a>
+
+      <a class="lesson-link"
+         href="LEKCIJE/LEKCIJA_07_OPERACIJA.html">
+         07 – Operacija
+      </a>
+
+      <a class="lesson-link"
+         href="LEKCIJE/LEKCIJA_08_PERFORMANSE.html">
+         08 – Vrednovanje performansi
+      </a>
+
+      <a class="lesson-link"
+         href="LEKCIJE/LEKCIJA_09_POBOLJSANJE.html">
+         09 – Poboljšanje
+      </a>
+
+      <a class="lesson-link final"
+         href="LEKCIJE/ZAVRSNI_ISPIT.html">
+         Završni ISO 9001 ispit →
+      </a>
+
+    </div>
+
+  </aside>
+
+  <main class="lesson" id="content"></main>
 
 </div>
 
@@ -150,6 +297,7 @@ footer{
 </footer>
 
 <script>
+
 const lessons = [
 
 {
@@ -175,7 +323,7 @@ Kupac naručuje 100 komada.</p>
 nabavku materijala, proizvodnju, kontrolu
 i isporuku.</p>
 `,
-task:"Zadatak: Navedi tri procesa koja postoje u jednoj proizvodnoj firmi.",
+task:"Navedi tri procesa koja postoje u jednoj proizvodnoj firmi.",
 question:"Šta ISO 9001 definiše?",
 answers:[
 "Zahtjeve za sistem upravljanja kvalitetom",
@@ -198,6 +346,7 @@ text:`
 <li>Odlučivanje na osnovu dokaza.</li>
 <li>Upravljanje odnosima.</li>
 </ul>
+
 <h3>Primjer</h3>
 <p>Ako kupci stalno prijavljuju kašnjenje
 isporuke, firma treba analizirati uzrok
@@ -218,6 +367,7 @@ title:"3. Kontekst organizacije",
 text:`
 <h3>Razumijevanje firme</h3>
 <p>Firma mora razumjeti svoje poslovno okruženje.</p>
+
 <p>Potrebno je analizirati:</p>
 <ul>
 <li>Unutrašnje faktore.</li>
@@ -227,6 +377,7 @@ text:`
 <li>Dobavljače.</li>
 <li>Zakonske zahtjeve.</li>
 </ul>
+
 <h3>Zainteresovane strane</h3>
 <p>To mogu biti kupci, zaposlenici, vlasnici,
 dobavljači i regulatorna tijela.</p>
@@ -247,6 +398,7 @@ text:`
 <h3>Uloga rukovodstva</h3>
 <p>Rukovodstvo mora pokazati odgovornost
 za funkcionisanje sistema kvaliteta.</p>
+
 <p>Njegove obaveze uključuju:</p>
 <ul>
 <li>Definisanje politike kvaliteta.</li>
@@ -255,6 +407,7 @@ za funkcionisanje sistema kvaliteta.</p>
 <li>Dodjeljivanje odgovornosti.</li>
 <li>Praćenje rezultata.</li>
 </ul>
+
 <h3>Politika kvaliteta</h3>
 <p>Politika kvaliteta predstavlja opredjeljenje
 organizacije za kvalitet i poboljšavanje.</p>
@@ -275,6 +428,7 @@ text:`
 <h3>Rizici i prilike</h3>
 <p>Firma mora razmotriti šta može uticati
 na ostvarivanje planiranih rezultata.</p>
+
 <p>Primjeri rizika:</p>
 <ul>
 <li>Kašnjenje dobavljača.</li>
@@ -282,6 +436,7 @@ na ostvarivanje planiranih rezultata.</p>
 <li>Nedostatak stručnih radnika.</li>
 <li>Greške u proizvodnji.</li>
 </ul>
+
 <h3>Ciljevi kvaliteta</h3>
 <p>Primjer cilja: smanjiti broj reklamacija
 za 20% u narednih šest mjeseci.</p>
@@ -302,6 +457,7 @@ text:`
 <h3>Potrebni resursi</h3>
 <p>Firma mora obezbijediti potrebne ljude,
 opremu, infrastrukturu i znanje.</p>
+
 <h3>Dokumentovane informacije</h3>
 <p>Dokumentacija može obuhvatiti:</p>
 <ul>
@@ -331,6 +487,7 @@ text:`
 <p>Firma mora planirati i kontrolisati
 aktivnosti kojima isporučuje proizvode
 ili usluge.</p>
+
 <p>To uključuje:</p>
 <ul>
 <li>Pregled zahtjeva kupaca.</li>
@@ -340,6 +497,7 @@ ili usluge.</p>
 <li>Kontrolu proizvoda.</li>
 <li>Isporuku.</li>
 </ul>
+
 <h3>Neusaglašen proizvod</h3>
 <p>Proizvod koji ne ispunjava zahtjeve mora
 se identifikovati i kontrolisati kako ne bi
@@ -360,6 +518,7 @@ title:"8. Praćenje i interni audit",
 text:`
 <h3>Praćenje kvaliteta</h3>
 <p>Firma treba pratiti rezultate svojih procesa.</p>
+
 <p>Primjeri pokazatelja:</p>
 <ul>
 <li>Broj reklamacija.</li>
@@ -367,6 +526,7 @@ text:`
 <li>Kašnjenja isporuke.</li>
 <li>Zadovoljstvo kupaca.</li>
 </ul>
+
 <h3>Interni audit</h3>
 <p>Interni audit je sistematska provjera
 da li sistem ispunjava definisane kriterije
@@ -389,6 +549,7 @@ text:`
 <h3>Šta je neusaglašenost?</h3>
 <p>Neusaglašenost nastaje kada zahtjev
 nije ispunjen.</p>
+
 <h3>Kako postupiti?</h3>
 <ol>
 <li>Identifikovati problem.</li>
@@ -397,6 +558,7 @@ nije ispunjen.</p>
 <li>Definisati korektivnu mjeru.</li>
 <li>Provjeriti djelotvornost mjere.</li>
 </ol>
+
 <h3>Primjer</h3>
 <p>Ako se pogrešna dimenzija proizvoda
 stalno ponavlja, potrebno je pronaći uzrok,
@@ -418,6 +580,7 @@ text:`
 <h3>Priprema firme</h3>
 <p>Prije certifikacijskog audita firma treba
 provjeriti da li sistem stvarno funkcioniše.</p>
+
 <p>Važno je:</p>
 <ul>
 <li>Provjeriti dokumentaciju.</li>
@@ -426,9 +589,11 @@ provjeriti da li sistem stvarno funkcioniše.</p>
 <li>Obraditi neusaglašenosti.</li>
 <li>Pripremiti zaposlenike.</li>
 </ul>
+
 <h3>Certifikacijsko tijelo</h3>
 <p>Certifikat izdaje nezavisno certifikacijsko
 tijelo nakon odgovarajuće procjene.</p>
+
 <p>DocBizHub može pomoći firmi u učenju
 i pripremi, ali sam pristup platformi
 ne predstavlja ISO certifikaciju.</p>
@@ -451,148 +616,162 @@ let completed = JSON.parse(
   localStorage.getItem("dbh_completed") || "[]"
 );
 
-function renderModules(){
- const nav=document.getElementById("modules");
- nav.innerHTML="";
+function renderModules() {
+  const nav = document.getElementById("modules");
+  nav.innerHTML = "";
 
- lessons.forEach((lesson,index)=>{
-  const button=document.createElement("button");
-  button.className="module"+
-    (current===index?" active":"");
+  lessons.forEach((lesson,index) => {
+    const button = document.createElement("button");
 
-  button.textContent=
-    (completed.includes(index)?"✓ ":"")+
-    lesson.title;
+    button.className = "module" +
+      (current === index ? " active" : "");
 
-  button.onclick=()=>{
-    current=index;
+    button.textContent =
+      (completed.includes(index) ? "✓ " : "") +
+      lesson.title;
+
+    button.onclick = () => {
+      current = index;
+      render();
+    };
+
+    nav.appendChild(button);
+  });
+
+  const percent = Math.round(
+    completed.length / lessons.length * 100
+  );
+
+  document.getElementById("percent").textContent =
+    percent + "%";
+
+  document.getElementById("bar").style.width =
+    percent + "%";
+}
+
+function render() {
+  renderModules();
+
+  const lesson = lessons[current];
+
+  document.getElementById("content").innerHTML = `
+    <h2>${lesson.title}</h2>
+
+    ${lesson.text}
+
+    <div class="box">
+      <h3>Praktični zadatak</h3>
+      <p>${lesson.task}</p>
+    </div>
+
+    <div class="question">
+      <h3>Provjera znanja</h3>
+      <p><strong>${lesson.question}</strong></p>
+
+      ${lesson.answers.map((answer,index) => `
+        <label class="option">
+          <input type="radio"
+                 name="answer"
+                 value="${index}">
+          ${answer}
+        </label>
+      `).join("")}
+
+      <button class="action" onclick="checkAnswer()">
+        Provjeri odgovor
+      </button>
+
+      <div id="result" class="result"></div>
+    </div>
+
+    <div style="margin-top:25px">
+      <button class="action" onclick="completeLesson()">
+        Označi lekciju završenom
+      </button>
+
+      <button class="action"
+              onclick="previousLesson()"
+              ${current === 0 ? "disabled" : ""}>
+        Prethodna
+      </button>
+
+      <button class="action"
+              onclick="nextLesson()"
+              ${current === lessons.length-1 ? "disabled" : ""}>
+        Sljedeća
+      </button>
+    </div>
+
+    <div class="box">
+      <h3>Detaljna lekcija</h3>
+      <p>
+        Za detaljnije objašnjenje ove teme otvori odgovarajuću
+        lekciju iz menija „Kompletne ISO 9001 lekcije“.
+      </p>
+    </div>
+
+    <div style="margin-top:20px">
+      <a class="nav-button" href="LEKCIJE/ZAVRSNI_ISPIT.html">
+        Otvori završni ispit →
+      </a>
+    </div>
+  `;
+}
+
+function checkAnswer() {
+  const selected = document.querySelector(
+    'input[name="answer"]:checked'
+  );
+
+  const result = document.getElementById("result");
+
+  if (!selected) {
+    result.textContent = "Izaberi odgovor.";
+    result.style.color = "#b45309";
+    return;
+  }
+
+  const correct =
+    Number(selected.value) === lessons[current].correct;
+
+  result.textContent = correct
+    ? "Tačan odgovor! Odlično!"
+    : "Odgovor nije tačan. Pokušaj ponovo.";
+
+  result.style.color = correct ? "green" : "red";
+}
+
+function completeLesson() {
+  if (!completed.includes(current)) {
+    completed.push(current);
+  }
+
+  localStorage.setItem(
+    "dbh_completed",
+    JSON.stringify(completed)
+  );
+
+  render();
+
+  alert("Napredak je sačuvan!");
+}
+
+function nextLesson() {
+  if (current < lessons.length - 1) {
+    current++;
     render();
-  };
-
-  nav.appendChild(button);
- });
-
- const percent=Math.round(
-  completed.length/lessons.length*100
- );
-
- document.getElementById("percent").textContent=
-   percent+"%";
-
- document.getElementById("bar").style.width=
-   percent+"%";
+  }
 }
 
-function render(){
- renderModules();
-
- const lesson=lessons[current];
-
- document.getElementById("content").innerHTML=`
-  <h2>${lesson.title}</h2>
-
-  ${lesson.text}
-
-  <div class="box">
-   <h3>Praktični zadatak</h3>
-   <p>${lesson.task}</p>
-  </div>
-
-  <div class="question">
-   <h3>Provjera znanja</h3>
-   <p><strong>${lesson.question}</strong></p>
-
-   ${lesson.answers.map((answer,index)=>`
-    <label class="option">
-     <input type="radio"
-      name="answer"
-      value="${index}">
-     ${answer}
-    </label>
-   `).join("")}
-
-   <button class="action" onclick="checkAnswer()">
-    Provjeri odgovor
-   </button>
-
-   <div id="result" class="result"></div>
-  </div>
-
-  <div style="margin-top:25px">
-   <button class="action"
-    onclick="completeLesson()">
-    Označi lekciju završenom
-   </button>
-
-   <button class="action"
-    onclick="previousLesson()"
-    ${current===0?"disabled":""}>
-    Prethodna
-   </button>
-
-   <button class="action"
-    onclick="nextLesson()"
-    ${current===lessons.length-1?"disabled":""}>
-    Sljedeća
-   </button>
-  </div>
- `;
-}
-
-function checkAnswer(){
- const selected=document.querySelector(
-  'input[name="answer"]:checked'
- );
-
- const result=document.getElementById("result");
-
- if(!selected){
-  result.textContent="Izaberi odgovor.";
-  result.style.color="#b45309";
-  return;
- }
-
- const correct=Number(selected.value)===
-   lessons[current].correct;
-
- result.textContent=correct
-   ?"Tačan odgovor! Odlično!"
-   :"Odgovor nije tačan. Pokušaj ponovo.";
-
- result.style.color=correct
-   ?"green":"red";
-}
-
-function completeLesson(){
- if(!completed.includes(current)){
-  completed.push(current);
- }
-
- localStorage.setItem(
-  "dbh_completed",
-  JSON.stringify(completed)
- );
-
- render();
-
- alert("Napredak je sačuvan!");
-}
-
-function nextLesson(){
- if(current<lessons.length-1){
-  current++;
-  render();
- }
-}
-
-function previousLesson(){
- if(current>0){
-  current--;
-  render();
- }
+function previousLesson() {
+  if (current > 0) {
+    current--;
+    render();
+  }
 }
 
 render();
+
 </script>
 
 </body>
