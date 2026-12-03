@@ -1,0 +1,656 @@
+
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plan i evidencija internog audita | DocBizHub</title>
+
+<style>
+:root {
+    --primary:#174ea6;
+    --dark:#172b4d;
+    --light:#f3f6fb;
+    --border:#dce3ed;
+    --text:#263449;
+}
+* { box-sizing:border-box; }
+body {
+    margin:0;
+    padding:25px;
+    background:var(--light);
+    color:var(--text);
+    font-family:Arial,sans-serif;
+}
+.container { max-width:1100px; margin:auto; }
+header {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:15px;
+    flex-wrap:wrap;
+    margin-bottom:25px;
+}
+h1 { color:var(--dark); margin:0 0 8px; font-size:27px; }
+.subtitle { color:#64748b; margin:0; }
+.card {
+    background:white;
+    padding:25px;
+    border-radius:12px;
+    margin-bottom:20px;
+    box-shadow:0 3px 14px rgba(0,0,0,.05);
+}
+h2 {
+    color:var(--primary);
+    font-size:17px;
+    margin:0 0 18px;
+    padding-bottom:10px;
+    border-bottom:1px solid var(--border);
+    text-transform:uppercase;
+}
+.grid {
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:16px;
+}
+.field { display:flex; flex-direction:column; gap:7px; }
+.field.full { grid-column:1/-1; }
+label {
+    font-size:12px;
+    font-weight:bold;
+    color:#475569;
+    text-transform:uppercase;
+}
+input,select,textarea {
+    width:100%;
+    padding:11px;
+    border:1px solid var(--border);
+    border-radius:7px;
+    font:inherit;
+    background:white;
+    color:var(--text);
+}
+textarea { min-height:85px; resize:vertical; }
+button,.back {
+    border:0;
+    border-radius:7px;
+    padding:11px 17px;
+    font-weight:bold;
+    cursor:pointer;
+    text-decoration:none;
+    font-size:13px;
+}
+.primary { background:var(--primary); color:white; }
+.secondary { background:#e8eef7; color:var(--dark); }
+.danger { background:#fee2e2; color:#991b1b; }
+.notice {
+    background:#eff6ff;
+    border-left:4px solid var(--primary);
+    padding:13px;
+    border-radius:5px;
+    font-size:13px;
+    line-height:1.5;
+    margin-bottom:20px;
+}
+.actions { display:flex; gap:10px; flex-wrap:wrap; margin-top:20px; }
+.table-wrap { overflow-x:auto; }
+table { width:100%; border-collapse:collapse; font-size:13px; }
+th,td {
+    border:1px solid var(--border);
+    padding:9px;
+    text-align:left;
+    vertical-align:top;
+}
+th {
+    background:#eff4fb;
+    text-transform:uppercase;
+    font-size:11px;
+}
+table input,table select,table textarea { min-width:120px; }
+.status { font-size:13px; color:#64748b; margin-top:12px; }
+@media(max-width:650px) {
+    body { padding:14px; }
+    .grid { grid-template-columns:1fr; }
+    .field.full { grid-column:auto; }
+    .card { padding:17px; }
+}
+@media print {
+    body { background:white; padding:0; }
+    .no-print { display:none !important; }
+    .card { box-shadow:none; border:1px solid #ddd; break-inside:avoid; }
+    input,select,textarea { border:1px solid #999; color:black; }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header>
+    <div>
+        <h1>PLAN I EVIDENCIJA INTERNOG AUDITA</h1>
+        <p class="subtitle">ISO 9001 – Planiranje i provođenje internih audita</p>
+    </div>
+    <a class="back secondary no-print" href="../index.html">← NAZAD NA ISO 9001</a>
+</header>
+
+<div class="notice">
+    Ovaj obrazac služi za planiranje i evidentiranje internih audita sistema
+    upravljanja kvalitetom. Organizacija određuje učestalost i obim audita
+    uzimajući u obzir značaj procesa, promjene i rezultate prethodnih audita.
+    Auditor treba biti objektivan i nepristrasan u odnosu na aktivnosti koje provjerava.
+</div>
+
+<form id="auditForm">
+
+    <div class="card">
+        <h2>1. PODACI O ORGANIZACIJI I AUDITU</h2>
+        <div class="grid">
+            <div class="field">
+                <label>NAZIV ORGANIZACIJE</label>
+                <input type="text" id="company">
+            </div>
+            <div class="field">
+                <label>OZNAKA AUDITA</label>
+                <input type="text" id="auditNo" placeholder="Npr. IA-2026-001">
+            </div>
+            <div class="field">
+                <label>DATUM PLANIRANJA</label>
+                <input type="date" id="planningDate">
+            </div>
+            <div class="field">
+                <label>VRSTA AUDITA</label>
+                <select id="auditType">
+                    <option value="">Odaberite</option>
+                    <option>Redovni interni audit</option>
+                    <option>Vanredni interni audit</option>
+                    <option>Kontrolni audit</option>
+                    <option>Audit nakon korektivnih mjera</option>
+                </select>
+            </div>
+            <div class="field">
+                <label>PLANIRANI DATUM AUDITA</label>
+                <input type="date" id="auditDate">
+            </div>
+            <div class="field">
+                <label>VRIJEME POČETKA</label>
+                <input type="time" id="startTime">
+            </div>
+            <div class="field">
+                <label>VRIJEME ZAVRŠETKA</label>
+                <input type="time" id="endTime">
+            </div>
+            <div class="field">
+                <label>LOKACIJA AUDITA</label>
+                <input type="text" id="location">
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>2. CILJ, OBIM I KRITERIJI AUDITA</h2>
+        <div class="grid">
+            <div class="field full">
+                <label>CILJ AUDITA</label>
+                <textarea id="objective" placeholder="Šta se želi provjeriti auditom?"></textarea>
+            </div>
+            <div class="field full">
+                <label>OBIM AUDITA</label>
+                <textarea id="scope" placeholder="Koji procesi, odjeli, lokacije ili aktivnosti su obuhvaćeni?"></textarea>
+            </div>
+            <div class="field full">
+                <label>KRITERIJI AUDITA</label>
+                <textarea id="criteria" placeholder="Primjenjivi zahtjevi ISO 9001, interni postupci, zakonski i ugovorni zahtjevi..."></textarea>
+            </div>
+            <div class="field full">
+                <label>REFERENTNA DOKUMENTACIJA</label>
+                <textarea id="documents" placeholder="Procedure, radna uputstva, prethodni izvještaji, zapisi i druga dokumentacija..."></textarea>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>3. AUDIT TIM I ODGOVORNE OSOBE</h2>
+        <div class="grid">
+            <div class="field">
+                <label>VODEĆI AUDITOR</label>
+                <input type="text" id="leadAuditor">
+            </div>
+            <div class="field">
+                <label>OSTALI ČLANOVI AUDIT TIMA</label>
+                <input type="text" id="auditTeam">
+            </div>
+            <div class="field">
+                <label>ODGOVORNA OSOBA PROCESA</label>
+                <input type="text" id="processOwner">
+            </div>
+            <div class="field">
+                <label>PRATNJA / KONTAKT OSOBA</label>
+                <input type="text" id="contactPerson">
+            </div>
+            <div class="field full">
+                <label>NAPOMENA O NEPRISTRASNOSTI I KOMPETENTNOSTI AUDITORA</label>
+                <textarea id="impartiality" placeholder="Potvrdite da su određeni auditori kompetentni i da mogu objektivno provesti audit..."></textarea>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>4. PROGRAM I RASPORED AUDITA</h2>
+        <div class="table-wrap">
+            <table id="scheduleTable">
+                <thead>
+                    <tr>
+                        <th>VRIJEME</th>
+                        <th>PROCES / PODRUČJE</th>
+                        <th>ODGOVORNA OSOBA</th>
+                        <th>PLANIRANA PROVJERA</th>
+                        <th>AUDITOR</th>
+                        <th class="no-print">AKCIJA</th>
+                    </tr>
+                </thead>
+                <tbody id="scheduleBody"></tbody>
+            </table>
+        </div>
+        <div class="actions no-print">
+            <button type="button" class="secondary" onclick="addScheduleRow()">+ DODAJ STAVKU</button>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>5. EVIDENCIJA AUDIT NALAZA</h2>
+        <div class="table-wrap">
+            <table id="findingsTable">
+                <thead>
+                    <tr>
+                        <th>REDNI BROJ</th>
+                        <th>PROCES / PODRUČJE</th>
+                        <th>OPIS NALAZA</th>
+                        <th>VRSTA NALAZA</th>
+                        <th>DOKAZ / REFERENCA</th>
+                        <th class="no-print">AKCIJA</th>
+                    </tr>
+                </thead>
+                <tbody id="findingsBody"></tbody>
+            </table>
+        </div>
+        <div class="actions no-print">
+            <button type="button" class="secondary" onclick="addFindingRow()">+ DODAJ NALAZ</button>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>6. ZAKLJUČAK I PRAĆENJE</h2>
+        <div class="grid">
+            <div class="field">
+                <label>UKUPAN REZULTAT AUDITA</label>
+                <select id="auditResult">
+                    <option value="">Odaberite</option>
+                    <option>Uglavnom usklađeno</option>
+                    <option>Uočene manje neusaglašenosti</option>
+                    <option>Uočene značajne neusaglašenosti</option>
+                    <option>Potrebna dodatna provjera</option>
+                </select>
+            </div>
+            <div class="field">
+                <label>DATUM IZRADE IZVJEŠTAJA</label>
+                <input type="date" id="reportDate">
+            </div>
+            <div class="field full">
+                <label>SAŽETAK I ZAKLJUČAK AUDITA</label>
+                <textarea id="conclusion" placeholder="Sažetak provedenog audita i najvažniji zaključci..."></textarea>
+            </div>
+            <div class="field full">
+                <label>PREPORUKE I POTREBNE AKTIVNOSTI</label>
+                <textarea id="recommendations"></textarea>
+            </div>
+            <div class="field">
+                <label>ODGOVORNA OSOBA ZA PRAĆENJE</label>
+                <input type="text" id="followUpOwner">
+            </div>
+            <div class="field">
+                <label>ROK ZA PRAĆENJE MJERA</label>
+                <input type="date" id="followUpDate">
+            </div>
+            <div class="field">
+                <label>STATUS AUDITA</label>
+                <select id="auditStatus">
+                    <option>Planiran</option>
+                    <option>U toku</option>
+                    <option>Proveden</option>
+                    <option>Izvještaj izrađen</option>
+                    <option>Praćenje mjera</option>
+                    <option>Zatvoren</option>
+                </select>
+            </div>
+            <div class="field">
+                <label>ODOBRIO / POTVRDIO</label>
+                <input type="text" id="approvedBy">
+            </div>
+        </div>
+
+        <div class="actions no-print">
+            <button type="submit" class="primary">SAČUVAJ AUDIT</button>
+            <button type="button" class="secondary" onclick="window.print()">ŠTAMPAJ / PDF</button>
+            <button type="button" class="secondary" onclick="resetForm()">NOVI AUDIT</button>
+            <button type="button" class="secondary" onclick="exportRecords()">IZVEZI EVIDENCIJE</button>
+        </div>
+        <p class="status" id="message"></p>
+    </div>
+</form>
+
+<div class="card no-print">
+    <h2>7. SAČUVANI AUDITI</h2>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>OZNAKA</th>
+                    <th>DATUM AUDITA</th>
+                    <th>VODEĆI AUDITOR</th>
+                    <th>STATUS</th>
+                    <th>AKCIJA</th>
+                </tr>
+            </thead>
+            <tbody id="recordsBody">
+                <tr><td colspan="5">Nema sačuvanih audita.</td></tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+</div>
+
+<script>
+const STORAGE_KEY = "docbizhub_iso9001_interni_auditi";
+
+const fields = [
+    "company","auditNo","planningDate","auditType","auditDate",
+    "startTime","endTime","location","objective","scope","criteria",
+    "documents","leadAuditor","auditTeam","processOwner","contactPerson",
+    "impartiality","auditResult","reportDate","conclusion","recommendations",
+    "followUpOwner","followUpDate","auditStatus","approvedBy"
+];
+
+function loadRecords() {
+    try {
+        const data = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+        return Array.isArray(data) ? data : [];
+    } catch (error) {
+        return [];
+    }
+}
+
+function saveRecords(records) {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+}
+
+function addScheduleRow(data = {}) {
+    const body = document.getElementById("scheduleBody");
+    const row = document.createElement("tr");
+
+    const columns = [
+        ["time", "time"],
+        ["process", "text"],
+        ["owner", "text"],
+        ["check", "text"],
+        ["auditor", "text"]
+    ];
+
+    columns.forEach(([key, type]) => {
+        const cell = document.createElement("td");
+        const input = document.createElement("input");
+        input.type = type;
+        input.dataset.key = key;
+        input.value = data[key] || "";
+        cell.appendChild(input);
+        row.appendChild(cell);
+    });
+
+    const action = document.createElement("td");
+    action.className = "no-print";
+
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "danger";
+    button.textContent = "UKLONI";
+    button.addEventListener("click", () => row.remove());
+
+    action.appendChild(button);
+    row.appendChild(action);
+    body.appendChild(row);
+}
+
+function addFindingRow(data = {}) {
+    const body = document.getElementById("findingsBody");
+    const row = document.createElement("tr");
+
+    const numberCell = document.createElement("td");
+    const numberInput = document.createElement("input");
+    numberInput.type = "text";
+    numberInput.dataset.key = "number";
+    numberInput.value = data.number || (body.children.length + 1);
+    numberCell.appendChild(numberInput);
+    row.appendChild(numberCell);
+
+    const processCell = document.createElement("td");
+    const processInput = document.createElement("input");
+    processInput.type = "text";
+    processInput.dataset.key = "process";
+    processInput.value = data.process || "";
+    processCell.appendChild(processInput);
+    row.appendChild(processCell);
+
+    const descriptionCell = document.createElement("td");
+    const descriptionInput = document.createElement("textarea");
+    descriptionInput.dataset.key = "description";
+    descriptionInput.value = data.description || "";
+    descriptionCell.appendChild(descriptionInput);
+    row.appendChild(descriptionCell);
+
+    const typeCell = document.createElement("td");
+    const typeSelect = document.createElement("select");
+    typeSelect.dataset.key = "type";
+
+    [
+        "Usklađeno",
+        "Neusaglašenost",
+        "Zapažanje",
+        "Prilika za poboljšanje"
+    ].forEach(value => {
+        const option = document.createElement("option");
+        option.value = value;
+        option.textContent = value.toUpperCase();
+        typeSelect.appendChild(option);
+    });
+
+    typeSelect.value = data.type || "Usklađeno";
+    typeCell.appendChild(typeSelect);
+    row.appendChild(typeCell);
+
+    const evidenceCell = document.createElement("td");
+    const evidenceInput = document.createElement("textarea");
+    evidenceInput.dataset.key = "evidence";
+    evidenceInput.value = data.evidence || "";
+    evidenceCell.appendChild(evidenceInput);
+    row.appendChild(evidenceCell);
+
+    const actionCell = document.createElement("td");
+    actionCell.className = "no-print";
+
+    const removeButton = document.createElement("button");
+    removeButton.type = "button";
+    removeButton.className = "danger";
+    removeButton.textContent = "UKLONI";
+    removeButton.addEventListener("click", () => row.remove());
+
+    actionCell.appendChild(removeButton);
+    row.appendChild(actionCell);
+
+    body.appendChild(row);
+}
+
+function collectRows(bodyId) {
+    return Array.from(document.querySelectorAll("#" + bodyId + " tr")).map(row => {
+        const result = {};
+        row.querySelectorAll("[data-key]").forEach(input => {
+            result[input.dataset.key] = input.value;
+        });
+        return result;
+    });
+}
+
+function fillRows(bodyId, rows, addFunction) {
+    document.getElementById(bodyId).innerHTML = "";
+    (rows || []).forEach(row => addFunction(row));
+}
+
+function renderRecords() {
+    const body = document.getElementById("recordsBody");
+    const records = loadRecords();
+    body.innerHTML = "";
+
+    if (!records.length) {
+        const row = body.insertRow();
+        const cell = row.insertCell();
+        cell.colSpan = 5;
+        cell.textContent = "Nema sačuvanih audita.";
+        return;
+    }
+
+    records.forEach((record, index) => {
+        const row = body.insertRow();
+
+        [
+            record.auditNo || "",
+            record.auditDate || "",
+            record.leadAuditor || "",
+            record.auditStatus || ""
+        ].forEach(value => {
+            row.insertCell().textContent = value;
+        });
+
+        const cell = row.insertCell();
+
+        const openButton = document.createElement("button");
+        openButton.type = "button";
+        openButton.className = "secondary";
+        openButton.textContent = "OTVORI";
+        openButton.addEventListener("click", () => loadRecord(index));
+
+        const deleteButton = document.createElement("button");
+        deleteButton.type = "button";
+        deleteButton.className = "danger";
+        deleteButton.textContent = "OBRIŠI";
+        deleteButton.style.marginLeft = "5px";
+        deleteButton.addEventListener("click", () => deleteRecord(index));
+
+        cell.append(openButton, deleteButton);
+    });
+}
+
+document.getElementById("auditForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const record = {};
+
+    fields.forEach(id => {
+        record[id] = document.getElementById(id).value;
+    });
+
+    record.schedule = collectRows("scheduleBody");
+    record.findings = collectRows("findingsBody");
+    record.savedAt = new Date().toISOString();
+
+    const records = loadRecords();
+    records.push(record);
+    saveRecords(records);
+
+    document.getElementById("message").textContent =
+        "Audit je uspješno sačuvan u ovom pregledniku.";
+
+    renderRecords();
+    alert("Audit je sačuvan.");
+});
+
+function loadRecord(index) {
+    const record = loadRecords()[index];
+    if (!record) return;
+
+    fields.forEach(id => {
+        const element = document.getElementById(id);
+        if (element) element.value = record[id] ?? "";
+    });
+
+    fillRows("scheduleBody", record.schedule, addScheduleRow);
+    fillRows("findingsBody", record.findings, addFindingRow);
+
+    document.getElementById("message").textContent =
+        "Učitana je sačuvana evidencija. Ako je ponovo sačuvate, nastat će novi zapis.";
+
+    window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function deleteRecord(index) {
+    if (!confirm("Da li sigurno želite obrisati ovaj audit?")) return;
+
+    const records = loadRecords();
+    records.splice(index, 1);
+    saveRecords(records);
+    renderRecords();
+}
+
+function resetForm() {
+    if (!confirm("Da li želite započeti novi audit?")) return;
+
+    document.getElementById("auditForm").reset();
+    document.getElementById("scheduleBody").innerHTML = "";
+    document.getElementById("findingsBody").innerHTML = "";
+    document.getElementById("message").textContent = "";
+
+    document.getElementById("planningDate").value =
+        new Date().toISOString().slice(0, 10);
+
+    addScheduleRow();
+    addFindingRow();
+}
+
+function exportRecords() {
+    const records = loadRecords();
+
+    if (!records.length) {
+        alert("Nema evidencija za izvoz.");
+        return;
+    }
+
+    const blob = new Blob(
+        [JSON.stringify(records, null, 2)],
+        {type:"application/json"}
+    );
+
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "DOCBIZHUB_PLAN_INTERNIH_AUDITA.json";
+    link.click();
+    URL.revokeObjectURL(url);
+}
+
+const savedCompany = localStorage.getItem("docbizhub_company");
+if (savedCompany) {
+    document.getElementById("company").value = savedCompany;
+}
+
+document.getElementById("company").addEventListener("change", function() {
+    localStorage.setItem("docbizhub_company", this.value);
+});
+
+document.getElementById("planningDate").value =
+    new Date().toISOString().slice(0, 10);
+
+addScheduleRow();
+addFindingRow();
+renderRecords();
+</script>
+</body>
+</html>
