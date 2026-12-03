@@ -1,0 +1,500 @@
+
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>REKLAMACIJA KUPCA | DocBizHub</title>
+<style>
+:root {
+    --primary: #1769aa;
+    --dark: #172b4d;
+    --bg: #f3f6fa;
+    --border: #dce3ec;
+    --muted: #64748b;
+}
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: var(--bg);
+    color: var(--dark);
+}
+header {
+    background: white;
+    padding: 18px 5%;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+.logo { font-size: 21px; font-weight: bold; }
+.logo span { color: var(--primary); }
+header a {
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: bold;
+}
+main {
+    max-width: 1000px;
+    margin: 30px auto;
+    padding: 0 16px;
+}
+.card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 25px;
+    margin-bottom: 20px;
+}
+h1 { margin: 0 0 8px; font-size: 27px; }
+h2 { font-size: 18px; margin: 0 0 18px; }
+.description {
+    color: var(--muted);
+    line-height: 1.5;
+    margin-bottom: 22px;
+}
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+.field.full { grid-column: 1 / -1; }
+label {
+    font-size: 13px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+input, select, textarea {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    font: inherit;
+    background: white;
+}
+textarea {
+    min-height: 95px;
+    resize: vertical;
+}
+.notice {
+    background: #eff6ff;
+    border-left: 4px solid var(--primary);
+    padding: 12px 15px;
+    border-radius: 5px;
+    color: #294c70;
+    font-size: 13px;
+    line-height: 1.5;
+}
+.actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+button {
+    border: 0;
+    border-radius: 7px;
+    padding: 12px 17px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 14px;
+}
+.primary { background: var(--primary); color: white; }
+.secondary { background: #e8eef5; color: var(--dark); }
+footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+    padding: 20px;
+}
+@media(max-width:650px) {
+    .grid { grid-template-columns: 1fr; }
+    .field.full { grid-column: auto; }
+    .card { padding: 18px; }
+}
+@media print {
+    body { background: white; }
+    header, .actions, footer, .notice { display: none !important; }
+    main { margin: 0; max-width: none; padding: 0; }
+    .card { border: 0; padding: 0; }
+    input, select, textarea {
+        border: 1px solid #999;
+        color: black;
+    }
+}
+</style>
+</head>
+<body>
+
+<header>
+    <div class="logo">DocBiz<span>Hub</span></div>
+    <a href="../index.html">← NAZAD NA ISO 9001</a>
+</header>
+
+<main>
+
+    <section class="card">
+        <h1>EVIDENCIJA REKLAMACIJE KUPCA</h1>
+        <p class="description">
+            Obrazac za prijem, evidentiranje, analizu i rješavanje
+            reklamacija kupaca u okviru sistema upravljanja kvalitetom.
+        </p>
+
+        <div class="notice">
+            Svaka reklamacija treba biti evidentirana, pregledana i
+            obrađena. Potrebno je dokumentovati donesene odluke,
+            preduzete aktivnosti i komunikaciju sa kupcem.
+        </div>
+    </section>
+
+    <form id="complaintForm">
+
+        <section class="card">
+            <h2>1. PODACI O REKLAMACIJI</h2>
+
+            <div class="grid">
+                <div class="field">
+                    <label for="complaintNumber">BROJ REKLAMACIJE *</label>
+                    <input id="complaintNumber" required>
+                </div>
+
+                <div class="field">
+                    <label for="receiptDate">DATUM PRIJEMA *</label>
+                    <input type="date" id="receiptDate" required>
+                </div>
+
+                <div class="field">
+                    <label for="complaintChannel">NAČIN PRIJEMA</label>
+                    <select id="complaintChannel">
+                        <option value="">ODABERITE</option>
+                        <option>E-MAIL</option>
+                        <option>TELEFON</option>
+                        <option>LIČNO</option>
+                        <option>WEB STRANICA</option>
+                        <option>DRUGO</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="complaintType">VRSTA REKLAMACIJE</label>
+                    <select id="complaintType">
+                        <option value="">ODABERITE</option>
+                        <option>KVALITET PROIZVODA</option>
+                        <option>KVALITET USLUGE</option>
+                        <option>ROK ISPORUKE</option>
+                        <option>NEISPRAVNA ISPORUKA</option>
+                        <option>FAKTURISANJE</option>
+                        <option>DRUGO</option>
+                    </select>
+                </div>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>2. PODACI O KUPCU</h2>
+
+            <div class="grid">
+                <div class="field">
+                    <label for="customer">NAZIV KUPCA *</label>
+                    <input id="customer" required>
+                </div>
+
+                <div class="field">
+                    <label for="customerId">ID / JIB KUPCA</label>
+                    <input id="customerId">
+                </div>
+
+                <div class="field">
+                    <label for="contactPerson">KONTAKT OSOBA</label>
+                    <input id="contactPerson">
+                </div>
+
+                <div class="field">
+                    <label for="contactInfo">TELEFON / E-MAIL</label>
+                    <input id="contactInfo">
+                </div>
+
+                <div class="field full">
+                    <label for="customerAddress">ADRESA KUPCA</label>
+                    <input id="customerAddress">
+                </div>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>3. OPIS REKLAMACIJE</h2>
+
+            <div class="grid">
+                <div class="field">
+                    <label for="productService">PROIZVOD / USLUGA</label>
+                    <input id="productService">
+                </div>
+
+                <div class="field">
+                    <label for="invoiceOrder">BROJ NARUDŽBE / FAKTURE</label>
+                    <input id="invoiceOrder">
+                </div>
+
+                <div class="field full">
+                    <label for="description">OPIS REKLAMACIJE *</label>
+                    <textarea id="description" required
+                    placeholder="Detaljno opišite problem koji je kupac prijavio..."></textarea>
+                </div>
+
+                <div class="field full">
+                    <label for="customerRequest">ZAHTJEV KUPCA</label>
+                    <textarea id="customerRequest"
+                    placeholder="Šta kupac očekuje kao rješenje?"></textarea>
+                </div>
+
+                <div class="field">
+                    <label for="priority">PRIORITET REKLAMACIJE</label>
+                    <select id="priority">
+                        <option value="">ODABERITE</option>
+                        <option>NIZAK</option>
+                        <option>SREDNJI</option>
+                        <option>VISOK</option>
+                        <option>KRITIČAN</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="responseDeadline">ROK ZA ODGOVOR</label>
+                    <input type="date" id="responseDeadline">
+                </div>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>4. ANALIZA I UTVRĐIVANJE UZROKA</h2>
+
+            <div class="grid">
+                <div class="field">
+                    <label for="investigator">OSOBA KOJA VRŠI ANALIZU</label>
+                    <input id="investigator">
+                </div>
+
+                <div class="field">
+                    <label for="analysisDate">DATUM ANALIZE</label>
+                    <input type="date" id="analysisDate">
+                </div>
+
+                <div class="field full">
+                    <label for="investigation">REZULTAT ANALIZE</label>
+                    <textarea id="investigation"
+                    placeholder="Opišite šta je utvrđeno tokom analize reklamacije..."></textarea>
+                </div>
+
+                <div class="field full">
+                    <label for="rootCause">UTVRĐENI OSNOVNI UZROK</label>
+                    <textarea id="rootCause"
+                    placeholder="Navedite osnovni uzrok nastanka problema, ako je utvrđen..."></textarea>
+                </div>
+
+                <div class="field">
+                    <label for="responsibility">ODGOVORNO ODJELJENJE / OSOBA</label>
+                    <input id="responsibility">
+                </div>
+
+                <div class="field">
+                    <label for="validity">STATUS OPRAVDANOSTI</label>
+                    <select id="validity">
+                        <option value="">ODABERITE</option>
+                        <option>OPRAVDANA</option>
+                        <option>NEOPRAVDANA</option>
+                        <option>POTREBNA DODATNA ANALIZA</option>
+                    </select>
+                </div>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>5. MJERE I AKTIVNOSTI</h2>
+
+            <div class="grid">
+                <div class="field full">
+                    <label for="immediateAction">ODMAH PREDUZETE AKTIVNOSTI</label>
+                    <textarea id="immediateAction"></textarea>
+                </div>
+
+                <div class="field full">
+                    <label for="correctiveAction">KOREKTIVNE MJERE</label>
+                    <textarea id="correctiveAction"
+                    placeholder="Navedite aktivnosti za uklanjanje uzroka reklamacije..."></textarea>
+                </div>
+
+                <div class="field">
+                    <label for="actionOwner">ODGOVORNA OSOBA ZA MJERE</label>
+                    <input id="actionOwner">
+                </div>
+
+                <div class="field">
+                    <label for="actionDeadline">ROK ZA REALIZACIJU MJERA</label>
+                    <input type="date" id="actionDeadline">
+                </div>
+
+                <div class="field full">
+                    <label for="effectiveness">PROVJERA EFIKASNOSTI MJERA</label>
+                    <textarea id="effectiveness"
+                    placeholder="Kako je provjereno da se problem neće ponoviti?"></textarea>
+                </div>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>6. ODGOVOR KUPCU I ZATVARANJE REKLAMACIJE</h2>
+
+            <div class="grid">
+                <div class="field">
+                    <label for="customerResponseDate">DATUM ODGOVORA KUPCU</label>
+                    <input type="date" id="customerResponseDate">
+                </div>
+
+                <div class="field">
+                    <label for="communicationMethod">NAČIN KOMUNIKACIJE</label>
+                    <select id="communicationMethod">
+                        <option value="">ODABERITE</option>
+                        <option>E-MAIL</option>
+                        <option>TELEFON</option>
+                        <option>LIČNO</option>
+                        <option>DRUGO</option>
+                    </select>
+                </div>
+
+                <div class="field full">
+                    <label for="responseDescription">SADRŽAJ ODGOVORA KUPCU</label>
+                    <textarea id="responseDescription"></textarea>
+                </div>
+
+                <div class="field">
+                    <label for="status">STATUS REKLAMACIJE</label>
+                    <select id="status">
+                        <option value="OTVORENA">OTVORENA</option>
+                        <option>U OBRADI</option>
+                        <option>ČEKA SE ODGOVOR KUPCA</option>
+                        <option>ZATVORENA</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="closingDate">DATUM ZATVARANJA</label>
+                    <input type="date" id="closingDate">
+                </div>
+
+                <div class="field">
+                    <label for="closedBy">REKLAMACIJU ZATVORIO</label>
+                    <input id="closedBy">
+                </div>
+
+                <div class="field">
+                    <label for="approvedBy">ODOBRIO</label>
+                    <input id="approvedBy">
+                </div>
+
+                <div class="field full">
+                    <label for="finalNotes">ZAVRŠNE NAPOMENE</label>
+                    <textarea id="finalNotes"></textarea>
+                </div>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>7. PRILOZI I DOKAZI</h2>
+
+            <div class="grid">
+                <div class="field full">
+                    <label for="attachments">NAZIVI PRILOGA / DOKAZA</label>
+                    <textarea id="attachments"
+                    placeholder="Npr. fotografije, e-mail kupca, zapisnik, kopija računa..."></textarea>
+                </div>
+            </div>
+
+            <div class="actions">
+                <button type="submit" class="primary">SAČUVAJ OBRAZAC</button>
+                <button type="button" class="secondary" onclick="window.print()">ŠTAMPAJ / PDF</button>
+                <button type="button" class="secondary" onclick="resetForm()">OČISTI OBRAZAC</button>
+            </div>
+
+            <p id="message" aria-live="polite"></p>
+        </section>
+
+    </form>
+</main>
+
+<footer>DocBizHub · ISO 9001 · Evidencija reklamacije kupca</footer>
+
+<script>
+const STORAGE_KEY = 'docbizhub_iso9001_customer_complaint';
+const form = document.getElementById('complaintForm');
+const message = document.getElementById('message');
+
+document.getElementById('receiptDate').value =
+    new Date().toISOString().slice(0, 10);
+
+document.getElementById('complaintNumber').value =
+    'REK-' + new Date().getFullYear() + '-001';
+
+function loadForm() {
+    const saved = localStorage.getItem(STORAGE_KEY);
+
+    if (!saved) return;
+
+    try {
+        const values = JSON.parse(saved);
+
+        Object.keys(values).forEach(id => {
+            const field = document.getElementById(id);
+            if (field) field.value = values[id];
+        });
+    } catch (error) {
+        console.error('Greška pri učitavanju:', error);
+    }
+}
+
+form.addEventListener('submit', function(event) {
+    event.preventDefault();
+
+    if (!form.reportValidity()) return;
+
+    const values = {};
+
+    form.querySelectorAll('input, textarea, select').forEach(field => {
+        if (field.id) values[field.id] = field.value;
+    });
+
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(values));
+
+    message.textContent = 'REKLAMACIJA JE USPJEŠNO SAČUVANA U OVOM PREGLEDNIKU.';
+    message.style.color = 'green';
+});
+
+function resetForm() {
+    if (!confirm('DA LI SIGURNO ŽELITE OBRISATI SVE UNESENE PODATKE?')) {
+        return;
+    }
+
+    form.reset();
+    localStorage.removeItem(STORAGE_KEY);
+
+    document.getElementById('receiptDate').value =
+        new Date().toISOString().slice(0, 10);
+
+    document.getElementById('complaintNumber').value =
+        'REK-' + new Date().getFullYear() + '-001';
+
+    message.textContent = 'OBRAZAC JE OČIŠĆEN.';
+}
+
+loadForm();
+</script>
+
+</body>
+</html>
