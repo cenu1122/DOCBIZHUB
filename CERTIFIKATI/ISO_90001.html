@@ -1,0 +1,375 @@
+
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DocBizHub – ISO 9001:2026</title>
+<style>
+:root{--blue:#1769aa;--dark:#153653;--bg:#f3f6fa;--line:#dfe6ee;--muted:#68778a;--green:#16845b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:#1b2b40;font:15px Arial,sans-serif}
+header{background:linear-gradient(120deg,#102f50,#1769aa);color:white;padding:22px max(20px,calc((100% - 1200px)/2));display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+.brand{font-size:22px;font-weight:bold}
+.brand small{display:block;font-size:11px;letter-spacing:1px;margin-top:5px}
+header a{color:white;text-decoration:none;border:1px solid #ffffff66;padding:10px 13px;border-radius:8px}
+main{max-width:1200px;margin:25px auto;padding:0 16px}
+h1{font-size:29px;margin:0 0 8px}
+h2{font-size:21px;margin:0 0 14px}
+h3{font-size:17px;margin:0 0 8px}
+p{line-height:1.55}
+.muted{color:var(--muted);font-size:13px}
+.notice{padding:14px;border-radius:10px;background:#fff5dc;border:1px solid #ead49a;margin:18px 0}
+.info{padding:14px;border-radius:10px;background:#eaf4fc;border:1px solid #c9dfef;margin:15px 0}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}
+nav a,.btn{background:var(--blue);color:white;padding:10px 13px;border-radius:8px;text-decoration:none;border:0;cursor:pointer;font-weight:bold}
+nav a{background:white;color:#29425e;border:1px solid var(--line)}
+nav a:hover{background:#eaf3fb}
+.panel{background:white;border:1px solid var(--line);border-radius:13px;padding:20px;margin-bottom:17px;box-shadow:0 5px 18px #203c5a0a}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.card{background:white;border:1px solid var(--line);border-radius:11px;padding:15px}
+.card p{font-size:13px;color:var(--muted)}
+.clause{border:1px solid var(--line);border-radius:11px;margin:12px 0;background:white;overflow:hidden}
+.clause summary{padding:15px;font-weight:bold;cursor:pointer;background:#f8fafc}
+.clause summary:hover{background:#edf5fc}
+.clause-body{padding:16px}
+.check{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid #edf0f4}
+.check:last-child{border:0}
+.check input{margin-top:3px;accent-color:var(--green);width:17px;height:17px}
+.check label{font-size:14px;line-height:1.45;cursor:pointer}
+.progress{height:11px;background:#e6edf4;border-radius:20px;overflow:hidden;margin:12px 0}
+.progress div{height:100%;width:0;background:var(--green);transition:.2s}
+.form-link{display:inline-block;margin-top:8px;color:var(--blue);font-weight:bold;text-decoration:none}
+.form-link:hover{text-decoration:underline}
+.form-card{border:1px solid var(--line);padding:15px;border-radius:10px;background:#fff}
+.form-card a{color:var(--blue);font-weight:bold;text-decoration:none}
+.form-card a:hover{text-decoration:underline}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.field{display:flex;flex-direction:column;gap:5px}
+.field.full{grid-column:1/-1}
+input,textarea,select{padding:10px;border:1px solid #ccd6e2;border-radius:8px;font:inherit;width:100%}
+textarea{min-height:75px}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+.secondary{background:#e9eff5;color:#29425e}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
+@media(max-width:800px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:550px){.grid,.fields{grid-template-columns:1fr}.panel{padding:14px}}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="brand">DocBizHub <small>ISO MANAGEMENT ASSISTANT</small></div>
+ <a href="../../CERTIFIKATI.html">← Nazad na izbor standarda</a>
+</header>
+
+<main>
+
+<h1>ISO 9001:2026</h1>
+<p class="muted">Praktični vodič za sistem upravljanja kvalitetom, zahtjeve, kontrolne liste i poslovne obrasce.</p>
+
+<div class="notice">
+<strong>Važno:</strong> Ovo je praktični vodič i kontrolna lista, a ne zamjena za službeni tekst ISO 9001:2026. Službeni standard je zaštićen autorskim pravima. Za formalnu provjeru zahtjeva koristite licencirani primjerak standarda i konsultujte kompetentnog stručnjaka ili certifikacijsko tijelo.
+</div>
+
+<div class="info">
+<strong>Kako koristiti ovaj vodič?</strong>
+<p>Otvorite svako poglavlje, pregledajte zahtjeve, označite šta je vaša firma već uredila i povežite potrebne obrasce. Kontrolna lista je pomoć u praćenju rada, ali označena stavka sama po sebi nije dokaz usklađenosti.</p>
+</div>
+
+<nav>
+<a href="#pregled">Pregled</a>
+<a href="#zahtjevi">Zahtjevi standarda</a>
+<a href="#obrasci">Obrasci</a>
+<a href="#provjera">Kontrolna lista</a>
+<a href="#izvori">Službeni izvori</a>
+</nav>
+
+<section id="pregled" class="panel">
+<h2>Struktura standarda</h2>
+<p>ISO 9001:2026 postavlja zahtjeve za sistem upravljanja kvalitetom. Primjenjiv je na organizacije različitih veličina i djelatnosti. Standard se zasniva na razumijevanju organizacije, odgovornom rukovođenju, planiranju, podršci, upravljanju procesima, praćenju rezultata i stalnom poboljšavanju.</p>
+
+<div class="grid">
+<div class="card"><strong>4</strong><h3>Kontekst organizacije</h3><p>Okruženje, zainteresovane strane, opseg i procesi sistema.</p></div>
+<div class="card"><strong>5</strong><h3>Rukovođenje</h3><p>Liderstvo, odgovornosti, politika kvaliteta i kultura kvaliteta.</p></div>
+<div class="card"><strong>6</strong><h3>Planiranje</h3><p>Rizici, prilike, ciljevi kvaliteta i upravljanje promjenama.</p></div>
+<div class="card"><strong>7</strong><h3>Podrška</h3><p>Resursi, kompetencije, svijest, komunikacija i dokumentacija.</p></div>
+<div class="card"><strong>8</strong><h3>Operativne aktivnosti</h3><p>Planiranje i kontrola realizacije proizvoda i usluga.</p></div>
+<div class="card"><strong>9</strong><h3>Vrednovanje performansi</h3><p>Mjerenje, analiza, interni audit i preispitivanje rukovodstva.</p></div>
+<div class="card"><strong>10</strong><h3>Poboljšavanje</h3><p>Neusaglašenosti, korektivne mjere i stalno poboljšavanje.</p></div>
+</div>
+</section>
+
+<section id="zahtjevi" class="panel">
+<h2>Zahtjevi ISO 9001:2026 – praktični vodič</h2>
+<p class="muted">U nastavku su objašnjene glavne oblasti koje organizacija treba obuhvatiti. Za tačne formulacije i sve podzahtjeve pogledajte službeni tekst izdanja 2026.</p>
+
+<details class="clause" open>
+<summary>POGLAVLJE 4 – KONTEKST ORGANIZACIJE</summary>
+<div class="clause-body">
+<h3>4.1 Razumijevanje organizacije i njenog konteksta</h3>
+<p>Firma treba utvrditi unutrašnje i vanjske okolnosti koje utiču na njenu sposobnost da ostvaruje planirane rezultate sistema upravljanja kvalitetom.</p>
+<ul>
+<li>Razmotriti tržište, konkurenciju i potrebe kupaca.</li>
+<li>Razmotriti zakonske, regulatorne i ugovorne zahtjeve.</li>
+<li>Identifikovati unutrašnje faktore: zaposlene, opremu, znanje, procese i organizaciju.</li>
+<li>Pratiti promjene koje mogu uticati na kvalitet proizvoda i usluga.</li>
+<li>Razmotriti da li klimatske promjene predstavljaju relevantno pitanje za organizaciju.</li>
+</ul>
+<h3>4.2 Zainteresovane strane</h3>
+<p>Firma treba identifikovati relevantne zainteresovane strane i njihove relevantne zahtjeve.</p>
+<ul>
+<li>Kupci i korisnici.</li><li>Zaposleni.</li><li>Dobavljači i podizvođači.</li><li>Regulatorna tijela i druge relevantne institucije.</li><li>Vlasnici i poslovni partneri.</li>
+</ul>
+<h3>4.3 Opseg sistema upravljanja kvalitetom</h3>
+<p>Definisati granice i primjenjivost sistema: lokacije, proizvode, usluge i procese. Obrazložiti eventualne zahtjeve koji nisu primjenjivi, u skladu sa pravilima standarda.</p>
+<h3>4.4 Sistem upravljanja kvalitetom i njegovi procesi</h3>
+<p>Identifikovati procese, njihove ulaze i izlaze, međusobne veze, odgovornosti, kriterije kontrole i način praćenja rezultata.</p>
+<a class="form-link" href="#obrasci">Povezani obrasci: kontekst firme, procesi, zainteresovane strane i rizici →</a>
+</div>
+</details>
+
+<details class="clause">
+<summary>POGLAVLJE 5 – RUKOVOĐENJE</summary>
+<div class="clause-body">
+<h3>5.1 Liderstvo i posvećenost</h3>
+<ul>
+<li>Najviše rukovodstvo preuzima odgovornost za učinkovitost sistema.</li>
+<li>Politika i ciljevi kvaliteta trebaju biti povezani sa strateškim pravcem firme.</li>
+<li>Osigurati potrebne resurse i uključiti kvalitet u svakodnevne poslovne procese.</li>
+<li>Promovisati kulturu kvaliteta, odgovorno ponašanje i etičko postupanje.</li>
+<li>Podržavati zaposlene u ostvarivanju ciljeva kvaliteta.</li>
+</ul>
+<h3>5.2 Politika kvaliteta</h3>
+<p>Uspostaviti, održavati i komunicirati politiku kvaliteta koja odgovara svrsi i kontekstu organizacije i pruža okvir za ciljeve kvaliteta.</p>
+<h3>5.3 Uloge, odgovornosti i ovlaštenja</h3>
+<p>Jasno odrediti ko je odgovoran za procese, odobravanje dokumenata, kontrolu kvaliteta, izvještavanje i postupanje u slučaju problema.</p>
+<a class="form-link" href="#obrasci">Povezani obrasci: politika kvaliteta, obuka i odgovornosti →</a>
+</div>
+</details>
+
+<details class="clause">
+<summary>POGLAVLJE 6 – PLANIRANJE</summary>
+<div class="clause-body">
+<h3>6.1 Rizici i prilike</h3>
+<ul>
+<li>Identifikovati rizike koji mogu uticati na kvalitet i ostvarenje ciljeva.</li>
+<li>Identifikovati prilike za bolje rezultate, inovacije i unapređenje procesa.</li>
+<li>Planirati konkretne aktivnosti za rizike i prilike.</li>
+<li>Odrediti odgovorne osobe, rokove i način provjere učinkovitosti.</li>
+</ul>
+<h3>6.2 Ciljevi kvaliteta</h3>
+<p>Definisati mjerljive ciljeve gdje je to primjereno, odrediti odgovorne osobe, resurse, rokove i način vrednovanja rezultata.</p>
+<h3>6.3 Planiranje promjena</h3>
+<p>Promjene sistema kvaliteta treba planirati i kontrolisati. Razmotriti svrhu promjene, moguće posljedice, resurse, odgovornosti i očuvanje integriteta sistema.</p>
+<a class="form-link" href="#obrasci">Povezani obrasci: registar rizika, ciljevi kvaliteta i plan promjena →</a>
+</div>
+</details>
+
+<details class="clause">
+<summary>POGLAVLJE 7 – PODRŠKA</summary>
+<div class="clause-body">
+<h3>7.1 Resursi</h3>
+<p>Osigurati potrebne ljude, infrastrukturu, radno okruženje, opremu za praćenje i mjerenje te odgovarajuće organizacijsko znanje.</p>
+<h3>7.2 Kompetencije</h3>
+<p>Utvrditi potrebne kompetencije zaposlenih koji obavljaju poslove koji utiču na kvalitet, osigurati osposobljavanje i provjeravati učinkovitost poduzetih aktivnosti.</p>
+<h3>7.3 Svijest</h3>
+<p>Zaposleni trebaju razumjeti politiku kvaliteta, relevantne ciljeve, svoj doprinos i posljedice neispunjavanja zahtjeva.</p>
+<h3>7.4 Komunikacija</h3>
+<p>Odrediti šta se komunicira, kada, kome, na koji način i ko je odgovoran za komunikaciju.</p>
+<h3>7.5 Dokumentovane informacije</h3>
+<ul>
+<li>Kontrolisati izradu, odobravanje i izmjene dokumenata.</li>
+<li>Osigurati dostupnost važećih verzija na mjestu upotrebe.</li>
+<li>Zaštititi dokumente i zapise od gubitka, neovlaštenih izmjena i neprimjerenog pristupa.</li>
+<li>Kontrolisati čuvanje, arhiviranje i uklanjanje zapisa.</li>
+</ul>
+<a class="form-link" href="#obrasci">Povezani obrasci: evidencija obuka, opreme i revizija dokumenata →</a>
+</div>
+</details>
+
+<details class="clause">
+<summary>POGLAVLJE 8 – OPERATIVNE AKTIVNOSTI</summary>
+<div class="clause-body">
+<h3>8.1 Operativno planiranje i kontrola</h3>
+<p>Planirati i kontrolisati procese potrebne za isporuku proizvoda i pružanje usluga. Utvrditi kriterije prihvatljivosti i čuvati odgovarajuće zapise.</p>
+<h3>8.2 Zahtjevi za proizvode i usluge</h3>
+<ul>
+<li>Komunicirati s kupcima i evidentirati njihove zahtjeve.</li>
+<li>Pregledati zahtjeve prije prihvatanja narudžbe ili ugovora.</li>
+<li>Razjasniti razlike između ponude, narudžbe i dogovorenih uslova.</li>
+<li>Kontrolisati promjene zahtjeva kupaca.</li>
+</ul>
+<h3>8.3 Projektovanje i razvoj</h3>
+<p>Ako je primjenjivo na poslovanje firme, planirati i kontrolisati projektovanje i razvoj, ulaze, rezultate, provjere, validacije i izmjene.</p>
+<h3>8.4 Kontrola eksterno nabavljenih procesa, proizvoda i usluga</h3>
+<p>Odrediti kriterije za izbor, ocjenjivanje i praćenje dobavljača. Kontrolisati nabavljene proizvode i usluge u mjeri potrebnoj da se osigura usklađenost.</p>
+<h3>8.5 Proizvodnja i pružanje usluga</h3>
+<p>Raditi u kontrolisanim uslovima, koristiti odgovarajuće upute, opremu i kompetentne osobe, identifikovati i pratiti rezultate kada je potrebno te zaštititi imovinu kupaca i eksternih pružalaca.</p>
+<h3>8.6 Puštanje proizvoda i usluga</h3>
+<p>Prije isporuke provjeriti da li su ispunjeni dogovoreni kriteriji i sačuvati dokaz o odobrenju i odgovornoj osobi.</p>
+<h3>8.7 Kontrola neusaglašenih izlaza</h3>
+<p>Identifikovati i kontrolisati proizvod ili uslugu koji ne ispunjavaju zahtjeve, spriječiti nenamjernu isporuku i evidentirati poduzete mjere.</p>
+<a class="form-link" href="#obrasci">Povezani obrasci: radni nalog, prigovor kupca, dobavljači i neusaglašenosti →</a>
+</div>
+</details>
+
+<details class="clause">
+<summary>POGLAVLJE 9 – VREDNOVANJE PERFORMANSI</summary>
+<div class="clause-body">
+<h3>9.1 Praćenje, mjerenje, analiza i vrednovanje</h3>
+<ul>
+<li>Odrediti šta treba pratiti i mjeriti.</li>
+<li>Odrediti metode i učestalost praćenja.</li>
+<li>Analizirati zadovoljstvo kupaca i učinkovitost procesa.</li>
+<li>Koristiti rezultate za donošenje odluka i poboljšanja.</li>
+</ul>
+<h3>9.2 Interni audit</h3>
+<p>Planirati interne audite prema važnosti procesa, promjenama i rezultatima prethodnih audita. Definisati kriterije, opseg, odgovornosti i izvještavanje. Osigurati objektivnost i nepristrasnost auditora.</p>
+<h3>9.3 Preispitivanje rukovodstva</h3>
+<p>Rukovodstvo treba periodično preispitivati sistem upravljanja kvalitetom. Razmotriti rezultate audita, zadovoljstvo kupaca, performanse procesa, neusaglašenosti, korektivne mjere, rizike, prilike i potrebe za resursima.</p>
+<a class="form-link" href="#obrasci">Povezani obrasci: interni audit, zadovoljstvo kupaca i preispitivanje sistema →</a>
+</div>
+</details>
+
+<details class="clause">
+<summary>POGLAVLJE 10 – POBOLJŠAVANJE</summary>
+<div class="clause-body">
+<h3>10.1 Općenito</h3>
+<p>Identifikovati prilike za poboljšanje i poduzimati aktivnosti radi ispunjavanja zahtjeva kupaca i povećanja njihovog zadovoljstva.</p>
+<h3>10.2 Neusaglašenost i korektivna mjera</h3>
+<ul>
+<li>Reagovati na neusaglašenost i kontrolisati njene posljedice.</li>
+<li>Analizirati uzrok problema i utvrditi da li se može ponoviti drugdje.</li>
+<li>Odrediti i provesti potrebne korektivne mjere.</li>
+<li>Provjeriti učinkovitost mjera i ažurirati rizike ako je potrebno.</li>
+<li>Sačuvati odgovarajuće dokumentovane informacije.</li>
+</ul>
+<h3>10.3 Stalno poboljšavanje</h3>
+<p>Kontinuirano unapređivati prikladnost, adekvatnost i učinkovitost sistema upravljanja kvalitetom koristeći podatke, analize, rezultate audita i povratne informacije.</p>
+<a class="form-link" href="#obrasci">Povezani obrasci: neusaglašenost, korektivna mjera i poboljšanje →</a>
+</div>
+</details>
+</section>
+
+<section id="obrasci" class="panel">
+<h2>Obrasci i evidencije za ISO 9001</h2>
+<p class="muted">Ovo je katalog obrazaca koji se koriste za vođenje sistema kvaliteta. Klikom na naziv otvara se putanja predviđena za odgovarajući obrazac.</p>
+
+<div class="grid">
+<div class="form-card"><h3>01. Radni / servisni nalog</h3><p>Zahtjev kupca, opis usluge, izvršilac, rok i potvrda izvršenja.</p><a href="OBRASCI/RADNI_NALOG.html">Otvori obrazac →</a></div>
+<div class="form-card"><h3>02. Prigovor kupca</h3><p>Prijem prigovora, analiza, odgovor kupcu i zaključak.</p><a href="OBRASCI/PRIGOVOR_KUPCA.html">Otvori obrazac →</a></div>
+<div class="form-card"><h3>03. Neusaglašenost</h3><p>Opis problema, korekcija, odgovorna osoba i rok.</p><a href="OBRASCI/NEUSAGLASENOST.html">Otvori obrazac →</a></div>
+<div class="form-card"><h3>04. Korektivna mjera</h3><p>Analiza uzroka, plan mjere i provjera učinkovitosti.</p><a href="OBRASCI/KOREKTIVNA_MJERA.html">Otvori obrazac →</a></div>
+<div class="form-card"><h3>05. Održavanje opreme</h3><p>Oprema, izvršeni radovi, servis i sljedeći pregled.</p><a href="OBRASCI/ODRZAVANJE_OPREME.html">Otvori obrazac →</a></div>
+<div class="form-card"><h3>06. Ocjena dobavljača</h3><p>Kvalitet isporuke, rokovi, komunikacija i ocjena.</p><a href="OBRASCI/OCJENA_DOBAVLJACA.html">Otvori obrazac →</a></div>
+<div class="form-card"><h3>07. Evidencija obuke</h3><p>Zaposleni, tema obuke, datum i provjera kompetencija.</p><a href="OBRASCI/OBUKA_ZAPOSLENIH.html">Otvori obrazac →</a></div>
+<div class="form-card"><h3>08. Interni audit</h3><p>Plan audita, kriteriji, nalazi i izvještaj.</p><a href="OBRASCI/INTERNI_AUDIT.html">Otvori obrazac →</a></div>
+<div class="form-card"><h3>09. Zadovoljstvo kupaca</h3><p>Povratne informacije, rezultati i aktivnosti.</p><a href="OBRASCI/ZADOVOLJSTVO_KUPACA.html">Otvori obrazac →</a></div>
+<div class="form-card"><h3>10. Rizici i prilike</h3><p>Identifikacija, procjena, aktivnosti i praćenje.</p><a href="OBRASCI/RIZICI_I_PRI LIKE.html">Otvori obrazac →</a></div>
+<div class="form-card"><h3>11. Preispitivanje sistema</h3><p>Ulazi, odluke rukovodstva, resursi i aktivnosti.</p><a href="OBRASCI/PREISPITIVANJE_SISTEMA.html">Otvori obrazac →</a></div>
+<div class="form-card"><h3>12. Revizija dokumenta</h3><p>Verzije, izmjene, odobrenje i datum primjene.</p><a href="OBRASCI/REVIZIJA_DOKUMENTA.html">Otvori obrazac →</a></div>
+</div>
+<div class="notice">
+<strong>Napomena o linkovima:</strong> Putanje iznad su predviđena mjesta za pojedinačne HTML obrasce. Potrebno je napraviti te fajlove u folderu <code>OBRASCI</code> da bi linkovi otvarali stvarne obrasce. Katalog je već spreman.
+</div>
+</section>
+
+<section id="provjera" class="panel">
+<h2>Kontrolna lista implementacije</h2>
+<p>Označite stavke koje ste provjerili i za koje imate odgovarajuće dokaze. Stanje se pamti u pregledniku na ovom uređaju.</p>
+<div><strong id="progressText">0 od 25 stavki</strong></div>
+<div class="progress"><div id="progressBar"></div></div>
+<div id="checklist"></div>
+<button class="btn secondary" onclick="resetChecks()">Poništi označene stavke</button>
+</section>
+
+<section id="izvori" class="panel">
+<h2>Službeni izvori i dodatne informacije</h2>
+<p>Prije pripreme za certifikacijski audit provjerite aktuelno izdanje standarda i pravila prelaska sa prethodnog izdanja.</p>
+<ul>
+<li><a href="https://www.iso.org/standard/9001" target="_blank" rel="noopener">ISO – službena stranica ISO 9001:2026</a></li>
+<li><a href="https://www.iso.org/quality-management/iso-9001-2026" target="_blank" rel="noopener">ISO – informacije o izdanju ISO 9001:2026</a></li>
+<li><a href="https://www.iso.org/" target="_blank" rel="noopener">International Organization for Standardization (ISO)</a></li>
+</ul>
+</section>
+
+</main>
+<footer>DocBizHub · ISO 9001:2026 · Praktični vodič i evidencije</footer>
+
+<script>
+const groups=[
+["Kontekst organizacije",[
+"Analizirane su relevantne unutrašnje i vanjske okolnosti.",
+"Razmotren je uticaj klimatskih promjena na organizaciju, gdje je relevantno.",
+"Identifikovane su relevantne zainteresovane strane i njihovi zahtjevi.",
+"Definisan je opseg sistema upravljanja kvalitetom.",
+"Identifikovani su procesi, njihove veze, odgovornosti i kriteriji."
+]],
+["Rukovođenje",[
+"Rukovodstvo preuzima odgovornost za sistem upravljanja kvalitetom.",
+"Politika kvaliteta je uspostavljena i komunicirana.",
+"Uloge, odgovornosti i ovlaštenja su definisani.",
+"Promovišu se kultura kvaliteta i odgovorno ponašanje."
+]],
+["Planiranje",[
+"Identifikovani su relevantni rizici.",
+"Identifikovane su prilike za poboljšanje.",
+"Definisani su ciljevi kvaliteta i način praćenja.",
+"Promjene sistema se planiraju i kontrolišu."
+]],
+["Podrška",[
+"Osigurani su potrebni ljudski i infrastrukturni resursi.",
+"Definisane su potrebne kompetencije zaposlenih.",
+"Vode se odgovarajuće evidencije obuka.",
+"Uspostavljena je interna i eksterna komunikacija.",
+"Dokumenti i zapisi se kontrolišu i čuvaju."
+]],
+["Operativne aktivnosti",[
+"Procesi realizacije usluga i proizvoda su planirani i kontrolisani.",
+"Zahtjevi kupaca se pregledaju prije prihvatanja narudžbe.",
+"Dobavljači se biraju i prate prema utvrđenim kriterijima.",
+"Proizvodnja ili pružanje usluga odvija se u kontrolisanim uslovima.",
+"Neusaglašeni proizvodi i usluge se identifikuju i kontrolišu."
+]],
+["Vrednovanje i poboljšavanje",[
+"Prate se pokazatelji kvaliteta i zadovoljstvo kupaca.",
+"Interni auditi se planiraju i provode.",
+"Rukovodstvo preispituje sistem i donosi odluke.",
+"Neusaglašenosti se analiziraju i poduzimaju se korektivne mjere.",
+"Prate se rezultati i provodi stalno poboljšavanje."
+]]
+];
+const checklist=document.getElementById('checklist');
+let saved={};
+try{saved=JSON.parse(localStorage.getItem('db_iso9001_checks')||'{}')}catch(e){}
+let n=0;
+groups.forEach(([name,items])=>{
+ const box=document.createElement('details');box.className='clause';box.open=true;
+ const summary=document.createElement('summary');summary.textContent=name;box.appendChild(summary);
+ const body=document.createElement('div');body.className='clause-body';
+ items.forEach(item=>{
+  const id='check_'+n++;
+  const row=document.createElement('div');row.className='check';
+  const cb=document.createElement('input');cb.type='checkbox';cb.id=id;cb.checked=!!saved[id];
+  const label=document.createElement('label');label.htmlFor=id;label.textContent=item;
+  cb.addEventListener('change',()=>{saved[id]=cb.checked;localStorage.setItem('db_iso9001_checks',JSON.stringify(saved));updateProgress();});
+  row.append(cb,label);body.appendChild(row);
+ });
+ box.appendChild(body);checklist.appendChild(box);
+});
+function updateProgress(){
+ const all=[...document.querySelectorAll('#checklist input[type=checkbox]')];
+ const done=all.filter(x=>x.checked).length;
+ document.getElementById('progressText').textContent=done+' od '+all.length+' stavki';
+ document.getElementById('progressBar').style.width=(done/all.length*100)+'%';
+}
+function resetChecks(){
+ if(!confirm('Poništiti sve označene stavke?'))return;
+ document.querySelectorAll('#checklist input').forEach(x=>x.checked=false);
+ saved={};localStorage.removeItem('db_iso9001_checks');updateProgress();
+}
+updateProgress();
+</script>
+</body>
+</html>
