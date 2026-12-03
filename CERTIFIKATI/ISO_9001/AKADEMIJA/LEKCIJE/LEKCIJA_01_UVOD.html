@@ -1,0 +1,575 @@
+```html
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lekcija 1 – Uvod u ISO 9001 | DocBizHub Akademija</title>
+
+<style>
+:root {
+  --blue: #245ce5;
+  --dark: #14243a;
+  --bg: #f3f6fb;
+  --green: #16835d;
+  --text: #263449;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+}
+
+header {
+  background: var(--dark);
+  color: white;
+  padding: 28px 20px;
+  text-align: center;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 28px;
+}
+
+header p {
+  color: #d6e0ef;
+  margin-bottom: 0;
+}
+
+.container {
+  max-width: 1000px;
+  margin: 30px auto;
+  padding: 15px;
+}
+
+.lesson {
+  background: white;
+  border-radius: 14px;
+  padding: 30px;
+  box-shadow: 0 3px 15px #0000000b;
+}
+
+h2, h3 {
+  color: var(--dark);
+}
+
+h2 {
+  border-bottom: 2px solid #e5eaf2;
+  padding-bottom: 12px;
+}
+
+h3 {
+  margin-top: 30px;
+  color: var(--blue);
+}
+
+p {
+  margin: 12px 0;
+}
+
+.box {
+  background: #eef4ff;
+  border-left: 4px solid var(--blue);
+  padding: 18px;
+  border-radius: 8px;
+  margin: 22px 0;
+}
+
+.example {
+  background: #effaf5;
+  border-left: 4px solid var(--green);
+  padding: 18px;
+  border-radius: 8px;
+  margin: 22px 0;
+}
+
+.warning {
+  background: #fff7e8;
+  border-left: 4px solid #d99a20;
+  padding: 18px;
+  border-radius: 8px;
+  margin: 22px 0;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 20px 0;
+}
+
+th, td {
+  border: 1px solid #dce2eb;
+  padding: 12px;
+  text-align: left;
+}
+
+th {
+  background: #edf2fa;
+  color: var(--dark);
+}
+
+.question {
+  border: 1px solid #dce2eb;
+  border-radius: 10px;
+  padding: 20px;
+  margin-top: 25px;
+}
+
+.option {
+  display: block;
+  padding: 10px;
+  margin: 8px 0;
+  background: #f3f6fb;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+button {
+  background: var(--blue);
+  color: white;
+  border: 0;
+  padding: 12px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  margin: 5px;
+  font-size: 14px;
+}
+
+button:disabled {
+  opacity: .4;
+  cursor: not-allowed;
+}
+
+.navigation {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 30px;
+  border-top: 1px solid #e5eaf2;
+  padding-top: 20px;
+}
+
+.result {
+  font-weight: bold;
+  margin-top: 12px;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #64748b;
+  font-size: 13px;
+}
+
+@media(max-width:650px) {
+  .lesson {
+    padding: 20px;
+  }
+
+  table {
+    font-size: 13px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>DocBizHub Akademija</h1>
+  <p>ISO 9001 – Lekcija 1</p>
+  <p>Uvod u sistem upravljanja kvalitetom</p>
+</header>
+
+<div class="container">
+
+<main class="lesson">
+
+<p><strong>MODUL 1 | OSNOVE SISTEMA UPRAVLJANJA KVALITETOM</strong></p>
+
+<h2>1. Uvod u ISO 9001</h2>
+
+<h3>1.1. Šta je ISO 9001?</h3>
+
+<p>
+ISO 9001 je međunarodni standard koji definiše zahtjeve za
+sistem upravljanja kvalitetom (QMS – Quality Management System).
+</p>
+
+<p>
+Njegova svrha je pomoći organizacijama da uspostave način
+upravljanja poslovnim procesima koji omogućava dosljedno
+ispunjavanje zahtjeva kupaca i primjenjivih zakonskih i
+regulatornih zahtjeva, uz stalno unapređenje.
+</p>
+
+<p>
+ISO 9001 nije standard koji propisuje kako svaki proizvod
+mora izgledati. On daje okvir za upravljanje procesima
+kojima organizacija obezbjeđuje kvalitet svojih proizvoda
+i usluga.
+</p>
+
+<div class="box">
+<strong>Zapamti:</strong>
+ISO 9001 ne garantuje da firma nikada neće napraviti grešku.
+Pomaže joj da uspostavi procese za sprečavanje, otkrivanje,
+analiziranje i rješavanje problema.
+</div>
+
+<h3>1.2. Šta je sistem upravljanja kvalitetom?</h3>
+
+<p>
+Sistem upravljanja kvalitetom predstavlja skup međusobno
+povezanih procesa, odgovornosti, pravila, resursa i
+dokumentovanih informacija kojima organizacija upravlja
+kvalitetom svog poslovanja.
+</p>
+
+<p>U praksi to znači da firma treba znati:</p>
+
+<ul>
+<li>Koje proizvode ili usluge pruža.</li>
+<li>Ko su njeni kupci i šta očekuju.</li>
+<li>Koji procesi su potrebni za rad.</li>
+<li>Ko je odgovoran za pojedine aktivnosti.</li>
+<li>Kako se kontroliše kvalitet rada.</li>
+<li>Kako se evidentiraju problemi.</li>
+<li>Kako se mjere rezultati i unapređuju procesi.</li>
+</ul>
+
+<h3>1.3. Zašto je ISO 9001 važan za firme?</h3>
+
+<p>
+Mnoge organizacije svakodnevno obavljaju veliki broj
+aktivnosti, ali nemaju jasno definisano ko je odgovoran,
+kako se posao kontroliše i kako se postupa kada nastane
+problem.
+</p>
+
+<p>
+ISO 9001 pomaže organizaciji da uvede sistematičniji
+pristup upravljanju.
+</p>
+
+<table>
+<thead>
+<tr>
+<th>OBLAST</th>
+<th>PRAKTIČNA KORIST</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Upravljanje procesima</td>
+<td>Jasnije definisane aktivnosti i odgovornosti.</td>
+</tr>
+<tr>
+<td>Zadovoljstvo kupaca</td>
+<td>Bolje razumijevanje potreba i očekivanja kupaca.</td>
+</tr>
+<tr>
+<td>Kontrola kvaliteta</td>
+<td>Dosljednije praćenje proizvoda i usluga.</td>
+</tr>
+<tr>
+<td>Dokumentacija</td>
+<td>Bolja kontrola procedura, obrazaca i evidencija.</td>
+</tr>
+<tr>
+<td>Rješavanje problema</td>
+<td>Analiza uzroka i preduzimanje korektivnih mjera.</td>
+</tr>
+<tr>
+<td>Poboljšavanje</td>
+<td>Praćenje rezultata i unapređenje poslovanja.</td>
+</tr>
+</tbody>
+</table>
+
+<h3>1.4. Primjer iz proizvodne firme</h3>
+
+<div class="example">
+<strong>PRIMJER: PROIZVODNJA METALNIH KONSTRUKCIJA</strong>
+
+<p>
+Firma prima narudžbu kupca za proizvodnju 100 metalnih
+konstrukcija određenih dimenzija.
+</p>
+
+<p>Da bi posao bio kvalitetno obavljen, firma mora kontrolisati:</p>
+
+<ol>
+<li>Prijem i pregled zahtjeva kupca.</li>
+<li>Nabavku odgovarajućeg materijala.</li>
+<li>Prijem i kontrolu materijala.</li>
+<li>Proces proizvodnje.</li>
+<li>Kontrolu dimenzija i kvaliteta proizvoda.</li>
+<li>Pakovanje i isporuku.</li>
+<li>Postupanje u slučaju reklamacije.</li>
+</ol>
+
+<p>
+Ako firma nema definisane odgovornosti i kontrole,
+može doći do pogrešnih dimenzija, kašnjenja ili
+isporuke neispravnog proizvoda.
+</p>
+
+<p>
+Sistem upravljanja kvalitetom pomaže da se takvi
+procesi planiraju, kontrolišu i unapređuju.
+</p>
+</div>
+
+<h3>1.5. Primjer iz uslužne firme</h3>
+
+<div class="example">
+<strong>PRIMJER: SERVIS ZA ODRŽAVANJE OPREME</strong>
+
+<p>
+Kupac prijavljuje kvar industrijske mašine.
+Servis mora evidentirati zahtjev, dogovoriti termin,
+odrediti odgovornog tehničara i izvršiti intervenciju.
+</p>
+
+<p>
+Nakon završetka rada potrebno je evidentirati
+izvršene aktivnosti, korištene dijelove i rezultat
+intervencije.
+</p>
+
+<p>
+Na ovaj način firma može pratiti kvalitet usluge,
+rokove, reklamacije i zadovoljstvo kupaca.
+</p>
+</div>
+
+<h3>1.6. Na koga se ISO 9001 može primijeniti?</h3>
+
+<p>
+ISO 9001 je primjenjiv na organizacije različitih
+veličina i djelatnosti, bez obzira na to da li se
+bave proizvodnjom, trgovinom ili pružanjem usluga.
+</p>
+
+<ul>
+<li>Proizvodne kompanije.</li>
+<li>Građevinske firme.</li>
+<li>Trgovinska preduzeća.</li>
+<li>Servisne organizacije.</li>
+<li>Transportne i logističke firme.</li>
+<li>IT kompanije.</li>
+<li>Konsultantske i druge uslužne organizacije.</li>
+</ul>
+
+<h3>1.7. Da li ISO 9001 garantuje kvalitet svakog proizvoda?</h3>
+
+<p>
+Ne. ISO 9001 je standard za sistem upravljanja kvalitetom,
+a ne certifikat kojim se potvrđuje da je svaki pojedinačni
+proizvod bez greške.
+</p>
+
+<p>
+Certifikacija sistema upravljanja kvalitetom pokazuje
+da je sistem organizacije ocijenjen u odnosu na zahtjeve
+standarda u definisanom području primjene.
+</p>
+
+<div class="warning">
+<strong>Važno:</strong>
+DocBizHub Akademija pruža edukativni sadržaj i praktičnu
+podršku u razumijevanju sistema upravljanja kvalitetom.
+Završetak ove lekcije ne predstavlja ISO certifikat niti
+zamjenjuje službeni certifikacijski audit.
+</div>
+
+<h3>1.8. Šta treba zapamtiti iz ove lekcije?</h3>
+
+<ul>
+<li>ISO 9001 definiše zahtjeve za sistem upravljanja kvalitetom.</li>
+<li>Primjenjiv je na različite vrste organizacija.</li>
+<li>Usmjeren je na dosljedno ispunjavanje zahtjeva i zadovoljstvo kupaca.</li>
+<li>Podržava procesni pristup i poboljšavanje.</li>
+<li>Zahtijeva praćenje i kontrolu relevantnih poslovnih aktivnosti.</li>
+<li>Certifikaciju sistema provodi nezavisno certifikacijsko tijelo.</li>
+</ul>
+
+<h3>1.9. Praktični zadatak</h3>
+
+<div class="box">
+<strong>ZADATAK ZA POLAZNIKA</strong>
+
+<p>
+Zamisli da vodiš malu firmu koja proizvodi namještaj.
+Odgovori na sljedeća pitanja:
+</p>
+
+<ol>
+<li>Ko su tvoji kupci?</li>
+<li>Koje proizvode ili usluge pružaš?</li>
+<li>Koja su tri najvažnija procesa u firmi?</li>
+<li>Kako provjeravaš kvalitet proizvoda?</li>
+<li>Šta radiš kada kupac podnese reklamaciju?</li>
+</ol>
+
+<p>
+Pokušaj odgovore povezati sa stvarnim poslovanjem
+svoje organizacije.
+</p>
+</div>
+
+<h3>1.10. Provjera znanja</h3>
+
+<div class="question">
+
+<p><strong>1. Šta definiše ISO 9001?</strong></p>
+
+<label class="option">
+<input type="radio" name="q1" value="0">
+Cijene proizvoda na tržištu.
+</label>
+
+<label class="option">
+<input type="radio" name="q1" value="1">
+Zahtjeve za sistem upravljanja kvalitetom.
+</label>
+
+<label class="option">
+<input type="radio" name="q1" value="2">
+Plate i radno vrijeme zaposlenih.
+</label>
+
+<hr>
+
+<p><strong>2. Na koje organizacije se može primijeniti ISO 9001?</strong></p>
+
+<label class="option">
+<input type="radio" name="q2" value="0">
+Samo na velike proizvodne kompanije.
+</label>
+
+<label class="option">
+<input type="radio" name="q2" value="1">
+Samo na državne institucije.
+</label>
+
+<label class="option">
+<input type="radio" name="q2" value="2">
+Na organizacije različitih veličina i djelatnosti.
+</label>
+
+<hr>
+
+<p><strong>3. Da li ISO 9001 garantuje da firma nikada neće napraviti grešku?</strong></p>
+
+<label class="option">
+<input type="radio" name="q3" value="0">
+Da, garantuje potpuno odsustvo grešaka.
+</label>
+
+<label class="option">
+<input type="radio" name="q3" value="1">
+Ne, pomaže u upravljanju procesima i rješavanju problema.
+</label>
+
+<label class="option">
+<input type="radio" name="q3" value="2">
+Da, ali samo u proizvodnim firmama.
+</label>
+
+<br>
+
+<button type="button" onclick="checkTest()">PROVJERI TEST</button>
+
+<div id="testResult" class="result"></div>
+
+</div>
+
+<div class="navigation">
+
+<button type="button" onclick="goAcademy()">
+← POVRATAK NA AKADEMIJU
+</button>
+
+<button type="button" onclick="goNext()">
+SLJEDEĆA LEKCIJA →
+</button>
+
+</div>
+
+</main>
+</div>
+
+<footer>
+DocBizHub © 2026 |
+Edukativni materijal – nije službeni ISO standard niti certifikat.
+</footer>
+
+<script>
+function checkTest() {
+
+  const answers = {
+    q1: "1",
+    q2: "2",
+    q3: "1"
+  };
+
+  let score = 0;
+  let unanswered = false;
+
+  for (const question in answers) {
+    const selected = document.querySelector(
+      'input[name="' + question + '"]:checked'
+    );
+
+    if (!selected) {
+      unanswered = true;
+    } else if (selected.value === answers[question]) {
+      score++;
+    }
+  }
+
+  const result = document.getElementById("testResult");
+
+  if (unanswered) {
+    result.style.color = "#b45309";
+    result.textContent =
+      "Odgovori na sva tri pitanja prije provjere.";
+    return;
+  }
+
+  result.style.color = score === 3 ? "green" : "#b45309";
+
+  result.textContent =
+    "Rezultat: " + score + "/3 tačna odgovora. " +
+    (score === 3
+      ? "Odlično! Uspješno si završio provjeru znanja."
+      : "Ponovo pročitaj lekciju i pokušaj još jednom.");
+
+  if (score === 3) {
+    localStorage.setItem("dbh_lesson_01_passed", "true");
+  }
+}
+
+function goAcademy() {
+  window.location.href = "../OBUKA.html";
+}
+
+function goNext() {
+  window.location.href = "LEKCIJA_02_PRINCIPI.html";
+}
+</script>
+
+</body>
+</html>
+```
