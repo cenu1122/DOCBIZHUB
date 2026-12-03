@@ -57,7 +57,7 @@ table{width:100%;border-collapse:collapse}
 td,th{text-align:left;padding:9px;border-bottom:1px solid var(--line)}
 footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
 @media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:600px){.grid,.two,.fields,.stats{grid-template-columns:1fr 1fr}.panel{padding:14px}.item{align-items:flex-start;flex-direction:column}}
+@media(max-width:600px){.grid,.two,.fields,.stats{grid-template-columns:1fr}.panel{padding:14px}.item{align-items:flex-start;flex-direction:column}}
 </style>
 </head>
 <body>
@@ -87,19 +87,46 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
  <div class="panel">
   <h2>Izbor standarda</h2>
   <div class="grid" id="standards">
-   <div class="card" data-standard="ISO 9001"><div class="code">ISO 9001</div><h3>Upravljanje kvalitetom</h3><p>Kupci, kvalitet usluga, procesi, prigovori i poboljšanja.</p><button onclick="choose('ISO 9001')">Otvori</button></div>
-   <div class="card" data-standard="ISO 14001"><div class="code">ISO 14001</div><h3>Upravljanje okolišem</h3><p>Okolišni aspekti, otpad, uticaji i okolišni ciljevi.</p><button onclick="choose('ISO 14001')">Otvori</button></div>
-   <div class="card" data-standard="ISO 45001"><div class="code">ISO 45001</div><h3>Zaštita na radu</h3><p>Opasnosti, rizici, obuke, incidenti i zaštitne mjere.</p><button onclick="choose('ISO 45001')">Otvori</button></div>
-   <div class="card" data-standard="ISO 27001"><div class="code">ISO 27001</div><h3>Sigurnost informacija</h3><p>Informacijski rizici, pristupi, imovina i sigurnosni incidenti.</p><button onclick="choose('ISO 27001')">Otvori</button></div>
+
+   <div class="card" data-standard="ISO 9001">
+    <div class="code">ISO 9001</div>
+    <h3>Upravljanje kvalitetom</h3>
+    <p>Kupci, kvalitet usluga, procesi, prigovori i poboljšanja.</p>
+    <button type="button" onclick="window.location.href='CERTIFIKATI/ISO_9001/index.html'">Otvori ISO 9001</button>
+   </div>
+
+   <div class="card" data-standard="ISO 14001">
+    <div class="code">ISO 14001</div>
+    <h3>Upravljanje okolišem</h3>
+    <p>Okolišni aspekti, otpad, uticaji i okolišni ciljevi.</p>
+    <button type="button" onclick="window.location.href='CERTIFIKATI/ISO_14001/index.html'">Otvori ISO 14001</button>
+   </div>
+
+   <div class="card" data-standard="ISO 45001">
+    <div class="code">ISO 45001</div>
+    <h3>Zaštita na radu</h3>
+    <p>Opasnosti, rizici, obuke, incidenti i zaštitne mjere.</p>
+    <button type="button" onclick="window.location.href='CERTIFIKATI/ISO_45001/index.html'">Otvori ISO 45001</button>
+   </div>
+
+   <div class="card" data-standard="ISO 27001">
+    <div class="code">ISO 27001</div>
+    <h3>Sigurnost informacija</h3>
+    <p>Informacijski rizici, pristupi, imovina i sigurnosni incidenti.</p>
+    <button type="button" onclick="window.location.href='CERTIFIKATI/ISO_27001/index.html'">Otvori ISO 27001</button>
+   </div>
+
   </div>
-  <p id="chosen" class="muted">Nije odabran standard.</p>
+  <p id="chosen" class="muted">Izaberite standard.</p>
  </div>
+
  <div class="stats">
   <div class="stat"><strong id="countRecords">0</strong><span>Sačuvanih zapisa</span></div>
   <div class="stat"><strong id="countReminders">0</strong><span>Aktivnih podsjetnika</span></div>
   <div class="stat"><strong id="countLate">0</strong><span>Probijenih rokova</span></div>
   <div class="stat"><strong id="countSoon">0</strong><span>Rokova u 30 dana</span></div>
  </div>
+
  <div class="two">
   <div class="panel"><h2>Najbliži rokovi</h2><div id="upcoming"></div></div>
   <div class="panel"><h2>Brzi pristup obrascima</h2><div id="quick"></div></div>
@@ -123,7 +150,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
     <div class="field"><label>Djelatnost / opseg sistema</label><input id="c_scope"></div>
     <div class="field"><label>Certifikacijsko tijelo</label><input id="c_body"></div>
    </div>
-   <div class="actions"><button>Sačuvaj podatke firme</button></div>
+   <div class="actions"><button type="submit">Sačuvaj podatke firme</button></div>
   </form>
  </div>
 </section>
@@ -140,8 +167,12 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
  <div class="panel hidden" id="editor">
   <h2 id="editorTitle">Novi obrazac</h2>
   <p class="muted" id="prefill"></p>
-  <form id="entryForm"><div class="fields" id="entryFields"></div>
-   <div class="actions"><button>Sačuvaj zapis</button><button type="button" class="secondary" onclick="closeEditor()">Odustani</button></div>
+  <form id="entryForm">
+   <div class="fields" id="entryFields"></div>
+   <div class="actions">
+    <button type="submit">Sačuvaj zapis</button>
+    <button type="button" class="secondary" onclick="closeEditor()">Odustani</button>
+   </div>
   </form>
  </div>
 </section>
@@ -160,7 +191,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
     <div class="field"><label>Odgovorna osoba</label><input id="r_owner"></div>
     <div class="field full"><label>Napomena</label><textarea id="r_notes"></textarea></div>
    </div>
-   <div class="actions"><button>Dodaj podsjetnik</button></div>
+   <div class="actions"><button type="submit">Dodaj podsjetnik</button></div>
   </form>
  </div>
  <div class="panel"><h2>Lista rokova</h2><div id="reminderList"></div></div>
@@ -170,10 +201,14 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
  <div class="panel">
   <h2>Sačuvani zapisi</h2>
   <p class="muted">Zapisi se čuvaju lokalno u pregledniku. Redovno izvezite sigurnosnu kopiju.</p>
-  <div class="actions"><button onclick="exportData()">Izvezi sigurnosnu kopiju</button><label class="btn secondary">Uvezi kopiju<input type="file" id="importFile" accept=".json" hidden></label></div>
+  <div class="actions">
+   <button onclick="exportData()">Izvezi sigurnosnu kopiju</button>
+   <label class="btn secondary">Uvezi kopiju<input type="file" id="importFile" accept=".json" hidden></label>
+  </div>
   <div id="recordList" style="margin-top:15px"></div>
  </div>
 </section>
+
 </main>
 <footer>DocBizHub · ISO Management Assistant</footer>
 
@@ -219,107 +254,247 @@ const templates={
 ['Plan kontinuiteta / oporavka','Proces / sistem','Mogući prekid','Prioritet oporavka','Potrebni resursi','Odgovorna osoba','Test plana','Rezultat testa','Poboljšanja']
 ]};
 
-function save(){localStorage.setItem(KEY,JSON.stringify(data));stats();}
-function load(){try{let x=JSON.parse(localStorage.getItem(KEY)||'{}');data={...data,...x};}catch(e){}}
-function show(id,btn){document.querySelectorAll('main section').forEach(x=>x.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));if(btn)btn.classList.add('active');if(id==='forms')renderForms();if(id==='records')renderRecords();if(id==='reminders')renderReminders();}
-function choose(s){data.selected=s;document.getElementById('chosen').textContent='Odabrani standard: '+s;document.getElementById('standardSelect').value=s;document.querySelectorAll('.card').forEach(c=>c.classList.toggle('selected',c.dataset.standard===s));save();show('forms',document.querySelectorAll('.tab')[2]);renderForms();}
-function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-function companyText(){let c=data.company;return [c.name,c.id?'ID/PDV: '+c.id:'',c.address,c.city].filter(Boolean).join(' · ')||'Podaci firme nisu uneseni';}
+function save(){
+ localStorage.setItem(KEY,JSON.stringify(data));
+ stats();
+}
+
+function load(){
+ try{
+  let x=JSON.parse(localStorage.getItem(KEY)||'{}');
+  data={...data,...x};
+ }catch(e){}
+}
+
+function show(id,btn){
+ document.querySelectorAll('main section').forEach(x=>x.classList.add('hidden'));
+ document.getElementById(id).classList.remove('hidden');
+ document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+ if(btn)btn.classList.add('active');
+ if(id==='forms')renderForms();
+ if(id==='records')renderRecords();
+ if(id==='reminders')renderReminders();
+}
+
+function choose(s){
+ data.selected=s;
+ document.getElementById('chosen').textContent='Odabrani standard: '+s;
+ document.getElementById('standardSelect').value=s;
+ document.querySelectorAll('.card').forEach(c=>c.classList.toggle('selected',c.dataset.standard===s));
+ save();
+ show('forms',document.querySelectorAll('.tab')[2]);
+ renderForms();
+}
+
+function esc(s){
+ return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function companyText(){
+ let c=data.company;
+ return [c.name,c.id?'ID/PDV: '+c.id:'',c.address,c.city].filter(Boolean).join(' · ')||'Podaci firme nisu uneseni';
+}
 
 document.getElementById('companyForm').onsubmit=e=>{
  e.preventDefault();
  ['name','id','address','city','contact','email','phone','web','scope','body'].forEach(k=>data.company[k]=document.getElementById('c_'+k).value.trim());
- save();alert('Podaci firme su sačuvani.');
+ save();
+ alert('Podaci firme su sačuvani.');
 };
-function fillCompany(){Object.keys(data.company).forEach(k=>{let el=document.getElementById('c_'+k);if(el)el.value=data.company[k]||'';});}
+
+function fillCompany(){
+ Object.keys(data.company).forEach(k=>{
+  let el=document.getElementById('c_'+k);
+  if(el)el.value=data.company[k]||'';
+ });
+}
 
 function renderForms(){
- let s=document.getElementById('standardSelect').value,grid=document.getElementById('formGrid');grid.innerHTML='';
+ let s=document.getElementById('standardSelect').value;
+ let grid=document.getElementById('formGrid');
+ grid.innerHTML='';
  templates[s].forEach((t,i)=>{
- let el=document.createElement('div');el.className='card';
- el.innerHTML='<div class="code">'+s+'</div><h3>'+esc(t[0])+'</h3><p>Predložak poslovne evidencije sa podacima firme.</p><button>Kreiraj obrazac</button>';
- el.querySelector('button').onclick=()=>openEditor(s,i);grid.appendChild(el);
+  let el=document.createElement('div');
+  el.className='card';
+  el.innerHTML='<div class="code">'+s+'</div><h3>'+esc(t[0])+'</h3><p>Predložak poslovne evidencije sa podacima firme.</p><button type="button">Kreiraj obrazac</button>';
+  el.querySelector('button').onclick=()=>openEditor(s,i);
+  grid.appendChild(el);
  });
 }
+
 function openEditor(s,i){
- let t=templates[s][i];current={standard:s,title:t[0],fields:t.slice(1)};
+ let t=templates[s][i];
+ current={standard:s,title:t[0],fields:t.slice(1)};
  document.getElementById('editorTitle').textContent=t[0]+' – '+s;
  document.getElementById('prefill').textContent='Firma: '+companyText();
- let box=document.getElementById('entryFields');box.innerHTML='';
+ let box=document.getElementById('entryFields');
+ box.innerHTML='';
  t.slice(1).forEach((f,i)=>{
- let d=document.createElement('div');d.className='field'+(i===t.length-2?' full':'');
- d.innerHTML='<label>'+esc(f)+'</label><textarea data-label="'+esc(f)+'"></textarea>';box.appendChild(d);
+  let d=document.createElement('div');
+  d.className='field'+(i===t.length-2?' full':'');
+  d.innerHTML='<label>'+esc(f)+'</label><textarea data-label="'+esc(f)+'"></textarea>';
+  box.appendChild(d);
  });
- document.getElementById('editor').classList.remove('hidden');document.getElementById('editor').scrollIntoView({behavior:'smooth'});
+ document.getElementById('editor').classList.remove('hidden');
+ document.getElementById('editor').scrollIntoView({behavior:'smooth'});
 }
-function closeEditor(){document.getElementById('editor').classList.add('hidden');document.getElementById('entryForm').reset();current=null;}
+
+function closeEditor(){
+ document.getElementById('editor').classList.add('hidden');
+ document.getElementById('entryForm').reset();
+ current=null;
+}
+
 document.getElementById('entryForm').onsubmit=e=>{
- e.preventDefault();if(!current)return;
- let values={};document.querySelectorAll('#entryFields textarea').forEach(x=>values[x.dataset.label]=x.value);
+ e.preventDefault();
+ if(!current)return;
+ let values={};
+ document.querySelectorAll('#entryFields textarea').forEach(x=>values[x.dataset.label]=x.value);
  data.records.unshift({id:Date.now(),title:current.title,standard:current.standard,company:{...data.company},values,date:new Date().toISOString()});
- save();closeEditor();alert('Obrazac je sačuvan.');renderRecords();
+ save();
+ closeEditor();
+ alert('Obrazac je sačuvan.');
+ renderRecords();
 };
 
 document.getElementById('reminderForm').onsubmit=e=>{
  e.preventDefault();
- data.reminders.push({id:Date.now(),title:r_title.value,type:r_type.value,standard:r_standard.value,date:r_date.value,repeat:r_repeat.value,owner:r_owner.value,notes:r_notes.value,done:false});
- save();e.target.reset();renderReminders();alert('Podsjetnik je dodan.');
+ data.reminders.push({
+  id:Date.now(),
+  title:document.getElementById('r_title').value,
+  type:document.getElementById('r_type').value,
+  standard:document.getElementById('r_standard').value,
+  date:document.getElementById('r_date').value,
+  repeat:document.getElementById('r_repeat').value,
+  owner:document.getElementById('r_owner').value,
+  notes:document.getElementById('r_notes').value,
+  done:false
+ });
+ save();
+ e.target.reset();
+ renderReminders();
+ alert('Podsjetnik je dodan.');
 };
+
 function status(r){
  if(r.done)return ['Završeno','done'];
- let today=new Date();today.setHours(0,0,0,0);
- let d=new Date(r.date+'T00:00:00'),diff=Math.ceil((d-today)/86400000);
+ let today=new Date();
+ today.setHours(0,0,0,0);
+ let d=new Date(r.date+'T00:00:00');
+ let diff=Math.ceil((d-today)/86400000);
  if(diff<0)return ['Kasni '+Math.abs(diff)+' dana','late'];
  if(diff<=30)return [diff===0?'Danas':'Za '+diff+' dana','soon'];
  return ['Planirano',''];
 }
+
 function renderReminders(){
- let box=document.getElementById('reminderList');box.innerHTML='';
+ let box=document.getElementById('reminderList');
+ box.innerHTML='';
  let rows=[...data.reminders].sort((a,b)=>a.date.localeCompare(b.date));
- if(!rows.length){box.innerHTML='<div class="empty">Nema unesenih podsjetnika.</div>';return;}
+ if(!rows.length){
+  box.innerHTML='<div class="empty">Nema unesenih podsjetnika.</div>';
+  return;
+ }
  rows.forEach(r=>{
- let st=status(r),el=document.createElement('div');el.className='item';
- el.innerHTML='<div><strong>'+esc(r.title)+'</strong><small>'+esc(r.type)+' · '+esc(r.standard)+' · '+esc(r.date)+(r.owner?' · '+esc(r.owner):'')+'</small></div><div><span class="pill '+st[1]+'">'+st[0]+'</span> <button class="secondary">✓</button> <button class="danger">×</button></div>';
- el.querySelectorAll('button')[0].onclick=()=>{r.done=!r.done;save();renderReminders();};
- el.querySelectorAll('button')[1].onclick=()=>{if(confirm('Obrisati podsjetnik?')){data.reminders=data.reminders.filter(x=>x.id!==r.id);save();renderReminders();}};
- box.appendChild(el);
+  let st=status(r),el=document.createElement('div');
+  el.className='item';
+  el.innerHTML='<div><strong>'+esc(r.title)+'</strong><small>'+esc(r.type)+' · '+esc(r.standard)+' · '+esc(r.date)+(r.owner?' · '+esc(r.owner):'')+'</small></div><div><span class="pill '+st[1]+'">'+st[0]+'</span> <button type="button" class="secondary">✓</button> <button type="button" class="danger">×</button></div>';
+  el.querySelectorAll('button')[0].onclick=()=>{r.done=!r.done;save();renderReminders();};
+  el.querySelectorAll('button')[1].onclick=()=>{
+   if(confirm('Obrisati podsjetnik?')){
+    data.reminders=data.reminders.filter(x=>x.id!==r.id);
+    save();
+    renderReminders();
+   }
+  };
+  box.appendChild(el);
  });
 }
+
 function stats(){
- let active=data.reminders.filter(r=>!r.done),late=active.filter(r=>status(r)[1]==='late'),soon=active.filter(r=>status(r)[1]==='soon');
- countRecords.textContent=data.records.length;countReminders.textContent=active.length;countLate.textContent=late.length;countSoon.textContent=soon.length;
+ let active=data.reminders.filter(r=>!r.done);
+ let late=active.filter(r=>status(r)[1]==='late');
+ let soon=active.filter(r=>status(r)[1]==='soon');
+ document.getElementById('countRecords').textContent=data.records.length;
+ document.getElementById('countReminders').textContent=active.length;
+ document.getElementById('countLate').textContent=late.length;
+ document.getElementById('countSoon').textContent=soon.length;
+
  let top=[...active].sort((a,b)=>a.date.localeCompare(b.date)).slice(0,5);
- upcoming.innerHTML=top.length?top.map(r=>'<div class="item"><div>'+esc(r.title)+'<small>'+esc(r.date)+'</small></div><span class="pill '+status(r)[1]+'">'+status(r)[0]+'</span></div>').join(''):'<div class="empty">Nema aktivnih rokova.</div>';
+ document.getElementById('upcoming').innerHTML=top.length?
+  top.map(r=>'<div class="item"><div>'+esc(r.title)+'<small>'+esc(r.date)+'</small></div><span class="pill '+status(r)[1]+'">'+status(r)[0]+'</span></div>').join(''):
+  '<div class="empty">Nema aktivnih rokova.</div>';
+
  let s=data.selected||'ISO 9001';
- quick.innerHTML=templates[s].slice(0,4).map((t,i)=>'<div class="item"><strong>'+esc(t[0])+'</strong><button onclick="choose(\\''+s+'\\');openEditor(\\''+s+'\\','+i+')">Otvori</button></div>').join('');
+ document.getElementById('quick').innerHTML=templates[s].slice(0,4).map((t,i)=>
+  '<div class="item"><strong>'+esc(t[0])+'</strong><button type="button" onclick="choose(\\''+s+'\\');openEditor(\\''+s+'\\','+i+')">Otvori</button></div>'
+ ).join('');
 }
+
 function renderRecords(){
- let box=document.getElementById('recordList');box.innerHTML='';
- if(!data.records.length){box.innerHTML='<div class="empty">Još nema sačuvanih zapisa.</div>';return;}
+ let box=document.getElementById('recordList');
+ box.innerHTML='';
+ if(!data.records.length){
+  box.innerHTML='<div class="empty">Još nema sačuvanih zapisa.</div>';
+  return;
+ }
  data.records.forEach(r=>{
- let el=document.createElement('div');el.className='panel';
- let rows=Object.entries(r.values).map(([k,v])=>'<tr><th>'+esc(k)+'</th><td>'+esc(v)+'</td></tr>').join('');
- el.innerHTML='<h3>'+esc(r.title)+' – '+esc(r.standard)+'</h3><p class="muted">'+esc(r.company.name||'')+' · '+new Date(r.date).toLocaleString()+'</p><details><summary>Prikaži sadržaj</summary><table>'+rows+'</table></details><div class="actions"><button class="secondary">Štampaj</button><button class="danger">Obriši</button></div>';
- el.querySelectorAll('button')[0].onclick=()=>printRecord(r);
- el.querySelectorAll('button')[1].onclick=()=>{if(confirm('Obrisati zapis?')){data.records=data.records.filter(x=>x.id!==r.id);save();renderRecords();}};
- box.appendChild(el);
+  let el=document.createElement('div');
+  el.className='panel';
+  let rows=Object.entries(r.values).map(([k,v])=>'<tr><th>'+esc(k)+'</th><td>'+esc(v)+'</td></tr>').join('');
+  el.innerHTML='<h3>'+esc(r.title)+' – '+esc(r.standard)+'</h3><p class="muted">'+esc(r.company.name||'')+' · '+new Date(r.date).toLocaleString()+'</p><details><summary>Prikaži sadržaj</summary><table>'+rows+'</table></details><div class="actions"><button type="button" class="secondary">Štampaj</button><button type="button" class="danger">Obriši</button></div>';
+  el.querySelectorAll('button')[0].onclick=()=>printRecord(r);
+  el.querySelectorAll('button')[1].onclick=()=>{
+   if(confirm('Obrisati zapis?')){
+    data.records=data.records.filter(x=>x.id!==r.id);
+    save();
+    renderRecords();
+   }
+  };
+  box.appendChild(el);
  });
 }
+
 function printRecord(r){
  let rows=Object.entries(r.values).map(([k,v])=>'<tr><th>'+esc(k)+'</th><td>'+esc(v)+'</td></tr>').join('');
- let w=window.open('','_blank');w.document.write('<html><head><title>'+esc(r.title)+'</title><style>body{font:14px Arial;padding:30px}table{border-collapse:collapse;width:100%}td,th{border:1px solid #aaa;padding:9px;text-align:left}</style></head><body><h1>'+esc(r.title)+'</h1><h3>'+esc(r.standard)+'</h3><p>'+esc(r.company.name||'')+'<br>'+esc(r.company.address||'')+'<br>'+esc(r.company.city||'')+'</p><table>'+rows+'</table><p>Potpis: ___________________</p><script>window.print()<\/script></body></html>');w.document.close();
+ let w=window.open('','_blank');
+ if(!w){alert('Dozvolite otvaranje iskačućih prozora za štampu.');return;}
+ w.document.write('<html><head><title>'+esc(r.title)+'</title><style>body{font:14px Arial;padding:30px}table{border-collapse:collapse;width:100%}td,th{border:1px solid #aaa;padding:9px;text-align:left}</style></head><body><h1>'+esc(r.title)+'</h1><h3>'+esc(r.standard)+'</h3><p>'+esc(r.company.name||'')+'<br>'+esc(r.company.address||'')+'<br>'+esc(r.company.city||'')+'</p><table>'+rows+'</table><p>Potpis: ___________________</p><script>window.print()<\/script></body></html>');
+ w.document.close();
 }
+
 function exportData(){
- let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');
- a.href=URL.createObjectURL(blob);a.download='docbizhub-sigurnosna-kopija.json';a.click();URL.revokeObjectURL(a.href);
+ let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+ let a=document.createElement('a');
+ a.href=URL.createObjectURL(blob);
+ a.download='docbizhub-sigurnosna-kopija.json';
+ a.click();
+ URL.revokeObjectURL(a.href);
 }
+
 document.getElementById('importFile').onchange=async e=>{
- try{let x=JSON.parse(await e.target.files[0].text());data={...data,...x};save();fillCompany();renderRecords();renderReminders();alert('Podaci su uvezeni.');}catch(err){alert('Datoteka nije ispravna.');}
+ try{
+  if(!e.target.files[0])return;
+  let x=JSON.parse(await e.target.files[0].text());
+  data={...data,...x};
+  save();
+  fillCompany();
+  renderRecords();
+  renderReminders();
+  alert('Podaci su uvezeni.');
+ }catch(err){
+  alert('Datoteka nije ispravna.');
+ }
 };
-load();fillCompany();document.getElementById('standardSelect').value=data.selected||'ISO 9001';
-document.getElementById('chosen').textContent='Odabrani standard: '+(data.selected||'ISO 9001');
-document.querySelectorAll('.card').forEach(c=>c.classList.toggle('selected',c.dataset.standard===(data.selected||'ISO 9001')));
-renderForms();renderReminders();renderRecords();stats();
+
+load();
+fillCompany();
+document.getElementById('standardSelect').value=data.selected||'ISO 9001';
+document.getElementById('chosen').textContent='Izaberite standard.';
+renderForms();
+renderReminders();
+renderRecords();
+stats();
 </script>
 </body>
 </html>
