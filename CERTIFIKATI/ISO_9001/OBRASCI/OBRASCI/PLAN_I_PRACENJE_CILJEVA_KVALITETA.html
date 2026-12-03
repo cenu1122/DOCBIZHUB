@@ -1,0 +1,425 @@
+
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plan i praćenje ciljeva kvaliteta | DocBizHub</title>
+<style>
+:root{--blue:#1769aa;--dark:#17324d;--light:#f3f7fb;--border:#dce5ee;--green:#16834a;--red:#c0392b}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:var(--light);color:#263746}
+header{background:var(--dark);color:white;padding:20px 5%;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+header a{color:white;text-decoration:none}
+main{max-width:1100px;margin:28px auto;padding:0 16px}
+h1{font-size:27px;color:var(--dark);margin-bottom:8px}
+.subtitle{color:#617386;line-height:1.5;margin-bottom:22px}
+.card{background:white;border:1px solid var(--border);border-radius:12px;padding:22px;margin-bottom:20px;box-shadow:0 3px 12px #17324d0a}
+h2{font-size:18px;color:var(--dark);border-bottom:1px solid var(--border);padding-bottom:12px;margin-top:0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field.full{grid-column:1/-1}
+label{font-size:12px;font-weight:bold;color:#526579;text-transform:uppercase}
+input,select,textarea{width:100%;padding:11px;border:1px solid #cbd7e2;border-radius:7px;font:14px Arial;background:white}
+textarea{min-height:85px;resize:vertical}
+button{border:0;border-radius:7px;padding:11px 16px;font-weight:bold;cursor:pointer;background:var(--blue);color:white}
+button.secondary{background:#e8eef4;color:var(--dark)}
+button.danger{background:#fbe9e7;color:var(--red)}
+button.success{background:var(--green)}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}
+.notice{background:#fff8e8;border-left:4px solid #e3a52b;padding:13px;border-radius:5px;font-size:13px;line-height:1.5;margin-bottom:20px}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:700px}
+th,td{padding:10px;border:1px solid var(--border);text-align:left;font-size:13px}
+th{background:#edf3f8;color:var(--dark);font-size:11px}
+.records{display:grid;gap:12px}
+.record{border:1px solid var(--border);border-radius:8px;padding:14px;display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.record strong{color:var(--dark)}
+.small{font-size:12px;color:#718096}
+.score{font-size:20px;font-weight:bold;color:var(--blue)}
+@media(max-width:650px){.grid{grid-template-columns:1fr}.field.full{grid-column:auto}header{padding:17px}h1{font-size:23px}.card{padding:16px}}
+@media print{header,.no-print,footer{display:none!important}body{background:white}main{max-width:none;margin:0;padding:0}.card{box-shadow:none;border:1px solid #bbb;break-inside:avoid}input,select,textarea{border:0;padding:3px}}
+</style>
+</head>
+<body>
+<header>
+<strong>DOCBIZHUB | ISO 9001</strong>
+<a href="../index.html">← NAZAD NA ISO 9001</a>
+</header>
+
+<main>
+<h1>PLAN I PRAĆENJE CILJEVA KVALITETA</h1>
+<p class="subtitle">Planiranje, praćenje i vrednovanje ciljeva kvaliteta organizacije, uz evidenciju rezultata i aktivnosti za ostvarivanje planiranih ciljeva.</p>
+
+<div class="notice">
+Ciljevi se određuju prema kontekstu organizacije, njenoj politici kvaliteta, poslovnim prioritetima i relevantnim zahtjevima. Vrijednosti, rokove, pokazatelje i učestalost praćenja određuje sama organizacija. Ovaj obrazac je praktičan alat, a ne univerzalni propisani ISO obrazac.
+</div>
+
+<form id="goalForm">
+<div class="card">
+<h2>1. PODACI O ORGANIZACIJI</h2>
+<div class="grid">
+<div class="field full">
+<label>NAZIV ORGANIZACIJE</label>
+<input id="company" required>
+</div>
+<div class="field">
+<label>BROJ DOKUMENTA / EVIDENCIJE</label>
+<input id="recordNo" placeholder="Npr. CILJ-001">
+</div>
+<div class="field">
+<label>DATUM IZRADE PLANA</label>
+<input id="planDate" type="date">
+</div>
+<div class="field">
+<label>PERIOD PLANIRANJA</label>
+<input id="period" placeholder="Npr. 2026. godina">
+</div>
+<div class="field">
+<label>ODGOVORNA OSOBA ZA PRAĆENJE</label>
+<input id="responsible">
+</div>
+<div class="field">
+<label>ORGANIZACIONA JEDINICA</label>
+<input id="department" placeholder="Npr. Proizvodnja, prodaja">
+</div>
+<div class="field">
+<label>ODOBRIO / RUKOVODSTVO</label>
+<input id="approvedBy">
+</div>
+</div>
+</div>
+
+<div class="card">
+<h2>2. DEFINISANJE CILJA KVALITETA</h2>
+<div class="grid">
+<div class="field full">
+<label>NAZIV CILJA</label>
+<input id="goalName" required placeholder="Npr. Povećati zadovoljstvo kupaca">
+</div>
+<div class="field full">
+<label>OPIS CILJA I OČEKIVANI REZULTAT</label>
+<textarea id="goalDescription" placeholder="Opišite šta organizacija želi postići."></textarea>
+</div>
+<div class="field">
+<label>POVEZANOST SA POLITIKOM KVALITETA</label>
+<input id="policyLink" placeholder="Navedite relevantnu opredijeljenost">
+</div>
+<div class="field">
+<label>PROCES NA KOJI SE CILJ ODNOSI</label>
+<input id="process">
+</div>
+<div class="field">
+<label>POČETNA VRIJEDNOST / POLAZNO STANJE</label>
+<input id="baseline" placeholder="Npr. 82%">
+</div>
+<div class="field">
+<label>PLANIRANA CILJNA VRIJEDNOST</label>
+<input id="target" placeholder="Npr. 95%">
+</div>
+<div class="field">
+<label>JEDINICA MJERE</label>
+<input id="unit" placeholder="Npr. %, broj, dani, KM">
+</div>
+<div class="field">
+<label>NAČIN MJERENJA / IZVOR PODATAKA</label>
+<input id="measurement" placeholder="Npr. ankete, evidencija reklamacija">
+</div>
+<div class="field">
+<label>ROK ZA OSTVARENJE CILJA</label>
+<input id="deadline" type="date">
+</div>
+<div class="field">
+<label>UČESTALOST PRAĆENJA</label>
+<select id="frequency">
+<option value="Mjesečno">Mjesečno</option>
+<option value="Kvartalno">Kvartalno</option>
+<option value="Polugodišnje">Polugodišnje</option>
+<option value="Godišnje">Godišnje</option>
+<option value="Po potrebi">Po potrebi</option>
+</select>
+</div>
+<div class="field">
+<label>ODGOVORNA OSOBA ZA OSTVARENJE</label>
+<input id="goalOwner">
+</div>
+<div class="field">
+<label>POTREBNI RESURSI</label>
+<input id="resources" placeholder="Npr. osoblje, oprema, budžet">
+</div>
+<div class="field full">
+<label>PLANIRANE AKTIVNOSTI ZA OSTVARENJE CILJA</label>
+<textarea id="activities"></textarea>
+</div>
+</div>
+</div>
+
+<div class="card">
+<h2>3. PRAĆENJE I MJERENJE REZULTATA</h2>
+<div class="grid">
+<div class="field">
+<label>DATUM PRAĆENJA</label>
+<input id="reviewDate" type="date">
+</div>
+<div class="field">
+<label>OSTVARENA VRIJEDNOST</label>
+<input id="actualValue" placeholder="Npr. 91%">
+</div>
+<div class="field">
+<label>PROCENAT OSTVARENJA CILJA (AKO JE PRIMJENJIVO)</label>
+<input id="achievement" type="number" min="0" max="100" step="0.01" placeholder="Npr. 85">
+</div>
+<div class="field">
+<label>STATUS CILJA</label>
+<select id="status">
+<option value="Nije započeto">Nije započeto</option>
+<option value="U toku">U toku</option>
+<option value="Ostvareno">Ostvareno</option>
+<option value="Djelimično ostvareno">Djelimično ostvareno</option>
+<option value="Nije ostvareno">Nije ostvareno</option>
+<option value="Odgođeno">Odgođeno</option>
+</select>
+</div>
+<div class="field full">
+<label>ANALIZA REZULTATA I ODSTUPANJA</label>
+<textarea id="analysis"></textarea>
+</div>
+<div class="field full">
+<label>DOKAZI / IZVORI PODATAKA</label>
+<textarea id="evidence" placeholder="Navedite izvještaje, evidencije, mjerenja ili druge dokaze."></textarea>
+</div>
+</div>
+</div>
+
+<div class="card">
+<h2>4. AKTIVNOSTI U SLUČAJU ODSTUPANJA</h2>
+<div class="grid">
+<div class="field full">
+<label>RAZLOG NEOSTVARENJA ILI DJELIMIČNOG OSTVARENJA</label>
+<textarea id="reason"></textarea>
+</div>
+<div class="field full">
+<label>KOREKTIVNE / POBOLJŠAVAJUĆE AKTIVNOSTI</label>
+<textarea id="correctiveActions"></textarea>
+</div>
+<div class="field">
+<label>ODGOVORNA OSOBA ZA AKTIVNOSTI</label>
+<input id="actionOwner">
+</div>
+<div class="field">
+<label>ROK ZA REALIZACIJU AKTIVNOSTI</label>
+<input id="actionDeadline" type="date">
+</div>
+<div class="field">
+<label>STATUS AKTIVNOSTI</label>
+<select id="actionStatus">
+<option value="Nije potrebna aktivnost">Nije potrebna aktivnost</option>
+<option value="Planirana">Planirana</option>
+<option value="U toku">U toku</option>
+<option value="Završena">Završena</option>
+<option value="Nije realizovana">Nije realizovana</option>
+</select>
+</div>
+<div class="field">
+<label>DATUM PROVJERE EFEKTIVNOSTI</label>
+<input id="effectivenessDate" type="date">
+</div>
+<div class="field full">
+<label>REZULTAT PROVJERE EFEKTIVNOSTI</label>
+<textarea id="effectiveness"></textarea>
+</div>
+</div>
+</div>
+
+<div class="card">
+<h2>5. ZAKLJUČAK I ODOBRENJE</h2>
+<div class="grid">
+<div class="field">
+<label>DATUM ZAKLJUČNE ANALIZE</label>
+<input id="closingDate" type="date">
+</div>
+<div class="field">
+<label>ODLUKA O CILJU</label>
+<select id="decision">
+<option value="Zadržati cilj">Zadržati cilj</option>
+<option value="Definisati novi cilj">Definisati novi cilj</option>
+<option value="Izmijeniti cilj">Izmijeniti cilj</option>
+<option value="Cilj je ostvaren i zatvara se">Cilj je ostvaren i zatvara se</option>
+<option value="Prenijeti cilj u naredni period">Prenijeti cilj u naredni period</option>
+</select>
+</div>
+<div class="field full">
+<label>ZAKLJUČAK RUKOVODSTVA</label>
+<textarea id="conclusion"></textarea>
+</div>
+<div class="field">
+<label>PRIPREMIO</label>
+<input id="preparedBy">
+</div>
+<div class="field">
+<label>ODOBRIO</label>
+<input id="finalApprovedBy">
+</div>
+</div>
+
+<div class="actions no-print">
+<button type="submit" class="success">SAČUVAJ CILJ</button>
+<button type="button" class="secondary" onclick="resetForm()">NOVI UNOS</button>
+<button type="button" class="secondary" onclick="window.print()">ŠTAMPAJ / PDF</button>
+</div>
+</div>
+</form>
+
+<div class="card">
+<h2>6. SAČUVANI CILJEVI KVALITETA</h2>
+<div class="actions no-print" style="margin-top:0;margin-bottom:15px">
+<button type="button" class="secondary" onclick="exportData()">IZVEZI PODATKE (JSON)</button>
+</div>
+<div id="records" class="records">
+<p class="small">Još nema sačuvanih ciljeva.</p>
+</div>
+</div>
+</main>
+
+<footer>DocBizHub – ISO Management Assistant | Praktični obrazac za internu upotrebu</footer>
+
+<script>
+const STORAGE_KEY = "docbizhub_iso9001_ciljevi_kvaliteta";
+
+const fields = [
+"company","recordNo","planDate","period","responsible","department","approvedBy",
+"goalName","goalDescription","policyLink","process","baseline","target","unit",
+"measurement","deadline","frequency","goalOwner","resources","activities",
+"reviewDate","actualValue","achievement","status","analysis","evidence",
+"reason","correctiveActions","actionOwner","actionDeadline","actionStatus",
+"effectivenessDate","effectiveness","closingDate","decision","conclusion",
+"preparedBy","finalApprovedBy"
+];
+
+let records = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+let editingId = null;
+
+document.getElementById("company").value =
+localStorage.getItem("docbizhub_company") || "";
+
+document.getElementById("planDate").value =
+new Date().toISOString().slice(0,10);
+
+function getFormData(){
+  const data = {};
+  fields.forEach(id => {
+    data[id] = document.getElementById(id).value.trim();
+  });
+  return data;
+}
+
+function saveRecords(){
+  localStorage.setItem(STORAGE_KEY,JSON.stringify(records));
+  renderRecords();
+}
+
+document.getElementById("goalForm").addEventListener("submit",function(e){
+  e.preventDefault();
+
+  const data = getFormData();
+
+  if(!data.company || !data.goalName){
+    alert("Unesite naziv organizacije i naziv cilja.");
+    return;
+  }
+
+  if(editingId){
+    const index = records.findIndex(r=>r.id===editingId);
+    if(index!==-1){
+      records[index]={...records[index],...data};
+    }
+  }else{
+    records.unshift({
+      id:Date.now().toString(),
+      createdAt:new Date().toISOString(),
+      ...data
+    });
+  }
+
+  saveRecords();
+  resetForm();
+  alert("Cilj kvaliteta je uspješno sačuvan.");
+});
+
+function renderRecords(){
+  const container=document.getElementById("records");
+
+  if(!records.length){
+    container.innerHTML='<p class="small">Još nema sačuvanih ciljeva.</p>';
+    return;
+  }
+
+  container.innerHTML=records.map(r=>`
+    <div class="record">
+      <div>
+        <strong>${escapeHTML(r.goalName||"Cilj kvaliteta")}</strong>
+        <div class="small">
+          ${escapeHTML(r.period||"Bez perioda")}
+          · Rok: ${escapeHTML(r.deadline||"Nije naveden")}
+        </div>
+        <div class="small">
+          Status: ${escapeHTML(r.status||"Nije definisan")}
+          · Rezultat: ${escapeHTML(r.actualValue||"Nije unesen")}
+        </div>
+      </div>
+      <div class="actions no-print" style="margin:0">
+        <button type="button" class="secondary" onclick="editRecord('${r.id}')">OTVORI</button>
+        <button type="button" class="danger" onclick="deleteRecord('${r.id}')">OBRIŠI</button>
+      </div>
+    </div>
+  `).join("");
+}
+
+function editRecord(id){
+  const record=records.find(r=>r.id===id);
+  if(!record)return;
+
+  fields.forEach(field=>{
+    document.getElementById(field).value=record[field]||"";
+  });
+
+  editingId=id;
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function deleteRecord(id){
+  if(!confirm("Da li ste sigurni da želite obrisati ovaj cilj?"))return;
+  records=records.filter(r=>r.id!==id);
+  saveRecords();
+  if(editingId===id)resetForm();
+}
+
+function resetForm(){
+  document.getElementById("goalForm").reset();
+  document.getElementById("company").value=
+    localStorage.getItem("docbizhub_company")||"";
+  document.getElementById("planDate").value=
+    new Date().toISOString().slice(0,10);
+  editingId=null;
+}
+
+function exportData(){
+  const blob=new Blob([JSON.stringify(records,null,2)],{type:"application/json"});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");
+  a.href=url;
+  a.download="docbizhub_ciljevi_kvaliteta.json";
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+function escapeHTML(value){
+  return String(value??"").replace(/[&<>"']/g,char=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+  })[char]);
+}
+
+renderRecords();
+</script>
+</body>
+</html>
