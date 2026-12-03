@@ -1,0 +1,362 @@
+
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Radni nalog | DocBizHub</title>
+<style>
+:root {
+    --primary: #1769aa;
+    --dark: #172b4d;
+    --bg: #f3f6fa;
+    --border: #dce3ec;
+    --muted: #64748b;
+}
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: var(--bg);
+    color: var(--dark);
+}
+header {
+    background: #fff;
+    padding: 18px 5%;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+.logo { font-size: 21px; font-weight: bold; }
+.logo span { color: var(--primary); }
+header a { color: var(--primary); text-decoration: none; font-weight: bold; }
+main {
+    max-width: 1000px;
+    margin: 30px auto;
+    padding: 0 16px;
+}
+.card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 25px;
+    margin-bottom: 20px;
+}
+h1 { margin: 0 0 8px; font-size: 27px; }
+h2 { font-size: 18px; margin: 0 0 18px; }
+.description { color: var(--muted); margin-bottom: 22px; line-height: 1.5; }
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+.field { display: flex; flex-direction: column; gap: 7px; }
+.field.full { grid-column: 1 / -1; }
+label { font-size: 13px; font-weight: bold; }
+input, select, textarea {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    font: inherit;
+    background: #fff;
+}
+textarea { min-height: 95px; resize: vertical; }
+.actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+button {
+    border: 0;
+    border-radius: 7px;
+    padding: 12px 17px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 14px;
+}
+.primary { background: var(--primary); color: white; }
+.secondary { background: #e8eef5; color: var(--dark); }
+.notice {
+    background: #eff6ff;
+    border-left: 4px solid var(--primary);
+    padding: 12px 15px;
+    border-radius: 5px;
+    color: #294c70;
+    font-size: 13px;
+    line-height: 1.5;
+}
+footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+    padding: 20px;
+}
+@media(max-width:650px) {
+    .grid { grid-template-columns: 1fr; }
+    .field.full { grid-column: auto; }
+    .card { padding: 18px; }
+}
+@media print {
+    body { background: white; }
+    header, .actions, footer, .notice { display: none !important; }
+    main { margin: 0; max-width: none; padding: 0; }
+    .card { border: 0; padding: 0; }
+    input, select, textarea {
+        border: 1px solid #999;
+        color: black;
+    }
+}
+</style>
+</head>
+<body>
+
+<header>
+    <div class="logo">DocBiz<span>Hub</span></div>
+    <a href="../index.html">← Nazad na ISO 9001</a>
+</header>
+
+<main>
+    <section class="card">
+        <h1>Radni nalog</h1>
+        <p class="description">
+            Obrazac za evidentiranje zahtjeva kupca, planiranje i izvršenje
+            usluge ili radnog zadatka.
+        </p>
+
+        <div class="notice">
+            Unesite podatke za konkretan posao. Podaci o firmi mogu se
+            kasnije automatski preuzimati iz profila kompanije u DocBizHub-u.
+        </div>
+    </section>
+
+    <form id="workOrderForm">
+
+        <section class="card">
+            <h2>1. Podaci o firmi</h2>
+            <div class="grid">
+                <div class="field">
+                    <label for="company">Naziv firme</label>
+                    <input id="company" name="company" placeholder="Naziv kompanije">
+                </div>
+                <div class="field">
+                    <label for="companyId">ID / JIB firme</label>
+                    <input id="companyId" name="companyId" placeholder="Identifikacioni broj">
+                </div>
+                <div class="field">
+                    <label for="companyAddress">Adresa firme</label>
+                    <input id="companyAddress" name="companyAddress" placeholder="Adresa">
+                </div>
+                <div class="field">
+                    <label for="companyContact">Kontakt telefon ili e-mail</label>
+                    <input id="companyContact" name="companyContact" placeholder="Kontakt">
+                </div>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>2. Podaci o radnom nalogu</h2>
+            <div class="grid">
+                <div class="field">
+                    <label for="orderNumber">Broj radnog naloga *</label>
+                    <input id="orderNumber" name="orderNumber" required>
+                </div>
+                <div class="field">
+                    <label for="orderDate">Datum izdavanja *</label>
+                    <input type="date" id="orderDate" name="orderDate" required>
+                </div>
+                <div class="field">
+                    <label for="customer">Kupac / naručilac *</label>
+                    <input id="customer" name="customer" required>
+                </div>
+                <div class="field">
+                    <label for="customerContact">Kontakt osoba kupca</label>
+                    <input id="customerContact" name="customerContact">
+                </div>
+                <div class="field">
+                    <label for="startDate">Planirani početak</label>
+                    <input type="date" id="startDate" name="startDate">
+                </div>
+                <div class="field">
+                    <label for="endDate">Planirani završetak</label>
+                    <input type="date" id="endDate" name="endDate">
+                </div>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>3. Opis usluge ili posla</h2>
+            <div class="grid">
+                <div class="field full">
+                    <label for="service">Naziv usluge / radnog zadatka *</label>
+                    <input id="service" name="service" required>
+                </div>
+                <div class="field full">
+                    <label for="description">Opis zahtjeva i potrebnih aktivnosti *</label>
+                    <textarea id="description" name="description" required></textarea>
+                </div>
+                <div class="field full">
+                    <label for="requirements">Posebni zahtjevi kupca</label>
+                    <textarea id="requirements" name="requirements"></textarea>
+                </div>
+                <div class="field">
+                    <label for="quantity">Količina / obim posla</label>
+                    <input id="quantity" name="quantity">
+                </div>
+                <div class="field">
+                    <label for="location">Lokacija izvršenja</label>
+                    <input id="location" name="location">
+                </div>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>4. Izvršenje posla</h2>
+            <div class="grid">
+                <div class="field">
+                    <label for="responsible">Odgovorna osoba</label>
+                    <input id="responsible" name="responsible">
+                </div>
+                <div class="field">
+                    <label for="team">Izvršioci / tim</label>
+                    <input id="team" name="team">
+                </div>
+                <div class="field">
+                    <label for="actualStart">Stvarni datum početka</label>
+                    <input type="date" id="actualStart" name="actualStart">
+                </div>
+                <div class="field">
+                    <label for="actualEnd">Stvarni datum završetka</label>
+                    <input type="date" id="actualEnd" name="actualEnd">
+                </div>
+                <div class="field full">
+                    <label for="workResult">Opis izvršenog posla</label>
+                    <textarea id="workResult" name="workResult"></textarea>
+                </div>
+                <div class="field full">
+                    <label for="deviations">Odstupanja, problemi ili dodatni radovi</label>
+                    <textarea id="deviations" name="deviations"></textarea>
+                </div>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>5. Kontrola i potvrda</h2>
+            <div class="grid">
+                <div class="field">
+                    <label for="control">Rezultat kontrole</label>
+                    <select id="control" name="control">
+                        <option value="">Odaberite</option>
+                        <option>Prihvaćeno</option>
+                        <option>Prihvaćeno uz napomenu</option>
+                        <option>Nije prihvaćeno</option>
+                        <option>Čeka se kontrola</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label for="customerApproval">Potvrda kupca</label>
+                    <select id="customerApproval" name="customerApproval">
+                        <option value="">Odaberite</option>
+                        <option>Potvrđeno</option>
+                        <option>Nije potvrđeno</option>
+                        <option>Čeka se potvrda</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label for="preparedBy">Nalog pripremio</label>
+                    <input id="preparedBy" name="preparedBy">
+                </div>
+                <div class="field">
+                    <label for="approvedBy">Nalog odobrio</label>
+                    <input id="approvedBy" name="approvedBy">
+                </div>
+                <div class="field full">
+                    <label for="notes">Dodatne napomene</label>
+                    <textarea id="notes" name="notes"></textarea>
+                </div>
+            </div>
+        </section>
+
+        <section class="card">
+            <div class="actions">
+                <button type="submit" class="primary">Sačuvaj obrazac</button>
+                <button type="button" class="secondary" onclick="window.print()">Štampaj / PDF</button>
+                <button type="button" class="secondary" onclick="resetForm()">Očisti obrazac</button>
+            </div>
+            <p id="message" aria-live="polite"></p>
+        </section>
+
+    </form>
+</main>
+
+<footer>DocBizHub · ISO 9001 · Evidencija radnog naloga</footer>
+
+<script>
+const STORAGE_KEY = 'docbizhub_iso9001_work_order';
+
+const form = document.getElementById('workOrderForm');
+const message = document.getElementById('message');
+
+// Automatski broj naloga i datum
+document.getElementById('orderNumber').value =
+    'RN-' + new Date().getFullYear() + '-001';
+
+document.getElementById('orderDate').value =
+    new Date().toISOString().slice(0, 10);
+
+// Učitaj prethodno sačuvane podatke u ovom pregledniku
+function loadForm() {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (!saved) return;
+
+    try {
+        const values = JSON.parse(saved);
+        Object.keys(values).forEach(id => {
+            const field = document.getElementById(id);
+            if (field) field.value = values[id];
+        });
+    } catch (error) {
+        console.error('Greška pri učitavanju obrasca:', error);
+    }
+}
+
+// Sačuvaj obrazac lokalno
+form.addEventListener('submit', function(event) {
+    event.preventDefault();
+
+    if (!form.reportValidity()) return;
+
+    const values = {};
+    form.querySelectorAll('input, textarea, select').forEach(field => {
+        if (field.id) values[field.id] = field.value;
+    });
+
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(values));
+    message.textContent = 'Obrazac je sačuvan u ovom pregledniku.';
+    message.style.color = 'green';
+});
+
+function resetForm() {
+    if (!confirm('Da li sigurno želite očistiti sva polja?')) return;
+
+    form.reset();
+    localStorage.removeItem(STORAGE_KEY);
+
+    document.getElementById('orderNumber').value =
+        'RN-' + new Date().getFullYear() + '-001';
+
+    document.getElementById('orderDate').value =
+        new Date().toISOString().slice(0, 10);
+
+    message.textContent = 'Obrazac je očišćen.';
+}
+
+loadForm();
+</script>
+
+</body>
+</html>
