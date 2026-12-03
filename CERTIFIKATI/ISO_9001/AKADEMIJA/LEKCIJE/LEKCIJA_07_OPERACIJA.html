@@ -1,0 +1,537 @@
+```html
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lekcija 7 – Operacije | DocBizHub Akademija</title>
+<style>
+:root {
+    --navy: #10243a;
+    --blue: #1769aa;
+    --green: #15966b;
+    --light: #f3f7fb;
+    --text: #263445;
+    --muted: #64748b;
+    --border: #dce5ee;
+}
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: var(--light);
+    color: var(--text);
+    line-height: 1.7;
+}
+header {
+    background: linear-gradient(120deg, #10243a, #1769aa);
+    color: white;
+    padding: 35px 20px;
+}
+.header-inner, main {
+    max-width: 1050px;
+    margin: auto;
+}
+header .brand {
+    font-size: 14px;
+    letter-spacing: 1.5px;
+    color: #a9d8ff;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+header h1 { margin: 12px 0 8px; font-size: 32px; }
+header p { margin: 0; color: #dceeff; }
+.lesson-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+}
+.lesson-meta span {
+    background: rgba(255,255,255,.13);
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+}
+main { padding: 28px 18px 50px; }
+.card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 25px;
+    margin-bottom: 20px;
+    box-shadow: 0 3px 12px rgba(20,45,70,.04);
+}
+h2 { color: var(--navy); margin-top: 0; font-size: 23px; }
+h3 { color: var(--blue); margin-bottom: 8px; }
+p { margin-top: 8px; }
+.example, .tip, .warning {
+    padding: 14px 17px;
+    margin: 15px 0;
+    border-radius: 5px;
+}
+.example { background: #edf6ff; border-left: 4px solid var(--blue); }
+.tip { background: #edfaf4; border-left: 4px solid var(--green); }
+.warning { background: #fff7e8; border-left: 4px solid #e6a23c; }
+ul, ol { padding-left: 23px; }
+li { margin-bottom: 6px; }
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 15px 0;
+    font-size: 14px;
+}
+th, td {
+    border: 1px solid var(--border);
+    padding: 10px;
+    text-align: left;
+    vertical-align: top;
+}
+th { background: #edf3f8; color: var(--navy); }
+.question {
+    padding: 17px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    margin: 15px 0;
+}
+.question p { font-weight: bold; margin-top: 0; }
+.question label {
+    display: block;
+    padding: 7px 9px;
+    cursor: pointer;
+    border-radius: 5px;
+}
+.question label:hover { background: #f1f6fb; }
+button {
+    background: var(--blue);
+    color: white;
+    border: 0;
+    border-radius: 7px;
+    padding: 12px 20px;
+    font-size: 15px;
+    cursor: pointer;
+    font-weight: bold;
+}
+button:hover { background: #10558d; }
+#result {
+    margin-top: 18px;
+    padding: 16px;
+    border-radius: 8px;
+    display: none;
+}
+.navigation {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 25px;
+}
+.navigation a {
+    text-decoration: none;
+    color: white;
+    background: var(--navy);
+    padding: 11px 16px;
+    border-radius: 7px;
+    font-weight: bold;
+}
+.navigation a:hover { background: var(--blue); }
+footer {
+    text-align: center;
+    padding: 25px;
+    color: var(--muted);
+    font-size: 13px;
+}
+@media(max-width:650px) {
+    header h1 { font-size: 25px; }
+    .card { padding: 18px; }
+    table { font-size: 12px; }
+    th, td { padding: 7px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+    <div class="header-inner">
+        <div class="brand">DocBizHub Akademija</div>
+        <h1>Lekcija 7: Operacije</h1>
+        <p>ISO 9001:2015 – Tačka 8: Operacije</p>
+        <div class="lesson-meta">
+            <span>Modul 7</span>
+            <span>Napredak: 7. lekcija</span>
+            <span>Procijenjeno vrijeme: 45–55 minuta</span>
+        </div>
+    </div>
+</header>
+
+<main>
+
+<section class="card">
+    <h2>1. Uvod u operativne procese</h2>
+    <p>
+        Tačka 8 standarda ISO 9001:2015 odnosi se na planiranje, upravljanje
+        i realizaciju procesa koji omogućavaju organizaciji da isporuči
+        proizvode i usluge u skladu sa zahtjevima kupaca i primjenjivim
+        zakonskim i regulatornim zahtjevima.
+    </p>
+    <p>
+        Dok smo u prethodnim lekcijama govorili o planiranju, rukovodstvu,
+        resursima i kompetentnosti, sada prelazimo na ono što se svakodnevno
+        dešava u organizaciji: prijem narudžbe, nabavku, proizvodnju,
+        kontrolu, isporuku i pružanje usluge.
+    </p>
+    <div class="example">
+        <strong>Primjer:</strong> Firma koja proizvodi PVC prozore mora
+        razumjeti šta kupac traži, provjeriti dimenzije, odabrati odgovarajuće
+        materijale, organizovati proizvodnju, kontrolisati gotov proizvod
+        i osigurati pravilnu isporuku.
+    </div>
+    <p>Tačka 8 obuhvata sljedeće cjeline:</p>
+    <ol>
+        <li>Operativno planiranje i upravljanje</li>
+        <li>Zahtjeve za proizvode i usluge</li>
+        <li>Projektovanje i razvoj</li>
+        <li>Upravljanje eksterno osiguranim procesima, proizvodima i uslugama</li>
+        <li>Proizvodnju i pružanje usluga</li>
+        <li>Puštanje proizvoda i usluga</li>
+        <li>Upravljanje neusklađenim izlazima</li>
+    </ol>
+</section>
+
+<section class="card">
+    <h2>2. Operativno planiranje i upravljanje – tačka 8.1</h2>
+    <p>
+        Organizacija mora planirati, provoditi i kontrolisati procese potrebne
+        za ispunjavanje zahtjeva za proizvode i usluge.
+    </p>
+    <p>To uključuje:</p>
+    <ul>
+        <li>određivanje zahtjeva za proizvode i usluge;</li>
+        <li>utvrđivanje kriterija za procese i prihvatanje proizvoda i usluga;</li>
+        <li>određivanje potrebnih resursa;</li>
+        <li>provođenje kontrole procesa prema utvrđenim kriterijima;</li>
+        <li>čuvanje dokumentovanih informacija potrebnih za dokazivanje da su procesi provedeni prema planu.</li>
+    </ul>
+    <div class="example">
+        <strong>Primjer iz proizvodnje:</strong> Prije početka proizvodnje
+        aluminijskih vrata, firma mora imati potvrđene dimenzije, tehničke
+        specifikacije, odgovarajući materijal, radni nalog i raspoložive
+        zaposlenike.
+    </div>
+    <h3>Šta znači kontrolisati operativni proces?</h3>
+    <p>
+        To znači da organizacija ne smije samo pokrenuti proces i čekati
+        konačni rezultat. Potrebno je pratiti da li se proces odvija
+        prema planu i reagovati kada dođe do odstupanja.
+    </p>
+    <table>
+        <tr><th>Faza</th><th>Primjer kontrole</th></tr>
+        <tr><td>Prijem narudžbe</td><td>Provjera zahtjeva kupca i dimenzija</td></tr>
+        <tr><td>Nabavka</td><td>Provjera specifikacije naručenog materijala</td></tr>
+        <tr><td>Proizvodnja</td><td>Kontrola parametara i dimenzija</td></tr>
+        <tr><td>Završna kontrola</td><td>Provjera funkcionalnosti i izgleda</td></tr>
+        <tr><td>Isporuka</td><td>Provjera količine i prateće dokumentacije</td></tr>
+    </table>
+</section>
+
+<section class="card">
+    <h2>3. Zahtjevi za proizvode i usluge – tačka 8.2</h2>
+
+    <h3>3.1. Komunikacija sa kupcem – tačka 8.2.1</h3>
+    <p>
+        Organizacija mora uspostaviti odgovarajuću komunikaciju sa kupcima.
+        Ona se odnosi na informacije o proizvodima i uslugama, upite,
+        ugovore, narudžbe, izmjene, povratne informacije i reklamacije.
+    </p>
+    <p>Primjeri komunikacije sa kupcem:</p>
+    <ul>
+        <li>davanje informacija o karakteristikama proizvoda;</li>
+        <li>prijem i potvrđivanje narudžbi;</li>
+        <li>obavještavanje o rokovima isporuke;</li>
+        <li>dogovor o izmjenama zahtjeva;</li>
+        <li>prijem i rješavanje reklamacija.</li>
+    </ul>
+    <div class="example">
+        <strong>Primjer:</strong> Kupac naručuje prozor određenih dimenzija,
+        boje i vrste stakla. Prodaja mora prikupiti sve potrebne informacije
+        i prenijeti ih proizvodnji bez nejasnoća.
+    </div>
+
+    <h3>3.2. Utvrđivanje zahtjeva za proizvode i usluge – tačka 8.2.2</h3>
+    <p>
+        Prije nego što organizacija prihvati narudžbu ili se obaveže na
+        isporuku, mora utvrditi zahtjeve koji se odnose na proizvod ili uslugu.
+    </p>
+    <p>Zahtjevi mogu uključivati:</p>
+    <ul>
+        <li>zahtjeve koje je naveo kupac;</li>
+        <li>zahtjeve koji nisu izričito navedeni, ali su neophodni za namjeravanu upotrebu, kada su poznati;</li>
+        <li>zakonske i regulatorne zahtjeve;</li>
+        <li>dodatne zahtjeve koje je organizacija sama utvrdila.</li>
+    </ul>
+    <div class="example">
+        <strong>Primjer:</strong> Kupac traži ulazna vrata. Osim dimenzija,
+        boje i dizajna, potrebno je razjasniti i druge relevantne karakteristike,
+        kao što su način otvaranja, sigurnosni zahtjevi i uslovi ugradnje.
+    </div>
+
+    <h3>3.3. Preispitivanje zahtjeva – tačka 8.2.3</h3>
+    <p>
+        Organizacija mora preispitati zahtjeve prije nego što prihvati
+        obavezu isporuke proizvoda ili usluge.
+    </p>
+    <p>Preispitivanjem se provjerava:</p>
+    <ul>
+        <li>da li su zahtjevi jasno definisani;</li>
+        <li>da li su razriješene razlike između ponude i narudžbe;</li>
+        <li>da li organizacija ima kapacitete za ispunjavanje zahtjeva;</li>
+        <li>da li su utvrđeni primjenjivi zakonski i regulatorni zahtjevi.</li>
+    </ul>
+    <div class="warning">
+        <strong>Važno:</strong> Ako kupac nije dostavio dokumentovane zahtjeve,
+        organizacija treba potvrditi zahtjeve kupca prije prihvatanja narudžbe,
+        kada je to primjenjivo.
+    </div>
+
+    <h3>3.4. Izmjene zahtjeva – tačka 8.2.4</h3>
+    <p>
+        Ako se zahtjevi za proizvod ili uslugu promijene, organizacija mora
+        osigurati da relevantne dokumentovane informacije budu ažurirane
+        i da odgovarajuće osobe budu upoznate sa promjenama.
+    </p>
+    <div class="example">
+        <strong>Primjer:</strong> Kupac nakon potvrde narudžbe traži promjenu
+        boje profila. Prodaja mora evidentirati izmjenu, obavijestiti
+        proizvodnju i provjeriti da li je promjena još uvijek izvodljiva.
+    </div>
+</section>
+
+<section class="card">
+    <h2>4. Projektovanje i razvoj – tačka 8.3</h2>
+    <p>
+        Ova tačka primjenjuje se kada organizacija sama projektuje i razvija
+        proizvode ili usluge. Ako organizacija ne provodi projektovanje
+        i razvoj, može utvrditi da ovaj zahtjev nije primjenjiv, uz
+        obrazloženje u okviru sistema upravljanja kvalitetom.
+    </p>
+
+    <h3>4.1. Planiranje projektovanja i razvoja – tačka 8.3.2</h3>
+    <p>
+        Organizacija mora planirati faze i kontrole projektovanja i razvoja.
+        Potrebno je razmotriti:
+    </p>
+    <ul>
+        <li>prirodu, trajanje i složenost aktivnosti;</li>
+        <li>potrebne faze i preispitivanja;</li>
+        <li>aktivnosti verifikacije i validacije;</li>
+        <li>odgovornosti i ovlaštenja;</li>
+        <li>potrebe za internim i eksternim resursima;</li>
+        <li>komunikaciju između osoba uključenih u projektovanje.</li>
+    </ul>
+
+    <h3>4.2. Ulazi u projektovanje – tačka 8.3.3</h3>
+    <p>
+        Ulazi predstavljaju informacije i zahtjeve na osnovu kojih se
+        projektuje proizvod ili usluga.
+    </p>
+    <p>To mogu biti:</p>
+    <ul>
+        <li>funkcionalni zahtjevi i zahtjevi performansi;</li>
+        <li>zakonski i regulatorni zahtjevi;</li>
+        <li>informacije iz prethodnih sličnih projekata;</li>
+        <li>standardi i tehničke specifikacije;</li>
+        <li>moguće posljedice grešaka u proizvodu ili usluzi.</li>
+    </ul>
+
+    <h3>4.3. Kontrole projektovanja – tačka 8.3.4</h3>
+    <p>
+        Tokom projektovanja organizacija mora provoditi odgovarajuće kontrole
+        kako bi osigurala da su planirani rezultati ostvareni.
+    </p>
+    <ul>
+        <li><strong>Preispitivanje:</strong> procjena da li su rezultati projektovanja sposobni ispuniti zahtjeve.</li>
+        <li><strong>Verifikacija:</strong> provjera da li rezultati projektovanja ispunjavaju ulazne zahtjeve.</li>
+        <li><strong>Validacija:</strong> potvrda da proizvod ili usluga mogu ispuniti zahtjeve za predviđenu upotrebu.</li>
+    </ul>
+    <div class="example">
+        <strong>Primjer:</strong> Firma razvija novi model aluminijskih vrata.
+        Verifikacijom provjerava da li nacrt odgovara definisanim tehničkim
+        zahtjevima, dok validacijom provjerava da li gotova vrata odgovaraju
+        namjeravanoj upotrebi.
+    </div>
+
+    <h3>4.4. Izlazi projektovanja – tačka 8.3.5</h3>
+    <p>
+        Izlazi projektovanja moraju ispunjavati ulazne zahtjeve, biti
+        odgovarajući za naredne procese i sadržavati kriterije prihvatanja
+        i bitne karakteristike proizvoda ili usluge.
+    </p>
+
+    <h3>4.5. Izmjene projektovanja – tačka 8.3.6</h3>
+    <p>
+        Izmjene projektovanja moraju se prepoznati, preispitati i kontrolisati
+        kako ne bi negativno uticale na usklađenost proizvoda ili usluge.
+    </p>
+</section>
+
+<section class="card">
+    <h2>5. Eksterno osigurani procesi, proizvodi i usluge – tačka 8.4</h2>
+    <p>
+        Organizacija često zavisi od vanjskih dobavljača i pružalaca usluga.
+        To mogu biti dobavljači materijala, transportne firme, servisi,
+        podizvođači ili organizacije koje obavljaju dio proizvodnog procesa.
+    </p>
+    <p>
+        Organizacija mora osigurati da eksterno osigurani procesi, proizvodi
+        i usluge budu u skladu sa zahtjevima.
+    </p>
+
+    <h3>5.1. Šta treba kontrolisati?</h3>
+    <ul>
+        <li>kriterije za izbor dobavljača;</li>
+        <li>praćenje performansi dobavljača;</li>
+        <li>preispitivanje i ponovno ocjenjivanje dobavljača;</li>
+        <li>vrstu i obim kontrole koja se primjenjuje;</li>
+        <li>jasno definisane zahtjeve koji se dostavljaju dobavljačima.</li>
+    </ul>
+    <div class="example">
+        <strong>Primjer:</strong> Firma kupuje aluminijske profile od vanjskog
+        dobavljača. Prije upotrebe provjerava da li isporučeni profili
+        odgovaraju naručenoj specifikaciji i dogovorenim zahtjevima.
+    </div>
+
+    <h3>5.2. Ocjenjivanje dobavljača</h3>
+    <p>Organizacija može koristiti kriterije kao što su:</p>
+    <table>
+        <tr><th>Kriterij</th><th>Šta se prati?</th></tr>
+        <tr><td>Kvalitet</td><td>Da li materijal ispunjava specifikacije?</td></tr>
+        <tr><td>Rokovi</td><td>Da li dobavljač isporučuje na vrijeme?</td></tr>
+        <tr><td>Reklamacije</td><td>Koliko često se pojavljuju problemi?</td></tr>
+        <tr><td>Komunikacija</td><td>Da li dobavljač pravovremeno odgovara?</td></tr>
+        <tr><td>Pouzdanost</td><td>Da li može stabilno ispunjavati dogovorene zahtjeve?</td></tr>
+    </table>
+    <p>
+        Rezultati ocjenjivanja mogu biti osnova za nastavak saradnje,
+        dodatne kontrole, razvoj dobavljača ili promjenu dobavljača.
+    </p>
+
+    <h3>5.3. Informacije za eksterne dobavljače – tačka 8.4.3</h3>
+    <p>
+        Organizacija mora jasno komunicirati dobavljačima šta se od njih očekuje.
+    </p>
+    <p>To može uključivati:</p>
+    <ul>
+        <li>specifikacije proizvoda i usluga;</li>
+        <li>zahtjeve za odobravanje proizvoda, metoda i procesa;</li>
+        <li>zahtjeve za kompetentnost osoblja;</li>
+        <li>način kontrole i verifikacije;</li>
+        <li>posebne zahtjeve za isporuku i dokumentaciju.</li>
+    </ul>
+</section>
+
+<section class="card">
+    <h2>6. Proizvodnja i pružanje usluga – tačka 8.5</h2>
+    <p>
+        Proizvodnja i pružanje usluga moraju se odvijati u kontrolisanim
+        uslovima. To znači da organizacija mora osigurati da se procesi
+        provode na planiran način i uz odgovarajuće kontrole.
+    </p>
+
+    <h3>6.1. Kontrola proizvodnje i pružanja usluga – tačka 8.5.1</h3>
+    <p>Kontrolisani uslovi mogu uključivati:</p>
+    <ul>
+        <li>dostupnost dokumentovanih informacija koje definišu karakteristike proizvoda i aktivnosti;</li>
+        <li>dostupnost odgovarajućih resursa za praćenje i mjerenje;</li>
+        <li>provođenje aktivnosti praćenja i mjerenja;</li>
+        <li>korištenje odgovarajuće infrastrukture i okruženja;</li>
+        <li>imenovanje kompetentnih osoba;</li>
+        <li>validaciju procesa kada se izlaz ne može u potpunosti provjeriti naknadnim praćenjem ili mjerenjem;</li>
+        <li>provođenje aktivnosti za sprečavanje ljudskih grešaka;</li>
+        <li>provođenje aktivnosti puštanja proizvoda, isporuke i aktivnosti nakon isporuke.</li>
+    </ul>
+    <div class="example">
+        <strong>Primjer:</strong> U proizvodnji prozora radnik dobija radni
+        nalog sa dimenzijama, vrstom profila, bojom i vrstom stakla. Tokom
+        proizvodnje provjeravaju se dimenzije, kvalitet spojeva i funkcionalnost.
+    </div>
+
+    <h3>6.2. Identifikacija i sljedivost – tačka 8.5.2</h3>
+    <p>
+        Kada je potrebno, organizacija mora koristiti odgovarajuće načine
+        identifikacije izlaza kako bi osigurala usklađenost proizvoda i usluga.
+    </p>
+    <p>
+        Kada je sljedivost zahtjev, organizacija mora kontrolisati jedinstvenu
+        identifikaciju izlaza i čuvati dokumentovane informacije potrebne
+        za omogućavanje sljedivosti.
+    </p>
+    <div class="example">
+        <strong>Primjer:</strong> Svaka narudžba dobija svoj broj. Na osnovu
+        tog broja firma može pronaći podatke o kupcu, korištenom materijalu,
+        datumu proizvodnje, kontroli i isporuci.
+    </div>
+
+    <h3>6.3. Imovina kupaca ili eksternih dobavljača – tačka 8.5.3</h3>
+    <p>
+        Organizacija mora pažljivo postupati sa imovinom koja pripada kupcu
+        ili vanjskom dobavljaču, dok je pod njenom kontrolom ili se koristi
+        u njenim procesima.
+    </p>
+    <p>Primjeri takve imovine:</p>
+    <ul>
+        <li>materijal koji je kupac dostavio;</li>
+        <li>alat ili oprema kupca;</li>
+        <li>uzorci i prototipi;</li>
+        <li>crteži i tehnička dokumentacija;</li>
+        <li>lični podaci i druge informacije kupca.</li>
+    </ul>
+    <p>
+        Ako se imovina izgubi, ošteti ili postane neprikladna za upotrebu,
+        organizacija treba obavijestiti vlasnika i sačuvati dokumentovane
+        informacije o događaju.
+    </p>
+
+    <h3>6.4. Očuvanje proizvoda – tačka 8.5.4</h3>
+    <p>
+        Organizacija mora očuvati izlaze tokom proizvodnje i pružanja usluga
+        u mjeri potrebnoj da osigura njihovu usklađenost.
+    </p>
+    <p>Očuvanje može obuhvatati:</p>
+    <ul>
+        <li>identifikaciju i označavanje;</li>
+        <li>pažljivo rukovanje;</li>
+        <li>zaštitu od oštećenja;</li>
+        <li>odgovarajuće pakovanje;</li>
+        <li>skladištenje;</li>
+        <li>transport i isporuku.</li>
+    </ul>
+    <div class="example">
+        <strong>Primjer:</strong> Gotovi prozori moraju biti pravilno
+        skladišteni i zaštićeni tokom transporta kako ne bi došlo do
+        oštećenja profila ili stakla.
+    </div>
+
+    <h3>6.5. Aktivnosti nakon isporuke – tačka 8.5.5</h3>
+    <p>
+        Organizacija mora ispunjavati zahtjeve za aktivnosti nakon isporuke,
+        uzimajući u obzir zakonske zahtjeve, moguće posljedice, prirodu
+        proizvoda ili usluge i očekivanja kupca.
+    </p>
+    <p>Primjeri:</p>
+    <ul>
+        <li>garancijski uslovi;</li>
+        <li>servisiranje i održavanje;</li>
+        <li>otklanjanje nedostataka;</li>
+        <li>tehnička podrška;</li>
+        <li>obrada reklamacija.</li>
+    </ul>
+
+    <h3>6.6. Kontrola izmjena – tačka 8.5.6</h3>
+    <p>
+        Izmjene u proizvodnji ili pružanju usluga moraju se preispitati
+        i kontrolisati kako bi se osigurala stalna usklađenost sa zahtjevima.
+    </p>
+    <div class="example">
+        <strong>Primjer:</strong> Ako se u proizvodnji promijeni dobavljač
+        profila ili način obrade, firma treba procijeniti uticaj promjene
+        na kvalitet i odobriti potrebne izmjene prije njihove primjene
