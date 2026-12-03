@@ -411,25 +411,81 @@ function renderReminders(){
  });
 }
 
+
 function stats(){
- let active=data.reminders.filter(r=>!r.done);
- let late=active.filter(r=>status(r)[1]==='late');
- let soon=active.filter(r=>status(r)[1]==='soon');
- document.getElementById('countRecords').textContent=data.records.length;
- document.getElementById('countReminders').textContent=active.length;
- document.getElementById('countLate').textContent=late.length;
- document.getElementById('countSoon').textContent=soon.length;
 
- let top=[...active].sort((a,b)=>a.date.localeCompare(b.date)).slice(0,5);
- document.getElementById('upcoming').innerHTML=top.length?
-  top.map(r=>'<div class="item"><div>'+esc(r.title)+'<small>'+esc(r.date)+'</small></div><span class="pill '+status(r)[1]+'">'+status(r)[0]+'</span></div>').join(''):
-  '<div class="empty">Nema aktivnih rokova.</div>';
+    let active = data.reminders.filter(r => !r.done);
+    let late = active.filter(r => status(r)[1] === 'late');
+    let soon = active.filter(r => status(r)[1] === 'soon');
 
- let s=data.selected||'ISO 9001';
- document.getElementById('quick').innerHTML=templates[s].slice(0,4).map((t,i)=>
-  '<div class="item"><strong>'+esc(t[0])+'</strong><button type="button" onclick="choose(\\''+s+'\\');openEditor(\\''+s+'\\','+i+')">Otvori</button></div>'
- ).join('');
+    document.getElementById('countRecords').textContent = data.records.length;
+    document.getElementById('countReminders').textContent = active.length;
+    document.getElementById('countLate').textContent = late.length;
+    document.getElementById('countSoon').textContent = soon.length;
+
+    // Najbliži rokovi
+    let top = [...active]
+        .sort((a, b) => a.date.localeCompare(b.date))
+        .slice(0, 5);
+
+    let upcomingBox = document.getElementById('upcoming');
+    upcomingBox.innerHTML = '';
+
+    if (top.length === 0) {
+        upcomingBox.innerHTML = '<div class="empty">Nema aktivnih rokova.</div>';
+    } else {
+        top.forEach(r => {
+            let item = document.createElement('div');
+            item.className = 'item';
+
+            let info = document.createElement('div');
+            info.textContent = r.title;
+
+            let date = document.createElement('small');
+            date.textContent = r.date;
+            info.appendChild(date);
+
+            let badge = document.createElement('span');
+            badge.className = 'pill ' + status(r)[1];
+            badge.textContent = status(r)[0];
+
+            item.appendChild(info);
+            item.appendChild(badge);
+            upcomingBox.appendChild(item);
+        });
+    }
+
+    // Brzi pristup obrascima
+    let quickBox = document.getElementById('quick');
+    quickBox.innerHTML = '';
+
+    let standard = data.selected || 'ISO 9001';
+
+    templates[standard].slice(0, 4).forEach((template, index) => {
+
+        let item = document.createElement('div');
+        item.className = 'item';
+
+        let title = document.createElement('strong');
+        title.textContent = template[0];
+
+        let button = document.createElement('button');
+        button.type = 'button';
+        button.textContent = 'Otvori';
+
+        button.addEventListener('click', function() {
+            show('forms', document.querySelectorAll('.tab')[2]);
+            document.getElementById('standardSelect').value = standard;
+            renderForms();
+            openEditor(standard, index);
+        });
+
+        item.appendChild(title);
+        item.appendChild(button);
+        quickBox.appendChild(item);
+    });
 }
+
 
 function renderRecords(){
  let box=document.getElementById('recordList');
