@@ -1,0 +1,437 @@
+
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mjerenje zadovoljstva kupaca | DocBizHub</title>
+<style>
+:root{--blue:#1769aa;--dark:#17324d;--light:#f3f7fb;--border:#dce5ee;--green:#16834a;--red:#c0392b}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:var(--light);color:#263746}
+header{background:var(--dark);color:white;padding:20px 5%;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+header a{color:white;text-decoration:none}
+main{max-width:1100px;margin:28px auto;padding:0 16px}
+h1{font-size:27px;color:var(--dark);margin-bottom:8px}
+.subtitle{color:#617386;line-height:1.5;margin-bottom:22px}
+.card{background:white;border:1px solid var(--border);border-radius:12px;padding:22px;margin-bottom:20px;box-shadow:0 3px 12px #17324d0a}
+h2{font-size:18px;color:var(--dark);border-bottom:1px solid var(--border);padding-bottom:12px;margin-top:0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field.full{grid-column:1/-1}
+label{font-size:12px;font-weight:bold;color:#526579;text-transform:uppercase}
+input,select,textarea{width:100%;padding:11px;border:1px solid #cbd7e2;border-radius:7px;font:14px Arial;background:white}
+textarea{min-height:85px;resize:vertical}
+button{border:0;border-radius:7px;padding:11px 16px;font-weight:bold;cursor:pointer;background:var(--blue);color:white}
+button.secondary{background:#e8eef4;color:var(--dark)}
+button.danger{background:#fbe9e7;color:var(--red)}
+button.success{background:var(--green)}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}
+.notice{background:#fff8e8;border-left:4px solid #e3a52b;padding:13px;border-radius:5px;font-size:13px;line-height:1.5;margin-bottom:20px}
+.rating-table{width:100%;border-collapse:collapse;min-width:540px}
+.rating-table th,.rating-table td{padding:10px;border:1px solid var(--border);text-align:left;font-size:13px}
+.rating-table th{background:#edf3f8;color:var(--dark);font-size:11px}
+.rating-table select{min-width:100px}
+.table-wrap{overflow-x:auto}
+.records{display:grid;gap:12px}
+.record{border:1px solid var(--border);border-radius:8px;padding:14px;display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.record strong{color:var(--dark)}
+.small{font-size:12px;color:#718096}
+.score{font-size:20px;font-weight:bold;color:var(--blue)}
+@media(max-width:650px){.grid{grid-template-columns:1fr}.field.full{grid-column:auto}header{padding:17px}h1{font-size:23px}.card{padding:16px}}
+@media print{header,.no-print,footer{display:none!important}body{background:white}main{max-width:none;margin:0;padding:0}.card{box-shadow:none;border:1px solid #bbb;break-inside:avoid}input,select,textarea{border:0;padding:3px}}
+</style>
+</head>
+<body>
+<header>
+<strong>DOCBIZHUB | ISO 9001</strong>
+<a href="../index.html">← NAZAD NA ISO 9001</a>
+</header>
+
+<main>
+<h1>MJERENJE ZADOVOLJSTVA KUPACA</h1>
+<p class="subtitle">Evidencija zadovoljstva kupaca, povratnih informacija, ocjena, primjedbi i aktivnosti za poboljšanje kvaliteta proizvoda i usluga.</p>
+
+<div class="notice">
+Organizacija određuje način, učestalost i kriterije mjerenja zadovoljstva kupaca u skladu sa svojim poslovanjem. Ovaj obrazac je praktičan alat za prikupljanje i analizu povratnih informacija, a nije jedini propisani način mjerenja zadovoljstva.
+</div>
+
+<form id="surveyForm">
+<div class="card">
+<h2>1. PODACI O ORGANIZACIJI I MJERENJU</h2>
+<div class="grid">
+<div class="field full">
+<label>NAZIV ORGANIZACIJE</label>
+<input id="company" required>
+</div>
+<div class="field">
+<label>BROJ EVIDENCIJE</label>
+<input id="recordNo" placeholder="Npr. ZK-001">
+</div>
+<div class="field">
+<label>DATUM EVIDENTIRANJA</label>
+<input id="entryDate" type="date">
+</div>
+<div class="field">
+<label>PERIOD MJERENJA</label>
+<input id="period" placeholder="Npr. Januar–Mart 2026">
+</div>
+<div class="field">
+<label>NAČIN PRIKUPLJANJA POVRATNIH INFORMACIJA</label>
+<select id="method">
+<option value="Anketa">Anketa</option>
+<option value="Direktan razgovor">Direktan razgovor</option>
+<option value="E-mail">E-mail</option>
+<option value="Telefonski razgovor">Telefonski razgovor</option>
+<option value="Analiza reklamacija">Analiza reklamacija</option>
+<option value="Praćenje ponovljenih narudžbi">Praćenje ponovljenih narudžbi</option>
+<option value="Drugo">Drugo</option>
+</select>
+</div>
+<div class="field">
+<label>ODGOVORNA OSOBA</label>
+<input id="responsible">
+</div>
+</div>
+</div>
+
+<div class="card">
+<h2>2. PODACI O KUPCU</h2>
+<div class="grid">
+<div class="field">
+<label>NAZIV KUPCA</label>
+<input id="customer" required>
+</div>
+<div class="field">
+<label>KONTAKT OSOBA</label>
+<input id="contact">
+</div>
+<div class="field">
+<label>E-MAIL / TELEFON</label>
+<input id="contactInfo">
+</div>
+<div class="field">
+<label>PROIZVOD / USLUGA</label>
+<input id="product">
+</div>
+<div class="field">
+<label>BROJ NARUDŽBE / UGOVORA</label>
+<input id="orderNo">
+</div>
+<div class="field">
+<label>DATUM ISPORUKE / PRUŽANJA USLUGE</label>
+<input id="deliveryDate" type="date">
+</div>
+</div>
+</div>
+
+<div class="card">
+<h2>3. OCJENA ZADOVOLJSTVA KUPCA</h2>
+<p class="small">Ocijenite svaku stavku od 1 do 5. Ocjena 1 znači veoma nezadovoljan, a 5 veoma zadovoljan. Stavku možete ostaviti neocijenjenu ako nije primjenjiva.</p>
+<div class="table-wrap">
+<table class="rating-table">
+<thead>
+<tr>
+<th>KRITERIJ</th>
+<th>OCJENA (1–5)</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>KVALITET PROIZVODA / USLUGE</td><td><select class="rating" id="r1"><option value="">Nije ocijenjeno</option><option value="1">1 – Veoma loše</option><option value="2">2 – Loše</option><option value="3">3 – Zadovoljavajuće</option><option value="4">4 – Dobro</option><option value="5">5 – Odlično</option></select></td></tr>
+<tr><td>POŠTOVANJE DOGOVORENIH ROKOVA</td><td><select class="rating" id="r2"><option value="">Nije ocijenjeno</option><option value="1">1 – Veoma loše</option><option value="2">2 – Loše</option><option value="3">3 – Zadovoljavajuće</option><option value="4">4 – Dobro</option><option value="5">5 – Odlično</option></select></td></tr>
+<tr><td>KOMUNIKACIJA I DOSTUPNOST</td><td><select class="rating" id="r3"><option value="">Nije ocijenjeno</option><option value="1">1 – Veoma loše</option><option value="2">2 – Loše</option><option value="3">3 – Zadovoljavajuće</option><option value="4">4 – Dobro</option><option value="5">5 – Odlično</option></select></td></tr>
+<tr><td>ODNOS CIJENE I KVALITETA</td><td><select class="rating" id="r4"><option value="">Nije ocijenjeno</option><option value="1">1 – Veoma loše</option><option value="2">2 – Loše</option><option value="3">3 – Zadovoljavajuće</option><option value="4">4 – Dobro</option><option value="5">5 – Odlično</option></select></td></tr>
+<tr><td>POSTUPANJE PO ZAHTJEVIMA KUPCA</td><td><select class="rating" id="r5"><option value="">Nije ocijenjeno</option><option value="1">1 – Veoma loše</option><option value="2">2 – Loše</option><option value="3">3 – Zadovoljavajuće</option><option value="4">4 – Dobro</option><option value="5">5 – Odlično</option></select></td></tr>
+<tr><td>UKUPNO ZADOVOLJSTVO</td><td><select class="rating" id="r6"><option value="">Nije ocijenjeno</option><option value="1">1 – Veoma loše</option><option value="2">2 – Loše</option><option value="3">3 – Zadovoljavajuće</option><option value="4">4 – Dobro</option><option value="5">5 – Odlično</option></select></td></tr>
+</tbody>
+</table>
+</div>
+<div class="actions no-print">
+<button type="button" class="secondary" onclick="calculateScore()">IZRAČUNAJ PROSJEČNU OCJENU</button>
+<span id="scoreDisplay" class="score">Prosjek: —</span>
+</div>
+</div>
+
+<div class="card">
+<h2>4. KOMENTARI I POVRATNE INFORMACIJE</h2>
+<div class="grid">
+<div class="field full">
+<label>ŠTA KUPAC POSEBNO POZITIVNO OCJENJUJE?</label>
+<textarea id="positive"></textarea>
+</div>
+<div class="field full">
+<label>PRIMJEDBE / NEZADOVOLJSTVO KUPCA</label>
+<textarea id="negative"></textarea>
+</div>
+<div class="field full">
+<label>PRIJEDLOZI KUPCA ZA POBOLJŠANJE</label>
+<textarea id="suggestions"></textarea>
+</div>
+<div class="field">
+<label>DA LI JE KUPAC PODNIO REKLAMACIJU?</label>
+<select id="complaint">
+<option value="Ne">Ne</option>
+<option value="Da">Da</option>
+<option value="U postupku provjere">U postupku provjere</option>
+</select>
+</div>
+<div class="field">
+<label>REFERENCA NA REKLAMACIJU</label>
+<input id="complaintRef" placeholder="Broj reklamacije, ako postoji">
+</div>
+</div>
+</div>
+
+<div class="card">
+<h2>5. ANALIZA I AKTIVNOSTI ZA POBOLJŠANJE</h2>
+<div class="grid">
+<div class="field">
+<label>OPĆA OCJENA ZADOVOLJSTVA</label>
+<select id="overall">
+<option value="Veoma zadovoljan">Veoma zadovoljan</option>
+<option value="Zadovoljan">Zadovoljan</option>
+<option value="Djelimično zadovoljan">Djelimično zadovoljan</option>
+<option value="Nezadovoljan">Nezadovoljan</option>
+<option value="Potrebna dodatna analiza">Potrebna dodatna analiza</option>
+</select>
+</div>
+<div class="field">
+<label>DA LI JE POTREBNA AKTIVNOST?</label>
+<select id="actionRequired">
+<option value="Ne">Ne</option>
+<option value="Da">Da</option>
+<option value="Potrebna dodatna analiza">Potrebna dodatna analiza</option>
+</select>
+</div>
+<div class="field full">
+<label>UTVRĐENI UZROCI NEZADOVOLJSTVA / PROSTOR ZA POBOLJŠANJE</label>
+<textarea id="analysis"></textarea>
+</div>
+<div class="field full">
+<label>PLANIRANA AKTIVNOST</label>
+<textarea id="plannedAction"></textarea>
+</div>
+<div class="field">
+<label>ODGOVORNA OSOBA ZA AKTIVNOST</label>
+<input id="actionResponsible">
+</div>
+<div class="field">
+<label>ROK ZA REALIZACIJU</label>
+<input id="actionDeadline" type="date">
+</div>
+<div class="field">
+<label>STATUS AKTIVNOSTI</label>
+<select id="actionStatus">
+<option value="Nije potrebna aktivnost">Nije potrebna aktivnost</option>
+<option value="Planirana">Planirana</option>
+<option value="U toku">U toku</option>
+<option value="Završena">Završena</option>
+<option value="Nije realizovana">Nije realizovana</option>
+</select>
+</div>
+<div class="field">
+<label>DATUM PROVJERE EFEKTIVNOSTI</label>
+<input id="effectivenessDate" type="date">
+</div>
+<div class="field full">
+<label>REZULTAT I ZAKLJUČAK PROVJERE EFEKTIVNOSTI</label>
+<textarea id="effectiveness"></textarea>
+</div>
+<div class="field full">
+<label>ZAVRŠNI ZAKLJUČAK I DODATNE NAPOMENE</label>
+<textarea id="conclusion"></textarea>
+</div>
+<div class="field">
+<label>EVIDENCIJU PRIPREMIO</label>
+<input id="preparedBy">
+</div>
+<div class="field">
+<label>ODOBRIO</label>
+<input id="approvedBy">
+</div>
+</div>
+
+<div class="actions no-print">
+<button type="submit" class="success">SAČUVAJ EVIDENCIJU</button>
+<button type="button" class="secondary" onclick="resetForm()">NOVI UNOS</button>
+<button type="button" class="secondary" onclick="window.print()">ŠTAMPAJ / PDF</button>
+</div>
+</div>
+</form>
+
+<div class="card">
+<h2>6. SAČUVANE EVIDENCIJE ZADOVOLJSTVA KUPACA</h2>
+<div class="actions no-print" style="margin-top:0;margin-bottom:15px">
+<button type="button" class="secondary" onclick="exportData()">IZVEZI PODATKE (JSON)</button>
+</div>
+<div id="records" class="records">
+<p class="small">Još nema sačuvanih evidencija.</p>
+</div>
+</div>
+</main>
+
+<footer>DocBizHub – ISO Management Assistant | Praktični obrazac za internu upotrebu</footer>
+
+<script>
+const STORAGE_KEY = "docbizhub_iso9001_zadovoljstvo_kupaca";
+
+const fields = [
+"company","recordNo","entryDate","period","method","responsible",
+"customer","contact","contactInfo","product","orderNo","deliveryDate",
+"r1","r2","r3","r4","r5","r6",
+"positive","negative","suggestions","complaint","complaintRef",
+"overall","actionRequired","analysis","plannedAction","actionResponsible",
+"actionDeadline","actionStatus","effectivenessDate","effectiveness",
+"conclusion","preparedBy","approvedBy"
+];
+
+let records = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+let editingId = null;
+
+document.getElementById("company").value =
+localStorage.getItem("docbizhub_company") || "";
+
+document.getElementById("entryDate").value =
+new Date().toISOString().slice(0,10);
+
+function calculateScore(){
+  const ratings = ["r1","r2","r3","r4","r5","r6"]
+    .map(id => Number(document.getElementById(id).value))
+    .filter(value => value >= 1 && value <= 5);
+
+  const display = document.getElementById("scoreDisplay");
+
+  if(!ratings.length){
+    display.textContent = "Prosjek: —";
+    return null;
+  }
+
+  const average = ratings.reduce((sum,value)=>sum+value,0)/ratings.length;
+  display.textContent = "Prosjek: " + average.toFixed(2) + " / 5";
+  return average;
+}
+
+document.querySelectorAll(".rating").forEach(select => {
+  select.addEventListener("change", calculateScore);
+});
+
+function getFormData(){
+  const data = {};
+  fields.forEach(id => {
+    data[id] = document.getElementById(id).value.trim();
+  });
+  data.averageScore = calculateScore();
+  return data;
+}
+
+function saveRecords(){
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+  renderRecords();
+}
+
+document.getElementById("surveyForm").addEventListener("submit",function(e){
+  e.preventDefault();
+
+  const data = getFormData();
+
+  if(!data.company || !data.customer){
+    alert("Unesite naziv organizacije i naziv kupca.");
+    return;
+  }
+
+  if(editingId){
+    const index = records.findIndex(r => r.id === editingId);
+    if(index !== -1){
+      records[index] = {...records[index],...data};
+    }
+  }else{
+    records.unshift({
+      id:Date.now().toString(),
+      createdAt:new Date().toISOString(),
+      ...data
+    });
+  }
+
+  saveRecords();
+  resetForm();
+  alert("Evidencija je uspješno sačuvana.");
+});
+
+function renderRecords(){
+  const container = document.getElementById("records");
+
+  if(!records.length){
+    container.innerHTML = '<p class="small">Još nema sačuvanih evidencija.</p>';
+    return;
+  }
+
+  container.innerHTML = records.map(r=>`
+    <div class="record">
+      <div>
+        <strong>${escapeHTML(r.customer || "Kupac")}</strong>
+        <div class="small">
+          ${escapeHTML(r.product || "Bez proizvoda/usluge")}
+          · ${escapeHTML(r.entryDate || "Bez datuma")}
+        </div>
+        <div class="small">
+          ${r.averageScore ? "Prosječna ocjena: "+Number(r.averageScore).toFixed(2)+"/5" : "Ocjena nije unesena"}
+        </div>
+      </div>
+      <div class="actions no-print" style="margin:0">
+        <button type="button" class="secondary" onclick="editRecord('${r.id}')">OTVORI</button>
+        <button type="button" class="danger" onclick="deleteRecord('${r.id}')">OBRIŠI</button>
+      </div>
+    </div>
+  `).join("");
+}
+
+function editRecord(id){
+  const record = records.find(r=>r.id===id);
+  if(!record)return;
+
+  fields.forEach(field=>{
+    document.getElementById(field).value=record[field]||"";
+  });
+
+  editingId=id;
+  calculateScore();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function deleteRecord(id){
+  if(!confirm("Da li ste sigurni da želite obrisati ovu evidenciju?"))return;
+  records=records.filter(r=>r.id!==id);
+  saveRecords();
+  if(editingId===id)resetForm();
+}
+
+function resetForm(){
+  document.getElementById("surveyForm").reset();
+  document.getElementById("company").value=
+    localStorage.getItem("docbizhub_company")||"";
+  document.getElementById("entryDate").value=
+    new Date().toISOString().slice(0,10);
+  document.getElementById("scoreDisplay").textContent="Prosjek: —";
+  editingId=null;
+}
+
+function exportData(){
+  const blob=new Blob([JSON.stringify(records,null,2)],{type:"application/json"});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");
+  a.href=url;
+  a.download="docbizhub_zadovoljstvo_kupaca.json";
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+function escapeHTML(value){
+  return String(value??"").replace(/[&<>"']/g,char=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+  })[char]);
+}
+
+renderRecords();
+</script>
+</body>
+</html>
