@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DocBizHub Akademija | Završni ISO 9001 ispit</title>
+<style>
+:root {
+  --navy:#10243a;
+  --blue:#1769aa;
+  --green:#16845b;
+  --light:#f2f6fa;
+  --text:#243447;
+  --muted:#65758b;
+  --border:#dce5ee;
+  --red:#bd3434;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  background:var(--light);
+  color:var(--text);
+  line-height:1.65;
+}
+header{
+  background:linear-gradient(120deg,#10243a,#1769aa);
+  color:white;
+  padding:38px 20px;
+  text-align:center;
+}
+header .brand{
+  font-size:14px;
+  letter-spacing:2px;
+  font-weight:bold;
+  color:#b9dcf5;
+}
+header h1{margin:12px 0 8px;font-size:30px}
+header p{margin:0;color:#e0edf8}
+.container{max-width:950px;margin:28px auto;padding:0 16px}
+.card{
+  background:white;
+  border:1px solid var(--border);
+  border-radius:13px;
+  padding:25px;
+  margin-bottom:20px;
+  box-shadow:0 4px 15px rgba(20,45,70,.045);
+}
+h2{color:var(--navy);margin-top:0}
+.info-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+  gap:12px;
+  margin-top:18px;
+}
+.info{
+  background:#f0f6fb;
+  border-radius:9px;
+  padding:14px;
+}
+.info strong{display:block;color:var(--blue);font-size:21px}
+.info span{font-size:13px;color:var(--muted)}
+.progress-wrap{
+  height:9px;background:#e7edf3;border-radius:20px;
+  overflow:hidden;margin:15px 0 5px;
+}
+.progress{
+  height:100%;width:0;background:var(--green);
+  transition:width .2s;
+}
+.question{
+  padding:20px 0;
+  border-bottom:1px solid var(--border);
+}
+.question:last-child{border-bottom:0}
+.question h3{font-size:17px;margin:0 0 13px;color:var(--navy)}
+.qnumber{color:var(--blue);font-weight:bold}
+.option{
+  display:flex;gap:11px;align-items:flex-start;
+  padding:11px 13px;margin:8px 0;
+  border:1px solid var(--border);border-radius:8px;
+  cursor:pointer;transition:.15s;
+}
+.option:hover{background:#f4f8fc;border-color:#9bbbd5}
+.option input{margin-top:5px;accent-color:var(--blue)}
+.option.correct{background:#e8f7ef;border-color:#70bd91}
+.option.wrong{background:#fff0f0;border-color:#df9696}
+button{
+  border:0;border-radius:8px;padding:13px 20px;
+  font-weight:bold;font-size:15px;cursor:pointer;
+}
+.primary{background:var(--blue);color:white}
+.primary:hover{background:#10558c}
+.secondary{background:#eaf0f5;color:var(--navy)}
+button:disabled{opacity:.5;cursor:not-allowed}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+#result{display:none}
+.result-status{
+  font-size:25px;font-weight:bold;margin-bottom:8px;
+}
+.pass{color:var(--green)}
+.fail{color:var(--red)}
+.result-score{font-size:42px;font-weight:bold;color:var(--navy)}
+.explanation{
+  background:#f4f7fa;padding:12px;border-radius:8px;
+  margin-top:10px;font-size:14px;
+}
+footer{text-align:center;color:var(--muted);padding:25px;font-size:13px}
+.navlinks{
+  display:flex;flex-wrap:wrap;gap:15px;margin-top:15px
+}
+a{color:var(--blue);font-weight:bold;text-decoration:none}
+a:hover{text-decoration:underline}
+.notice{
+  border-left:4px solid var(--blue);
+  padding:12px 15px;background:#f0f6fb;
+  border-radius:5px;font-size:14px;
+}
+@media(max-width:600px){
+  header h1{font-size:24px}
+  .card{padding:18px}
+  .actions button{width:100%}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">DOCBIZHUB AKADEMIJA</div>
+  <h1>Završni ispit – ISO 9001:2015</h1>
+  <p>Provjera znanja iz sistema upravljanja kvalitetom</p>
+</header>
+
+<main class="container">
+
+<section class="card">
+  <h2>Dobro došli na završni ispit</h2>
+  <p>
+    Ovaj ispit obuhvata gradivo svih devet lekcija DocBizHub ISO 9001 Akademije.
+    Pitanja provjeravaju razumijevanje zahtjeva standarda, njihovu praktičnu
+    primjenu i sposobnost povezivanja različitih elemenata sistema upravljanja kvalitetom.
+  </p>
+
+  <div class="info-grid">
+    <div class="info"><strong>20</strong><span>Pitanja</span></div>
+    <div class="info"><strong>80%</strong><span>Potrebno za prolaz</span></div>
+    <div class="info"><strong>16/20</strong><span>Minimalan broj bodova</span></div>
+    <div class="info"><strong>9</strong><span>Obuhvaćenih lekcija</span></div>
+  </div>
+
+  <p class="notice">
+    Svako pitanje ima jedan tačan odgovor. Za prolaz je potrebno ostvariti
+    najmanje 16 tačnih odgovora. Rezultat se prikazuje nakon predaje ispita.
+  </p>
+
+  <div class="progress-wrap">
+    <div class="progress" id="progress"></div>
+  </div>
+  <small id="progressText">Odgovoreno: 0 od 20 pitanja</small>
+</section>
+
+<section class="card">
+  <h2>Ispitna pitanja</h2>
+  <form id="examForm">
+
+    <div class="question">
+      <h3><span class="qnumber">1.</span> Koja je osnovna svrha standarda ISO 9001:2015?</h3>
+      <label class="option"><input type="radio" name="q1" value="0"> Uvođenje obavezne kontrole svakog zaposlenika</label>
+      <label class="option"><input type="radio" name="q1" value="1"> Uspostavljanje sistema koji dosljedno ispunjava zahtjeve kupaca i primjenjive zahtjeve</label>
+      <label class="option"><input type="radio" name="q1" value="2"> Povećanje proizvodnje bez obzira na kvalitet</label>
+      <label class="option"><input type="radio" name="q1" value="3"> Zamjena svih poslovnih procedura finansijskim izvještajima</label>
+    </div>
+
+    <div class="question">
+      <h3><span class="qnumber">2.</span> Koliko principa upravljanja kvalitetom prepoznaje ISO 9000?</h3>
+      <label class="option"><input type="radio" name="q2" value="0"> Pet</label>
+      <label class="option"><input type="radio" name="q2" value="1"> Sedam</label>
+      <label class="option"><input type="radio" name="q2" value="2"> Devet</label>
+      <label class="option"><input type="radio" name="q2" value="3"> Deset</label>
+    </div>
+
+    <div class="question">
+      <h3><span class="qnumber">3.</span> Šta znači procesni pristup?</h3>
+      <label class="option"><input type="radio" name="q3" value="0"> Posmatranje aktivnosti kao nepovezanih zadataka</label>
+      <label class="option"><input type="radio" name="q3" value="1"> Upravljanje povezanim aktivnostima kao međusobno povezanim procesima</label>
+      <label class="option"><input type="radio" name="q3" value="2"> Prebacivanje odgovornosti na vanjske dobavljače</label>
+      <label class="option"><input type="radio" name="q3" value="3"> Ukidanje mjerenja rezultata</label>
+    </div>
+
+    <div class="question">
+      <h3><span class="qnumber">4.</span> Šta organizacija treba utvrditi prilikom analize konteksta?</h3>
+      <label class="option"><input type="radio" name="q4" value="0"> Samo broj zaposlenih</label>
+      <label class="option"><input type="radio" name="q4" value="1"> Interna i eksterna pitanja relevantna za njenu svrhu i strateški pravac</label>
+      <label class="option"><input type="radio" name="q4" value="2"> Samo finansijski rezultat prethodne godine</label>
+      <label class="option"><input type="radio" name="q4" value="3"> Isključivo konkurentske cijene</label>
+    </div>
+
+    <div class="question">
+      <h3><span class="qnumber">5.</span> Ko su relevantne zainteresovane strane?</h3>
+      <label class="option"><input type="radio" name="q5" value="0"> Samo vlasnici organizacije</label>
+      <label class="option"><input type="radio" name="q5" value="1"> Samo kupci</label>
+      <label class="option"><input type="radio" name="q5" value="2"> Strane koje su relevantne za sistem i čiji zahtjevi mogu uticati na sposobnost organizacije da ostvari rezultate</label>
+      <label class="option"><input type="radio" name="q5" value="3"> Sve osobe koje su ikada kontaktirale organizaciju</label>
+    </div>
+
+    <div class="question">
+      <h3><span class="qnumber">6.</span> Ko ima krajnju odgovornost za djelotvornost sistema upravljanja kvalitetom?</h3>
+      <label class="option"><input type="radio" name="q6" value="0"> Samo interni auditor</label>
+      <label class="option"><input type="radio" name="q6" value="1"> Najviše rukovodstvo</label>
+      <label class="option"><input type="radio" name="q6" value="2"> Samo rukovodilac proizvodnje</label>
+      <label class="option"><input type="radio" name="q6" value="3"> Vanjski konsultant</label>
+    </div>
+
+    <div class="question">
+      <h3><span class="qnumber">7.</span> Šta znači usmjerenost na kupca?</h3>
+      <label class="option"><input type="radio" name="q7" value="0"> Prihvatanje svakog zahtjeva bez procjene</label>
+      <label class="option"><input type="radio" name="q7" value="1"> Razumijevanje zahtjeva kupaca i nastojanje da se poveća njihovo zadovoljstvo</label>
+      <label class="option"><input type="radio" name="q7" value="2"> Davanje prednosti brzini isporuke nad svim drugim zahtjevima</label>
+      <label class="option"><input type="radio" name="q7" value="3"> Smanjenje komunikacije s kupcima</label>
+    </div>
+
+    <div class="question">
+      <h3><span class="qnumber">8.</span> Šta je rizik u kontekstu sistema upravljanja kvalitetom?</h3>
+      <label class="option"><input type="radio" name="q8" value="0"> Isključivo finansijski gubitak</label>
+      <label class="option"><input type="radio" name="q8" value="1"> Uticaj neizvjesnosti na očekivani rezultat</label>
+      <label class="option"><input type="radio" name="q8" value="2"> Svaka greška zaposlenika</label>
+      <label class="option"><input type="radio" name="q8" value="3"> Samo reklamacija kupca</label>
+    </div>
+
+    <div class="question">
+      <h3><span class="qnumber">9.</span> Šta organizacija treba uraditi s rizicima i prilikama?</h3>
+      <label class="option"><input type="radio" name="q9" value="0"> Ignorisati ih dok se problem ne pojavi</label>
+      <label class="option"><input type="radio" name="q9" value="1"> Planirati aktivnosti za njihovo razmatranje i integrisati ih u procese</label>
+      <label class="option"><input type="radio" name="q9" value="2"> Voditi samo finansijsku evidenciju</label>
+      <label class="option"><input type="radio" name="q9" value="3"> Prenijeti ih isključivo na kupca</label>
+    </div>
+
+    <div class="question">
+      <h3><span class="qnumber">10.</span> Šta je cilj utvrđivanja ciljeva kvaliteta?</h3>
+      <label class="option"><input type="radio" name="q10" value="0"> Postavljanje opštih izjava bez mjerenja</label>
+      <label class="option"><input type="radio" name="q10" value="1"> Definisanje rezultata koji su usklađeni s politikom kvaliteta i mogu se pratiti</label>
+      <label class="option"><input type="radio" name="q10" value="2"> Zamjena poslovne strategije</label>
+      <label class="option"><input type="radio" name="q10" value="3"> Povećanje broja dokumenata</label>
+    </div>
+
+    <div class="question">
+      <h3><span class="qnumber">11.</span> Šta je kompetentnost zaposlenika?</h3>
+      <label class="option"><input type="radio" name="q11" value="0"> Samo formalna diploma</label>
+      <label class="option"><input type="radio" name="q11" value="1"> Sposobnost primjene znanja i vještina radi postizanja predviđenih rezultata</label>
+      <label class="option"><input type="radio" name="q11" value="2"> Broj godina provedenih u organizaciji</label>
+      <label class="option"><input type="radio" name="q11" value="3"> Isključivo poznavanje internih procedura</label>
+    </div>
+
+    <div class="question">
+      <h3><span class="qnumber">12.</span> Koji je primjer odgovarajuće dokumentovane informacije?</h3>
+      <label class="option"><input type="radio" name="q12" value="0"> Neprovjerena usmena pretpostavka</label>
+      <label class="option"><input type="radio" name="q12" value="1"> Zapis o izvršenoj kontroli proizvoda</label>
+      <label class="option"><input type="radio" name="q12" value="2"> Privatna poruka bez poslovne relevantnosti</label>
+      <label class="option"><input type="radio" name="q12" value="3"> Nezvanična bilješka bez identifikacije</label>
+    </div>
+
+    <div class="question">
+      <h3><span class="qnumber">13.</span> Šta treba uraditi prije prihvatanja narudžbe kupca?</h3>
+      <label class="option"><input type="radio" name="q13" value="0"> Odmah započeti proizvodnju</label>
+      <label class="option"><input type="radio" name="q13" value="1"> Pregledati zahtjeve i potvrditi sposobnost njihovog ispunjavanja</label>
+      <label class="option"><input type="radio" name="q13" value="2"> Prepustiti kupcu da definiše interne procese</label>
+      <label class="option"><input type="radio" name="q13" value="3"> Zanemariti nejasne zahtjeve</label>
+    </div>
+
+    <div class="question">
+      <h3><span class="qnumber">14.</span> Kako organizacija treba kontrolisati vanjske dobavljače?</h3>
+      <label class="option"><input type="radio" name="q14" value="0"> Bez provjere, ako je cijena povoljna</label>
+      <label class="option"><input type="radio" name="q14" value="1"> U skladu s uticajem njihovih proizvoda i usluga na sposobnost ispunjavanja zahtjeva</label>
+      <label class="option"><input type="radio" name="q14" value="2"> Samo putem usmenih dogovora</label>
+      <label class="option"><input type="radio" name="q14" value="3"> Isključivo nakon pojave reklamacije</label>
+    </div>
+
+    <div class="question">
+      <h3><span class="qnumber">15.</span> Šta je sljedivost?</h3>
+      <label class="option"><input type="radio" name="q15" value="0"> Mogućnost smanjenja troškova</label>
+      <label class="option"><input type="radio" name="q15" value="1"> Mogućnost praćenja historije, primjene ili lokacije proizvoda ili aktivnosti</label>
+      <label class="option"><input type="radio" name="q15" value="2"> Evidencija prisustva zaposlenika</label>
+      <label class="option"><input type="radio" name="q15" value="3"> Kontrola radnog vremena</label>
+    </div>
+
+    <div class="question">
+      <h3><span class="qnumber">16.</span> Koja je svrha interne provjere (audita)?</h3>
+      <label class="option"><input type="radio" name="q16" value="0"> Pronalaženje krivaca za svaku grešku</label>
+      <label class="option"><input type="radio" name="q16" value="1"> Utvrđivanje da li sistem ispunjava utvrđene zahtjeve i da li se djelotvorno primjenjuje</label>
+      <label class="option"><input type="radio" name="q16" value="2"> Zamjena upravljanja procesima</label>
+      <label class="option"><input type="radio" name="q16" value="3"> Kontrola samo finansijskih izvještaja</label>
+    </div>
+
+    <div class="question">
+      <h3><span class="qnumber">17.</span> Šta je preispitivanje od strane rukovodstva?</h3>
+      <label class="option"><input type="radio" name="q17" value="0"> Neformalni razgovor o poslovanju</label>
+      <label class="option"><input type="radio" name="q17" value="1"> Sistematsko razmatranje sistema radi procjene njegove stalne prikladnosti, adekvatnosti i djelotvornosti</label>
+      <label class="option"><input type="radio" name="q17" value="2"> Isključivo godišnji finansijski obračun</label>
+      <label class="option"><input type="radio" name="q17" value="3"> Zamjena internih audita</label>
+    </div>
+
+    <div class="question">
+      <h3><span class="qnumber">18.</span> Šta je neusaglašenost?</h3>
+      <label class="option"><input type="radio" name="q18" value="0"> Svaki prijedlog zaposlenika</label>
+      <label class="option"><input type="radio" name="q18" value="1"> Neispunjavanje zahtjeva</label>
+      <label class="option"><input type="radio" name="q18" value="2"> Svako odstupanje od poslovnog plana</label>
+      <label class="option"><input type="radio" name="q18" value="3"> Svaka promjena u procesu</label>
+    </div>
+
+    <div class="question">
+      <h3><span class="qnumber">19.</span> Koja je razlika između korekcije i korektivne mjere?</h3>
+      <label class="option"><input type="radio" name="q19" value="0"> Nema razlike</label>
+      <label class="option"><input type="radio" name="q19" value="1"> Korekcija uklanja otkrivenu neusaglašenost, a korektivna mjera uklanja njen uzrok kako bi se spriječilo ponavljanje</label>
+      <label class="option"><input type="radio" name="q19" value="2"> Korektivna mjera je samo zapis o reklamaciji</label>
+      <label class="option"><input type="radio" name="q19" value="3"> Korekcija se koristi samo kod dobavljača</label>
+    </div>
+
+    <div class="question">
+      <h3><span class="qnumber">20.</span> Šta najbolje opisuje stalno poboljšavanje?</h3>
+      <label class="option"><input type="radio" name="q20" value="0"> Jednokratna aktivnost nakon audita</label>
+      <label class="option"><input type="radio" name="q20" value="1"> Kontinuirano unapređivanje prikladnosti, adekvatnosti i djelotvornosti sistema</label>
+      <label class="option"><input type="radio" name="q20" value="2"> Isključivo smanjenje broja zaposlenih</label>
+      <label class="option"><input type="radio" name="q20" value="3"> Izrada novih obrazaca bez analize rezultata</label>
+    </div>
+
+    <div class="actions">
+      <button type="button" class="primary" id="submitBtn" onclick="submitExam()">Predaj završni ispit</button>
+      <button type="button" class="secondary" onclick="resetExam()">Poništi odgovore</button>
+    </div>
+  </form>
+</section>
+
+<section class="card" id="result">
+  <h2>Rezultat završnog ispita</h2>
+  <div id="status" class="result-status"></div>
+  <div class="result-score" id="score"></div>
+  <p id="resultText"></p>
+  <div id="review"></div>
+
+  <div class="actions">
+    <button class="primary" onclick="resetExam()">Ponovi ispit</button>
+    <button class="secondary" onclick="window.print()">Štampaj rezultat</button>
+  </div>
+
+  <div class="navlinks">
+    <a href="../OBUKA.html">← Povratak na ISO 9001 Akademiju</a>
+  </div>
+</section>
+
+<section class="card">
+  <h2>Obuhvaćeno gradivo</h2>
+  <ul>
+    <li>Lekcija 1 – Uvod u ISO 9001:2015</li>
+    <li>Lekcija 2 – Principi upravljanja kvalitetom</li>
+    <li>Lekcija 3 – Kontekst organizacije</li>
+    <li>Lekcija 4 – Vođstvo</li>
+    <li>Lekcija 5 – Planiranje</li>
+    <li>Lekcija 6 – Podrška</li>
+    <li>Lekcija 7 – Operacija</li>
+    <li>Lekcija 8 – Vrednovanje performansi</li>
+    <li>Lekcija 9 – Poboljšanje</li>
+  </ul>
+  <div class="navlinks">
+    <a href="../OBUKA.html">← Povratak na Akademiju</a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  DocBizHub Akademija | Edukativni program ISO 9001:2015<br>
+  Završni ispit – Sistem upravljanja kvalitetom
+</footer>
+
+<script>
+const answers = {
+  q1:1, q2:1, q3:1, q4:1, q5:2,
+  q6:1, q7:1, q8:1, q9:1, q10:1,
+  q11:1, q12:1, q13:1, q14:1, q15:1,
+  q16:1, q17:1, q18:1, q19:1, q20:1
+};
+
+const explanations = {
+  q1:"ISO 9001 usmjeren je na sposobnost organizacije da dosljedno isporučuje proizvode i usluge koji ispunjavaju zahtjeve.",
+  q2:"ISO 9000 definiše sedam principa upravljanja kvalitetom.",
+  q3:"Procesni pristup podrazumijeva razumijevanje i upravljanje međusobno povezanim procesima.",
+  q4:"Kontekst obuhvata interna i eksterna pitanja relevantna za svrhu i strateški pravac organizacije.",
+  q5:"Relevantne zainteresovane strane i njihovi relevantni zahtjevi određuju se u skladu sa zahtjevima standarda.",
+  q6:"Najviše rukovodstvo odgovorno je za djelotvornost sistema upravljanja kvalitetom.",
+  q7:"Usmjerenost na kupca podrazumijeva razumijevanje zahtjeva i povećavanje zadovoljstva kupaca.",
+  q8:"Rizik se odnosi na uticaj neizvjesnosti na očekivani rezultat.",
+  q9:"Organizacija planira aktivnosti za razmatranje rizika i prilika te ih integriše u procese.",
+  q10:"Ciljevi kvaliteta trebaju biti usklađeni s politikom kvaliteta i pratljivi.",
+  q11:"Kompetentnost je sposobnost primjene znanja i vještina za postizanje predviđenih rezultata.",
+  q12:"Zapis o kontroli predstavlja dokaz da je određena aktivnost izvršena.",
+  q13:"Zahtjevi kupca moraju se pregledati prije preuzimanja obaveze isporuke.",
+  q14:"Kontrola dobavljača zasniva se na uticaju vanjskog pružanja na ispunjavanje zahtjeva.",
+  q15:"Sljedivost omogućava praćenje historije, primjene ili lokacije.",
+  q16:"Interni audit provjerava usklađenost s kriterijima i djelotvornost primjene sistema.",
+  q17:"Preispitivanje rukovodstva procjenjuje prikladnost, adekvatnost i djelotvornost sistema.",
+  q18:"Neusaglašenost znači neispunjavanje zahtjeva.",
+  q19:"Korekcija rješava uočeni problem, a korektivna mjera djeluje na njegov uzrok.",
+  q20:"Stalno poboljšavanje je kontinuirani proces unapređenja sistema."
+};
+
+const optionTexts = {
+  q1:["Uvođenje obavezne kontrole svakog zaposlenika","Uspostavljanje sistema koji dosljedno ispunjava zahtjeve kupaca i primjenjive zahtjeve","Povećanje proizvodnje bez obzira na kvalitet","Zamjena svih poslovnih procedura finansijskim izvještajima"],
+  q2:["Pet","Sedam","Devet","Deset"],
+  q3:["Posmatranje aktivnosti kao nepovezanih zadataka","Upravljanje povezanim aktivnostima kao međusobno povezanim procesima","Prebacivanje odgovornosti na vanjske dobavljače","Ukidanje mjerenja rezultata"],
+  q4:["Samo broj zaposlenih","Interna i eksterna pitanja relevantna za njenu svrhu i strateški pravac","Samo finansijski rezultat prethodne godine","Isključivo konkurentske cijene"],
+  q5:["Samo vlasnici organizacije","Samo kupci","Strane koje su relevantne za sistem i čiji zahtjevi mogu uticati na sposobnost organizacije da ostvari rezultate","Sve osobe koje su ikada kontaktirale organizaciju"],
+  q6:["Samo interni auditor","Najviše rukovodstvo","Samo rukovodilac proizvodnje","Vanjski konsultant"],
+  q7:["Prihvatanje svakog zahtjeva bez procjene","Razumijevanje zahtjeva kupaca i nastojanje da se poveća njihovo zadovoljstvo","Davanje prednosti brzini isporuke nad svim drugim zahtjevima","Smanjenje komunikacije s kupcima"],
+  q8:["Isključivo finansijski gubitak","Uticaj neizvjesnosti na očekivani rezultat","Svaka greška zaposlenika","Samo reklamacija kupca"],
+  q9:["Ignorisati ih dok se problem ne pojavi","Planirati aktivnosti za njihovo razmatranje i integrisati ih u procese","Voditi samo finansijsku evidenciju","Prenijeti ih isključivo na kupca"],
+  q10:["Postavljanje opštih izjava bez mjerenja","Definisanje rezultata koji su usklađeni s politikom kvaliteta i mogu se pratiti","Zamjena poslovne strategije","Povećanje broja dokumenata"],
+  q11:["Samo formalna diploma","Sposobnost primjene znanja i vještina radi postizanja predviđenih rezultata","Broj godina provedenih u organizaciji","Isključivo poznavanje internih procedura"],
+  q12:["Neprovjerena usmena pretpostavka","Zapis o izvršenoj kontroli proizvoda","Privatna poruka bez poslovne relevantnosti","Nezvanična bilješka bez identifikacije"],
+  q13:["Odmah započeti proizvodnju","Pregledati zahtjeve i potvrditi sposobnost njihovog ispunjavanja","Prepustiti kupcu da definiše interne procese","Zanemariti nejasne zahtjeve"],
+  q14:["Bez provjere, ako je cijena povoljna","U skladu s uticajem njihovih proizvoda i usluga na sposobnost ispunjavanja zahtjeva","Samo putem usmenih dogovora","Isključivo nakon pojave reklamacije"],
+  q15:["Mogućnost smanjenja troškova","Mogućnost praćenja historije, primjene ili lokacije proizvoda ili aktivnosti","Evidencija prisustva zaposlenika","Kontrola radnog vremena"],
+  q16:["Pronalaženje krivaca za svaku grešku","Utvrđivanje da li sistem ispunjava utvrđene zahtjeve i da li se djelotvorno primjenjuje","Zamjena upravljanja procesima","Kontrola samo finansijskih izvještaja"],
+  q17:["Neformalni razgovor o poslovanju","Sistematsko razmatranje sistema radi procjene njegove stalne prikladnosti, adekvatnosti i djelotvornosti","Isključivo godišnji finansijski obračun","Zamjena internih audita"],
+  q18:["Svaki prijedlog zaposlenika","Neispunjavanje zahtjeva","Svako odstupanje od poslovnog plana","Svaka promjena u procesu"],
+  q19:["Nema razlike","Korekcija uklanja otkrivenu neusaglašenost, a korektivna mjera uklanja njen uzrok kako bi se spriječilo ponavljanje","Korektivna mjera je samo zapis o reklamaciji","Korekcija se koristi samo kod dobavljača"],
+  q20:["Jednokratna aktivnost nakon audita","Kontinuirano unapređivanje prikladnosti, adekvatnosti i djelotvornosti sistema","Isključivo smanjenje broja zaposlenih","Izrada novih obrazaca bez analize rezultata"]
+};
+
+const form = document.getElementById("examForm");
+const total = Object.keys(answers).length;
+
+function updateProgress(){
+  let count=0;
+  for(let i=1;i<=total;i++){
+    if(form.querySelector('input[name="q'+i+'"]:checked')) count++;
+  }
+  document.getElementById("progress").style.width=(count/total*100)+"%";
+  document.getElementById("progressText").textContent=
+    "Odgovoreno: "+count+" od "+total+" pitanja";
+}
+
+form.addEventListener("change",updateProgress);
+
+function submitExam(){
+  let score=0;
+  let unanswered=[];
+  let reviewHTML="<h3>Pregled odgovora</h3>";
+
+  for(let i=1;i<=total;i++){
+    const name="q"+i;
+    const selected=form.querySelector('input[name="'+name+'"]:checked');
+    const correct=answers[name];
+
+    if(!selected){
+      unanswered.push(i);
+      continue;
+    }
+
+    const value=Number(selected.value);
+    if(value===correct) score++;
+
+    const labels=form.querySelectorAll('input[name="'+name+'"]');
+    labels.forEach((input,index)=>{
+      const label=input.closest(".option");
+      if(index===correct) label.classList.add("correct");
+      if(index===value && value!==correct) label.classList.add("wrong");
+      input.disabled=true;
+    });
+
+    reviewHTML+=`
+      <div class="explanation">
+        <strong>Pitanje ${i}:</strong>
+        ${value===correct ? "Tačno" : "Netačno"}<br>
+        <strong>Tačan odgovor:</strong> ${optionTexts[name][correct]}<br>
+        ${explanations[name]}
+      </div>`;
+  }
+
+  if(unanswered.length){
+    alert("Odgovorite na sva pitanja prije predaje ispita. Nedostaju pitanja: "+unanswered.join(", "));
+    return;
+  }
+
+  const passed=score>=16;
+  document.getElementById("result").style.display="block";
+  document.getElementById("status").textContent=passed
+    ? "Čestitamo! Uspješno ste položili završni ispit."
+    : "Završni ispit nije položen. Potrebno je dodatno ponavljanje.";
+  document.getElementById("status").className="result-status "+(passed?"pass":"fail");
+  document.getElementById("score").textContent=score+" / 20";
+  document.getElementById("resultText").textContent=
+    "Ostvareni rezultat: "+Math.round(score/total*100)+"%. "+
+    (passed
+      ? "Ispunili ste uslov od najmanje 80% tačnih odgovora."
+      : "Za prolaz je potrebno najmanje 16 tačnih odgovora. Pokušajte ponovo.");
+  document.getElementById("review").innerHTML=reviewHTML;
+
+  if(passed){
+    localStorage.setItem("dbh_final_exam_passed","true");
+    localStorage.setItem("dbh_final_exam_score",score);
+  }
+
+  document.getElementById("submitBtn").disabled=true;
+  document.getElementById("result").scrollIntoView({behavior:"smooth"});
+}
+
+function resetExam(){
+  form.reset();
+  form.querySelectorAll("input").forEach(input=>input.disabled=false);
+  form.querySelectorAll(".option").forEach(label=>{
+    label.classList.remove("correct","wrong");
+  });
+  document.getElementById("result").style.display="none";
+  document.getElementById("submitBtn").disabled=false;
+  updateProgress();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+</script>
+
+</body>
+</html>
