@@ -1,0 +1,567 @@
+```html
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lekcija 2 – Principi upravljanja kvalitetom | DocBizHub</title>
+
+<style>
+:root {
+  --blue:#245ce5;
+  --dark:#14243a;
+  --bg:#f3f6fb;
+  --green:#16835d;
+  --text:#263449;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.7;
+}
+header{
+  background:var(--dark);
+  color:white;
+  padding:28px 20px;
+  text-align:center;
+}
+header h1{margin:0;font-size:28px}
+header p{color:#d6e0ef;margin-bottom:0}
+.container{
+  max-width:1000px;
+  margin:30px auto;
+  padding:15px;
+}
+.lesson{
+  background:white;
+  border-radius:14px;
+  padding:30px;
+  box-shadow:0 3px 15px #0000000b;
+}
+h2,h3{color:var(--dark)}
+h2{
+  border-bottom:2px solid #e5eaf2;
+  padding-bottom:12px;
+}
+h3{margin-top:30px;color:var(--blue)}
+.box,.example,.warning{
+  padding:18px;
+  border-radius:8px;
+  margin:22px 0;
+}
+.box{
+  background:#eef4ff;
+  border-left:4px solid var(--blue);
+}
+.example{
+  background:#effaf5;
+  border-left:4px solid var(--green);
+}
+.warning{
+  background:#fff7e8;
+  border-left:4px solid #d99a20;
+}
+table{
+  width:100%;
+  border-collapse:collapse;
+  margin:20px 0;
+}
+th,td{
+  border:1px solid #dce2eb;
+  padding:12px;
+  text-align:left;
+}
+th{
+  background:#edf2fa;
+  color:var(--dark);
+}
+.question{
+  border:1px solid #dce2eb;
+  border-radius:10px;
+  padding:20px;
+  margin-top:25px;
+}
+.option{
+  display:block;
+  padding:10px;
+  margin:8px 0;
+  background:#f3f6fb;
+  border-radius:7px;
+  cursor:pointer;
+}
+button{
+  background:var(--blue);
+  color:white;
+  border:0;
+  padding:12px 18px;
+  border-radius:8px;
+  cursor:pointer;
+  margin:5px;
+  font-size:14px;
+}
+button:disabled{opacity:.4;cursor:not-allowed}
+.navigation{
+  display:flex;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:30px;
+  border-top:1px solid #e5eaf2;
+  padding-top:20px;
+}
+.result{font-weight:bold;margin-top:12px}
+footer{
+  text-align:center;
+  padding:25px;
+  color:#64748b;
+  font-size:13px;
+}
+@media(max-width:650px){
+  .lesson{padding:20px}
+  table{font-size:13px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>DocBizHub Akademija</h1>
+  <p>ISO 9001 – Lekcija 2</p>
+  <p>Sedam principa upravljanja kvalitetom</p>
+</header>
+
+<div class="container">
+<main class="lesson">
+
+<p><strong>MODUL 2 | PRINCIPI UPRAVLJANJA KVALITETOM</strong></p>
+
+<h2>2. Principi upravljanja kvalitetom</h2>
+
+<h3>2.1. Šta su principi upravljanja kvalitetom?</h3>
+
+<p>
+Principi upravljanja kvalitetom predstavljaju osnovne ideje
+i smjernice koje organizacijama pomažu da uspješno upravljaju
+svojim poslovanjem i unapređuju kvalitet proizvoda i usluga.
+</p>
+
+<p>
+Oni nisu zasebni obrasci koje firma mora popuniti.
+Predstavljaju način razmišljanja i upravljanja koji treba
+primjenjivati kroz svakodnevne poslovne aktivnosti.
+</p>
+
+<p>
+U okviru ISO 9000 porodice standarda prepoznaje se
+sedam principa upravljanja kvalitetom.
+</p>
+
+<div class="box">
+<strong>Sedam principa:</strong>
+<ol>
+<li>Fokus na kupca.</li>
+<li>Vođstvo.</li>
+<li>Uključenost ljudi.</li>
+<li>Procesni pristup.</li>
+<li>Poboljšavanje.</li>
+<li>Odlučivanje na osnovu dokaza.</li>
+<li>Upravljanje odnosima.</li>
+</ol>
+</div>
+
+<h3>2.2. Prvi princip – Fokus na kupca</h3>
+
+<p>
+Organizacija zavisi od svojih kupaca. Zbog toga treba
+razumjeti njihove potrebe, ispunjavati dogovorene zahtjeve
+i nastojati povećati njihovo zadovoljstvo.
+</p>
+
+<p>
+Fokus na kupca ne znači samo ljubazno razgovarati s kupcem.
+Potrebno je uspostaviti način na koji firma prikuplja,
+analizira i koristi informacije o očekivanjima kupaca.
+</p>
+
+<strong>Šta firma može raditi?</strong>
+<ul>
+<li>Analizirati zahtjeve kupaca prije prihvatanja narudžbe.</li>
+<li>Pratiti reklamacije i prigovore.</li>
+<li>Prikupljati povratne informacije.</li>
+<li>Pratiti rokove isporuke.</li>
+<li>Analizirati zadovoljstvo kupaca.</li>
+<li>Preduzimati mjere kada se pojave ponavljajući problemi.</li>
+</ul>
+
+<div class="example">
+<strong>PRIMJER – PROIZVODNA FIRMA</strong>
+<p>
+Kupac naručuje 500 komada metalnih dijelova.
+Firma prije početka proizvodnje provjerava dimenzije,
+materijal, količinu, rok i posebne zahtjeve kupca.
+</p>
+<p>
+Nakon isporuke prati eventualne reklamacije i povratne
+informacije kako bi unaprijedila buduće narudžbe.
+</p>
+</div>
+
+<div class="example">
+<strong>PRIMJER – USLUŽNA FIRMA</strong>
+<p>
+Servis za održavanje opreme prati vrijeme reakcije na
+zahtjeve kupaca, kvalitet izvršenih intervencija i
+zadovoljstvo korisnika.
+</p>
+</div>
+
+<h3>2.3. Drugi princip – Vođstvo</h3>
+
+<p>
+Rukovodioci imaju važnu ulogu u uspostavljanju pravca
+organizacije, određivanju prioriteta i stvaranju uslova
+za ostvarivanje ciljeva kvaliteta.
+</p>
+
+<p>
+Kvalitet ne treba biti odgovornost samo jednog zaposlenika
+ili osobe zadužene za ISO dokumentaciju. Najviše rukovodstvo
+mora pokazati odgovornost za djelotvornost sistema.
+</p>
+
+<strong>Primjeri aktivnosti rukovodstva:</strong>
+<ul>
+<li>Definisanje politike kvaliteta.</li>
+<li>Postavljanje ciljeva kvaliteta.</li>
+<li>Obezbjeđivanje potrebnih resursa.</li>
+<li>Dodjeljivanje odgovornosti i ovlaštenja.</li>
+<li>Praćenje rezultata poslovnih procesa.</li>
+<li>Podsticanje kulture kvaliteta.</li>
+</ul>
+
+<div class="example">
+<strong>PRIMJER</strong>
+<p>
+Direktor proizvodne firme primijeti da se reklamacije
+povećavaju. Umjesto da odgovornost prebaci samo na radnike,
+uključuje rukovodioce proizvodnje, nabavke i kontrole kvaliteta
+u analizu uzroka.
+</p>
+<p>
+Obezbjeđuje potrebnu opremu, obuku i vrijeme za unapređenje
+procesa.
+</p>
+</div>
+
+<h3>2.4. Treći princip – Uključenost ljudi</h3>
+
+<p>
+Ljudi na svim nivoima organizacije važan su dio njenog
+funkcionisanja. Kompetentni, osposobljeni i uključeni
+zaposlenici doprinose boljem ostvarivanju ciljeva.
+</p>
+
+<p>
+Zaposlenici trebaju razumjeti svoje zadatke, odgovornosti
+i način na koji njihov rad utiče na kvalitet.
+</p>
+
+<strong>Kako organizacija može uključiti zaposlenike?</strong>
+<ul>
+<li>Obezbijediti odgovarajuću obuku.</li>
+<li>Objasniti radne zadatke i odgovornosti.</li>
+<li>Omogućiti prijavljivanje problema.</li>
+<li>Podsticati prijedloge za poboljšavanje.</li>
+<li>Pratiti potrebne kompetencije.</li>
+<li>Prepoznati doprinos zaposlenika.</li>
+</ul>
+
+<div class="example">
+<strong>PRIMJER</strong>
+<p>
+Radnik na proizvodnoj liniji primijeti da se zbog
+nepravilnog podešavanja mašine pojavljuju greške.
+Ima mogućnost da zaustavi ili prijavi problem prema
+definisanom postupku.
+</p>
+<p>
+Firma analizira prijavu i preduzima odgovarajuće mjere.
+</p>
+</div>
+
+<h3>2.5. Četvrti princip – Procesni pristup</h3>
+
+<p>
+Procesni pristup znači da organizacija posmatra poslovanje
+kao skup međusobno povezanih procesa koji zajedno stvaraju
+rezultate.
+</p>
+
+<p>
+Svaki proces treba razumjeti kroz njegove ulaze, aktivnosti,
+izlaze, odgovornosti i načine praćenja.
+</p>
+
+<table>
+<thead>
+<tr>
+<th>ELEMENT PROCESA</th>
+<th>PRIMJER</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ulaz</td>
+<td>Narudžba kupca i tehnički zahtjevi.</td>
+</tr>
+<tr>
+<td>Aktivnosti</td>
+<td>Planiranje, proizvodnja i kontrola.</td>
+</tr>
+<tr>
+<td>Izlaz</td>
+<td>Gotov proizvod.</td>
+</tr>
+<tr>
+<td>Odgovornost</td>
+<td>Rukovodilac proizvodnje.</td>
+</tr>
+<tr>
+<td>Praćenje</td>
+<td>Broj grešaka i rokovi proizvodnje.</td>
+</tr>
+</tbody>
+</table>
+
+<div class="example">
+<strong>PRIMJER – PROCES NABAVKE</strong>
+<p>
+Firma utvrđuje potrebe za materijalom, bira dobavljača,
+šalje narudžbu, prima materijal i provjerava njegovu
+usklađenost sa zahtjevima.
+</p>
+<p>
+Ako materijal ne ispunjava zahtjeve, organizacija mora
+imati definisan način postupanja.
+</p>
+</div>
+
+<h3>2.6. Peti princip – Poboljšavanje</h3>
+
+<p>
+Uspješne organizacije nastoje kontinuirano unapređivati
+svoje procese, proizvode, usluge i sistem upravljanja.
+</p>
+
+<p>
+Poboljšavanje ne mora uvijek značiti veliku investiciju.
+Često se radi o malim promjenama koje smanjuju greške,
+štede vrijeme ili olakšavaju rad.
+</p>
+
+<strong>Primjeri poboljšavanja:</strong>
+<ul>
+<li>Smanjenje broja reklamacija.</li>
+<li>Skraćivanje vremena isporuke.</li>
+<li>Unapređenje radnih uputa.</li>
+<li>Bolja organizacija skladišta.</li>
+<li>Dodatna obuka zaposlenika.</li>
+<li>Uvođenje efikasnije kontrole.</li>
+</ul>
+
+<div class="example">
+<strong>PRIMJER</strong>
+<p>
+Firma uočava da se dokumentacija za radne naloge često
+popunjava nepotpuno. Uvodi standardizovani obrazac i
+kratku obuku zaposlenika.
+</p>
+<p>
+Nakon određenog perioda provjerava da li se broj
+nepotpunih naloga smanjio.
+</p>
+</div>
+
+<h3>2.7. Šesti princip – Odlučivanje na osnovu dokaza</h3>
+
+<p>
+Odluke treba zasnivati na pouzdanim informacijama,
+podacima i analizama, a ne samo na pretpostavkama.
+</p>
+
+<p>
+Organizacija treba odrediti koje podatke prati,
+kako ih prikuplja i kako ih koristi pri donošenju odluka.
+</p>
+
+<strong>Primjeri podataka:</strong>
+<ul>
+<li>Broj reklamacija.</li>
+<li>Broj neusaglašenih proizvoda.</li>
+<li>Rezultati internih audita.</li>
+<li>Vrijeme realizacije narudžbi.</li>
+<li>Rezultati ocjenjivanja dobavljača.</li>
+<li>Rezultati anketa zadovoljstva kupaca.</li>
+</ul>
+
+<div class="example">
+<strong>PRIMJER</strong>
+<p>
+Rukovodilac smatra da je kvalitet proizvodnje poboljšan.
+Međutim, analiza evidencija pokazuje da je broj neispravnih
+proizvoda porastao sa 15 na 28 mjesečno.
+</p>
+<p>
+Na osnovu stvarnih podataka firma pokreće analizu
+uzroka i određuje potrebne mjere.
+</p>
+</div>
+
+<h3>2.8. Sedmi princip – Upravljanje odnosima</h3>
+
+<p>
+Organizacija treba upravljati odnosima sa relevantnim
+zainteresovanim stranama, posebno sa dobavljačima i
+poslovnim partnerima, jer njihovo djelovanje može uticati
+na sposobnost firme da ostvari planirane rezultate.
+</p>
+
+<strong>Relevantne zainteresovane strane mogu biti:</strong>
+<ul>
+<li>Kupci.</li>
+<li>Dobavljači.</li>
+<li>Zaposlenici.</li>
+<li>Poslovni partneri.</li>
+<li>Vlasnici.</li>
+<li>Regulatorna tijela.</li>
+</ul>
+
+<div class="example">
+<strong>PRIMJER – DOBAVLJAČ</strong>
+<p>
+Firma zavisi od dobavljača čelika. Ako dobavljač često
+kasni ili isporučuje materijal neodgovarajućeg kvaliteta,
+to direktno utiče na proizvodnju.
+</p>
+<p>
+Firma prati pouzdanost dobavljača, kvalitet isporuka
+i rokove te na osnovu rezultata odlučuje o daljoj saradnji.
+</p>
+</div>
+
+<h3>2.9. Povezanost svih sedam principa</h3>
+
+<p>
+Sedam principa ne treba posmatrati kao odvojene aktivnosti.
+Oni su međusobno povezani i zajedno doprinose djelotvornom
+upravljanju kvalitetom.
+</p>
+
+<table>
+<thead>
+<tr>
+<th>PRINCIP</th>
+<th>KLJUČNO PITANJE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fokus na kupca</td>
+<td>Šta kupcu zaista treba?</td>
+</tr>
+<tr>
+<td>Vođstvo</td>
+<td>Ko usmjerava organizaciju?</td>
+</tr>
+<tr>
+<td>Uključenost ljudi</td>
+<td>Da li zaposlenici doprinose kvalitetu?</td>
+</tr>
+<tr>
+<td>Procesni pristup</td>
+<td>Kako su aktivnosti povezane?</td>
+</tr>
+<tr>
+<td>Poboljšavanje</td>
+<td>Kako možemo biti bolji?</td>
+</tr>
+<tr>
+<td>Odlučivanje na osnovu dokaza</td>
+<td>Šta pokazuju podaci?</td>
+</tr>
+<tr>
+<td>Upravljanje odnosima</td>
+<td>Kako upravljamo važnim partnerstvima?</td>
+</tr>
+</tbody>
+</table>
+
+<h3>2.10. Praktični zadatak</h3>
+
+<div class="box">
+<strong>ZADATAK ZA POLAZNIKA</strong>
+
+<p>
+Zamisli da radiš u firmi koja proizvodi namještaj.
+Firma ima sljedeće probleme:
+</p>
+
+<ul>
+<li>Kupci se žale na kašnjenje isporuke.</li>
+<li>Zaposlenici nisu prošli obuku za novu mašinu.</li>
+<li>Dobavljač često isporučuje materijal sa zakašnjenjem.</li>
+<li>Firma ne prati broj reklamacija.</li>
+</ul>
+
+<p><strong>Odgovori na pitanja:</strong></p>
+
+<ol>
+<li>Koji princip se odnosi na zadovoljstvo kupaca?</li>
+<li>Koji princip ukazuje na potrebu obuke zaposlenika?</li>
+<li>Koji princip se odnosi na upravljanje dobavljačima?</li>
+<li>Koji princip pomaže da odluke budu zasnovane na podacima?</li>
+<li>Predloži tri konkretne mjere za poboljšavanje poslovanja.</li>
+</ol>
+</div>
+
+<h3>2.11. Provjera znanja</h3>
+
+<div class="question">
+
+<p><strong>1. Koliko principa upravljanja kvalitetom prepoznaje ISO 9000?</strong></p>
+
+<label class="option"><input type="radio" name="q1" value="0"> Pet.</label>
+<label class="option"><input type="radio" name="q1" value="1"> Sedam.</label>
+<label class="option"><input type="radio" name="q1" value="2"> Deset.</label>
+
+<hr>
+
+<p><strong>2. Šta predstavlja fokus na kupca?</strong></p>
+
+<label class="option"><input type="radio" name="q2" value="0"> Razumijevanje potreba i očekivanja kupaca.</label>
+<label class="option"><input type="radio" name="q2" value="1"> Samo povećanje cijena.</label>
+<label class="option"><input type="radio" name="q2" value="2"> Smanjenje broja zaposlenika.</label>
+
+<hr>
+
+<p><strong>3. Ko je odgovoran za pokazivanje vođstva u sistemu kvaliteta?</strong></p>
+
+<label class="option"><input type="radio" name="q3" value="0"> Samo eksterni auditor.</label>
+<label class="option"><input type="radio" name="q3" value="1"> Isključivo kupac.</label>
+<label class="option"><input type="radio" name="q3" value="2"> Najviše rukovodstvo.</label>
+
+<hr>
+
+<p><strong>4. Šta znači procesni pristup?</strong></p>
+
+<label class="option"><input type="radio" name="q4" value="0"> Posmatranje aktivnosti kao povezanih procesa.</label>
+<label class="option"><input type="radio" name="q4" value="1"> Obavljanje poslova bez planiranja.</label>
+<label class="option"><input type="radio" name="q4" value="2"> Kontrola samo završnog proizvoda.</label>
+
+<hr>
+
+<p
