@@ -1,0 +1,537 @@
+
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Evidencija rizika i prilika | DocBizHub</title>
+
+<style>
+:root {
+    --primary: #174ea6;
+    --dark: #172b4d;
+    --light: #f3f6fb;
+    --border: #dce3ed;
+    --text: #263449;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 25px;
+    background: var(--light);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+}
+
+.container {
+    max-width: 1050px;
+    margin: auto;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 25px;
+}
+
+h1 {
+    color: var(--dark);
+    margin: 0 0 8px;
+    font-size: 27px;
+}
+
+.subtitle {
+    color: #64748b;
+    margin: 0;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    box-shadow: 0 3px 14px rgba(0,0,0,.05);
+}
+
+h2 {
+    color: var(--primary);
+    font-size: 17px;
+    margin: 0 0 18px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+    text-transform: uppercase;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.field.full {
+    grid-column: 1 / -1;
+}
+
+label {
+    font-size: 12px;
+    font-weight: bold;
+    color: #475569;
+    text-transform: uppercase;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    font: inherit;
+    background: white;
+    color: var(--text);
+}
+
+textarea {
+    min-height: 85px;
+    resize: vertical;
+}
+
+.actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
+button, .back {
+    border: 0;
+    border-radius: 7px;
+    padding: 11px 17px;
+    font-weight: bold;
+    cursor: pointer;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.primary {
+    background: var(--primary);
+    color: white;
+}
+
+.secondary {
+    background: #e8eef7;
+    color: var(--dark);
+}
+
+.danger {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.notice {
+    background: #eff6ff;
+    border-left: 4px solid var(--primary);
+    padding: 13px;
+    border-radius: 5px;
+    font-size: 13px;
+    line-height: 1.5;
+    margin-bottom: 20px;
+}
+
+.status {
+    font-size: 13px;
+    color: #64748b;
+    margin-top: 12px;
+}
+
+@media(max-width:650px) {
+    body {
+        padding: 14px;
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .field.full {
+        grid-column: auto;
+    }
+
+    .card {
+        padding: 17px;
+    }
+}
+
+@media print {
+    body {
+        background: white;
+        padding: 0;
+    }
+
+    .no-print {
+        display: none !important;
+    }
+
+    .card {
+        box-shadow: none;
+        border: 1px solid #ddd;
+        break-inside: avoid;
+    }
+
+    input, select, textarea {
+        border: 1px solid #999;
+        color: black;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+    <div>
+        <h1>EVIDENCIJA RIZIKA I PRILIKA</h1>
+        <p class="subtitle">ISO 9001 – Upravljanje rizicima i prilikama</p>
+    </div>
+
+    <a class="back secondary no-print" href="../index.html">
+        ← NAZAD NA ISO 9001
+    </a>
+</header>
+
+<div class="notice">
+    Ovaj obrazac služi za evidentiranje rizika i prilika koji mogu uticati
+    na kvalitet proizvoda i usluga, procese i zadovoljstvo kupaca.
+    Način procjene i kriterije određuje organizacija prema svojim potrebama.
+</div>
+
+<form id="riskForm">
+
+    <div class="card">
+        <h2>1. PODACI O ORGANIZACIJI I EVIDENCIJI</h2>
+
+        <div class="grid">
+
+            <div class="field">
+                <label>NAZIV ORGANIZACIJE</label>
+                <input type="text" id="company" data-company>
+            </div>
+
+            <div class="field">
+                <label>OZNAKA / BROJ EVIDENCIJE</label>
+                <input type="text" id="recordNo" placeholder="Npr. RIZ-001">
+            </div>
+
+            <div class="field">
+                <label>DATUM EVIDENTIRANJA</label>
+                <input type="date" id="recordDate">
+            </div>
+
+            <div class="field">
+                <label>ODGOVORNA OSOBA</label>
+                <input type="text" id="responsible">
+            </div>
+
+            <div class="field full">
+                <label>PROCES / ORGANIZACIONA JEDINICA</label>
+                <input type="text" id="process" placeholder="Npr. Prodaja, nabavka, proizvodnja, servis...">
+            </div>
+
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>2. IDENTIFIKACIJA RIZIKA</h2>
+
+        <div class="grid">
+
+            <div class="field">
+                <label>IZVOR RIZIKA</label>
+                <select id="riskSource">
+                    <option value="">Odaberite</option>
+                    <option>Interno okruženje</option>
+                    <option>Eksterno okruženje</option>
+                    <option>Kupci i korisnici</option>
+                    <option>Dobavljači</option>
+                    <option>Zaposleni</option>
+                    <option>Oprema i infrastruktura</option>
+                    <option>Zakonski i drugi zahtjevi</option>
+                    <option>Drugo</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>VRSTA EVIDENCIJE</label>
+                <select id="recordType">
+                    <option value="Rizik">Rizik</option>
+                    <option value="Prilika">Prilika</option>
+                    <option value="Rizik i prilika">Rizik i prilika</option>
+                </select>
+            </div>
+
+            <div class="field full">
+                <label>OPIS IDENTIFIKOVANOG RIZIKA / PRILIKE</label>
+                <textarea id="description" required placeholder="Opišite šta se može dogoditi ili koju mogućnost organizacija može iskoristiti..."></textarea>
+            </div>
+
+            <div class="field full">
+                <label>MOGUĆI UZROK</label>
+                <textarea id="cause" placeholder="Šta može dovesti do nastanka rizika?"></textarea>
+            </div>
+
+            <div class="field full">
+                <label>MOGUĆE POSLJEDICE / OČEKIVANA KORIST</label>
+                <textarea id="consequence" placeholder="Uticaj na kvalitet, kupca, proces ili poslovanje..."></textarea>
+            </div>
+
+            <div class="field full">
+                <label>POSTOJEĆE KONTROLE I MJERE</label>
+                <textarea id="controls" placeholder="Koje kontrole ili mjere organizacija već primjenjuje?"></textarea>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>3. PROCJENA RIZIKA</h2>
+
+        <div class="grid">
+
+            <div class="field">
+                <label>VJEROVATNOĆA NASTANKA</label>
+                <select id="likelihood">
+                    <option value="">Odaberite</option>
+                    <option value="1">1 – Niska</option>
+                    <option value="2">2 – Umjerena</option>
+                    <option value="3">3 – Visoka</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>UTICAJ / OZBILJNOST</label>
+                <select id="impact">
+                    <option value="">Odaberite</option>
+                    <option value="1">1 – Nizak</option>
+                    <option value="2">2 – Umjeren</option>
+                    <option value="3">3 – Visok</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>REZULTAT PROCJENE</label>
+                <input type="text" id="riskScore" readonly placeholder="Automatska procjena">
+            </div>
+
+            <div class="field">
+                <label>PRIORITET</label>
+                <input type="text" id="priority" readonly placeholder="Automatska procjena">
+            </div>
+
+            <div class="field full">
+                <label>NAČIN PROCJENE / KRITERIJI</label>
+                <textarea id="criteria" placeholder="Opišite kriterije koje organizacija koristi za procjenu rizika."></textarea>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>4. PLANIRANE MJERE I AKTIVNOSTI</h2>
+
+        <div class="grid">
+
+            <div class="field full">
+                <label>PLANIRANE MJERE / AKTIVNOSTI</label>
+                <textarea id="actions" placeholder="Navedite aktivnosti za smanjenje rizika ili iskorištavanje prilike..."></textarea>
+            </div>
+
+            <div class="field">
+                <label>ODGOVORNA OSOBA ZA REALIZACIJU</label>
+                <input type="text" id="actionOwner">
+            </div>
+
+            <div class="field">
+                <label>ROK ZA REALIZACIJU</label>
+                <input type="date" id="dueDate">
+            </div>
+
+            <div class="field full">
+                <label>POTREBNI RESURSI</label>
+                <textarea id="resources" placeholder="Ljudi, oprema, finansijska sredstva, vrijeme i drugo..."></textarea>
+            </div>
+
+            <div class="field">
+                <label>STATUS AKTIVNOSTI</label>
+                <select id="actionStatus">
+                    <option>Planirano</option>
+                    <option>U toku</option>
+                    <option>Realizovano</option>
+                    <option>Odgođeno</option>
+                </select>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>5. PRAĆENJE I PREISPITIVANJE</h2>
+
+        <div class="grid">
+
+            <div class="field">
+                <label>DATUM PREISPITIVANJA</label>
+                <input type="date" id="reviewDate">
+            </div>
+
+            <div class="field">
+                <label>EFIKASNOST MJERA</label>
+                <select id="effectiveness">
+                    <option value="">Odaberite</option>
+                    <option>Efikasne</option>
+                    <option>Djelimično efikasne</option>
+                    <option>Nisu efikasne</option>
+                    <option>Nije još procijenjeno</option>
+                </select>
+            </div>
+
+            <div class="field full">
+                <label>REZULTAT PREISPITIVANJA</label>
+                <textarea id="reviewResult" placeholder="Da li je rizik smanjen? Da li je prilika iskorištena? Da li su potrebne dodatne aktivnosti?"></textarea>
+            </div>
+
+            <div class="field">
+                <label>SLJEDEĆE PREISPITIVANJE</label>
+                <input type="date" id="nextReview">
+            </div>
+
+            <div class="field">
+                <label>ODOBRIO / POTVRDIO</label>
+                <input type="text" id="approvedBy">
+            </div>
+
+        </div>
+
+        <div class="actions no-print">
+            <button type="submit" class="primary">SAČUVAJ EVIDENCIJU</button>
+            <button type="button" class="secondary" onclick="window.print()">ŠTAMPAJ / PDF</button>
+            <button type="button" class="secondary" onclick="resetForm()">NOVI UNOS</button>
+        </div>
+
+        <p class="status" id="message"></p>
+    </div>
+
+</form>
+
+</div>
+
+<script>
+const STORAGE_KEY = "docbizhub_iso9001_rizici_prilike";
+
+const fields = [
+    "company", "recordNo", "recordDate", "responsible", "process",
+    "riskSource", "recordType", "description", "cause", "consequence",
+    "controls", "likelihood", "impact", "riskScore", "priority",
+    "criteria", "actions", "actionOwner", "dueDate", "resources",
+    "actionStatus", "reviewDate", "effectiveness", "reviewResult",
+    "nextReview", "approvedBy"
+];
+
+const form = document.getElementById("riskForm");
+
+document.getElementById("recordDate").value =
+    new Date().toISOString().slice(0, 10);
+
+function calculateRisk() {
+    const likelihood = Number(document.getElementById("likelihood").value);
+    const impact = Number(document.getElementById("impact").value);
+
+    if (!likelihood || !impact) {
+        document.getElementById("riskScore").value = "";
+        document.getElementById("priority").value = "";
+        return;
+    }
+
+    const score = likelihood * impact;
+
+    let priority = "NIZAK";
+    if (score >= 6) priority = "VISOK";
+    else if (score >= 3) priority = "SREDNJI";
+
+    document.getElementById("riskScore").value = score + " / 9";
+    document.getElementById("priority").value = priority;
+}
+
+document.getElementById("likelihood").addEventListener("change", calculateRisk);
+document.getElementById("impact").addEventListener("change", calculateRisk);
+
+form.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const record = {};
+
+    fields.forEach(id => {
+        record[id] = document.getElementById(id).value;
+    });
+
+    record.savedAt = new Date().toISOString();
+
+    let records = [];
+
+    try {
+        records = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+        if (!Array.isArray(records)) records = [];
+    } catch (error) {
+        records = [];
+    }
+
+    records.push(record);
+
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+
+    document.getElementById("message").textContent =
+        "Evidencija je uspješno sačuvana u ovom pregledniku.";
+
+    alert("Evidencija je sačuvana.");
+});
+
+function resetForm() {
+    if (!confirm("Da li želite započeti novi unos?")) return;
+
+    form.reset();
+
+    document.getElementById("recordDate").value =
+        new Date().toISOString().slice(0, 10);
+
+    document.getElementById("riskScore").value = "";
+    document.getElementById("priority").value = "";
+    document.getElementById("message").textContent = "";
+}
+
+const companyInput = document.getElementById("company");
+
+const savedCompany = localStorage.getItem("docbizhub_company");
+
+if (savedCompany) {
+    companyInput.value = savedCompany;
+}
+
+companyInput.addEventListener("change", function() {
+    localStorage.setItem("docbizhub_company", this.value);
+});
+</script>
+
+</body>
+</html>
