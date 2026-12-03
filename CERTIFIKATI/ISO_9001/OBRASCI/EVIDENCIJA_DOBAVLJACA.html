@@ -1,0 +1,725 @@
+
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Evidencija i ocjena dobavljača | DocBizHub</title>
+
+<style>
+:root {
+    --primary: #174ea6;
+    --dark: #172b4d;
+    --light: #f3f6fb;
+    --border: #dce3ed;
+    --text: #263449;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    padding: 25px;
+    background: var(--light);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+}
+
+.container {
+    max-width: 1050px;
+    margin: auto;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 25px;
+}
+
+h1 {
+    color: var(--dark);
+    margin: 0 0 8px;
+    font-size: 27px;
+}
+
+.subtitle {
+    color: #64748b;
+    margin: 0;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    box-shadow: 0 3px 14px rgba(0,0,0,.05);
+}
+
+h2 {
+    color: var(--primary);
+    font-size: 17px;
+    margin: 0 0 18px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+    text-transform: uppercase;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.field.full { grid-column: 1 / -1; }
+
+label {
+    font-size: 12px;
+    font-weight: bold;
+    color: #475569;
+    text-transform: uppercase;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    font: inherit;
+    background: white;
+    color: var(--text);
+}
+
+textarea {
+    min-height: 85px;
+    resize: vertical;
+}
+
+button, .back {
+    border: 0;
+    border-radius: 7px;
+    padding: 11px 17px;
+    font-weight: bold;
+    cursor: pointer;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.primary { background: var(--primary); color: white; }
+.secondary { background: #e8eef7; color: var(--dark); }
+.danger { background: #fee2e2; color: #991b1b; }
+
+.notice {
+    background: #eff6ff;
+    border-left: 4px solid var(--primary);
+    padding: 13px;
+    border-radius: 5px;
+    font-size: 13px;
+    line-height: 1.5;
+    margin-bottom: 20px;
+}
+
+.actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+th, td {
+    border: 1px solid var(--border);
+    padding: 10px;
+    text-align: left;
+    vertical-align: top;
+}
+
+th {
+    background: #eff4fb;
+    text-transform: uppercase;
+    font-size: 11px;
+}
+
+.table-wrap { overflow-x: auto; }
+
+.status {
+    font-size: 13px;
+    color: #64748b;
+    margin-top: 12px;
+}
+
+.score-box {
+    padding: 12px;
+    border-radius: 7px;
+    background: #eff6ff;
+    font-weight: bold;
+    color: var(--dark);
+}
+
+@media(max-width:650px) {
+    body { padding: 14px; }
+    .grid { grid-template-columns: 1fr; }
+    .field.full { grid-column: auto; }
+    .card { padding: 17px; }
+}
+
+@media print {
+    body { background: white; padding: 0; }
+    .no-print { display: none !important; }
+    .card { box-shadow: none; border: 1px solid #ddd; break-inside: avoid; }
+    input, select, textarea { border: 1px solid #999; color: black; }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header>
+    <div>
+        <h1>EVIDENCIJA I OCJENA DOBAVLJAČA</h1>
+        <p class="subtitle">ISO 9001 – Kontrola eksterno isporučenih proizvoda i usluga</p>
+    </div>
+    <a class="back secondary no-print" href="../index.html">← NAZAD NA ISO 9001</a>
+</header>
+
+<div class="notice">
+    Obrazac služi za evidentiranje, početnu procjenu i periodično praćenje dobavljača.
+    Organizacija određuje kriterije, način bodovanja i učestalost ocjenjivanja prema
+    značaju dobavljača i uticaju njegovih proizvoda ili usluga na kvalitet.
+</div>
+
+<form id="supplierForm">
+
+    <div class="card">
+        <h2>1. PODACI O ORGANIZACIJI I DOBAVLJAČU</h2>
+
+        <div class="grid">
+            <div class="field">
+                <label>NAZIV ORGANIZACIJE</label>
+                <input type="text" id="company" data-company>
+            </div>
+
+            <div class="field">
+                <label>OZNAKA EVIDENCIJE</label>
+                <input type="text" id="recordNo" placeholder="Npr. DOB-001">
+            </div>
+
+            <div class="field">
+                <label>NAZIV DOBAVLJAČA</label>
+                <input type="text" id="supplier" required>
+            </div>
+
+            <div class="field">
+                <label>ID / REGISTARSKI BROJ DOBAVLJAČA</label>
+                <input type="text" id="supplierId">
+            </div>
+
+            <div class="field">
+                <label>ADRESA DOBAVLJAČA</label>
+                <input type="text" id="address">
+            </div>
+
+            <div class="field">
+                <label>KONTAKT OSOBA</label>
+                <input type="text" id="contact">
+            </div>
+
+            <div class="field">
+                <label>E-MAIL</label>
+                <input type="email" id="email">
+            </div>
+
+            <div class="field">
+                <label>TELEFON</label>
+                <input type="text" id="phone">
+            </div>
+
+            <div class="field">
+                <label>VRSTA DOBAVLJAČA</label>
+                <select id="supplierType">
+                    <option value="">Odaberite</option>
+                    <option>Materijal i sirovine</option>
+                    <option>Proizvodi i roba</option>
+                    <option>Usluge</option>
+                    <option>Transport i logistika</option>
+                    <option>Održavanje i servis</option>
+                    <option>Drugo</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>DATUM OCJENJIVANJA</label>
+                <input type="date" id="evaluationDate">
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>2. PREDMET I ZNAČAJ DOBAVLJANJA</h2>
+
+        <div class="grid">
+            <div class="field full">
+                <label>OPIS PROIZVODA / USLUGE</label>
+                <textarea id="productService" required placeholder="Opišite šta dobavljač isporučuje ili koju uslugu pruža..."></textarea>
+            </div>
+
+            <div class="field">
+                <label>UTICAJ NA KVALITET PROIZVODA / USLUGE</label>
+                <select id="qualityImpact">
+                    <option value="">Odaberite</option>
+                    <option>Visok</option>
+                    <option>Srednji</option>
+                    <option>Nizak</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>STATUS DOBAVLJAČA</label>
+                <select id="supplierStatus">
+                    <option>Potencijalni</option>
+                    <option>Odobren</option>
+                    <option>Uslovno odobren</option>
+                    <option>Na praćenju</option>
+                    <option>Blokiran</option>
+                </select>
+            </div>
+
+            <div class="field full">
+                <label>POSEBNI ZAHTJEVI ZA DOBAVLJAČA</label>
+                <textarea id="requirements" placeholder="Specifikacije, rokovi, certifikati, zakonski zahtjevi ili drugi uslovi..."></textarea>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>3. OCJENA DOBAVLJAČA</h2>
+
+        <p style="font-size:13px;color:#64748b;line-height:1.5;">
+            Ocijenite svaki kriterij od 1 do 5. Ocjena 1 označava nezadovoljavajući,
+            a ocjena 5 odličan rezultat. Kriterije i pragove prihvatljivosti
+            prilagodite pravilima svoje organizacije.
+        </p>
+
+        <div class="grid">
+
+            <div class="field">
+                <label>KVALITET ISPORUČENIH PROIZVODA / USLUGA (1–5)</label>
+                <select id="quality">
+                    <option value="">Odaberite</option>
+                    <option value="1">1 – Nezadovoljavajuće</option>
+                    <option value="2">2 – Slabo</option>
+                    <option value="3">3 – Zadovoljavajuće</option>
+                    <option value="4">4 – Vrlo dobro</option>
+                    <option value="5">5 – Odlično</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>POŠTOVANJE ROKOVA ISPORUKE (1–5)</label>
+                <select id="delivery">
+                    <option value="">Odaberite</option>
+                    <option value="1">1 – Nezadovoljavajuće</option>
+                    <option value="2">2 – Slabo</option>
+                    <option value="3">3 – Zadovoljavajuće</option>
+                    <option value="4">4 – Vrlo dobro</option>
+                    <option value="5">5 – Odlično</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>POUZDANOST I DOSLJEDNOST (1–5)</label>
+                <select id="reliability">
+                    <option value="">Odaberite</option>
+                    <option value="1">1 – Nezadovoljavajuće</option>
+                    <option value="2">2 – Slabo</option>
+                    <option value="3">3 – Zadovoljavajuće</option>
+                    <option value="4">4 – Vrlo dobro</option>
+                    <option value="5">5 – Odlično</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>KOMUNIKACIJA I PODRŠKA (1–5)</label>
+                <select id="communication">
+                    <option value="">Odaberite</option>
+                    <option value="1">1 – Nezadovoljavajuće</option>
+                    <option value="2">2 – Slabo</option>
+                    <option value="3">3 – Zadovoljavajuće</option>
+                    <option value="4">4 – Vrlo dobro</option>
+                    <option value="5">5 – Odlično</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>USKLAĐENOST SA ZAHTJEVIMA (1–5)</label>
+                <select id="compliance">
+                    <option value="">Odaberite</option>
+                    <option value="1">1 – Nezadovoljavajuće</option>
+                    <option value="2">2 – Slabo</option>
+                    <option value="3">3 – Zadovoljavajuće</option>
+                    <option value="4">4 – Vrlo dobro</option>
+                    <option value="5">5 – Odlično</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>ODNOS CIJENE I VRIJEDNOSTI (1–5)</label>
+                <select id="price">
+                    <option value="">Odaberite</option>
+                    <option value="1">1 – Nezadovoljavajuće</option>
+                    <option value="2">2 – Slabo</option>
+                    <option value="3">3 – Zadovoljavajuće</option>
+                    <option value="4">4 – Vrlo dobro</option>
+                    <option value="5">5 – Odlično</option>
+                </select>
+            </div>
+
+            <div class="field full">
+                <div class="score-box" id="scoreResult">
+                    UKUPNA OCJENA: Unesite ocjene svih kriterija.
+                </div>
+            </div>
+
+            <div class="field full">
+                <label>KOMENTAR I OBRAZLOŽENJE OCJENE</label>
+                <textarea id="evaluationComment"></textarea>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>4. NEUSAGLAŠENOSTI I PROBLEMI</h2>
+
+        <div class="grid">
+            <div class="field">
+                <label>DA LI JE BILO NEUSAGLAŠENOSTI?</label>
+                <select id="nonconformity">
+                    <option value="">Odaberite</option>
+                    <option>Ne</option>
+                    <option>Da</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>BROJ ZABILJEŽENIH NEUSAGLAŠENOSTI</label>
+                <input type="number" id="nonconformityCount" min="0" value="0">
+            </div>
+
+            <div class="field full">
+                <label>OPIS PROBLEMA / REKLAMACIJA</label>
+                <textarea id="problemDescription"></textarea>
+            </div>
+
+            <div class="field full">
+                <label>PODUZETE MJERE I DOGOVORI SA DOBAVLJAČEM</label>
+                <textarea id="measures"></textarea>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>5. ZAKLJUČAK I ODOBRENJE</h2>
+
+        <div class="grid">
+            <div class="field">
+                <label>KONAČNA ODLUKA</label>
+                <select id="decision">
+                    <option value="">Odaberite</option>
+                    <option>Odobriti dobavljača</option>
+                    <option>Uslovno odobriti dobavljača</option>
+                    <option>Nastaviti praćenje</option>
+                    <option>Pokrenuti korektivne mjere</option>
+                    <option>Ne odobriti dobavljača</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>ODGOVORNA OSOBA</label>
+                <input type="text" id="evaluator">
+            </div>
+
+            <div class="field">
+                <label>DATUM SLJEDEĆE OCJENE</label>
+                <input type="date" id="nextEvaluation">
+            </div>
+
+            <div class="field">
+                <label>ODOBRIO / POTVRDIO</label>
+                <input type="text" id="approvedBy">
+            </div>
+
+            <div class="field full">
+                <label>DODATNE NAPOMENE</label>
+                <textarea id="notes"></textarea>
+            </div>
+        </div>
+
+        <div class="actions no-print">
+            <button type="submit" class="primary">SAČUVAJ EVIDENCIJU</button>
+            <button type="button" class="secondary" onclick="window.print()">ŠTAMPAJ / PDF</button>
+            <button type="button" class="secondary" onclick="resetForm()">NOVI UNOS</button>
+            <button type="button" class="secondary" onclick="exportRecords()">IZVEZI EVIDENCIJE</button>
+        </div>
+
+        <p class="status" id="message"></p>
+    </div>
+
+</form>
+
+<div class="card no-print">
+    <h2>6. SAČUVANE EVIDENCIJE DOBAVLJAČA</h2>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>DOBAVLJAČ</th>
+                    <th>DATUM OCJENE</th>
+                    <th>OCJENA</th>
+                    <th>STATUS</th>
+                    <th>ODLUKA</th>
+                    <th>AKCIJA</th>
+                </tr>
+            </thead>
+            <tbody id="recordsTable">
+                <tr>
+                    <td colspan="6">Nema sačuvanih evidencija.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+</div>
+
+<script>
+const STORAGE_KEY = "docbizhub_iso9001_dobavljaci";
+
+const fields = [
+    "company", "recordNo", "supplier", "supplierId", "address",
+    "contact", "email", "phone", "supplierType", "evaluationDate",
+    "productService", "qualityImpact", "supplierStatus", "requirements",
+    "quality", "delivery", "reliability", "communication", "compliance",
+    "price", "evaluationComment", "nonconformity", "nonconformityCount",
+    "problemDescription", "measures", "decision", "evaluator",
+    "nextEvaluation", "approvedBy", "notes"
+];
+
+const ratingFields = [
+    "quality", "delivery", "reliability",
+    "communication", "compliance", "price"
+];
+
+const form = document.getElementById("supplierForm");
+
+document.getElementById("evaluationDate").value =
+    new Date().toISOString().slice(0, 10);
+
+function getScore() {
+    const values = ratingFields.map(id =>
+        Number(document.getElementById(id).value)
+    );
+
+    if (values.some(value => !value)) {
+        return null;
+    }
+
+    return values.reduce((sum, value) => sum + value, 0) / values.length;
+}
+
+function updateScore() {
+    const score = getScore();
+    const result = document.getElementById("scoreResult");
+
+    if (score === null) {
+        result.textContent = "UKUPNA OCJENA: Unesite ocjene svih kriterija.";
+        return;
+    }
+
+    let status = "ZA PRAĆENJE";
+
+    if (score >= 4) status = "DOBAR REZULTAT";
+    else if (score < 3) status = "POTREBNE MJERE";
+
+    result.textContent =
+        "PROSJEČNA OCJENA: " + score.toFixed(2) + " / 5 – " + status;
+}
+
+ratingFields.forEach(id => {
+    document.getElementById(id).addEventListener("change", updateScore);
+});
+
+function loadRecords() {
+    try {
+        const records = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+        return Array.isArray(records) ? records : [];
+    } catch (error) {
+        return [];
+    }
+}
+
+function saveRecords(records) {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+}
+
+function renderRecords() {
+    const records = loadRecords();
+    const table = document.getElementById("recordsTable");
+
+    table.innerHTML = "";
+
+    if (records.length === 0) {
+        const row = table.insertRow();
+        const cell = row.insertCell();
+        cell.colSpan = 6;
+        cell.textContent = "Nema sačuvanih evidencija.";
+        return;
+    }
+
+    records.forEach((record, index) => {
+        const row = table.insertRow();
+
+        [
+            record.supplier || "",
+            record.evaluationDate || "",
+            record.averageScore ? record.averageScore.toFixed(2) + " / 5" : "—",
+            record.supplierStatus || "",
+            record.decision || ""
+        ].forEach(value => {
+            const cell = row.insertCell();
+            cell.textContent = value;
+        });
+
+        const actionCell = row.insertCell();
+
+        const loadButton = document.createElement("button");
+        loadButton.type = "button";
+        loadButton.className = "secondary";
+        loadButton.textContent = "OTVORI";
+        loadButton.addEventListener("click", () => loadRecord(index));
+
+        const deleteButton = document.createElement("button");
+        deleteButton.type = "button";
+        deleteButton.className = "danger";
+        deleteButton.textContent = "OBRIŠI";
+        deleteButton.style.marginLeft = "5px";
+        deleteButton.addEventListener("click", () => deleteRecord(index));
+
+        actionCell.appendChild(loadButton);
+        actionCell.appendChild(deleteButton);
+    });
+}
+
+form.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const record = {};
+
+    fields.forEach(id => {
+        record[id] = document.getElementById(id).value;
+    });
+
+    record.averageScore = getScore();
+    record.savedAt = new Date().toISOString();
+
+    const records = loadRecords();
+    records.push(record);
+    saveRecords(records);
+
+    document.getElementById("message").textContent =
+        "Evidencija dobavljača je uspješno sačuvana.";
+
+    renderRecords();
+    alert("Evidencija je sačuvana.");
+});
+
+function loadRecord(index) {
+    const record = loadRecords()[index];
+    if (!record) return;
+
+    fields.forEach(id => {
+        const element = document.getElementById(id);
+        if (element) element.value = record[id] ?? "";
+    });
+
+    updateScore();
+
+    document.getElementById("message").textContent =
+        "Učitana je sačuvana evidencija. Izmjene će biti sačuvane kao novi zapis.";
+    
+    window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function deleteRecord(index) {
+    if (!confirm("Da li sigurno želite obrisati ovu evidenciju?")) return;
+
+    const records = loadRecords();
+    records.splice(index, 1);
+    saveRecords(records);
+    renderRecords();
+}
+
+function resetForm() {
+    if (!confirm("Da li želite započeti novi unos?")) return;
+
+    form.reset();
+
+    document.getElementById("evaluationDate").value =
+        new Date().toISOString().slice(0, 10);
+
+    updateScore();
+    document.getElementById("message").textContent = "";
+}
+
+function exportRecords() {
+    const records = loadRecords();
+
+    if (records.length === 0) {
+        alert("Nema evidencija za izvoz.");
+        return;
+    }
+
+    const blob = new Blob(
+        [JSON.stringify(records, null, 2)],
+        { type: "application/json" }
+    );
+
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+
+    link.href = url;
+    link.download = "DOCBIZHUB_EVIDENCIJA_DOBAVLJACA.json";
+    link.click();
+
+    URL.revokeObjectURL(url);
+}
+
+const companyInput = document.getElementById("company");
+const savedCompany = localStorage.getItem("docbizhub_company");
+
+if (savedCompany) companyInput.value = savedCompany;
+
+companyInput.addEventListener("change", function() {
+    localStorage.setItem("docbizhub_company", this.value);
+});
+
+renderRecords();
+</script>
+
+</body>
+</html>
