@@ -1,0 +1,428 @@
+
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plan i evidencija održavanja opreme | DocBizHub</title>
+<style>
+:root{--blue:#1769aa;--dark:#17324d;--light:#f3f7fb;--border:#dce5ee;--green:#16834a;--red:#c0392b}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:var(--light);color:#263746}
+header{background:var(--dark);color:white;padding:20px 5%;display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+header a{color:white;text-decoration:none}
+main{max-width:1100px;margin:28px auto;padding:0 16px}
+h1{font-size:27px;color:var(--dark);margin-bottom:8px}
+.subtitle{color:#617386;line-height:1.5;margin-bottom:22px}
+.card{background:white;border:1px solid var(--border);border-radius:12px;padding:22px;margin-bottom:20px;box-shadow:0 3px 12px #17324d0a}
+h2{font-size:18px;color:var(--dark);border-bottom:1px solid var(--border);padding-bottom:12px;margin-top:0}
+h3{font-size:15px;color:var(--dark);margin-top:22px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field.full{grid-column:1/-1}
+label{font-size:12px;font-weight:bold;color:#526579;text-transform:uppercase}
+input,select,textarea{width:100%;padding:11px;border:1px solid #cbd7e2;border-radius:7px;font:14px Arial;background:white}
+textarea{min-height:85px;resize:vertical}
+button{border:0;border-radius:7px;padding:11px 16px;font-weight:bold;cursor:pointer;background:var(--blue);color:white}
+button.secondary{background:#e8eef4;color:var(--dark)}
+button.danger{background:#fbe9e7;color:var(--red)}
+button.success{background:var(--green)}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:650px}
+th,td{padding:10px;border:1px solid var(--border);text-align:left;font-size:13px}
+th{background:#edf3f8;color:var(--dark);font-size:11px}
+.records{display:grid;gap:12px}
+.record{border:1px solid var(--border);border-radius:8px;padding:14px;display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.record strong{color:var(--dark)}
+.small{font-size:12px;color:#718096}
+.notice{background:#fff8e8;border-left:4px solid #e3a52b;padding:13px;border-radius:5px;font-size:13px;line-height:1.5}
+footer{text-align:center;color:#78899a;padding:25px;font-size:12px}
+@media(max-width:650px){.grid{grid-template-columns:1fr}.field.full{grid-column:auto}header{padding:17px}h1{font-size:23px}.card{padding:16px}}
+@media print{
+header,.no-print,footer{display:none!important}
+body{background:white}
+main{max-width:none;margin:0;padding:0}
+.card{box-shadow:none;border:1px solid #bbb;break-inside:avoid}
+input,select,textarea{border:0;padding:3px}
+}
+</style>
+</head>
+<body>
+<header>
+  <strong>DOCBIZHUB | ISO 9001</strong>
+  <a href="../index.html">← NAZAD NA ISO 9001</a>
+</header>
+
+<main>
+<h1>PLAN I EVIDENCIJA ODRŽAVANJA OPREME</h1>
+<p class="subtitle">Evidencija opreme, planiranih pregleda, preventivnog održavanja, popravki i izvršenih aktivnosti.</p>
+
+<div class="notice">
+Ovaj obrazac služi za praktično vođenje evidencije održavanja. Vrste pregleda, intervale i kriterije određuje organizacija prema vrsti opreme, uputstvima proizvođača, rizicima i svojim potrebama. ISO 9001 ne propisuje jedan univerzalni raspored održavanja za svu opremu.
+</div>
+
+<form id="maintenanceForm">
+<div class="card">
+<h2>1. PODACI O ORGANIZACIJI</h2>
+<div class="grid">
+<div class="field full">
+<label>NAZIV ORGANIZACIJE</label>
+<input id="company" required>
+</div>
+<div class="field">
+<label>BROJ EVIDENCIJE</label>
+<input id="recordNo" placeholder="Npr. ODR-001">
+</div>
+<div class="field">
+<label>DATUM UNOSA</label>
+<input id="entryDate" type="date">
+</div>
+<div class="field">
+<label>ODJEL / LOKACIJA</label>
+<input id="department" placeholder="Npr. Proizvodnja">
+</div>
+<div class="field">
+<label>ODGOVORNA OSOBA</label>
+<input id="responsible">
+</div>
+</div>
+</div>
+
+<div class="card">
+<h2>2. PODACI O OPREMI</h2>
+<div class="grid">
+<div class="field">
+<label>NAZIV OPREME</label>
+<input id="equipment" required placeholder="Npr. Kompresor">
+</div>
+<div class="field">
+<label>INVENTARNI / IDENTIFIKACIJSKI BROJ</label>
+<input id="equipmentId" placeholder="Npr. OPR-015">
+</div>
+<div class="field">
+<label>PROIZVOĐAČ</label>
+<input id="manufacturer">
+</div>
+<div class="field">
+<label>MODEL / TIP</label>
+<input id="model">
+</div>
+<div class="field">
+<label>SERIJSKI BROJ</label>
+<input id="serial">
+</div>
+<div class="field">
+<label>LOKACIJA OPREME</label>
+<input id="location">
+</div>
+<div class="field">
+<label>DATUM NABAVKE</label>
+<input id="purchaseDate" type="date">
+</div>
+<div class="field">
+<label>DATUM STAVLJANJA U UPOTREBU</label>
+<input id="useDate" type="date">
+</div>
+<div class="field full">
+<label>OPIS NAMJENE I ZNAČAJ OPREME</label>
+<textarea id="purpose" placeholder="Opišite namjenu opreme i njen značaj za proces ili pružanje usluge."></textarea>
+</div>
+</div>
+</div>
+
+<div class="card">
+<h2>3. PLAN ODRŽAVANJA</h2>
+<div class="grid">
+<div class="field">
+<label>VRSTA AKTIVNOSTI</label>
+<select id="maintenanceType">
+<option value="Preventivno održavanje">Preventivno održavanje</option>
+<option value="Redovni pregled">Redovni pregled</option>
+<option value="Servis">Servis</option>
+<option value="Kalibracija / provjera">Kalibracija / provjera</option>
+<option value="Korektivna popravka">Korektivna popravka</option>
+<option value="Drugo">Drugo</option>
+</select>
+</div>
+<div class="field">
+<label>UČESTALOST ODRŽAVANJA</label>
+<select id="frequency">
+<option value="Mjesečno">Mjesečno</option>
+<option value="Kvartalno">Kvartalno</option>
+<option value="Polugodišnje">Polugodišnje</option>
+<option value="Godišnje">Godišnje</option>
+<option value="Prema radnim satima">Prema radnim satima</option>
+<option value="Prema uputstvu proizvođača">Prema uputstvu proizvođača</option>
+<option value="Po potrebi">Po potrebi</option>
+<option value="Drugo">Drugo</option>
+</select>
+</div>
+<div class="field">
+<label>DATUM POSLJEDNJEG ODRŽAVANJA</label>
+<input id="lastMaintenance" type="date">
+</div>
+<div class="field">
+<label>DATUM SLJEDEĆEG ODRŽAVANJA</label>
+<input id="nextMaintenance" type="date">
+</div>
+<div class="field">
+<label>PLANIRANI IZVRŠILAC</label>
+<input id="plannedExecutor">
+</div>
+<div class="field">
+<label>PLANIRANI TROŠAK</label>
+<input id="plannedCost" type="number" min="0" step="0.01" placeholder="0.00">
+</div>
+<div class="field full">
+<label>PLANIRANE AKTIVNOSTI / KONTROLNE TAČKE</label>
+<textarea id="plannedActivities" placeholder="Navedite šta se treba pregledati, očistiti, zamijeniti ili provjeriti."></textarea>
+</div>
+</div>
+</div>
+
+<div class="card">
+<h2>4. EVIDENCIJA IZVRŠENOG ODRŽAVANJA</h2>
+<div class="grid">
+<div class="field">
+<label>DATUM IZVRŠENJA</label>
+<input id="performedDate" type="date">
+</div>
+<div class="field">
+<label>VRSTA IZVRŠENE AKTIVNOSTI</label>
+<select id="performedType">
+<option value="Preventivno održavanje">Preventivno održavanje</option>
+<option value="Redovni pregled">Redovni pregled</option>
+<option value="Servis">Servis</option>
+<option value="Kalibracija / provjera">Kalibracija / provjera</option>
+<option value="Korektivna popravka">Korektivna popravka</option>
+<option value="Drugo">Drugo</option>
+</select>
+</div>
+<div class="field">
+<label>IZVRŠILAC / SERVISER</label>
+<input id="executor">
+</div>
+<div class="field">
+<label>RADNI SATI OPREME (AKO JE PRIMJENJIVO)</label>
+<input id="operatingHours" type="number" min="0">
+</div>
+<div class="field full">
+<label>OPIS IZVRŠENIH RADOVA</label>
+<textarea id="performedActivities"></textarea>
+</div>
+<div class="field full">
+<label>UGRAĐENI DIJELOVI / POTROŠNI MATERIJAL</label>
+<textarea id="parts"></textarea>
+</div>
+<div class="field full">
+<label>UTVRĐENI NEDOSTACI I PREPORUKE</label>
+<textarea id="defects"></textarea>
+</div>
+<div class="field">
+<label>REZULTAT PROVJERE</label>
+<select id="result">
+<option value="Ispravno – oprema spremna za upotrebu">Ispravno – oprema spremna za upotrebu</option>
+<option value="Ispravno uz praćenje">Ispravno uz praćenje</option>
+<option value="Potrebna dodatna intervencija">Potrebna dodatna intervencija</option>
+<option value="Oprema van upotrebe">Oprema van upotrebe</option>
+</select>
+</div>
+<div class="field">
+<label>DATUM NAREDNE KONTROLE</label>
+<input id="nextCheck" type="date">
+</div>
+<div class="field">
+<label>STVARNI TROŠAK</label>
+<input id="actualCost" type="number" min="0" step="0.01" placeholder="0.00">
+</div>
+<div class="field">
+<label>STATUS OPREME</label>
+<select id="equipmentStatus">
+<option value="U upotrebi">U upotrebi</option>
+<option value="Ograničena upotreba">Ograničena upotreba</option>
+<option value="Van upotrebe">Van upotrebe</option>
+<option value="Čeka popravku">Čeka popravku</option>
+</select>
+</div>
+<div class="field full">
+<label>NAPOMENE I REFERENCA NA PRATEĆU DOKUMENTACIJU</label>
+<textarea id="notes" placeholder="Broj servisnog izvještaja, zapisnik, fotografije, račun ili druga dokumentacija."></textarea>
+</div>
+<div class="field">
+<label>IZVRŠIO / UNIO PODATKE</label>
+<input id="performedBy">
+</div>
+<div class="field">
+<label>ODOBRIO</label>
+<input id="approvedBy">
+</div>
+</div>
+
+<div class="actions no-print">
+<button type="submit" class="success">SAČUVAJ EVIDENCIJU</button>
+<button type="button" class="secondary" onclick="resetForm()">NOVI UNOS</button>
+<button type="button" class="secondary" onclick="window.print()">ŠTAMPAJ / PDF</button>
+</div>
+</div>
+</form>
+
+<div class="card">
+<h2>5. SAČUVANE EVIDENCIJE ODRŽAVANJA</h2>
+<div class="actions no-print" style="margin-top:0;margin-bottom:15px">
+<button type="button" class="secondary" onclick="exportData()">IZVEZI PODATKE (JSON)</button>
+<button type="button" class="secondary" onclick="window.print()">ŠTAMPAJ</button>
+</div>
+<div id="records" class="records">
+<p class="small">Još nema sačuvanih evidencija.</p>
+</div>
+</div>
+</main>
+
+<footer>DocBizHub – ISO Management Assistant | Praktični obrazac za internu upotrebu</footer>
+
+<script>
+const STORAGE_KEY = "docbizhub_iso9001_odrzavanje_opreme";
+
+const fields = [
+"company","recordNo","entryDate","department","responsible",
+"equipment","equipmentId","manufacturer","model","serial","location",
+"purchaseDate","useDate","purpose","maintenanceType","frequency",
+"lastMaintenance","nextMaintenance","plannedExecutor","plannedCost",
+"plannedActivities","performedDate","performedType","executor",
+"operatingHours","performedActivities","parts","defects","result",
+"nextCheck","actualCost","equipmentStatus","notes","performedBy","approvedBy"
+];
+
+let records = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+let editingId = null;
+
+document.getElementById("company").value =
+localStorage.getItem("docbizhub_company") || "";
+
+document.getElementById("entryDate").value =
+new Date().toISOString().slice(0,10);
+
+function getFormData(){
+  const data = {};
+  fields.forEach(id => {
+    data[id] = document.getElementById(id).value.trim();
+  });
+  return data;
+}
+
+function saveRecords(){
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+  renderRecords();
+}
+
+document.getElementById("maintenanceForm").addEventListener("submit", function(e){
+  e.preventDefault();
+
+  const data = getFormData();
+
+  if(!data.company || !data.equipment){
+    alert("Unesite naziv organizacije i naziv opreme.");
+    return;
+  }
+
+  if(editingId){
+    const index = records.findIndex(r => r.id === editingId);
+    if(index !== -1){
+      records[index] = {...records[index], ...data};
+    }
+  } else {
+    records.unshift({
+      id: Date.now().toString(),
+      createdAt: new Date().toISOString(),
+      ...data
+    });
+  }
+
+  saveRecords();
+  resetForm();
+  alert("Evidencija je uspješno sačuvana.");
+});
+
+function renderRecords(){
+  const container = document.getElementById("records");
+
+  if(!records.length){
+    container.innerHTML = '<p class="small">Još nema sačuvanih evidencija.</p>';
+    return;
+  }
+
+  container.innerHTML = records.map(r => `
+    <div class="record">
+      <div>
+        <strong>${escapeHTML(r.equipment || "Oprema")}</strong>
+        <div class="small">
+          ${escapeHTML(r.equipmentId || "Bez inventarnog broja")}
+          · ${escapeHTML(r.performedDate || r.entryDate || "Bez datuma")}
+          · ${escapeHTML(r.equipmentStatus || "")}
+        </div>
+        <div class="small">${escapeHTML(r.company || "")}</div>
+      </div>
+      <div class="actions no-print" style="margin:0">
+        <button type="button" class="secondary" onclick="editRecord('${r.id}')">OTVORI</button>
+        <button type="button" class="danger" onclick="deleteRecord('${r.id}')">OBRIŠI</button>
+      </div>
+    </div>
+  `).join("");
+}
+
+function editRecord(id){
+  const record = records.find(r => r.id === id);
+  if(!record) return;
+
+  fields.forEach(field => {
+    document.getElementById(field).value = record[field] || "";
+  });
+
+  editingId = id;
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function deleteRecord(id){
+  if(!confirm("Da li ste sigurni da želite obrisati ovu evidenciju?")) return;
+  records = records.filter(r => r.id !== id);
+  saveRecords();
+  if(editingId === id) resetForm();
+}
+
+function resetForm(){
+  document.getElementById("maintenanceForm").reset();
+  document.getElementById("company").value =
+    localStorage.getItem("docbizhub_company") || "";
+  document.getElementById("entryDate").value =
+    new Date().toISOString().slice(0,10);
+  editingId = null;
+}
+
+function exportData(){
+  const blob = new Blob(
+    [JSON.stringify(records,null,2)],
+    {type:"application/json"}
+  );
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "docbizhub_evidencija_odrzavanja_opreme.json";
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+function escapeHTML(value){
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#039;"
+  })[char]);
+}
+
+renderRecords();
+</script>
+</body>
+</html>
