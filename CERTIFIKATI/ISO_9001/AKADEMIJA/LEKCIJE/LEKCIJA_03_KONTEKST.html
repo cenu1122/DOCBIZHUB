@@ -1,0 +1,692 @@
+```html
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lekcija 3 – Kontekst organizacije | DocBizHub</title>
+
+<style>
+:root {
+  --blue:#245ce5;
+  --dark:#14243a;
+  --bg:#f3f6fb;
+  --green:#16835d;
+  --text:#263449;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.7;
+}
+header{
+  background:var(--dark);
+  color:white;
+  padding:28px 20px;
+  text-align:center;
+}
+header h1{margin:0;font-size:28px}
+header p{color:#d6e0ef;margin-bottom:0}
+.container{
+  max-width:1000px;
+  margin:30px auto;
+  padding:15px;
+}
+.lesson{
+  background:white;
+  border-radius:14px;
+  padding:30px;
+  box-shadow:0 3px 15px #0000000b;
+}
+h2,h3{color:var(--dark)}
+h2{
+  border-bottom:2px solid #e5eaf2;
+  padding-bottom:12px;
+}
+h3{margin-top:30px;color:var(--blue)}
+.box,.example,.warning{
+  padding:18px;
+  border-radius:8px;
+  margin:22px 0;
+}
+.box{
+  background:#eef4ff;
+  border-left:4px solid var(--blue);
+}
+.example{
+  background:#effaf5;
+  border-left:4px solid var(--green);
+}
+.warning{
+  background:#fff7e8;
+  border-left:4px solid #d99a20;
+}
+table{
+  width:100%;
+  border-collapse:collapse;
+  margin:20px 0;
+}
+th,td{
+  border:1px solid #dce2eb;
+  padding:12px;
+  text-align:left;
+}
+th{
+  background:#edf2fa;
+  color:var(--dark);
+}
+.question{
+  border:1px solid #dce2eb;
+  border-radius:10px;
+  padding:20px;
+  margin-top:25px;
+}
+.option{
+  display:block;
+  padding:10px;
+  margin:8px 0;
+  background:#f3f6fb;
+  border-radius:7px;
+  cursor:pointer;
+}
+button{
+  background:var(--blue);
+  color:white;
+  border:0;
+  padding:12px 18px;
+  border-radius:8px;
+  cursor:pointer;
+  margin:5px;
+  font-size:14px;
+}
+.navigation{
+  display:flex;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:30px;
+  border-top:1px solid #e5eaf2;
+  padding-top:20px;
+}
+.result{font-weight:bold;margin-top:12px}
+footer{
+  text-align:center;
+  padding:25px;
+  color:#64748b;
+  font-size:13px;
+}
+@media(max-width:650px){
+  .lesson{padding:20px}
+  table{font-size:13px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>DocBizHub Akademija</h1>
+  <p>ISO 9001 – Lekcija 3</p>
+  <p>Kontekst organizacije</p>
+</header>
+
+<div class="container">
+<main class="lesson">
+
+<p><strong>MODUL 3 | RAZUMIJEVANJE ORGANIZACIJE I NJENOG OKRUŽENJA</strong></p>
+
+<h2>3. Kontekst organizacije</h2>
+
+<h3>3.1. Šta znači kontekst organizacije?</h3>
+
+<p>
+Kontekst organizacije predstavlja razumijevanje unutrašnjih
+i vanjskih okolnosti koje mogu uticati na sposobnost firme
+da ostvaruje planirane rezultate svog sistema upravljanja
+kvalitetom.
+</p>
+
+<p>
+Jednostavno rečeno, prije nego što firma uspostavi sistem
+upravljanja kvalitetom, mora razumjeti gdje posluje,
+čime se bavi, koje izazove ima i šta se od nje očekuje.
+</p>
+
+<p>
+Nije dovoljno samo napraviti dokumentaciju i obrasce.
+Sistem kvaliteta treba biti prilagođen stvarnom poslovanju
+organizacije.
+</p>
+
+<div class="box">
+<strong>Zapamti:</strong>
+Organizacija treba razumjeti svoje poslovno okruženje,
+zainteresovane strane, potrebe i očekivanja koje su
+relevantne za njen sistem upravljanja kvalitetom.
+</div>
+
+<h3>3.2. Unutrašnji faktori organizacije</h3>
+
+<p>
+Unutrašnji faktori su okolnosti koje postoje unutar
+organizacije i koje mogu uticati na kvalitet proizvoda,
+usluga i poslovnih procesa.
+</p>
+
+<p>Primjeri unutrašnjih faktora:</p>
+
+<ul>
+<li>Organizaciona struktura.</li>
+<li>Broj i kompetencije zaposlenika.</li>
+<li>Znanje i iskustvo zaposlenika.</li>
+<li>Oprema i tehnologija.</li>
+<li>Finansijski i drugi resursi.</li>
+<li>Organizaciona kultura.</li>
+<li>Način komunikacije.</li>
+<li>Postojeći poslovni procesi.</li>
+<li>Interna pravila i način upravljanja.</li>
+</ul>
+
+<div class="example">
+<strong>PRIMJER – UNUTRAŠNJI FAKTORI</strong>
+
+<p>
+Proizvodna firma ima zastarjelu opremu, nedovoljan broj
+obučenih radnika i nejasno podijeljene odgovornosti.
+</p>
+
+<p>
+Ove okolnosti mogu izazvati kašnjenja, greške u proizvodnji
+i povećan broj reklamacija.
+</p>
+
+<p>
+Firma treba razumjeti ove faktore i razmotriti kako utiču
+na njen sistem upravljanja kvalitetom.
+</p>
+</div>
+
+<h3>3.3. Vanjski faktori organizacije</h3>
+
+<p>
+Vanjski faktori predstavljaju okolnosti izvan organizacije
+koje mogu uticati na njeno poslovanje i ostvarivanje
+planiranih rezultata.
+</p>
+
+<p>Primjeri vanjskih faktora:</p>
+
+<ul>
+<li>Zakonski i regulatorni zahtjevi.</li>
+<li>Stanje tržišta.</li>
+<li>Konkurencija.</li>
+<li>Ekonomske promjene.</li>
+<li>Tehnološki razvoj.</li>
+<li>Dostupnost materijala.</li>
+<li>Promjene potreba kupaca.</li>
+<li>Političke i društvene okolnosti.</li>
+<li>Okolnosti povezane s klimatskim promjenama, kada su relevantne.</li>
+</ul>
+
+<div class="example">
+<strong>PRIMJER – VANJSKI FAKTORI</strong>
+
+<p>
+Firma proizvodi građevinski materijal. Cijene sirovina
+na tržištu naglo rastu, a dobavljači produžavaju rokove
+isporuke.
+</p>
+
+<p>
+Ove okolnosti mogu uticati na troškove, planiranje
+proizvodnje i ispunjavanje rokova prema kupcima.
+</p>
+</div>
+
+<h3>3.4. Kako analizirati unutrašnje i vanjske faktore?</h3>
+
+<p>
+Jedan praktičan način za početnu analizu je SWOT analiza.
+Ona pomaže organizaciji da sistematično razmotri svoje
+snage, slabosti, prilike i prijetnje.
+</p>
+
+<table>
+<thead>
+<tr>
+<th>SWOT ELEMENT</th>
+<th>OBJAŠNJENJE</th>
+<th>PRIMJER</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Snage</td>
+<td>Unutrašnje prednosti organizacije.</td>
+<td>Iskusni zaposlenici.</td>
+</tr>
+<tr>
+<td>Slabosti</td>
+<td>Unutrašnja ograničenja.</td>
+<td>Zastarjela oprema.</td>
+</tr>
+<tr>
+<td>Prilike</td>
+<td>Povoljne vanjske okolnosti.</td>
+<td>Novo tržište.</td>
+</tr>
+<tr>
+<td>Prijetnje</td>
+<td>Vanjski faktori koji mogu otežati poslovanje.</td>
+<td>Nepouzdana nabavka.</td>
+</tr>
+</tbody>
+</table>
+
+<div class="warning">
+<strong>Važno:</strong>
+SWOT analiza je koristan alat za razumijevanje poslovnog
+okruženja, ali ISO 9001 ne propisuje da organizacija
+mora koristiti baš ovaj alat.
+</div>
+
+<h3>3.5. Zainteresovane strane</h3>
+
+<p>
+Zainteresovane strane su osobe ili organizacije koje mogu
+uticati na poslovanje firme, na koje firma može uticati
+ili koje imaju relevantan interes u vezi sa njenim
+aktivnostima.
+</p>
+
+<p>
+Organizacija treba utvrditi koje zainteresovane strane
+su relevantne za njen sistem upravljanja kvalitetom
+i koje njihove zahtjeve treba uzeti u obzir.
+</p>
+
+<table>
+<thead>
+<tr>
+<th>ZAINTERESOVANA STRANA</th>
+<th>MOGUĆA POTREBA ILI OČEKIVANJE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kupci</td>
+<td>Kvalitetni proizvodi i poštovanje rokova.</td>
+</tr>
+<tr>
+<td>Zaposlenici</td>
+<td>Jasni zadaci, odgovarajuća oprema i obuka.</td>
+</tr>
+<tr>
+<td>Dobavljači</td>
+<td>Jasne narudžbe i dogovoreni uslovi saradnje.</td>
+</tr>
+<tr>
+<td>Vlasnici</td>
+<td>Stabilno poslovanje i ostvarivanje ciljeva.</td>
+</tr>
+<tr>
+<td>Regulatorna tijela</td>
+<td>Ispunjavanje primjenjivih zakonskih zahtjeva.</td>
+</tr>
+<tr>
+<td>Poslovni partneri</td>
+<td>Pouzdana saradnja i ispunjavanje dogovora.</td>
+</tr>
+</tbody>
+</table>
+
+<div class="example">
+<strong>PRIMJER – ZAHTJEVI KUPCA</strong>
+
+<p>
+Kupac zahtijeva da proizvod bude izrađen od određenog
+materijala, prema definisanim dimenzijama i isporučen
+u dogovorenom roku.
+</p>
+
+<p>
+Firma mora razumjeti ove zahtjeve i provjeriti da li
+ih može ispuniti prije prihvatanja narudžbe.
+</p>
+</div>
+
+<h3>3.6. Razlika između zainteresovanih strana i njihovih zahtjeva</h3>
+
+<p>
+Važno je razlikovati ko je zainteresovana strana
+od toga šta ta strana očekuje ili zahtijeva.
+</p>
+
+<table>
+<thead>
+<tr>
+<th>STRANA</th>
+<th>ZAHTJEV ILI OČEKIVANJE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kupac</td>
+<td>Proizvod mora ispunjavati dogovorene specifikacije.</td>
+</tr>
+<tr>
+<td>Dobavljač</td>
+<td>Jasno definisani uslovi narudžbe.</td>
+</tr>
+<tr>
+<td>Zaposlenik</td>
+<td>Odgovarajuća obuka za radno mjesto.</td>
+</tr>
+<tr>
+<td>Regulatorno tijelo</td>
+<td>Poštovanje primjenjivih propisa.</td>
+</tr>
+</tbody>
+</table>
+
+<p>
+Organizacija treba odrediti koji od tih zahtjeva
+su relevantni za njen sistem upravljanja kvalitetom.
+</p>
+
+<h3>3.7. Utvrđivanje područja primjene sistema kvaliteta</h3>
+
+<p>
+Organizacija treba definisati područje primjene svog
+sistema upravljanja kvalitetom.
+</p>
+
+<p>
+To znači da treba jasno odrediti na koje aktivnosti,
+proizvode, usluge i lokacije se sistem odnosi.
+</p>
+
+<p>
+Pri određivanju područja primjene treba uzeti u obzir:
+</p>
+
+<ul>
+<li>Unutrašnje i vanjske faktore.</li>
+<li>Relevantne zahtjeve zainteresovanih strana.</li>
+<li>Proizvode i usluge organizacije.</li>
+</ul>
+
+<div class="example">
+<strong>PRIMJER PODRUČJA PRIMJENE</strong>
+
+<p>
+Organizacija se bavi projektovanjem, proizvodnjom
+i montažom metalnih konstrukcija.
+</p>
+
+<p>
+Primjer formulacije područja primjene:
+</p>
+
+<p>
+<strong>
+Projektovanje, proizvodnja i montaža metalnih konstrukcija.
+</strong>
+</p>
+
+<p>
+Ovo je ilustrativan primjer. Stvarno područje primjene
+mora odgovarati aktivnostima konkretne organizacije.
+</p>
+</div>
+
+<h3>3.8. Procesi sistema upravljanja kvalitetom</h3>
+
+<p>
+Organizacija treba uspostaviti, primjenjivati, održavati
+i poboljšavati procese potrebne za sistem upravljanja
+kvalitetom i njihove međusobne veze.
+</p>
+
+<p>Primjeri procesa u proizvodnoj firmi:</p>
+
+<ol>
+<li>Upravljanje prodajom i zahtjevima kupaca.</li>
+<li>Nabavka materijala.</li>
+<li>Prijem i kontrola materijala.</li>
+<li>Planiranje proizvodnje.</li>
+<li>Proizvodnja.</li>
+<li>Kontrola kvaliteta.</li>
+<li>Isporuka proizvoda.</li>
+<li>Postupanje s reklamacijama.</li>
+</ol>
+
+<p>
+Za procese treba razmotriti odgovornosti, potrebne resurse,
+kriterije rada, praćenje rezultata i način postupanja
+kada se planirani rezultati ne ostvare.
+</p>
+
+<h3>3.9. Praktični primjer – analiza konteksta firme</h3>
+
+<div class="example">
+<strong>STUDIJA SLUČAJA: FIRMA ZA PROIZVODNJU NAMJEŠTAJA</strong>
+
+<p><strong>Opis firme:</strong></p>
+<p>
+Firma zapošljava 25 radnika i proizvodi namještaj
+po narudžbi kupaca.
+</p>
+
+<p><strong>Unutrašnji faktori:</strong></p>
+<ul>
+<li>Iskusni majstori.</li>
+<li>Ograničen proizvodni kapacitet.</li>
+<li>Nedovoljno definisane radne upute.</li>
+</ul>
+
+<p><strong>Vanjski faktori:</strong></p>
+<ul>
+<li>Promjene cijena drveta.</li>
+<li>Konkurencija na tržištu.</li>
+<li>Promjene zahtjeva kupaca.</li>
+</ul>
+
+<p><strong>Zainteresovane strane:</strong></p>
+<ul>
+<li>Kupci – kvalitet i rok isporuke.</li>
+<li>Zaposlenici – jasne odgovornosti i obuka.</li>
+<li>Dobavljači – jasne narudžbe i uslovi saradnje.</li>
+</ul>
+
+<p><strong>Područje primjene:</strong></p>
+<p>
+Proizvodnja i isporuka namještaja po narudžbi.
+</p>
+</div>
+
+<h3>3.10. Najčešće greške u razumijevanju konteksta</h3>
+
+<ul>
+<li>Prepisivanje generičke SWOT analize bez razumijevanja firme.</li>
+<li>Izostavljanje važnih zainteresovanih strana.</li>
+<li>Navođenje zainteresovanih strana bez razmatranja njihovih zahtjeva.</li>
+<li>Definisanje područja primjene koje ne odgovara stvarnim aktivnostima.</li>
+<li>Ignorisanje promjena na tržištu.</li>
+<li>Neažuriranje analize kada se okolnosti značajno promijene.</li>
+</ul>
+
+<h3>3.11. Šta treba zapamtiti?</h3>
+
+<div class="box">
+<ul>
+<li>Organizacija treba razumjeti svoje unutrašnje i vanjske faktore.</li>
+<li>Treba utvrditi relevantne zainteresovane strane.</li>
+<li>Treba razumjeti relevantne zahtjeve tih strana.</li>
+<li>Treba definisati područje primjene sistema kvaliteta.</li>
+<li>Treba utvrditi procese i njihove međusobne veze.</li>
+<li>Analizu treba preispitivati kada se okolnosti promijene.</li>
+</ul>
+</div>
+
+<h3>3.12. Praktični zadatak</h3>
+
+<div class="box">
+<strong>ZADATAK ZA POLAZNIKA</strong>
+
+<p>
+Zamisli da vodiš firmu koja proizvodi aluminijsku
+i PVC stolariju.
+</p>
+
+<p>Odgovori na sljedeća pitanja:</p>
+
+<ol>
+<li>Navedite tri unutrašnja faktora koji utiču na poslovanje.</li>
+<li>Navedite tri vanjska faktora.</li>
+<li>Koje su četiri relevantne zainteresovane strane?</li>
+<li>Šta bi kupci mogli zahtijevati od ove firme?</li>
+<li>Kako bi definisao područje primjene sistema kvaliteta?</li>
+<li>Navedi pet osnovnih procesa firme.</li>
+</ol>
+
+<p>
+Pokušaj napraviti analizu koja odgovara stvarnom
+poslovanju, a ne samo prepisati primjere iz lekcije.
+</p>
+</div>
+
+<h3>3.13. Provjera znanja</h3>
+
+<div class="question">
+
+<p><strong>1. Šta predstavlja kontekst organizacije?</strong></p>
+<label class="option"><input type="radio" name="q1" value="0"> Samo broj zaposlenih.</label>
+<label class="option"><input type="radio" name="q1" value="1"> Unutrašnje i vanjske okolnosti relevantne za organizaciju.</label>
+<label class="option"><input type="radio" name="q1" value="2"> Samo finansijski rezultat.</label>
+
+<hr>
+
+<p><strong>2. Koji je primjer unutrašnjeg faktora?</strong></p>
+<label class="option"><input type="radio" name="q2" value="0"> Konkurencija na tržištu.</label>
+<label class="option"><input type="radio" name="q2" value="1"> Promjena zakona.</label>
+<label class="option"><input type="radio" name="q2" value="2"> Kompetencije zaposlenika.</label>
+
+<hr>
+
+<p><strong>3. Koji je primjer vanjskog faktora?</strong></p>
+<label class="option"><input type="radio" name="q3" value="0"> Zastarjela oprema firme.</label>
+<label class="option"><input type="radio" name="q3" value="1"> Promjena cijena sirovina na tržištu.</label>
+<label class="option"><input type="radio" name="q3" value="2"> Interna organizaciona struktura.</label>
+
+<hr>
+
+<p><strong>4. Šta su zainteresovane strane?</strong></p>
+<label class="option"><input type="radio" name="q4" value="0"> Samo zaposlenici.</label>
+<label class="option"><input type="radio" name="q4" value="1"> Osobe ili organizacije relevantne za poslovanje i sistem kvaliteta.</label>
+<label class="option"><input type="radio" name="q4" value="2"> Samo vlasnici firme.</label>
+
+<hr>
+
+<p><strong>5. Šta predstavlja područje primjene sistema kvaliteta?</strong></p>
+<label class="option"><input type="radio" name="q5" value="0"> Aktivnosti, proizvode, usluge i lokacije na koje se sistem odnosi.</label>
+<label class="option"><input type="radio" name="q5" value="1"> Samo naziv firme.</label>
+<label class="option"><input type="radio" name="q5" value="2"> Samo spisak zaposlenika.</label>
+
+<br>
+<button type="button" onclick="checkTest()">PROVJERI TEST</button>
+<div id="testResult" class="result"></div>
+
+</div>
+
+<div class="navigation">
+
+<button type="button" onclick="goPrevious()">
+← PRETHODNA LEKCIJA
+</button>
+
+<button type="button" onclick="goAcademy()">
+POVRATAK NA AKADEMIJU
+</button>
+
+<button type="button" onclick="goNext()">
+SLJEDEĆA LEKCIJA →
+</button>
+
+</div>
+
+</main>
+</div>
+
+<footer>
+DocBizHub © 2026 |
+Edukativni materijal – nije službeni ISO standard niti certifikat.
+</footer>
+
+<script>
+function checkTest() {
+
+  const answers = {
+    q1: "1",
+    q2: "2",
+    q3: "1",
+    q4: "1",
+    q5: "0"
+  };
+
+  let score = 0;
+  let unanswered = false;
+
+  for (const question in answers) {
+    const selected = document.querySelector(
+      'input[name="' + question + '"]:checked'
+    );
+
+    if (!selected) {
+      unanswered = true;
+    } else if (selected.value === answers[question]) {
+      score++;
+    }
+  }
+
+  const result = document.getElementById("testResult");
+
+  if (unanswered) {
+    result.style.color = "#b45309";
+    result.textContent =
+      "Odgovori na svih pet pitanja prije provjere.";
+    return;
+  }
+
+  result.style.color = score === 5 ? "green" : "#b45309";
+
+  result.textContent =
+    "Rezultat: " + score + "/5 tačnih odgovora. " +
+    (score === 5
+      ? "Odlično! Uspješno si završio provjeru znanja."
+      : "Ponovo pročitaj lekciju i pokušaj ponovo.");
+
+  if (score === 5) {
+    localStorage.setItem("dbh_lesson_03_passed", "true");
+  }
+}
+
+function goPrevious() {
+  window.location.href = "LEKCIJA_02_PRINCIPI.html";
+}
+
+function goAcademy() {
+  window.location.href = "../OBUKA.html";
+}
+
+function goNext() {
+  window.location.href = "LEKCIJA_04_VODJSTVO.html";
+}
+</script>
+
+</body>
+</html>
+```
