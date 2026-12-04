@@ -1,1 +1,734 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Objava oglasa – DOCBIZHUB</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    padding: 25px 15px;
+    font-family: Arial, sans-serif;
+    background: #f2f5f8;
+    color: #253247;
+}
+
+.container {
+    max-width: 850px;
+    margin: auto;
+    background: white;
+    padding: 28px;
+    border-radius: 12px;
+    box-shadow: 0 4px 18px rgba(0,0,0,.08);
+}
+
+h1 { margin-top: 0; color: #173b63; }
+h2 { color: #173b63; font-size: 19px; }
+
+p { line-height: 1.5; }
+
+.section {
+    border-top: 1px solid #e3e8ef;
+    margin-top: 25px;
+    padding-top: 18px;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin: 14px 0 6px;
+}
+
+input, textarea, select {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #cbd4df;
+    border-radius: 6px;
+    font-size: 15px;
+    background: white;
+}
+
+textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+button {
+    border: 0;
+    border-radius: 6px;
+    padding: 12px 18px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.primary {
+    background: #1769aa;
+    color: white;
+}
+
+.secondary {
+    background: #e8edf3;
+    color: #253247;
+}
+
+button:disabled {
+    opacity: .55;
+    cursor: not-allowed;
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 14px;
+}
+
+.auth-box {
+    background: #f5f8fb;
+    border: 1px solid #dce4ed;
+    border-radius: 8px;
+    padding: 17px;
+    margin: 15px 0;
+}
+
+.hidden { display: none; }
+
+.status {
+    margin-top: 15px;
+    padding: 12px;
+    border-radius: 6px;
+    display: none;
+    white-space: pre-wrap;
+}
+
+.success { display: block; background: #e7f7ed; color: #176333; }
+.error { display: block; background: #fdecec; color: #a12626; }
+.info { display: block; background: #eaf2fb; color: #174b7c; }
+
+.small {
+    font-size: 13px;
+    color: #64748b;
+}
+
+.file-list {
+    margin-top: 10px;
+    font-size: 14px;
+}
+
+@media(max-width:600px) {
+    .container { padding: 18px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Objava poslovnog oglasa</h1>
+    <p>
+        Objavite poslovni oglas i po potrebi dodajte tehničke crteže,
+        dokumentaciju i druge priloge.
+    </p>
+
+    <!-- PRIJAVA / REGISTRACIJA -->
+    <div class="section">
+        <h2>Korisnički profil (nije obavezno)</h2>
+
+        <div id="authStatus" class="auth-box">
+            <p>Možete objaviti oglas kao gost ili se prijaviti preko svog profila.</p>
+
+            <label for="authEmail">E-mail</label>
+            <input type="email" id="authEmail" placeholder="Vaš e-mail">
+
+            <label for="authPassword">Lozinka</label>
+            <input type="password" id="authPassword" placeholder="Lozinka">
+
+            <div class="actions">
+                <button class="secondary" type="button" onclick="login()">
+                    Prijava
+                </button>
+                <button class="secondary" type="button" onclick="register()">
+                    Registracija
+                </button>
+            </div>
+        </div>
+
+        <div id="loggedInBox" class="auth-box hidden">
+            <p id="loggedInText"></p>
+            <button class="secondary" type="button" onclick="logout()">
+                Odjava
+            </button>
+        </div>
+    </div>
+
+    <!-- KONTAKT -->
+    <div class="section">
+        <h2>Kontaktni podaci</h2>
+
+        <p class="small">
+            Gosti unose svoje kontaktne podatke ručno.
+            Registrovani korisnici mogu koristiti e-mail svog profila.
+        </p>
+
+        <label for="contactName">Kontakt osoba / firma *</label>
+        <input id="contactName" type="text" required
+               placeholder="Ime i prezime ili naziv firme">
+
+        <label for="contactEmail">Kontakt e-mail *</label>
+        <input id="contactEmail" type="email" required
+               placeholder="kontakt@email.com">
+
+        <label for="contactPhone">Telefon</label>
+        <input id="contactPhone" type="tel"
+               placeholder="+387 ...">
+    </div>
+
+    <!-- PODACI O OGLASU -->
+    <div class="section">
+        <h2>Podaci o oglasu</h2>
+
+        <label for="title">Naslov oglasa *</label>
+        <input id="title" type="text" required
+               placeholder="Unesite naslov oglasa">
+
+        <label for="adType">Tip oglasa *</label>
+        <select id="adType" required>
+            <option value="">Odaberite</option>
+            <option value="POTRAŽNJA">Potražnja</option>
+            <option value="PONUDA">Ponuda</option>
+            <option value="POSAO">Posao</option>
+            <option value="SARADNJA">Poslovna saradnja</option>
+        </select>
+
+        <label for="jobType">Vrsta posla</label>
+        <input id="jobType" type="text"
+               placeholder="Npr. CNC obrada, montaža, projektovanje">
+
+        <label for="city">Grad *</label>
+        <input id="city" type="text" required>
+
+        <label for="postalCode">Poštanski broj</label>
+        <input id="postalCode" type="text">
+
+        <label for="country">Država *</label>
+        <input id="country" type="text" required
+               value="Njemačka">
+
+        <label for="market">Ciljano tržište</label>
+        <input id="market" type="text"
+               placeholder="Npr. Njemačka, Austrija, Švicarska">
+
+        <label for="seeking">Šta tražite / nudite?</label>
+        <textarea id="seeking"
+                  placeholder="Opišite šta tražite ili nudite"></textarea>
+
+        <label for="description">Opis oglasa *</label>
+        <textarea id="description" required
+                  placeholder="Detaljno opišite oglas..."></textarea>
+
+        <label for="expiry">Datum isteka oglasa</label>
+        <input id="expiry" type="date">
+
+        <label for="website">Web stranica (opcionalno)</label>
+        <input id="website" type="url"
+               placeholder="https://www.vasafirma.com">
+    </div>
+
+    <!-- DOKUMENTI -->
+    <div class="section">
+        <h2>Crteži i dokumentacija</h2>
+
+        <p>
+            Možete dodati tehničke crteže, PDF dokumente,
+            slike i druge poslovne priloge.
+        </p>
+
+        <label for="documents">Odaberite dokumente</label>
+        <input
+            id="documents"
+            type="file"
+            multiple
+            accept=".pdf,.jpg,.jpeg,.png,.webp,.dwg,.dxf,.doc,.docx,.xls,.xlsx,.txt,.zip"
+        >
+
+        <p class="small">
+            Maksimalna veličina pojedinačnog dokumenta: 25 MB.
+            Dokumenti se spremaju u POSLOVNI_DOKUMENTI.
+        </p>
+
+        <div id="fileList" class="file-list"></div>
+    </div>
+
+    <!-- OBJAVA -->
+    <div class="section">
+        <h2>Objavljivanje</h2>
+
+        <p class="small">
+            Slanjem obrasca potvrđujete da imate pravo objaviti navedeni
+            sadržaj i priložene dokumente. Gostujuća objava ne zahtijeva
+            registraciju niti potvrdu e-mail adrese.
+        </p>
+
+        <button id="publishButton" class="primary"
+                type="button" onclick="publishAd()">
+            OBJAVI OGLAS
+        </button>
+
+        <div id="message" class="status"></div>
+    </div>
+
+</div>
+
+<script>
+/* =====================================================
+   SUPABASE KONFIGURACIJA
+   Zadržani su URL projekta i ANON KEY iz vašeg koda.
+===================================================== */
+
+const SUPABASE_URL = "https://uduwpvdjmanrgpumdrfh.supabase.co";
+
+const SUPABASE_ANON_KEY =
+"sb_publishable_IfX6dxz-ILfYK_3VgelcMw_tYOX0y45";
+
+const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_ANON_KEY
+);
+
+const ADS_TABLE = "OGLASI_NJEMACKA";
+const FILES_TABLE = "OGLASI_UPLOADOVANI_CRTEZI";
+const STORAGE_BUCKET = "POSLOVNI_DOKUMENTI";
+
+let currentUser = null;
+
+const MAX_FILE_SIZE = 25 * 1024 * 1024;
+
+const allowedExtensions = [
+    "pdf", "jpg", "jpeg", "png", "webp",
+    "dwg", "dxf", "doc", "docx",
+    "xls", "xlsx", "txt", "zip"
+];
+
+
+/* =====================================================
+   POMOĆNE FUNKCIJE
+===================================================== */
+
+function showMessage(text, type = "info") {
+    const box = document.getElementById("message");
+
+    box.textContent = text;
+    box.className = "status " + type;
+}
+
+function value(id) {
+    return document.getElementById(id).value.trim();
+}
+
+function makeFileId() {
+    if (window.crypto && crypto.randomUUID) {
+        return crypto.randomUUID();
+    }
+
+    return Date.now() + "-" + Math.random().toString(36).slice(2);
+}
+
+function getExtension(filename) {
+    return filename.split(".").pop().toLowerCase();
+}
+
+function safeFileName(filename) {
+    return filename
+        .normalize("NFKD")
+        .replace(/[^a-zA-Z0-9._-]/g, "_")
+        .replace(/_+/g, "_");
+}
+
+
+/* =====================================================
+   PRIJAVA / REGISTRACIJA
+===================================================== */
+
+async function refreshAuth() {
+    const { data, error } = await supabaseClient.auth.getUser();
+
+    currentUser = error ? null : data.user;
+
+    const authBox = document.getElementById("authStatus");
+    const loggedBox = document.getElementById("loggedInBox");
+
+    if (currentUser) {
+        authBox.classList.add("hidden");
+        loggedBox.classList.remove("hidden");
+
+        document.getElementById("loggedInText").textContent =
+            "Prijavljeni ste kao: " + (currentUser.email || "Korisnik");
+
+        if (currentUser.email) {
+            document.getElementById("contactEmail").value =
+                currentUser.email;
+        }
+    } else {
+        authBox.classList.remove("hidden");
+        loggedBox.classList.add("hidden");
+    }
+}
+
+async function login() {
+    const email = value("authEmail");
+    const password = document.getElementById("authPassword").value;
+
+    if (!email || !password) {
+        showMessage("Unesite e-mail i lozinku.", "error");
+        return;
+    }
+
+    const { error } = await supabaseClient.auth.signInWithPassword({
+        email,
+        password
+    });
+
+    if (error) {
+        showMessage("Greška pri prijavi: " + error.message, "error");
+        return;
+    }
+
+    await refreshAuth();
+    showMessage("Uspješno ste prijavljeni.", "success");
+}
+
+async function register() {
+    const email = value("authEmail");
+    const password = document.getElementById("authPassword").value;
+
+    if (!email || password.length < 6) {
+        showMessage(
+            "Unesite ispravan e-mail i lozinku od najmanje 6 znakova.",
+            "error"
+        );
+        return;
+    }
+
+    const { data, error } = await supabaseClient.auth.signUp({
+        email,
+        password
+    });
+
+    if (error) {
+        showMessage("Greška pri registraciji: " + error.message, "error");
+        return;
+    }
+
+    if (data.session) {
+        await refreshAuth();
+        showMessage("Registracija je uspješna.", "success");
+    } else {
+        showMessage(
+            "Registracija je zaprimljena. Ako je u Supabase Auth postavljena potvrda e-maila, potrebno je završiti taj korak prije prijave. Gosti mogu objaviti oglas bez registracije.",
+            "info"
+        );
+    }
+}
+
+async function logout() {
+    const { error } = await supabaseClient.auth.signOut();
+
+    if (error) {
+        showMessage("Greška pri odjavi: " + error.message, "error");
+        return;
+    }
+
+    currentUser = null;
+    await refreshAuth();
+
+    showMessage("Odjavljeni ste.", "success");
+}
+
+supabaseClient.auth.onAuthStateChange(() => {
+    refreshAuth();
+});
+
+
+/* =====================================================
+   PRIKAZ ODABRANIH DOKUMENATA
+===================================================== */
+
+document.getElementById("documents").addEventListener("change", function() {
+    const files = Array.from(this.files);
+    const output = document.getElementById("fileList");
+
+    if (!files.length) {
+        output.textContent = "Nisu odabrani dokumenti.";
+        return;
+    }
+
+    output.innerHTML = "";
+
+    files.forEach(file => {
+        const line = document.createElement("div");
+        line.textContent =
+            file.name + " (" + (file.size / 1024 / 1024).toFixed(2) + " MB)";
+
+        output.appendChild(line);
+    });
+});
+
+
+/* =====================================================
+   PROVJERA FORME
+===================================================== */
+
+function validateForm() {
+    const requiredFields = [
+        ["title", "Naslov oglasa"],
+        ["adType", "Tip oglasa"],
+        ["city", "Grad"],
+        ["country", "Država"],
+        ["description", "Opis oglasa"],
+        ["contactName", "Kontakt osoba"],
+        ["contactEmail", "Kontakt e-mail"]
+    ];
+
+    for (const [id, label] of requiredFields) {
+        if (!value(id)) {
+            showMessage("Obavezno polje: " + label, "error");
+            document.getElementById(id).focus();
+            return false;
+        }
+    }
+
+    const email = value("contactEmail");
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        showMessage("Unesite ispravnu e-mail adresu.", "error");
+        return false;
+    }
+
+    const files = Array.from(document.getElementById("documents").files);
+
+    for (const file of files) {
+        const extension = getExtension(file.name);
+
+        if (!allowedExtensions.includes(extension)) {
+            showMessage(
+                "Nije dozvoljen format dokumenta: " + file.name,
+                "error"
+            );
+            return false;
+        }
+
+        if (file.size > MAX_FILE_SIZE) {
+            showMessage(
+                "Dokument je veći od 25 MB: " + file.name,
+                "error"
+            );
+            return false;
+        }
+    }
+
+    return true;
+}
+
+
+/* =====================================================
+   UPLOAD DOKUMENATA
+===================================================== */
+
+async function uploadDocuments(adId) {
+    const files = Array.from(
+        document.getElementById("documents").files
+    );
+
+    const uploaded = [];
+    const failed = [];
+
+    for (const file of files) {
+        const folder = currentUser
+            ? currentUser.id
+            : "gosti";
+
+        const path =
+            "oglasi/" +
+            folder +
+            "/" +
+            adId +
+            "/" +
+            makeFileId() +
+            "-" +
+            safeFileName(file.name);
+
+        // 1. Upload u Supabase Storage
+        const { error: uploadError } = await supabaseClient
+            .storage
+            .from(STORAGE_BUCKET)
+            .upload(path, file, {
+                contentType: file.type || "application/octet-stream",
+                upsert: false
+            });
+
+        if (uploadError) {
+            failed.push(file.name + ": " + uploadError.message);
+            continue;
+        }
+
+        // 2. URL se generiše za slučaj javnog bucketa.
+        // Trajna referenca je storage_path.
+        const { data: publicData } = supabaseClient
+            .storage
+            .from(STORAGE_BUCKET)
+            .getPublicUrl(path);
+
+        const fileUrl = publicData?.publicUrl || null;
+
+        // 3. Upis metapodataka u tabelu priloga
+        const metadata = {
+            oglas_id: adId,
+            user_id: currentUser ? currentUser.id : null,
+            uploader_email: value("contactEmail"),
+            file_name: file.name,
+            storage_path: path,
+            file_url: fileUrl,
+            mime_type: file.type || null,
+            file_size: file.size
+        };
+
+        const { error: dbError } = await supabaseClient
+            .from(FILES_TABLE)
+            .insert(metadata);
+
+        if (dbError) {
+            failed.push(
+                file.name + ": upload je uspio, ali upis podataka nije: " +
+                dbError.message
+            );
+            continue;
+        }
+
+        uploaded.push(file.name);
+    }
+
+    return { uploaded, failed };
+}
+
+
+/* =====================================================
+   OBJAVA OGLASA
+===================================================== */
+
+async function publishAd() {
+    const button = document.getElementById("publishButton");
+
+    if (!validateForm()) return;
+
+    button.disabled = true;
+    button.textContent = "OBJAVLJIVANJE...";
+
+    try {
+        // Provjera trenutne prijave
+        const { data: authData } =
+            await supabaseClient.auth.getUser();
+
+        currentUser = authData?.user || null;
+
+        // Podaci oglasa prema postojećoj tabeli
+        const ad = {
+            NASLOV: value("title"),
+            OPIS: value("description"),
+            STA_TRAZE: value("seeking"),
+            TIP_OGLASA: value("adType"),
+            VRSTA_POSLA: value("jobType"),
+            GRAD: value("city"),
+            POSTANSKI_BROJ: value("postalCode"),
+            DRZAVA: value("country"),
+            IZVOR: "WEB",
+            DATUM_OGLASA: new Date().toISOString().slice(0, 10),
+            DATUM_ISTEKA: value("expiry") || null,
+            STATUS_OGLASA: "AKTIVAN",
+            PRIORITET: 0,
+            CILJANO_TRZISTE: value("market"),
+            KONTAKT_EMAIL: value("contactEmail"),
+            KONTAKT_TELEFON: value("contactPhone"),
+            KONTAKT_OSOBA: value("contactName"),
+            NAPOMENA: value("website")
+                ? "Web stranica: " + value("website")
+                : null,
+            KREIRANO: new Date().toISOString()
+        };
+
+        // 1. Prvo se kreira oglas
+        const { data: adData, error: adError } =
+            await supabaseClient
+                .from(ADS_TABLE)
+                .insert(ad)
+                .select("id")
+                .single();
+
+        if (adError) {
+            throw new Error(
+                "Oglas nije sačuvan: " + adError.message
+            );
+        }
+
+        const adId = adData.id;
+
+        // 2. Zatim se dodaju dokumenti uz ID oglasa
+        const result = await uploadDocuments(adId);
+
+        let message =
+            "Oglas je uspješno objavljen.\nBroj oglasa: " + adId;
+
+        if (result.uploaded.length) {
+            message +=
+                "\nUspješno dodani dokumenti: " +
+                result.uploaded.length;
+        }
+
+        if (result.failed.length) {
+            message +=
+                "\n\nNeki dokumenti nisu dodani:\n" +
+                result.failed.join("\n");
+        }
+
+        showMessage(
+            message,
+            result.failed.length ? "info" : "success"
+        );
+
+        // 3. Očisti formu nakon objave
+        document.getElementById("title").value = "";
+        document.getElementById("description").value = "";
+        document.getElementById("seeking").value = "";
+        document.getElementById("jobType").value = "";
+        document.getElementById("city").value = "";
+        document.getElementById("postalCode").value = "";
+        document.getElementById("market").value = "";
+        document.getElementById("expiry").value = "";
+        document.getElementById("website").value = "";
+        document.getElementById("documents").value = "";
+        document.getElementById("fileList").textContent = "";
+
+        document.getElementById("adType").value = "";
+
+    } catch (error) {
+        showMessage(error.message, "error");
+    } finally {
+        button.disabled = false;
+        button.textContent = "OBJAVI OGLAS";
+    }
+}
+
+
+// Početna provjera prijave
+refreshAuth();
+
+</script>
+</body>
+</html>
 
