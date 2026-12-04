@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="bs">
 <head>
@@ -6,6 +7,23 @@
 <title>Objava oglasa – DOCBIZHUB</title>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+(function () {
+    const key = "docbizhub_language";
+    let lang = localStorage.getItem(key);
+
+    if (!lang) {
+        lang = "de";
+        localStorage.setItem(key, lang);
+    }
+
+    if (lang !== "other") {
+        document.cookie =
+            "googtrans=/bs/bs; path=/; max-age=31536000; SameSite=Lax";
+    }
+})();
+</script>
 
 <style>
 * { box-sizing: border-box; }
@@ -16,6 +34,7 @@ body {
     font-family: Arial, sans-serif;
     background: #f2f5f8;
     color: #253247;
+    top: 0 !important;
 }
 
 .container {
@@ -29,7 +48,6 @@ body {
 
 h1 { margin-top: 0; color: #173b63; }
 h2 { color: #173b63; font-size: 19px; }
-
 p { line-height: 1.5; }
 
 .section {
@@ -67,15 +85,8 @@ button {
     font-weight: bold;
 }
 
-.primary {
-    background: #1769aa;
-    color: white;
-}
-
-.secondary {
-    background: #e8edf3;
-    color: #253247;
-}
+.primary { background: #1769aa; color: white; }
+.secondary { background: #e8edf3; color: #253247; }
 
 button:disabled {
     opacity: .55;
@@ -121,6 +132,45 @@ button:disabled {
     font-size: 14px;
 }
 
+/* JEZICKI MENI */
+.language-panel {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    padding: 14px;
+    margin-bottom: 24px;
+    background: #edf4fa;
+    border: 1px solid #d5e2ef;
+    border-radius: 9px;
+}
+
+.language-title {
+    width: 100%;
+    font-weight: bold;
+    color: #173b63;
+}
+
+.language-panel select {
+    flex: 1;
+    min-width: 190px;
+    width: auto;
+}
+
+.other-language-box {
+    width: 100%;
+    margin-top: 5px;
+}
+
+#google_translate_element {
+    position: absolute;
+    left: -10000px;
+    top: -10000px;
+}
+
+.goog-te-banner-frame { display: none !important; }
+.skiptranslate { max-width: 100%; }
+
 @media(max-width:600px) {
     .container { padding: 18px; }
 }
@@ -131,156 +181,137 @@ button:disabled {
 
 <div class="container">
 
-    <h1>Objava poslovnog oglasa</h1>
-    <p>
-        Objavite poslovni oglas i po potrebi dodajte tehničke crteže,
-        dokumentaciju i druge priloge.
-    </p>
+    <div class="language-panel notranslate">
+        <div class="language-title">Izaberite jezik / Sprache wählen / Choose language</div>
 
-    <!-- PRIJAVA / REGISTRACIJA -->
+        <select id="languageSelect" onchange="handleLanguageSelection(this.value)">
+            <optgroup label="Ručno prevedeni jezici">
+                <option value="de">Deutsch</option>
+                <option value="bs">Bosanski</option>
+                <option value="en">English</option>
+                <option value="fr">Français</option>
+                <option value="es">Español</option>
+                <option value="it">Italiano</option>
+                <option value="nl">Nederlands</option>
+                <option value="sl">Slovenščina</option>
+            </optgroup>
+            <optgroup label="Ostali jezici">
+                <option value="other">Ostali jezici – pretraga</option>
+            </optgroup>
+        </select>
+
+        <div id="otherLanguageBox" class="other-language-box hidden">
+            <label for="otherLanguageSearch">Pronađite jezik:</label>
+            <input id="otherLanguageSearch"
+                   type="text"
+                   list="availableLanguages"
+                   placeholder="Počnite pisati naziv jezika...">
+            <datalist id="availableLanguages"></datalist>
+        </div>
+
+        <div id="google_translate_element"></div>
+    </div>
+
+    <h1 data-i18n="pageTitle">Objava poslovnog oglasa</h1>
+    <p data-i18n="intro">Objavite poslovni oglas i po potrebi dodajte tehničke crteže, dokumentaciju i druge priloge.</p>
+
     <div class="section">
-        <h2>Korisnički profil (nije obavezno)</h2>
+        <h2 data-i18n="profile">Korisnički profil (nije obavezno)</h2>
 
         <div id="authStatus" class="auth-box">
-            <p>Možete objaviti oglas kao gost ili se prijaviti preko svog profila.</p>
+            <p data-i18n="authIntro">Možete objaviti oglas kao gost ili se prijaviti preko svog profila.</p>
 
-            <label for="authEmail">E-mail</label>
-            <input type="email" id="authEmail" placeholder="Vaš e-mail">
+            <label for="authEmail" data-i18n="email">E-mail</label>
+            <input type="email" id="authEmail" placeholder="Vaš e-mail" data-i18n-placeholder="emailPlaceholder">
 
-            <label for="authPassword">Lozinka</label>
-            <input type="password" id="authPassword" placeholder="Lozinka">
+            <label for="authPassword" data-i18n="password">Lozinka</label>
+            <input type="password" id="authPassword" placeholder="Lozinka" data-i18n-placeholder="passwordPlaceholder">
 
             <div class="actions">
-                <button class="secondary" type="button" onclick="login()">
-                    Prijava
-                </button>
-                <button class="secondary" type="button" onclick="register()">
-                    Registracija
-                </button>
+                <button class="secondary" type="button" onclick="login()" data-i18n="login">Prijava</button>
+                <button class="secondary" type="button" onclick="register()" data-i18n="register">Registracija</button>
             </div>
         </div>
 
         <div id="loggedInBox" class="auth-box hidden">
             <p id="loggedInText"></p>
-            <button class="secondary" type="button" onclick="logout()">
-                Odjava
-            </button>
+            <button class="secondary" type="button" onclick="logout()" data-i18n="logout">Odjava</button>
         </div>
     </div>
 
-    <!-- KONTAKT -->
     <div class="section">
-        <h2>Kontaktni podaci</h2>
+        <h2 data-i18n="contact">Kontaktni podaci</h2>
+        <p class="small" data-i18n="contactIntro">Gosti unose svoje kontaktne podatke ručno. Registrovani korisnici mogu koristiti e-mail svog profila.</p>
 
-        <p class="small">
-            Gosti unose svoje kontaktne podatke ručno.
-            Registrovani korisnici mogu koristiti e-mail svog profila.
-        </p>
+        <label for="contactName" data-i18n="contactName">Kontakt osoba / firma *</label>
+        <input id="contactName" type="text" required placeholder="Ime i prezime ili naziv firme" data-i18n-placeholder="contactNamePlaceholder">
 
-        <label for="contactName">Kontakt osoba / firma *</label>
-        <input id="contactName" type="text" required
-               placeholder="Ime i prezime ili naziv firme">
+        <label for="contactEmail" data-i18n="contactEmail">Kontakt e-mail *</label>
+        <input id="contactEmail" type="email" required placeholder="kontakt@email.com" data-i18n-placeholder="contactEmailPlaceholder">
 
-        <label for="contactEmail">Kontakt e-mail *</label>
-        <input id="contactEmail" type="email" required
-               placeholder="kontakt@email.com">
-
-        <label for="contactPhone">Telefon</label>
-        <input id="contactPhone" type="tel"
-               placeholder="+387 ...">
+        <label for="contactPhone" data-i18n="phone">Telefon</label>
+        <input id="contactPhone" type="tel" placeholder="+387 ..." data-i18n-placeholder="phonePlaceholder">
     </div>
 
-    <!-- PODACI O OGLASU -->
     <div class="section">
-        <h2>Podaci o oglasu</h2>
+        <h2 data-i18n="adData">Podaci o oglasu</h2>
 
-        <label for="title">Naslov oglasa *</label>
-        <input id="title" type="text" required
-               placeholder="Unesite naslov oglasa">
+        <label for="title" data-i18n="adTitle">Naslov oglasa *</label>
+        <input id="title" type="text" required placeholder="Unesite naslov oglasa" data-i18n-placeholder="titlePlaceholder">
 
-        <label for="adType">Tip oglasa *</label>
+        <label for="adType" data-i18n="adType">Tip oglasa *</label>
         <select id="adType" required>
-            <option value="">Odaberite</option>
-            <option value="POTRAŽNJA">Potražnja</option>
-            <option value="PONUDA">Ponuda</option>
-            <option value="POSAO">Posao</option>
-            <option value="SARADNJA">Poslovna saradnja</option>
+            <option value="" data-i18n="selectOption">Odaberite</option>
+            <option value="POTRAŽNJA" data-i18n="demand">Potražnja</option>
+            <option value="PONUDA" data-i18n="offer">Ponuda</option>
+            <option value="POSAO" data-i18n="work">Posao</option>
+            <option value="SARADNJA" data-i18n="cooperation">Poslovna saradnja</option>
         </select>
 
-        <label for="jobType">Vrsta posla</label>
-        <input id="jobType" type="text"
-               placeholder="Npr. CNC obrada, montaža, projektovanje">
+        <label for="jobType" data-i18n="jobType">Vrsta posla</label>
+        <input id="jobType" type="text" placeholder="Npr. CNC obrada, montaža, projektovanje" data-i18n-placeholder="jobTypePlaceholder">
 
-        <label for="city">Grad *</label>
+        <label for="city" data-i18n="city">Grad *</label>
         <input id="city" type="text" required>
 
-        <label for="postalCode">Poštanski broj</label>
+        <label for="postalCode" data-i18n="postalCode">Poštanski broj</label>
         <input id="postalCode" type="text">
 
-        <label for="country">Država *</label>
-        <input id="country" type="text" required
-               value="Njemačka">
+        <label for="country" data-i18n="country">Država *</label>
+        <input id="country" type="text" required value="Njemačka">
 
-        <label for="market">Ciljano tržište</label>
-        <input id="market" type="text"
-               placeholder="Npr. Njemačka, Austrija, Švicarska">
+        <label for="market" data-i18n="market">Ciljano tržište</label>
+        <input id="market" type="text" placeholder="Npr. Njemačka, Austrija, Švicarska" data-i18n-placeholder="marketPlaceholder">
 
-        <label for="seeking">Šta tražite / nudite?</label>
-        <textarea id="seeking"
-                  placeholder="Opišite šta tražite ili nudite"></textarea>
+        <label for="seeking" data-i18n="seeking">Šta tražite / nudite?</label>
+        <textarea id="seeking" placeholder="Opišite šta tražite ili nudite" data-i18n-placeholder="seekingPlaceholder"></textarea>
 
-        <label for="description">Opis oglasa *</label>
-        <textarea id="description" required
-                  placeholder="Detaljno opišite oglas..."></textarea>
+        <label for="description" data-i18n="description">Opis oglasa *</label>
+        <textarea id="description" required placeholder="Detaljno opišite oglas..." data-i18n-placeholder="descriptionPlaceholder"></textarea>
 
-        <label for="expiry">Datum isteka oglasa</label>
+        <label for="expiry" data-i18n="expiry">Datum isteka oglasa</label>
         <input id="expiry" type="date">
 
-        <label for="website">Web stranica (opcionalno)</label>
-        <input id="website" type="url"
-               placeholder="https://www.vasafirma.com">
+        <label for="website" data-i18n="website">Web stranica (opcionalno)</label>
+        <input id="website" type="url" placeholder="https://www.vasafirma.com" data-i18n-placeholder="websitePlaceholder">
     </div>
 
-    <!-- DOKUMENTI -->
     <div class="section">
-        <h2>Crteži i dokumentacija</h2>
+        <h2 data-i18n="documents">Crteži i dokumentacija</h2>
+        <p data-i18n="documentsIntro">Možete dodati tehničke crteže, PDF dokumente, slike i druge poslovne priloge.</p>
 
-        <p>
-            Možete dodati tehničke crteže, PDF dokumente,
-            slike i druge poslovne priloge.
-        </p>
+        <label for="documents" data-i18n="chooseFiles">Odaberite dokumente</label>
+        <input id="documents" type="file" multiple accept=".pdf,.jpg,.jpeg,.png,.webp,.dwg,.dxf,.doc,.docx,.xls,.xlsx,.txt,.zip">
 
-        <label for="documents">Odaberite dokumente</label>
-        <input
-            id="documents"
-            type="file"
-            multiple
-            accept=".pdf,.jpg,.jpeg,.png,.webp,.dwg,.dxf,.doc,.docx,.xls,.xlsx,.txt,.zip"
-        >
-
-        <p class="small">
-            Maksimalna veličina pojedinačnog dokumenta: 25 MB.
-            Dokumenti se spremaju u POSLOVNI_DOKUMENTI.
-        </p>
-
+        <p class="small" data-i18n="fileLimit">Maksimalna veličina pojedinačnog dokumenta: 25 MB. Dokumenti se spremaju u POSLOVNI_DOKUMENTI.</p>
         <div id="fileList" class="file-list"></div>
     </div>
 
-    <!-- OBJAVA -->
     <div class="section">
-        <h2>Objavljivanje</h2>
+        <h2 data-i18n="publishing">Objavljivanje</h2>
+        <p class="small" data-i18n="publishingIntro">Slanjem obrasca potvrđujete da imate pravo objaviti navedeni sadržaj i priložene dokumente. Gostujuća objava ne zahtijeva registraciju niti potvrdu e-mail adrese.</p>
 
-        <p class="small">
-            Slanjem obrasca potvrđujete da imate pravo objaviti navedeni
-            sadržaj i priložene dokumente. Gostujuća objava ne zahtijeva
-            registraciju niti potvrdu e-mail adrese.
-        </p>
-
-        <button id="publishButton" class="primary"
-                type="button" onclick="publishAd()">
-            OBJAVI OGLAS
-        </button>
-
+        <button id="publishButton" class="primary" type="button" onclick="publishAd()" data-i18n="publish">OBJAVI OGLAS</button>
         <div id="message" class="status"></div>
     </div>
 
@@ -288,8 +319,350 @@ button:disabled {
 
 <script>
 /* =====================================================
+   PREVODI
+===================================================== */
+
+const translationKeys = `
+pageTitle|intro|profile|authIntro|email|password|login|register|logout|contact|contactIntro|contactName|contactEmail|phone|adData|adTitle|adType|jobType|city|postalCode|country|market|seeking|description|expiry|website|documents|documentsIntro|chooseFiles|fileLimit|publishing|publishingIntro|publish|demand|offer|work|cooperation|selectOption|emailPlaceholder|passwordPlaceholder|contactNamePlaceholder|contactEmailPlaceholder|phonePlaceholder|titlePlaceholder|jobTypePlaceholder|marketPlaceholder|seekingPlaceholder|descriptionPlaceholder|websitePlaceholder
+`.trim().split("|");
+
+const translationValues = {
+de: [
+"Geschäftsanzeige veröffentlichen",
+"Veröffentlichen Sie eine Geschäftsanzeige und fügen Sie bei Bedarf technische Zeichnungen, Dokumentationen und weitere Anlagen hinzu.",
+"Benutzerkonto (optional)",
+"Sie können eine Anzeige als Gast veröffentlichen oder sich mit Ihrem Benutzerkonto anmelden.",
+"E-Mail","Passwort","Anmelden","Registrieren","Abmelden",
+"Kontaktdaten",
+"Gäste geben ihre Kontaktdaten manuell ein. Registrierte Benutzer können die E-Mail-Adresse ihres Profils verwenden.",
+"Ansprechpartner / Unternehmen *","Kontakt-E-Mail *","Telefon",
+"Anzeigendaten","Anzeigentitel *","Anzeigentyp *","Art der Arbeit","Stadt *","Postleitzahl","Land *","Zielmarkt",
+"Was suchen / bieten Sie an?","Anzeigenbeschreibung *","Ablaufdatum der Anzeige","Webseite (optional)",
+"Zeichnungen und Dokumentation",
+"Sie können technische Zeichnungen, PDF-Dokumente, Bilder und weitere geschäftliche Anlagen hinzufügen.",
+"Dokumente auswählen",
+"Maximale Größe pro Dokument: 25 MB. Dokumente werden in POSLOVNI_DOKUMENTI gespeichert.",
+"Veröffentlichung",
+"Mit dem Absenden des Formulars bestätigen Sie, dass Sie berechtigt sind, die angegebenen Inhalte und Dokumente zu veröffentlichen. Eine Gastveröffentlichung erfordert weder eine Registrierung noch eine E-Mail-Bestätigung.",
+"ANZEIGE VERÖFFENTLICHEN","Gesuch","Angebot","Arbeit / Auftrag","Geschäftliche Zusammenarbeit","Auswählen",
+"Ihre E-Mail-Adresse","Passwort","Vor- und Nachname oder Firmenname","kontakt@email.com","+49 ...",
+"Anzeigentitel eingeben","Z. B. CNC-Bearbeitung, Montage, Konstruktion","Z. B. Deutschland, Österreich, Schweiz",
+"Beschreiben Sie, was Sie suchen oder anbieten","Beschreiben Sie Ihre Anzeige ausführlich...","https://www.ihrefirma.de"
+],
+bs: [
+"Objava poslovnog oglasa",
+"Objavite poslovni oglas i po potrebi dodajte tehničke crteže, dokumentaciju i druge priloge.",
+"Korisnički profil (nije obavezno)",
+"Možete objaviti oglas kao gost ili se prijaviti preko svog profila.",
+"E-mail","Lozinka","Prijava","Registracija","Odjava",
+"Kontaktni podaci",
+"Gosti unose svoje kontaktne podatke ručno. Registrovani korisnici mogu koristiti e-mail svog profila.",
+"Kontakt osoba / firma *","Kontakt e-mail *","Telefon",
+"Podaci o oglasu","Naslov oglasa *","Tip oglasa *","Vrsta posla","Grad *","Poštanski broj","Država *","Ciljano tržište",
+"Šta tražite / nudite?","Opis oglasa *","Datum isteka oglasa","Web stranica (opcionalno)",
+"Crteži i dokumentacija",
+"Možete dodati tehničke crteže, PDF dokumente, slike i druge poslovne priloge.",
+"Odaberite dokumente",
+"Maksimalna veličina pojedinačnog dokumenta: 25 MB. Dokumenti se spremaju u POSLOVNI_DOKUMENTI.",
+"Objavljivanje",
+"Slanjem obrasca potvrđujete da imate pravo objaviti navedeni sadržaj i priložene dokumente. Gostujuća objava ne zahtijeva registraciju niti potvrdu e-mail adrese.",
+"OBJAVI OGLAS","Potražnja","Ponuda","Posao","Poslovna saradnja","Odaberite",
+"Vaš e-mail","Lozinka","Ime i prezime ili naziv firme","kontakt@email.com","+387 ...",
+"Unesite naslov oglasa","Npr. CNC obrada, montaža, projektovanje","Npr. Njemačka, Austrija, Švicarska",
+"Opišite šta tražite ili nudite","Detaljno opišite oglas...","https://www.vasafirma.com"
+],
+en: [
+"Publish a business listing",
+"Publish a business listing and, if needed, attach technical drawings, documentation and other files.",
+"User profile (optional)",
+"You can publish a listing as a guest or sign in to your account.",
+"Email","Password","Log in","Register","Log out",
+"Contact details",
+"Guests enter their contact details manually. Registered users can use their profile email.",
+"Contact person / company *","Contact email *","Phone",
+"Listing details","Listing title *","Listing type *","Type of work","City *","Postal code","Country *","Target market",
+"What are you looking for / offering?","Listing description *","Listing expiry date","Website (optional)",
+"Drawings and documentation",
+"You can attach technical drawings, PDF documents, images and other business files.",
+"Choose files",
+"Maximum size per file: 25 MB. Files are stored in POSLOVNI_DOKUMENTI.",
+"Publishing",
+"By submitting this form, you confirm that you have the right to publish the content and attached documents. Guest publishing does not require registration or email confirmation.",
+"PUBLISH LISTING","Request","Offer","Work / Contract","Business cooperation","Select",
+"Your email","Password","Full name or company name","contact@email.com","+1 ...",
+"Enter listing title","E.g. CNC machining, assembly, engineering","E.g. Germany, Austria, Switzerland",
+"Describe what you are looking for or offering","Describe your listing in detail...","https://www.yourcompany.com"
+],
+fr: [
+"Publier une annonce professionnelle",
+"Publiez une annonce professionnelle et ajoutez si nécessaire des dessins techniques, de la documentation et d'autres pièces jointes.",
+"Profil utilisateur (facultatif)",
+"Vous pouvez publier une annonce en tant qu'invité ou vous connecter à votre compte.",
+"E-mail","Mot de passe","Connexion","Inscription","Déconnexion",
+"Coordonnées",
+"Les invités saisissent leurs coordonnées manuellement. Les utilisateurs inscrits peuvent utiliser l'adresse e-mail de leur profil.",
+"Personne de contact / entreprise *","E-mail de contact *","Téléphone",
+"Détails de l'annonce","Titre de l'annonce *","Type d'annonce *","Type de travail","Ville *","Code postal","Pays *","Marché cible",
+"Que recherchez-vous / proposez-vous ?","Description de l'annonce *","Date d'expiration de l'annonce","Site web (facultatif)",
+"Plans et documentation",
+"Vous pouvez ajouter des dessins techniques, des documents PDF, des images et d'autres pièces jointes professionnelles.",
+"Choisir des documents",
+"Taille maximale par document : 25 Mo. Les documents sont enregistrés dans POSLOVNI_DOKUMENTI.",
+"Publication",
+"En envoyant ce formulaire, vous confirmez avoir le droit de publier le contenu et les documents joints. La publication en tant qu'invité ne nécessite ni inscription ni confirmation par e-mail.",
+"PUBLIER L'ANNONCE","Demande","Offre","Travail / Contrat","Collaboration professionnelle","Sélectionner",
+"Votre adresse e-mail","Mot de passe","Nom complet ou nom de l'entreprise","contact@email.com","+33 ...",
+"Saisissez le titre de l'annonce","Ex. usinage CNC, montage, conception","Ex. Allemagne, Autriche, Suisse",
+"Décrivez ce que vous recherchez ou proposez","Décrivez votre annonce en détail...","https://www.votreentreprise.com"
+],
+es: [
+"Publicar un anuncio comercial",
+"Publique un anuncio comercial y añada, si es necesario, planos técnicos, documentación y otros archivos adjuntos.",
+"Perfil de usuario (opcional)",
+"Puede publicar un anuncio como invitado o iniciar sesión en su cuenta.",
+"Correo electrónico","Contraseña","Iniciar sesión","Registrarse","Cerrar sesión",
+"Datos de contacto",
+"Los invitados introducen sus datos de contacto manualmente. Los usuarios registrados pueden utilizar el correo electrónico de su perfil.",
+"Persona de contacto / empresa *","Correo electrónico de contacto *","Teléfono",
+"Datos del anuncio","Título del anuncio *","Tipo de anuncio *","Tipo de trabajo","Ciudad *","Código postal","País *","Mercado objetivo",
+"¿Qué busca / ofrece?","Descripción del anuncio *","Fecha de caducidad del anuncio","Sitio web (opcional)",
+"Planos y documentación",
+"Puede añadir planos técnicos, documentos PDF, imágenes y otros archivos comerciales.",
+"Seleccionar documentos",
+"Tamaño máximo por documento: 25 MB. Los documentos se guardan en POSLOVNI_DOKUMENTI.",
+"Publicación",
+"Al enviar este formulario, confirma que tiene derecho a publicar el contenido y los documentos adjuntos. La publicación como invitado no requiere registro ni confirmación por correo electrónico.",
+"PUBLICAR ANUNCIO","Demanda","Oferta","Trabajo / Contrato","Colaboración comercial","Seleccionar",
+"Su correo electrónico","Contraseña","Nombre completo o nombre de la empresa","contacto@email.com","+34 ...",
+"Introduzca el título del anuncio","Ej. mecanizado CNC, montaje, diseño","Ej. Alemania, Austria, Suiza",
+"Describa qué busca u ofrece","Describa el anuncio en detalle...","https://www.suempresa.com"
+],
+it: [
+"Pubblica un annuncio aziendale",
+"Pubblica un annuncio aziendale e, se necessario, aggiungi disegni tecnici, documentazione e altri allegati.",
+"Profilo utente (facoltativo)",
+"Puoi pubblicare un annuncio come ospite oppure accedere al tuo profilo.",
+"E-mail","Password","Accedi","Registrati","Esci",
+"Dati di contatto",
+"Gli ospiti inseriscono manualmente i propri dati di contatto. Gli utenti registrati possono utilizzare l'e-mail del proprio profilo.",
+"Persona di contatto / azienda *","E-mail di contatto *","Telefono",
+"Dati dell'annuncio","Titolo dell'annuncio *","Tipo di annuncio *","Tipo di lavoro","Città *","Codice postale","Paese *","Mercato di riferimento",
+"Che cosa cerchi / offri?","Descrizione dell'annuncio *","Data di scadenza dell'annuncio","Sito web (facoltativo)",
+"Disegni e documentazione",
+"Puoi aggiungere disegni tecnici, documenti PDF, immagini e altri allegati aziendali.",
+"Seleziona documenti",
+"Dimensione massima per documento: 25 MB. I documenti vengono salvati in POSLOVNI_DOKUMENTI.",
+"Pubblicazione",
+"Inviando il modulo, confermi di avere il diritto di pubblicare i contenuti e i documenti allegati. La pubblicazione come ospite non richiede registrazione né conferma e-mail.",
+"PUBBLICA ANNUNCIO","Richiesta","Offerta","Lavoro / Appalto","Collaborazione commerciale","Seleziona",
+"La tua e-mail","Password","Nome e cognome o nome dell'azienda","contatto@email.com","+39 ...",
+"Inserisci il titolo dell'annuncio","Es. lavorazione CNC, assemblaggio, progettazione","Es. Germania, Austria, Svizzera",
+"Descrivi cosa cerchi o offri","Descrivi l'annuncio in dettaglio...","https://www.tuaazienda.com"
+],
+nl: [
+"Bedrijfsadvertentie plaatsen",
+"Plaats een bedrijfsadvertentie en voeg indien nodig technische tekeningen, documentatie en andere bijlagen toe.",
+"Gebruikersprofiel (optioneel)",
+"U kunt een advertentie plaatsen als gast of inloggen op uw account.",
+"E-mail","Wachtwoord","Inloggen","Registreren","Uitloggen",
+"Contactgegevens",
+"Gasten voeren hun contactgegevens handmatig in. Geregistreerde gebruikers kunnen het e-mailadres van hun profiel gebruiken.",
+"Contactpersoon / bedrijf *","Contact e-mail *","Telefoon",
+"Advertentiegegevens","Titel van de advertentie *","Type advertentie *","Soort werk","Stad *","Postcode","Land *","Doelmarkt",
+"Wat zoekt / biedt u aan?","Beschrijving van de advertentie *","Vervaldatum van de advertentie","Website (optioneel)",
+"Tekeningen en documentatie",
+"U kunt technische tekeningen, PDF-documenten, afbeeldingen en andere zakelijke bijlagen toevoegen.",
+"Documenten selecteren",
+"Maximale grootte per document: 25 MB. Documenten worden opgeslagen in POSLOVNI_DOKUMENTI.",
+"Publiceren",
+"Door dit formulier te verzenden, bevestigt u dat u het recht heeft om de inhoud en bijgevoegde documenten te publiceren. Publiceren als gast vereist geen registratie of e-mailbevestiging.",
+"ADVERTENTIE PUBLICEREN","Vraag","Aanbod","Werk / Opdracht","Zakelijke samenwerking","Selecteren",
+"Uw e-mailadres","Wachtwoord","Volledige naam of bedrijfsnaam","contact@email.com","+31 ...",
+"Voer de titel van de advertentie in","Bijv. CNC-bewerking, montage, engineering","Bijv. Duitsland, Oostenrijk, Zwitserland",
+"Beschrijf wat u zoekt of aanbiedt","Beschrijf uw advertentie in detail...","https://www.uwbedrijf.nl"
+],
+sl: [
+"Objava poslovnega oglasa",
+"Objavite poslovni oglas in po potrebi dodajte tehnične risbe, dokumentacijo in druge priloge.",
+"Uporabniški profil (neobvezno)",
+"Oglas lahko objavite kot gost ali se prijavite v svoj uporabniški račun.",
+"E-pošta","Geslo","Prijava","Registracija","Odjava",
+"Kontaktni podatki",
+"Gostje svoje kontaktne podatke vnesejo ročno. Registrirani uporabniki lahko uporabijo e-poštni naslov svojega profila.",
+"Kontaktna oseba / podjetje *","Kontaktna e-pošta *","Telefon",
+"Podatki o oglasu","Naslov oglasa *","Vrsta oglasa *","Vrsta dela","Mesto *","Poštna številka","Država *","Ciljni trg",
+"Kaj iščete / ponujate?","Opis oglasa *","Datum poteka oglasa","Spletna stran (neobvezno)",
+"Risbe in dokumentacija",
+"Dodate lahko tehnične risbe, dokumente PDF, slike in druge poslovne priloge.",
+"Izberite dokumente",
+"Največja velikost posameznega dokumenta: 25 MB. Dokumenti se shranijo v POSLOVNI_DOKUMENTI.",
+"Objava",
+"Z oddajo obrazca potrjujete, da imate pravico objaviti navedeno vsebino in priložene dokumente. Objava kot gost ne zahteva registracije ali potrditve e-pošte.",
+"OBJAVI OGLAS","Povpraševanje","Ponudba","Delo / Naročilo","Poslovno sodelovanje","Izberite",
+"Vaš e-poštni naslov","Geslo","Ime in priimek ali naziv podjetja","kontakt@email.com","+386 ...",
+"Vnesite naslov oglasa","Npr. CNC obdelava, montaža, projektiranje","Npr. Nemčija, Avstrija, Švica",
+"Opišite, kaj iščete ali ponujate","Podrobno opišite oglas...","https://www.vasepodjetje.si"
+]
+};
+
+const translations = {};
+for (const [language, values] of Object.entries(translationValues)) {
+    translations[language] = Object.fromEntries(
+        translationKeys.map((key, index) => [key, values[index]])
+    );
+}
+
+/* =====================================================
+   PRIMJENA PREVODA
+===================================================== */
+
+function applyManualLanguage(language) {
+    const dictionary = translations[language];
+    if (!dictionary) return;
+
+    document.documentElement.lang = language;
+
+    document.querySelectorAll("[data-i18n]").forEach(element => {
+        const key = element.dataset.i18n;
+        if (dictionary[key] !== undefined) {
+            element.textContent = dictionary[key];
+        }
+    });
+
+    document.querySelectorAll("[data-i18n-placeholder]").forEach(element => {
+        const key = element.dataset.i18nPlaceholder;
+        if (dictionary[key] !== undefined) {
+            element.placeholder = dictionary[key];
+        }
+    });
+
+    document.title = dictionary.pageTitle + " – DOCBIZHUB";
+}
+
+/* =====================================================
+   OSTALI JEZICI - GOOGLE TRANSLATE
+===================================================== */
+
+const otherLanguages = [
+    {name:"Albanian",code:"sq"},
+    {name:"Arabic",code:"ar"},
+    {name:"Bulgarian",code:"bg"},
+    {name:"Chinese",code:"zh-CN"},
+    {name:"Croatian",code:"hr"},
+    {name:"Czech",code:"cs"},
+    {name:"Danish",code:"da"},
+    {name:"Estonian",code:"et"},
+    {name:"Finnish",code:"fi"},
+    {name:"Greek",code:"el"},
+    {name:"Hebrew",code:"iw"},
+    {name:"Hindi",code:"hi"},
+    {name:"Hungarian",code:"hu"},
+    {name:"Indonesian",code:"id"},
+    {name:"Japanese",code:"ja"},
+    {name:"Korean",code:"ko"},
+    {name:"Latvian",code:"lv"},
+    {name:"Lithuanian",code:"lt"},
+    {name:"Macedonian",code:"mk"},
+    {name:"Norwegian",code:"no"},
+    {name:"Persian",code:"fa"},
+    {name:"Polish",code:"pl"},
+    {name:"Portuguese",code:"pt"},
+    {name:"Romanian",code:"ro"},
+    {name:"Russian",code:"ru"},
+    {name:"Serbian",code:"sr"},
+    {name:"Slovak",code:"sk"},
+    {name:"Swedish",code:"sv"},
+    {name:"Thai",code:"th"},
+    {name:"Turkish",code:"tr"},
+    {name:"Ukrainian",code:"uk"},
+    {name:"Vietnamese",code:"vi"}
+];
+
+function filterOtherLanguages() {
+    const input = document.getElementById("otherLanguageSearch");
+    const list = document.getElementById("availableLanguages");
+    const search = input.value.trim().toLowerCase();
+
+    list.innerHTML = "";
+
+    otherLanguages
+        .filter(item => item.name.toLowerCase().includes(search))
+        .forEach(item => {
+            const option = document.createElement("option");
+            option.value = item.name;
+            list.appendChild(option);
+        });
+}
+
+function handleLanguageSelection(language) {
+    const otherBox = document.getElementById("otherLanguageBox");
+
+    if (language === "other") {
+        otherBox.classList.remove("hidden");
+        document.getElementById("otherLanguageSearch").focus();
+        filterOtherLanguages();
+        return;
+    }
+
+    otherBox.classList.add("hidden");
+
+    if (!translations[language]) return;
+
+    localStorage.setItem("docbizhub_language", language);
+
+    document.cookie =
+        "googtrans=/bs/bs; path=/; max-age=31536000; SameSite=Lax";
+
+    applyManualLanguage(language);
+}
+
+function selectOtherLanguage(languageName) {
+    const selected = otherLanguages.find(item =>
+        item.name.toLowerCase() === languageName.trim().toLowerCase()
+    );
+
+    if (!selected) return;
+
+    localStorage.setItem("docbizhub_language", "other");
+
+    document.cookie =
+        "googtrans=/bs/" + selected.code +
+        "; path=/; max-age=31536000; SameSite=Lax";
+
+    window.location.reload();
+}
+
+document.getElementById("otherLanguageSearch")
+    .addEventListener("input", filterOtherLanguages);
+
+document.getElementById("otherLanguageSearch")
+    .addEventListener("change", function () {
+        selectOtherLanguage(this.value);
+    });
+
+function googleTranslateElementInit() {
+    new google.translate.TranslateElement(
+        {pageLanguage: "bs", autoDisplay: false},
+        "google_translate_element"
+    );
+}
+
+/* POČETNI JEZIK */
+const savedLanguage =
+    localStorage.getItem("docbizhub_language") || "de";
+
+const languageSelect = document.getElementById("languageSelect");
+
+if (savedLanguage === "other") {
+    languageSelect.value = "other";
+    document.getElementById("otherLanguageBox").classList.remove("hidden");
+} else if (translations[savedLanguage]) {
+    languageSelect.value = savedLanguage;
+    applyManualLanguage(savedLanguage);
+}
+
+/* =====================================================
    SUPABASE KONFIGURACIJA
-   Zadržani su URL projekta i ANON KEY iz vašeg koda.
 ===================================================== */
 
 const SUPABASE_URL = "https://uduwpvdjmanrgpumdrfh.supabase.co";
@@ -307,7 +680,6 @@ const FILES_TABLE = "OGLASI_UPLOADOVANI_CRTEZI";
 const STORAGE_BUCKET = "POSLOVNI_DOKUMENTI";
 
 let currentUser = null;
-
 const MAX_FILE_SIZE = 25 * 1024 * 1024;
 
 const allowedExtensions = [
@@ -316,14 +688,10 @@ const allowedExtensions = [
     "xls", "xlsx", "txt", "zip"
 ];
 
-
-/* =====================================================
-   POMOĆNE FUNKCIJE
-===================================================== */
+/* POMOĆNE FUNKCIJE */
 
 function showMessage(text, type = "info") {
     const box = document.getElementById("message");
-
     box.textContent = text;
     box.className = "status " + type;
 }
@@ -336,7 +704,6 @@ function makeFileId() {
     if (window.crypto && crypto.randomUUID) {
         return crypto.randomUUID();
     }
-
     return Date.now() + "-" + Math.random().toString(36).slice(2);
 }
 
@@ -351,14 +718,10 @@ function safeFileName(filename) {
         .replace(/_+/g, "_");
 }
 
-
-/* =====================================================
-   PRIJAVA / REGISTRACIJA
-===================================================== */
+/* PRIJAVA / REGISTRACIJA */
 
 async function refreshAuth() {
-    const { data, error } = await supabaseClient.auth.getUser();
-
+    const {data, error} = await supabaseClient.auth.getUser();
     currentUser = error ? null : data.user;
 
     const authBox = document.getElementById("authStatus");
@@ -372,8 +735,7 @@ async function refreshAuth() {
             "Prijavljeni ste kao: " + (currentUser.email || "Korisnik");
 
         if (currentUser.email) {
-            document.getElementById("contactEmail").value =
-                currentUser.email;
+            document.getElementById("contactEmail").value = currentUser.email;
         }
     } else {
         authBox.classList.remove("hidden");
@@ -390,7 +752,7 @@ async function login() {
         return;
     }
 
-    const { error } = await supabaseClient.auth.signInWithPassword({
+    const {error} = await supabaseClient.auth.signInWithPassword({
         email,
         password
     });
@@ -416,7 +778,7 @@ async function register() {
         return;
     }
 
-    const { data, error } = await supabaseClient.auth.signUp({
+    const {data, error} = await supabaseClient.auth.signUp({
         email,
         password
     });
@@ -438,7 +800,7 @@ async function register() {
 }
 
 async function logout() {
-    const { error } = await supabaseClient.auth.signOut();
+    const {error} = await supabaseClient.auth.signOut();
 
     if (error) {
         showMessage("Greška pri odjavi: " + error.message, "error");
@@ -447,7 +809,6 @@ async function logout() {
 
     currentUser = null;
     await refreshAuth();
-
     showMessage("Odjavljeni ste.", "success");
 }
 
@@ -455,10 +816,7 @@ supabaseClient.auth.onAuthStateChange(() => {
     refreshAuth();
 });
 
-
-/* =====================================================
-   PRIKAZ ODABRANIH DOKUMENATA
-===================================================== */
+/* PRIKAZ ODABRANIH DOKUMENATA */
 
 document.getElementById("documents").addEventListener("change", function() {
     const files = Array.from(this.files);
@@ -475,15 +833,11 @@ document.getElementById("documents").addEventListener("change", function() {
         const line = document.createElement("div");
         line.textContent =
             file.name + " (" + (file.size / 1024 / 1024).toFixed(2) + " MB)";
-
         output.appendChild(line);
     });
 });
 
-
-/* =====================================================
-   PROVJERA FORME
-===================================================== */
+/* PROVJERA FORME */
 
 function validateForm() {
     const requiredFields = [
@@ -536,10 +890,7 @@ function validateForm() {
     return true;
 }
 
-
-/* =====================================================
-   UPLOAD DOKUMENATA
-===================================================== */
+/* UPLOAD DOKUMENATA */
 
 async function uploadDocuments(adId) {
     const files = Array.from(
@@ -550,9 +901,7 @@ async function uploadDocuments(adId) {
     const failed = [];
 
     for (const file of files) {
-        const folder = currentUser
-            ? currentUser.id
-            : "gosti";
+        const folder = currentUser ? currentUser.id : "gosti";
 
         const path =
             "oglasi/" +
@@ -564,8 +913,7 @@ async function uploadDocuments(adId) {
             "-" +
             safeFileName(file.name);
 
-        // 1. Upload u Supabase Storage
-        const { error: uploadError } = await supabaseClient
+        const {error: uploadError} = await supabaseClient
             .storage
             .from(STORAGE_BUCKET)
             .upload(path, file, {
@@ -578,16 +926,13 @@ async function uploadDocuments(adId) {
             continue;
         }
 
-        // 2. URL se generiše za slučaj javnog bucketa.
-        // Trajna referenca je storage_path.
-        const { data: publicData } = supabaseClient
+        const {data: publicData} = supabaseClient
             .storage
             .from(STORAGE_BUCKET)
             .getPublicUrl(path);
 
         const fileUrl = publicData?.publicUrl || null;
 
-        // 3. Upis metapodataka u tabelu priloga
         const metadata = {
             oglas_id: adId,
             user_id: currentUser ? currentUser.id : null,
@@ -599,7 +944,7 @@ async function uploadDocuments(adId) {
             file_size: file.size
         };
 
-        const { error: dbError } = await supabaseClient
+        const {error: dbError} = await supabaseClient
             .from(FILES_TABLE)
             .insert(metadata);
 
@@ -614,13 +959,10 @@ async function uploadDocuments(adId) {
         uploaded.push(file.name);
     }
 
-    return { uploaded, failed };
+    return {uploaded, failed};
 }
 
-
-/* =====================================================
-   OBJAVA OGLASA
-===================================================== */
+/* OBJAVA OGLASA */
 
 async function publishAd() {
     const button = document.getElementById("publishButton");
@@ -631,13 +973,11 @@ async function publishAd() {
     button.textContent = "OBJAVLJIVANJE...";
 
     try {
-        // Provjera trenutne prijave
-        const { data: authData } =
+        const {data: authData} =
             await supabaseClient.auth.getUser();
 
         currentUser = authData?.user || null;
 
-        // Podaci oglasa prema postojećoj tabeli
         const ad = {
             NASLOV: value("title"),
             OPIS: value("description"),
@@ -662,8 +1002,7 @@ async function publishAd() {
             KREIRANO: new Date().toISOString()
         };
 
-        // 1. Prvo se kreira oglas
-        const { data: adData, error: adError } =
+        const {data: adData, error: adError} =
             await supabaseClient
                 .from(ADS_TABLE)
                 .insert(ad)
@@ -677,8 +1016,6 @@ async function publishAd() {
         }
 
         const adId = adData.id;
-
-        // 2. Zatim se dodaju dokumenti uz ID oglasa
         const result = await uploadDocuments(adId);
 
         let message =
@@ -701,7 +1038,6 @@ async function publishAd() {
             result.failed.length ? "info" : "success"
         );
 
-        // 3. Očisti formu nakon objave
         document.getElementById("title").value = "";
         document.getElementById("description").value = "";
         document.getElementById("seeking").value = "";
@@ -713,22 +1049,26 @@ async function publishAd() {
         document.getElementById("website").value = "";
         document.getElementById("documents").value = "";
         document.getElementById("fileList").textContent = "";
-
         document.getElementById("adType").value = "";
 
     } catch (error) {
         showMessage(error.message, "error");
     } finally {
         button.disabled = false;
-        button.textContent = "OBJAVI OGLAS";
+        button.textContent = translations[
+            localStorage.getItem("docbizhub_language") || "de"
+        ]?.publish || "OBJAVI OGLAS";
     }
 }
 
-
-// Početna provjera prijave
+/* POČETNA PROVJERA PRIJAVE */
 refreshAuth();
 
 </script>
+
+<script type="text/javascript"
+src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit">
+</script>
+
 </body>
 </html>
-
