@@ -1,11 +1,10 @@
-
 <!DOCTYPE html>
 <html lang="bs">
 <head>
-  <meta     ="UTF-8">
+  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-  <title>DocBizHub | DOCBIZHUB – Međunarodna B2B platforma za povezivanje kompanija širom svijeta</title>
+  <title>DocBizHub | Međunarodna B2B platforma za povezivanje kompanija</title>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
@@ -70,6 +69,35 @@
       font-size: 1rem;
     }
 
+    /* DODATAK: DIO O LIČNOJ POMOĆI PRI PRONALASKU KOOPERANTA */
+    .partner-info {
+      background: #fff;
+      border-radius: 15px;
+      padding: 35px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+      border-left: 5px solid #d90429;
+      max-width: 950px;
+      margin: auto;
+      text-align: center;
+    }
+
+    .partner-info h2 {
+      margin-bottom: 20px;
+    }
+
+    .partner-info p {
+      margin-bottom: 15px;
+      color: #4a4e69;
+      font-size: 1.05rem;
+    }
+
+    .partner-info .free-service {
+      font-weight: bold;
+      color: #16803c;
+      font-size: 1.15rem;
+      margin-top: 20px;
+    }
+
     @media (max-width: 768px) {
       header { flex-direction: column; gap: 15px; text-align: center; }
       nav ul { justify-content: center; }
@@ -101,8 +129,9 @@
   </header>
 
   <section id="hero">
-    <h1 data-i18n="hero_title">DOCBIZHUB – Međunarodna B2B platforma za povezivanje kompanija širom svijeta</h1>
-    <p data-i18n="hero_desc">DOCBIZHUB je međunarodna B2B platforma koja povezuje kupce, dobavljače, proizvođače, distributere i pružaoce usluga, omogućavajući kompanijama da pronađu nove poslovne partnere, istraže mogućnosti saradnje i prošire svoje poslovanje na međunarodna tržišta.</p>
+    <h1 data-i18n="hero_title">Povežite se sa poslovnim svijetom. Pronađite kvalitetne proizvodne partnere.</h1>
+
+    <p data-i18n="hero_desc">DocBizHub povezuje kompanije koje traže metalne dijelove i proizvodne usluge sa proizvođačima i kooperantima širom Evrope. Pronađite odgovarajućeg partnera za svoje tehničke i proizvodne zahtjeve.</p>
 
     <div class="hero-buttons">
       <a href="LOGIN.html" class="btn btn-primary" data-i18n="btn_login">Prijava</a>
@@ -111,11 +140,38 @@
 
     <div class="hero-buttons">
       <a href="DASHBOARD.html" class="btn btn-secondary" data-i18n="btn_dashboard">Otvori Dashboard</a>
-      <a href="PRETRAGA_INTERNET.html" class="btn btn-secondary" data-i18n="btn_search">Pretraga Tržišta</a>
+      <a href="PRETRAGA_INTERNET.html" class="btn btn-secondary" data-i18n="btn_search">Pretraga tržišta</a>
+    </div>
+
+    <div class="hero-buttons">
+      <a href="OGLASI_KOOPERANTI.html" class="btn btn-primary" data-i18n="btn_german_ads">Njemački oglasi – pronađite proizvodne partnere</a>
     </div>
   </section>
 
-  <!-- NOVA OCR KARTICA - OTVARA POSTOJEĆI ZASEBNI HTML FAJL -->
+  <!-- DODATAK: LIČNA POMOĆ MAŠINSKOG INŽENJERA -->
+  <section id="partner-service">
+    <div class="partner-info">
+      <h2 data-i18n="partner_title">Vaš lični kontakt za pronalazak kvalitetnog kooperanta</h2>
+
+      <p data-i18n="partner_text1">
+        Kao mašinski inženjer, lično ću se potruditi da vam pronađem odgovarajućeg i pouzdanog proizvodnog partnera za vaše potrebe u oblasti obrade metala i proizvodnje dijelova.
+      </p>
+
+      <p data-i18n="partner_text2">
+        Pomoći ću vam da pronađete evropske proizvođače i kooperante koji odgovaraju vašim tehničkim zahtjevima i potrebama proizvodnje.
+      </p>
+
+      <p class="free-service" data-i18n="partner_free">
+        Za vas kao kupca pronalazak i posredovanje su potpuno besplatni.
+      </p>
+
+      <p data-i18n="partner_commission">
+        Moja naknada dolazi isključivo od provizije koju plaća uključeni kooperant, ukoliko se ostvari poslovna saradnja. Vi ne plaćate uslugu posredovanja.
+      </p>
+    </div>
+  </section>
+
+  <!-- OCR KARTICA - POSTOJEĆI ZASEBNI HTML FAJL -->
   <section id="ocr-tool">
     <h2>📄 OCR dokumenti</h2>
 
@@ -135,60 +191,58 @@
       </div>
     </div>
   </section>
-  <!-- KRAJ NOVE OCR KARTICE -->
 
   <section id="about">
-    <h2 data-i18n="about_title">O Našoj Platformi</h2>
+    <h2 data-i18n="about_title">O DocBizHub platformi</h2>
     <div style="text-align: center; max-width: 800px; margin: auto;">
-      <p data-i18n="about_text1">DocBizHub je nastao s ciljem da olakša svakodnevne administrativne i poslovne procese. Naša platforma kombinuje moć moderne tehnologije, sigurnih baza podataka i vještačke inteligencije.</p>
+      <p data-i18n="about_text1">DocBizHub razvijamo kao međunarodnu digitalnu B2B platformu koja pojednostavljuje povezivanje kompanija, pronalaženje poslovnih partnera i upravljanje poslovnom dokumentacijom.</p>
       <br>
-      <p data-i18n="about_text2">Bilo da vodite mali biznis, tražite poslovne partnere ili želite da organizujete svoje dokumente na jednom mjestu, DocBizHub vam pruža sve alate za uspjeh.</p>
+      <p data-i18n="about_text2">Naš cilj je omogućiti kompanijama jednostavniji pristup međunarodnom tržištu, efikasniju organizaciju dokumenata i praktičnije upravljanje postojećim poslovnim certifikatima.</p>
     </div>
   </section>
 
   <section id="why-us">
-    <h2 data-i18n="why_title">Zašto Izabrati DocBizHub</h2>
+    <h2 data-i18n="why_title">Zašto izabrati DocBizHub</h2>
     <div class="grid-container">
       <div class="card">
-        <h3 data-i18n="why_1_title">⚡ Brza i Efikasna Pretraga</h3>
-        <p data-i18n="why_1_desc">Napredni alati i asistenti omogućavaju vam da u sekundi pronađete tražene podatke i resurse.</p>
+        <h3 data-i18n="why_1_title">🌍 Međunarodno B2B povezivanje</h3>
+        <p data-i18n="why_1_desc">Pronađite kompanije, proizvođače, dobavljače, distributere i nove poslovne partnere na međunarodnom tržištu.</p>
       </div>
       <div class="card">
-        <h3 data-i18n="why_2_title">🔒 Sigurnost Podataka</h3>
-        <p data-i18n="why_2_desc">Vaši dokumenti i pretrage su zaštićeni uz naprednu Supabase enkripciju i zaštitu.</p>
+        <h3 data-i18n="why_2_title">📁 Pametno upravljanje dokumentima</h3>
+        <p data-i18n="why_2_desc">Učitajte, organizujte i obrađujte poslovne dokumente uz moderne alate za OCR i digitalno upravljanje.</p>
       </div>
       <div class="card">
-        <h3 data-i18n="why_3_title">🤖 Pametna AI Integracija</h3>
-        <p data-i18n="why_3_desc">Korištenje moćnih AI modela za automatsko generisanje ideja, analizu upita i rješavanje zadataka.</p>
+        <h3 data-i18n="why_3_title">📜 Upravljanje poslovnim certifikatima</h3>
+        <p data-i18n="why_3_desc">Sačuvajte postojeće poslovne certifikate i koristite ih ponovo u vlastitim poslovnim obrascima i dokumentaciji.</p>
       </div>
     </div>
   </section>
-
-  <section id="reviews">
-    <h2 data-i18n="reviews_title">Iskustva Naših Korisnika</h2>
+    <section id="reviews">
+    <h2 data-i18n="reviews_title">Iskustva naših korisnika</h2>
     <div class="reviews-container">
       <div class="review-card">
-        <p data-i18n="rev_1_text">"DocBizHub nam je uštedio stotine sati rada. Pretraga firmi i asistenti su nevjerovatno korisni!"</p>
+        <p data-i18n="rev_1_text">"DocBizHub nam je uštedio mnogo vremena u organizaciji poslovnih dokumenata."</p>
         <strong>- Emir H., Direktor 📁</strong>
       </div>
       <div class="review-card">
-        <p data-i18n="rev_2_text">"Izuzetno jednostavan interfejs i moćne funkcije. Sistem automatskog slanja upita adminu radi besprijekorno."</p>
+        <p data-i18n="rev_2_text">"Jednostavnije upravljanje poslovnom dokumentacijom i pristup korisnim poslovnim alatima."</p>
         <strong>- Selma K., Menadžer 💼</strong>
       </div>
       <div class="review-card">
-        <p data-i18n="rev_3_text">"Platforma koja nudi sve na jednom mjestu. Topla preporuka svim preduzetnicima."</p>
+        <p data-i18n="rev_3_text">"Platforma sa velikim potencijalom za međunarodno poslovno povezivanje."</p>
         <strong>- Nermin M., Preduzetnik ✨</strong>
       </div>
     </div>
   </section>
 
   <section id="contact">
-    <h2 data-i18n="contact_title">Imate Pitanja? Kontaktirajte Nas</h2>
+    <h2 data-i18n="contact_title">Imate pitanja? Kontaktirajte nas</h2>
     <form id="contactForm" onsubmit="handleContactSubmit(event)">
       <input type="text" id="contactName" placeholder="Vaše ime" data-i18n-ph="ph_name" required>
       <input type="email" id="contactEmail" placeholder="Vaš E-mail" data-i18n-ph="ph_email" required>
       <textarea id="contactMessage" placeholder="Vaša poruka" rows="5" data-i18n-ph="ph_message" required></textarea>
-      <button type="submit" class="btn btn-primary" style="background-color: #2b2d42; color: white;" data-i18n="btn_send">Pošalji Upit</button>
+      <button type="submit" class="btn btn-primary" style="background-color: #2b2d42; color: white;" data-i18n="btn_send">Pošalji upit</button>
       <div id="formStatus"></div>
     </form>
   </section>
@@ -251,107 +305,153 @@
     }
   })();
 
-  
-const translations = {
-  bs: {
-    nav_home: "Početna", nav_about: "O nama", nav_why: "Zašto mi", nav_reviews: "Iskustva", nav_contact: "Kontakt",
-    btn_login: "Prijava", btn_register: "Registracija",
+  const translations = {
+    bs: {
+      nav_home: "Početna",
+      nav_about: "O nama",
+      nav_why: "Zašto mi",
+      nav_reviews: "Iskustva",
+      nav_contact: "Kontakt",
 
-    hero_title: "Povežite se sa poslovnim svijetom. Upravljajte dokumentima pametnije.",
-    hero_desc: "DocBizHub je međunarodna B2B platforma koja povezuje kompanije, proizvođače, dobavljače i poslovne partnere, uz pametno upravljanje dokumentima i poslovnim certifikatima.",
+      btn_login: "Prijava",
+      btn_register: "Registracija",
+      btn_dashboard: "Otvori Dashboard",
+      btn_search: "Pretraga tržišta",
+      btn_german_ads: "Njemački oglasi – pronađite proizvodne partnere",
 
-    btn_dashboard: "Otvori Dashboard", btn_search: "Pretraga tržišta",
+      hero_title: "Povežite se sa poslovnim svijetom. Pronađite kvalitetne proizvodne partnere.",
+      hero_desc: "DocBizHub povezuje kompanije koje traže metalne dijelove i proizvodne usluge sa proizvođačima i kooperantima širom Evrope. Pronađite odgovarajućeg partnera za svoje tehničke i proizvodne zahtjeve.",
 
-    about_title: "O DocBizHub platformi",
-    about_text1: "DocBizHub razvijamo kao međunarodnu digitalnu B2B platformu koja pojednostavljuje povezivanje kompanija, pronalaženje poslovnih partnera i upravljanje poslovnom dokumentacijom.",
-    about_text2: "Naš cilj je omogućiti kompanijama jednostavniji pristup međunarodnom tržištu, efikasniju organizaciju dokumenata i praktičnije upravljanje postojećim poslovnim certifikatima.",
+      partner_title: "Vaš lični kontakt za pronalazak kvalitetnog kooperanta",
+      partner_text1: "Kao mašinski inženjer, lično ću se potruditi da vam pronađem odgovarajućeg i pouzdanog proizvodnog partnera za vaše potrebe u oblasti obrade metala i proizvodnje dijelova.",
+      partner_text2: "Pomoći ću vam da pronađete evropske proizvođače i kooperante koji odgovaraju vašim tehničkim zahtjevima i potrebama proizvodnje.",
+      partner_free: "Za vas kao kupca pronalazak i posredovanje su potpuno besplatni.",
+      partner_commission: "Moja naknada dolazi isključivo od provizije koju plaća uključeni kooperant, ukoliko se ostvari poslovna saradnja. Vi ne plaćate uslugu posredovanja.",
 
-    why_title: "Zašto izabrati DocBizHub",
-    why_1_title: "🌍 Međunarodno B2B povezivanje",
-    why_1_desc: "Pronađite kompanije, proizvođače, dobavljače, distributere i nove poslovne partnere na međunarodnom tržištu.",
+      about_title: "O DocBizHub platformi",
+      about_text1: "DocBizHub razvijamo kao međunarodnu digitalnu B2B platformu koja pojednostavljuje povezivanje kompanija, pronalaženje poslovnih partnera i upravljanje poslovnom dokumentacijom.",
+      about_text2: "Naš cilj je omogućiti kompanijama jednostavniji pristup međunarodnom tržištu, efikasniju organizaciju dokumenata i praktičnije upravljanje postojećim poslovnim certifikatima.",
 
-    why_2_title: "📁 Pametno upravljanje dokumentima",
-    why_2_desc: "Učitajte, organizujte i obrađujte poslovne dokumente uz moderne alate za OCR i digitalno upravljanje.",
+      why_title: "Zašto izabrati DocBizHub",
+      why_1_title: "🌍 Međunarodno B2B povezivanje",
+      why_1_desc: "Pronađite kompanije, proizvođače, dobavljače, distributere i nove poslovne partnere na međunarodnom tržištu.",
 
-    why_3_title: "📜 Upravljanje poslovnim certifikatima",
-    why_3_desc: "Sačuvajte postojeće poslovne certifikate i koristite ih ponovo u vlastitim poslovnim obrascima i dokumentaciji.",
+      why_2_title: "📁 Pametno upravljanje dokumentima",
+      why_2_desc: "Učitajte, organizujte i obrađujte poslovne dokumente uz moderne alate za OCR i digitalno upravljanje.",
 
-    reviews_title: "Iskustva naših korisnika",
-    rev_1_text: '"DocBizHub nam je uštedio mnogo vremena u organizaciji poslovnih dokumenata."',
-    rev_2_text: '"Jednostavnije upravljanje poslovnom dokumentacijom i pristup korisnim poslovnim alatima."',
-    rev_3_text: '"Platforma sa velikim potencijalom za međunarodno poslovno povezivanje."',
+      why_3_title: "📜 Upravljanje poslovnim certifikatima",
+      why_3_desc: "Sačuvajte postojeće poslovne certifikate i koristite ih ponovo u vlastitim poslovnim obrascima i dokumentaciji.",
 
-    contact_title: "Imate pitanja? Kontaktirajte nas",
-    ph_name: "Vaše ime", ph_email: "Vaš E-mail", ph_message: "Vaša poruka", btn_send: "Pošalji upit",
-    footer_rights: "Sva prava zadržana."
-  },
+      reviews_title: "Iskustva naših korisnika",
+      rev_1_text: '"DocBizHub nam je uštedio mnogo vremena u organizaciji poslovnih dokumenata."',
+      rev_2_text: '"Jednostavnije upravljanje poslovnom dokumentacijom i pristup korisnim poslovnim alatima."',
+      rev_3_text: '"Platforma sa velikim potencijalom za međunarodno poslovno povezivanje."',
 
-  en: {
-    nav_home: "Home", nav_about: "About Us", nav_why: "Why Us", nav_reviews: "Reviews", nav_contact: "Contact",
-    btn_login: "Login", btn_register: "Register",
+      contact_title: "Imate pitanja? Kontaktirajte nas",
+      ph_name: "Vaše ime",
+      ph_email: "Vaš E-mail",
+      ph_message: "Vaša poruka",
+      btn_send: "Pošalji upit",
+      footer_rights: "Sva prava zadržana."
+    },
+        en: {
+      nav_home: "Home",
+      nav_about: "About Us",
+      nav_why: "Why Us",
+      nav_reviews: "Reviews",
+      nav_contact: "Contact",
 
-    hero_title: "Connect with the Business World. Manage Documents Smarter.",
-    hero_desc: "DocBizHub is an international B2B platform connecting companies, manufacturers, suppliers and business partners, with smart document and business certificate management.",
+      btn_login: "Login",
+      btn_register: "Register",
+      btn_dashboard: "Open Dashboard",
+      btn_search: "Market Search",
+      btn_german_ads: "German Listings – Find Manufacturing Partners",
 
-    btn_dashboard: "Open Dashboard", btn_search: "Market Search",
+      hero_title: "Connect with the Business World. Find Quality Manufacturing Partners.",
+      hero_desc: "DocBizHub connects companies looking for metal parts and manufacturing services with manufacturers and subcontractors across Europe. Find a suitable partner for your technical and production requirements.",
 
-    about_title: "About DocBizHub",
-    about_text1: "DocBizHub is being developed as an international digital B2B platform designed to simplify business networking, partner discovery and business document management.",
-    about_text2: "Our goal is to help companies access international markets, organize their documents more efficiently and manage their existing business certificates with ease.",
+      partner_title: "Your Personal Contact for Finding Qualified Manufacturing Partners",
+      partner_text1: "As a mechanical engineer, I will personally do my best to find a suitable and reliable manufacturing partner for your metalworking and parts production requirements.",
+      partner_text2: "I will help you find European manufacturers and subcontractors who match your technical specifications and production needs.",
+      partner_free: "Finding a manufacturing partner and our brokerage service are completely free of charge for you as the buyer.",
+      partner_commission: "My compensation comes exclusively from a commission paid by the selected subcontractor if a business cooperation is established. You do not pay any brokerage fee.",
 
-    why_title: "Why Choose DocBizHub",
-    why_1_title: "🌍 Global B2B Networking",
-    why_1_desc: "Discover companies, manufacturers, suppliers, distributors and new business partners in international markets.",
+      about_title: "About DocBizHub",
+      about_text1: "DocBizHub is being developed as an international digital B2B platform designed to simplify business networking, partner discovery and business document management.",
+      about_text2: "Our goal is to help companies access international markets, organize their documents more efficiently and manage their existing business certificates with ease.",
 
-    why_2_title: "📁 Smart Document Management",
-    why_2_desc: "Upload, organize and process business documents using modern OCR and digital document management tools.",
+      why_title: "Why Choose DocBizHub",
+      why_1_title: "🌍 Global B2B Networking",
+      why_1_desc: "Discover companies, manufacturers, suppliers, distributors and new business partners in international markets.",
 
-    why_3_title: "📜 Business Certificate Management",
-    why_3_desc: "Store your existing business certificates and reuse them in your own business forms and documentation.",
+      why_2_title: "📁 Smart Document Management",
+      why_2_desc: "Upload, organize and process business documents using modern OCR and digital document management tools.",
 
-    reviews_title: "User Experiences",
-    rev_1_text: '"DocBizHub has helped us save time when organizing business documents."',
-    rev_2_text: '"Simpler business document management and access to useful business tools."',
-    rev_3_text: '"A platform with great potential for international business networking."',
+      why_3_title: "📜 Business Certificate Management",
+      why_3_desc: "Store your existing business certificates and reuse them in your own business forms and documentation.",
 
-    contact_title: "Have Questions? Contact Us",
-    ph_name: "Your Name", ph_email: "Your E-mail", ph_message: "Your Message", btn_send: "Send Inquiry",
-    footer_rights: "All rights reserved."
-  },
+      reviews_title: "User Experiences",
+      rev_1_text: '"DocBizHub has helped us save time when organizing business documents."',
+      rev_2_text: '"Simpler business document management and access to useful business tools."',
+      rev_3_text: '"A platform with great potential for international business networking."',
 
-  de: {
-    nav_home: "Startseite", nav_about: "Über uns", nav_why: "Warum wir", nav_reviews: "Erfahrungen", nav_contact: "Kontakt",
-    btn_login: "Anmelden", btn_register: "Registrieren",
+      contact_title: "Have Questions? Contact Us",
+      ph_name: "Your Name",
+      ph_email: "Your E-mail",
+      ph_message: "Your Message",
+      btn_send: "Send Inquiry",
+      footer_rights: "All rights reserved."
+    },
 
-    hero_title: "Vernetzen Sie sich mit der Geschäftswelt. Verwalten Sie Dokumente intelligenter.",
-    hero_desc: "DocBizHub ist eine internationale B2B-Plattform, die Unternehmen, Hersteller, Lieferanten und Geschäftspartner verbindet und intelligentes Dokumenten- und Unternehmenszertifikatsmanagement bietet.",
+    de: {
+      nav_home: "Startseite",
+      nav_about: "Über uns",
+      nav_why: "Warum wir",
+      nav_reviews: "Erfahrungen",
+      nav_contact: "Kontakt",
 
-    btn_dashboard: "Dashboard öffnen", btn_search: "Marktsuche",
+      btn_login: "Anmelden",
+      btn_register: "Registrieren",
+      btn_dashboard: "Dashboard öffnen",
+      btn_search: "Marktsuche",
+      btn_german_ads: "Deutsche Anzeigen – Finden Sie Fertigungspartner",
 
-    about_title: "Über DocBizHub",
-    about_text1: "DocBizHub wird als internationale digitale B2B-Plattform entwickelt, um Geschäftskontakte, die Suche nach Geschäftspartnern und die Verwaltung von Geschäftsdokumenten zu vereinfachen.",
-    about_text2: "Unser Ziel ist es, Unternehmen den Zugang zu internationalen Märkten zu erleichtern, die Dokumentenorganisation zu verbessern und die Verwaltung bestehender Unternehmenszertifikate zu vereinfachen.",
+      hero_title: "Verbinden Sie sich mit der Geschäftswelt. Finden Sie qualifizierte Fertigungspartner.",
+      hero_desc: "DocBizHub verbindet Unternehmen, die Metallteile und Fertigungsdienstleistungen suchen, mit Herstellern und Zulieferern in ganz Europa. Finden Sie einen passenden Partner für Ihre technischen Anforderungen und Produktionsbedürfnisse.",
 
-    why_title: "Warum DocBizHub wählen",
-    why_1_title: "🌍 Internationale B2B-Vernetzung",
-    why_1_desc: "Finden Sie Unternehmen, Hersteller, Lieferanten, Händler und neue Geschäftspartner auf internationalen Märkten.",
+      partner_title: "Ihr persönlicher Ansprechpartner für die Suche nach qualifizierten Fertigungspartnern",
+      partner_text1: "Als Maschinenbauingenieur werde ich mich persönlich bemühen, einen geeigneten und zuverlässigen Fertigungspartner für Ihre Anforderungen in der Metallbearbeitung und Teilefertigung zu finden.",
+      partner_text2: "Ich unterstütze Sie dabei, europäische Hersteller und Zulieferer zu finden, die Ihren technischen Anforderungen und Produktionsbedürfnissen entsprechen.",
+      partner_free: "Für Sie als Auftraggeber ist die Suche nach einem Fertigungspartner und die Vermittlung vollständig kostenlos.",
+      partner_commission: "Meine Vergütung erhalte ich ausschließlich über eine Provision des vermittelten Zulieferers, wenn eine geschäftliche Zusammenarbeit zustande kommt. Für Sie entstehen keine Vermittlungskosten.",
 
-    why_2_title: "📁 Intelligentes Dokumentenmanagement",
-    why_2_desc: "Laden Sie Geschäftsdokumente hoch, organisieren und bearbeiten Sie diese mit modernen OCR- und digitalen Verwaltungstools.",
+      about_title: "Über DocBizHub",
+      about_text1: "DocBizHub wird als internationale digitale B2B-Plattform entwickelt, um Geschäftskontakte, die Suche nach Geschäftspartnern und die Verwaltung von Geschäftsdokumenten zu vereinfachen.",
+      about_text2: "Unser Ziel ist es, Unternehmen den Zugang zu internationalen Märkten zu erleichtern, die Dokumentenorganisation zu verbessern und die Verwaltung bestehender Unternehmenszertifikate zu vereinfachen.",
 
-    why_3_title: "📜 Verwaltung von Unternehmenszertifikaten",
-    why_3_desc: "Speichern Sie Ihre bestehenden Unternehmenszertifikate und verwenden Sie diese erneut in Ihren eigenen Geschäftsformularen und Unterlagen.",
+      why_title: "Warum DocBizHub wählen",
+      why_1_title: "🌍 Internationale B2B-Vernetzung",
+      why_1_desc: "Finden Sie Unternehmen, Hersteller, Lieferanten, Händler und neue Geschäftspartner auf internationalen Märkten.",
 
-    reviews_title: "Erfahrungen unserer Nutzer",
-    rev_1_text: '"DocBizHub hat uns geholfen, bei der Organisation von Geschäftsdokumenten Zeit zu sparen."',
-    rev_2_text: '"Einfachere Verwaltung von Geschäftsdokumenten und Zugang zu nützlichen Geschäftswerkzeugen."',
-    rev_3_text: '"Eine Plattform mit großem Potenzial für internationale Geschäftskontakte."',
+      why_2_title: "📁 Intelligentes Dokumentenmanagement",
+      why_2_desc: "Laden Sie Geschäftsdokumente hoch, organisieren und bearbeiten Sie diese mit modernen OCR- und digitalen Verwaltungstools.",
 
-    contact_title: "Haben Sie Fragen? Kontaktieren Sie uns",
-    ph_name: "Ihr Name", ph_email: "Ihre E-Mail", ph_message: "Ihre Nachricht", btn_send: "Anfrage senden",
-    footer_rights: "Alle Rechte vorbehalten."
-  }
-};
+      why_3_title: "📜 Verwaltung von Unternehmenszertifikaten",
+      why_3_desc: "Speichern Sie Ihre bestehenden Unternehmenszertifikate und verwenden Sie diese erneut in Ihren eigenen Geschäftsformularen und Unterlagen.",
+
+      reviews_title: "Erfahrungen unserer Nutzer",
+      rev_1_text: '"DocBizHub hat uns geholfen, bei der Organisation von Geschäftsdokumenten Zeit zu sparen."',
+      rev_2_text: '"Einfachere Verwaltung von Geschäftsdokumenten und Zugang zu nützlichen Geschäftswerkzeugen."',
+      rev_3_text: '"Eine Plattform mit großem Potenzial für internationale Geschäftskontakte."',
+
+      contact_title: "Haben Sie Fragen? Kontaktieren Sie uns",
+      ph_name: "Ihr Name",
+      ph_email: "Ihre E-Mail",
+      ph_message: "Ihre Nachricht",
+      btn_send: "Anfrage senden",
+      footer_rights: "Alle Rechte vorbehalten."
+    }
+  };
 
   function changeLanguage(lang) {
     document.querySelectorAll('[data-i18n]').forEach(el => {
