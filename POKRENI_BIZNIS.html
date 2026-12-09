@@ -310,6 +310,94 @@
                 </select>
             </div>
 
+            <!-- DODANO: STATUS FIRME -->
+
+            <div class="field full">
+                <label for="statusFirme">Kakav je trenutni status tvog biznisa?</label>
+
+                <select id="statusFirme">
+                    <option value="">Odaberi status firme</option>
+                    <option value="Firma je već registrovana">Firma je već registrovana</option>
+                    <option value="Radim, ali biznis još nije registrovan">Već radim, ali biznis još nije registrovan</option>
+                    <option value="Planiram pokrenuti i registrovati biznis">Tek planiram pokrenuti i registrovati biznis</option>
+                    <option value="Imam postojeću firmu i pokrećem novu djelatnost">Imam postojeću firmu i pokrećem novu djelatnost</option>
+                </select>
+            </div>
+
+            <!-- DODANO: RADIONICA / POSLOVNI PROSTOR -->
+
+            <div class="field">
+                <label for="radionica">Imaš li poslovni prostor, lokal ili radionicu?</label>
+
+                <select id="radionica">
+                    <option value="">Odaberi odgovor</option>
+                    <option value="Imam vlastiti poslovni prostor">Imam vlastiti poslovni prostor</option>
+                    <option value="Koristim iznajmljeni poslovni prostor">Koristim iznajmljeni poslovni prostor</option>
+                    <option value="Nemam poslovni prostor">Nemam poslovni prostor</option>
+                    <option value="Planiram pronaći ili iznajmiti prostor">Planiram pronaći ili iznajmiti prostor</option>
+                    <option value="Poslovni prostor mi nije potreban">Poslovni prostor mi nije potreban</option>
+                </select>
+            </div>
+
+            <!-- DODANO: OPREMA -->
+
+            <div class="field">
+                <label for="oprema">Kakvo je stanje opreme i alata?</label>
+
+                <select id="oprema">
+                    <option value="">Odaberi odgovor</option>
+                    <option value="Imam svu potrebnu opremu i alate">Imam svu potrebnu opremu i alate</option>
+                    <option value="Imam dio potrebne opreme i alata">Imam dio potrebne opreme i alata</option>
+                    <option value="Nemam potrebnu opremu i alate">Nemam potrebnu opremu i alate</option>
+                    <option value="Planiram kupiti potrebnu opremu i alate">Planiram kupiti potrebnu opremu i alate</option>
+                    <option value="Oprema i alati mi nisu potrebni">Oprema i alati mi nisu potrebni</option>
+                </select>
+            </div>
+
+            <!-- DODANO: WEB STRANICA -->
+
+            <div class="field">
+                <label for="webStranica">Imaš li web stranicu ili online prodavnicu?</label>
+
+                <select id="webStranica">
+                    <option value="">Odaberi odgovor</option>
+                    <option value="Imam web stranicu i web prodavnicu">Imam web stranicu i web prodavnicu</option>
+                    <option value="Imam web stranicu, ali nemam web prodavnicu">Imam web stranicu, ali nemam web prodavnicu</option>
+                    <option value="Web stranica je u izradi">Web stranica je u izradi</option>
+                    <option value="Nemam web stranicu">Nemam web stranicu</option>
+                    <option value="Web stranica mi nije potrebna">Web stranica mi nije potrebna</option>
+                </select>
+            </div>
+
+            <!-- DODANO: POSTOJEĆI KUPCI -->
+
+            <div class="field">
+                <label for="kupci">Imaš li već kupce ili klijente?</label>
+
+                <select id="kupci">
+                    <option value="">Odaberi odgovor</option>
+                    <option value="Imam redovne kupce i klijente">Imam redovne kupce i klijente</option>
+                    <option value="Imam povremene kupce i klijente">Imam povremene kupce i klijente</option>
+                    <option value="Imam prve kupce ili klijente">Imam prve kupce ili klijente</option>
+                    <option value="Još nemam kupce ni klijente">Još nemam kupce ni klijente</option>
+                </select>
+            </div>
+
+            <!-- DODANO: BROJ RADNIKA -->
+
+            <div class="field">
+                <label for="brojRadnika">Koliko osoba trenutno radi ili će raditi u biznisu?</label>
+
+                <select id="brojRadnika">
+                    <option value="">Odaberi broj osoba</option>
+                    <option value="Samo ja">Samo ja</option>
+                    <option value="2 do 3 osobe">2 do 3 osobe</option>
+                    <option value="4 do 5 osoba">4 do 5 osoba</option>
+                    <option value="6 do 10 osoba">6 do 10 osoba</option>
+                    <option value="Više od 10 osoba">Više od 10 osoba</option>
+                </select>
+            </div>
+
             <div class="field full">
                 <label for="dodatneInformacije">
                     Dodatne informacije (nije obavezno)
@@ -488,6 +576,28 @@ async function pokreniBiznis() {
         document.getElementById("dodatneInformacije").value.trim();
 
     /*
+       DODANO: PREUZIMANJE NOVIH PODATAKA
+    */
+
+    const statusFirme =
+        document.getElementById("statusFirme").value;
+
+    const radionica =
+        document.getElementById("radionica").value;
+
+    const oprema =
+        document.getElementById("oprema").value;
+
+    const webStranica =
+        document.getElementById("webStranica").value;
+
+    const kupci =
+        document.getElementById("kupci").value;
+
+    const brojRadnika =
+        document.getElementById("brojRadnika").value;
+
+    /*
        PROVJERA UNOSA
     */
 
@@ -531,6 +641,76 @@ async function pokreniBiznis() {
         prikaziGresku(
             "Opis poslovne ideje je predugačak."
         );
+
+        return;
+    }
+
+    /*
+       DODANO: PROVJERA NOVIH OBAVEZNIH PITANJA
+    */
+
+    if (!statusFirme) {
+
+        prikaziGresku(
+            "Odaberi trenutni status svog biznisa."
+        );
+
+        document.getElementById("statusFirme").focus();
+
+        return;
+    }
+
+    if (!radionica) {
+
+        prikaziGresku(
+            "Odaberi da li imaš poslovni prostor, lokal ili radionicu."
+        );
+
+        document.getElementById("radionica").focus();
+
+        return;
+    }
+
+    if (!oprema) {
+
+        prikaziGresku(
+            "Odaberi kakvo je stanje tvoje opreme i alata."
+        );
+
+        document.getElementById("oprema").focus();
+
+        return;
+    }
+
+    if (!webStranica) {
+
+        prikaziGresku(
+            "Odaberi da li imaš web stranicu ili online prodavnicu."
+        );
+
+        document.getElementById("webStranica").focus();
+
+        return;
+    }
+
+    if (!kupci) {
+
+        prikaziGresku(
+            "Odaberi da li već imaš kupce ili klijente."
+        );
+
+        document.getElementById("kupci").focus();
+
+        return;
+    }
+
+    if (!brojRadnika) {
+
+        prikaziGresku(
+            "Odaberi koliko osoba radi ili će raditi u biznisu."
+        );
+
+        document.getElementById("brojRadnika").focus();
 
         return;
     }
@@ -667,7 +847,29 @@ async function pokreniBiznis() {
                         iskustvo: iskustvo,
 
                         dodatne_informacije:
-                            dodatneInformacije
+                            dodatneInformacije,
+
+                        /*
+                           DODANO: SLANJE NOVIH PODATAKA
+                        */
+
+                        status_firme:
+                            statusFirme,
+
+                        radionica:
+                            radionica,
+
+                        oprema:
+                            oprema,
+
+                        web_stranica:
+                            webStranica,
+
+                        postojece_musterije:
+                            kupci,
+
+                        broj_radnika:
+                            brojRadnika
 
                     }
 
@@ -836,6 +1038,22 @@ function ocistiFormu() {
     document.getElementById("tip").value = "usluge";
 
     document.getElementById("iskustvo").value = "da";
+
+    /*
+       DODANO: ČIŠĆENJE NOVIH POLJA
+    */
+
+    document.getElementById("statusFirme").value = "";
+
+    document.getElementById("radionica").value = "";
+
+    document.getElementById("oprema").value = "";
+
+    document.getElementById("webStranica").value = "";
+
+    document.getElementById("kupci").value = "";
+
+    document.getElementById("brojRadnika").value = "";
 
     document.getElementById("dodatneInformacije").value = "";
 
