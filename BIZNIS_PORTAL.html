@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="bs">
 <head>
@@ -5,6 +6,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Biznis Portal | DocBizHub</title>
+
+    <meta name="description" content="Poslovni savjeti, grantovi, finansije, tehnologija i poduzetništvo. Pročitajte korisne članke na DocBizHubu.">
 
     <style>
         * {
@@ -181,6 +184,14 @@
             box-shadow: 0 10px 25px rgba(0,0,0,0.10);
         }
 
+        .card-image {
+            width: 100%;
+            max-height: 190px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+
         .icon {
             font-size: 34px;
             margin-bottom: 14px;
@@ -213,13 +224,24 @@
             margin-bottom: 17px;
         }
 
-        .empty {
-            display: none;
+        .loading,
+        .empty,
+        .error {
             background: white;
             border-radius: 16px;
             padding: 35px;
             text-align: center;
             color: #64748b;
+            margin-bottom: 20px;
+        }
+
+        .error {
+            color: #b91c1c;
+            display: none;
+        }
+
+        .empty {
+            display: none;
         }
 
         .footer {
@@ -232,6 +254,10 @@
         @media (max-width: 600px) {
             .header {
                 padding: 18px;
+            }
+
+            .logo {
+                font-size: 20px;
             }
 
             .hero {
@@ -283,242 +309,67 @@
                 type="text"
                 id="search"
                 placeholder="🔎 Pretraži članke..."
-                onkeyup="searchArticles()"
             >
         </div>
 
     </section>
 
-    <div class="categories">
+    <div class="categories" id="categories">
 
-        <button
-            class="category active"
-            onclick="filterCategory('sve', this)">
+        <button class="category active" data-category="sve">
             Sve
         </button>
 
-        <button
-            class="category"
-            onclick="filterCategory('biznis', this)">
+        <button class="category" data-category="biznis">
             💼 Biznis
         </button>
 
-        <button
-            class="category"
-            onclick="filterCategory('finansije', this)">
+        <button class="category" data-category="finansije">
             💰 Finansije
         </button>
 
-        <button
-            class="category"
-            onclick="filterCategory('tehnologija', this)">
+        <button class="category" data-category="tehnologija">
             💻 Tehnologija
         </button>
 
-        <button
-            class="category"
-            onclick="filterCategory('marketing', this)">
+        <button class="category" data-category="marketing">
             📢 Marketing
         </button>
 
-        <button
-            class="category"
-            onclick="filterCategory('poduzetnistvo', this)">
+        <button class="category" data-category="poduzetnistvo">
             🚀 Poduzetništvo
         </button>
 
     </div>
 
-    <section class="featured">
+    <div id="loading" class="loading">
+        Učitavanje članaka...
+    </div>
+
+    <div id="error" class="error">
+        Nije moguće učitati članke.
+        Provjerite vezu sa bazom podataka.
+    </div>
+
+    <section id="featured" class="featured" style="display:none;">
 
         <div class="featured-label">
             ⭐ ISTAKNUTO
         </div>
 
-        <h2>
-            Kako pripremiti biznis za nove poslovne prilike?
-        </h2>
+        <h2 id="featuredTitle"></h2>
 
-        <p>
-            Praktični savjeti za planiranje, organizaciju,
-            pronalazak klijenata i razvoj poslovanja.
-        </p>
+        <p id="featuredDescription"></p>
 
-        <div class="meta">
-            📅 28.09.2026. &nbsp; • &nbsp; 📰 Biznis Portal
-        </div>
+        <div class="meta" id="featuredMeta"></div>
 
-        <a href="#" class="btn">
+        <a href="#" id="featuredLink" class="btn">
             Pročitaj članak →
         </a>
 
     </section>
 
-    <section class="grid" id="articleGrid">
-
-        <article class="card" data-category="biznis">
-
-            <div class="icon">💼</div>
-
-            <span class="badge">
-                BIZNIS
-            </span>
-
-            <h2>
-                Kako pokrenuti mali biznis?
-            </h2>
-
-            <p>
-                Osnovni koraci od poslovne ideje do
-                prvih klijenata i stabilnog poslovanja.
-            </p>
-
-            <div class="meta">
-                📅 28.09.2026.
-            </div>
-
-            <a href="#" class="btn">
-                Čitaj više
-            </a>
-
-        </article>
-
-        <article class="card" data-category="finansije">
-
-            <div class="icon">💰</div>
-
-            <span class="badge">
-                FINANSIJE
-            </span>
-
-            <h2>
-                Zašto je budžet važan za biznis?
-            </h2>
-
-            <p>
-                Jednostavan način da pratite prihode,
-                troškove i planirate buduće poslovanje.
-            </p>
-
-            <div class="meta">
-                📅 27.09.2026.
-            </div>
-
-            <a href="#" class="btn">
-                Čitaj više
-            </a>
-
-        </article>
-
-        <article class="card" data-category="tehnologija">
-
-            <div class="icon">💻</div>
-
-            <span class="badge">
-                TEHNOLOGIJA
-            </span>
-
-            <h2>
-                Digitalizacija malog biznisa
-            </h2>
-
-            <p>
-                Kako digitalni alati mogu pomoći u
-                organizaciji i svakodnevnom poslovanju.
-            </p>
-
-            <div class="meta">
-                📅 26.09.2026.
-            </div>
-
-            <a href="#" class="btn">
-                Čitaj više
-            </a>
-
-        </article>
-
-        <article class="card" data-category="marketing">
-
-            <div class="icon">📢</div>
-
-            <span class="badge">
-                MARKETING
-            </span>
-
-            <h2>
-                Kako pronaći prve klijente?
-            </h2>
-
-            <p>
-                Ideje za promociju proizvoda i usluga
-                i izgradnju baze prvih kupaca.
-            </p>
-
-            <div class="meta">
-                📅 25.09.2026.
-            </div>
-
-            <a href="#" class="btn">
-                Čitaj više
-            </a>
-
-        </article>
-
-        <article class="card" data-category="poduzetnistvo">
-
-            <div class="icon">🚀</div>
-
-            <span class="badge">
-                PODUZETNIŠTVO
-            </span>
-
-            <h2>
-                Od ideje do poslovnog plana
-            </h2>
-
-            <p>
-                Kako svoju poslovnu ideju pretvoriti u
-                konkretnu i organizovanu poslovnu priču.
-            </p>
-
-            <div class="meta">
-                📅 24.09.2026.
-            </div>
-
-            <a href="#" class="btn">
-                Čitaj više
-            </a>
-
-        </article>
-
-        <article class="card" data-category="biznis">
-
-            <div class="icon">🤝</div>
-
-            <span class="badge">
-                BIZNIS
-            </span>
-
-            <h2>
-                Zašto je poslovno umrežavanje važno?
-            </h2>
-
-            <p>
-                Kako kvalitetni poslovni kontakti mogu
-                otvoriti nove mogućnosti za saradnju.
-            </p>
-
-            <div class="meta">
-                📅 23.09.2026.
-            </div>
-
-            <a href="#" class="btn">
-                Čitaj više
-            </a>
-
-        </article>
-
-    </section>
+    <section class="grid" id="articleGrid"></section>
 
     <div class="empty" id="empty">
         Nema članaka koji odgovaraju pretrazi.
@@ -530,76 +381,359 @@
     © 2026 DocBizHub — Biznis Portal
 </footer>
 
+<!-- SUPABASE BIBLIOTEKA -->
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <script>
 
-function searchArticles() {
+// =====================================
+// SUPABASE POVEZIVANJE
+// =====================================
+
+const SUPABASE_URL =
+    'https://uduwpvdjmanrgpumdrfh.supabase.co';
+
+const SUPABASE_ANON_KEY =
+    'sb_publishable_IfX6dxz-ILfYK_3VgelcMw_tYOX0y45';
+
+const _supabase = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_ANON_KEY
+);
+
+// =====================================
+// PROMJENLJIVE
+// =====================================
+
+let sviClanci = [];
+let aktivnaKategorija = 'sve';
+
+// =====================================
+// NAZIV KATEGORIJE
+// =====================================
+
+function nazivKategorije(kategorija) {
+
+    const nazivi = {
+        biznis: 'BIZNIS',
+        finansije: 'FINANSIJE',
+        tehnologija: 'TEHNOLOGIJA',
+        marketing: 'MARKETING',
+        poduzetnistvo: 'PODUZETNIŠTVO'
+    };
+
+    return nazivi[kategorija] || kategorija.toUpperCase();
+}
+
+// =====================================
+// IKONA KATEGORIJE
+// =====================================
+
+function ikonaKategorije(kategorija) {
+
+    const ikone = {
+        biznis: '💼',
+        finansije: '💰',
+        tehnologija: '💻',
+        marketing: '📢',
+        poduzetnistvo: '🚀'
+    };
+
+    return ikone[kategorija] || '📰';
+}
+
+// =====================================
+// FORMATIRANJE DATUMA
+// =====================================
+
+function formatDatum(datum) {
+
+    if (!datum) return '';
+
+    return new Date(datum).toLocaleDateString('bs-BA', {
+        day: '2-digit',
+        month: '2-digit',
+        year: 'numeric'
+    });
+}
+
+// =====================================
+// LINK DO POJEDINAČNOG ČLANKA
+// =====================================
+
+function linkClanka(clanak) {
+
+    return 'CLANAK.html?slug=' +
+        encodeURIComponent(clanak.slug);
+}
+
+// =====================================
+// UČITAVANJE ČLANAKA IZ SUPABASE
+// =====================================
+
+async function ucitajClanke() {
+
+    const loading = document.getElementById('loading');
+    const errorBox = document.getElementById('error');
+
+    loading.style.display = 'block';
+    errorBox.style.display = 'none';
+
+    try {
+
+        const { data, error } = await _supabase
+            .from('BIZNIS_CLANCI')
+            .select(`
+                id,
+                naslov,
+                slug,
+                kategorija,
+                opis,
+                sadrzaj,
+                slika_url,
+                status,
+                created_at,
+                published_at
+            `)
+            .eq('status', 'objavljeno')
+            .order('published_at', { ascending: false });
+
+        if (error) {
+            throw error;
+        }
+
+        sviClanci = data || [];
+
+        loading.style.display = 'none';
+
+        prikaziClanke();
+
+    } catch (error) {
+
+        console.error('Supabase greška:', error);
+
+        loading.style.display = 'none';
+        errorBox.style.display = 'block';
+
+    }
+}
+
+// =====================================
+// PRIKAZ ISTAKNUTOG ČLANKA
+// =====================================
+
+function prikaziIstaknuti(clanak) {
+
+    const featured = document.getElementById('featured');
+
+    if (!clanak) {
+        featured.style.display = 'none';
+        return;
+    }
+
+    featured.style.display = 'block';
+
+    document.getElementById('featuredTitle').textContent =
+        clanak.naslov;
+
+    document.getElementById('featuredDescription').textContent =
+        clanak.opis || '';
+
+    document.getElementById('featuredMeta').textContent =
+        '📅 ' + formatDatum(clanak.published_at) +
+        ' • 📰 ' + nazivKategorije(clanak.kategorija);
+
+    document.getElementById('featuredLink').href =
+        linkClanka(clanak);
+}
+
+// =====================================
+// PRAVLJENJE KARTICE ČLANKA
+// =====================================
+
+function napraviKarticu(clanak) {
+
+    const article = document.createElement('article');
+    article.className = 'card';
+
+    // Slika članka, ako postoji
+
+    if (clanak.slika_url) {
+
+        const image = document.createElement('img');
+
+        image.className = 'card-image';
+        image.src = clanak.slika_url;
+        image.alt = clanak.naslov;
+        image.loading = 'lazy';
+
+        article.appendChild(image);
+    }
+
+    // Ikona kategorije
+
+    const icon = document.createElement('div');
+
+    icon.className = 'icon';
+    icon.textContent = ikonaKategorije(clanak.kategorija);
+
+    // Kategorija
+
+    const badge = document.createElement('span');
+
+    badge.className = 'badge';
+    badge.textContent = nazivKategorije(clanak.kategorija);
+
+    // Naslov
+
+    const title = document.createElement('h2');
+
+    title.textContent = clanak.naslov;
+
+    // Opis
+
+    const description = document.createElement('p');
+
+    description.textContent = clanak.opis || '';
+
+    // Datum
+
+    const meta = document.createElement('div');
+
+    meta.className = 'meta';
+
+    meta.textContent =
+        '📅 ' + formatDatum(clanak.published_at);
+
+    // Dugme
+
+    const link = document.createElement('a');
+
+    link.className = 'btn';
+    link.textContent = 'Čitaj više';
+    link.href = linkClanka(clanak);
+
+    // Dodavanje elemenata u karticu
+
+    article.appendChild(icon);
+    article.appendChild(badge);
+    article.appendChild(title);
+    article.appendChild(description);
+    article.appendChild(meta);
+    article.appendChild(link);
+
+    return article;
+}
+
+// =====================================
+// PRETRAGA I FILTRIRANJE ČLANAKA
+// =====================================
+
+function prikaziClanke() {
+
+    const grid = document.getElementById('articleGrid');
+    const empty = document.getElementById('empty');
+
+    grid.innerHTML = '';
 
     const search = document
-        .getElementById("search")
+        .getElementById('search')
         .value
-        .toLowerCase();
+        .toLowerCase()
+        .trim();
 
-    const cards = document.querySelectorAll(".card");
+    const filtrirani = sviClanci.filter(clanak => {
 
-    let found = 0;
+        const odgovaraKategoriji =
+            aktivnaKategorija === 'sve' ||
+            clanak.kategorija === aktivnaKategorija;
 
-    cards.forEach(card => {
+        const tekst = (
+            (clanak.naslov || '') + ' ' +
+            (clanak.opis || '') + ' ' +
+            (clanak.kategorija || '') + ' ' +
+            (clanak.sadrzaj || '')
+        ).toLowerCase();
 
-        const text = card.innerText.toLowerCase();
+        const odgovaraPretrazi =
+            tekst.includes(search);
 
-        if (text.includes(search)) {
-
-            card.style.display = "";
-            found++;
-
-        } else {
-
-            card.style.display = "none";
-
-        }
+        return odgovaraKategoriji && odgovaraPretrazi;
 
     });
 
-    document.getElementById("empty").style.display =
-        found === 0 ? "block" : "none";
+    // Istaknuti članak prikazujemo kada je izabrano SVE
+    // i kada korisnik nije unio tekst za pretragu.
+
+    if (
+        aktivnaKategorija === 'sve' &&
+        search === '' &&
+        sviClanci.length > 0
+    ) {
+
+        prikaziIstaknuti(sviClanci[0]);
+
+    } else {
+
+        document.getElementById('featured').style.display = 'none';
+
+    }
+
+    // Prikaz kartica
+
+    filtrirani.forEach(clanak => {
+
+        grid.appendChild(napraviKarticu(clanak));
+
+    });
+
+    // Poruka ako nema rezultata
+
+    empty.style.display =
+        filtrirani.length === 0 ? 'block' : 'none';
 }
 
+// =====================================
+// DOGAĐAJ PRETRAGE
+// =====================================
 
-function filterCategory(category, button) {
+document.getElementById('search').addEventListener(
+    'input',
+    function() {
+        prikaziClanke();
+    }
+);
 
-    document
-        .querySelectorAll(".category")
-        .forEach(btn => {
-            btn.classList.remove("active");
+// =====================================
+// DOGAĐAJI KATEGORIJA
+// =====================================
+
+document.querySelectorAll('.category').forEach(button => {
+
+    button.addEventListener('click', function() {
+
+        document.querySelectorAll('.category').forEach(btn => {
+
+            btn.classList.remove('active');
+
         });
 
-    button.classList.add("active");
+        this.classList.add('active');
 
-    const cards = document.querySelectorAll(".card");
+        aktivnaKategorija = this.dataset.category;
 
-    let found = 0;
-
-    cards.forEach(card => {
-
-        if (
-            category === "sve" ||
-            card.dataset.category === category
-        ) {
-
-            card.style.display = "";
-            found++;
-
-        } else {
-
-            card.style.display = "none";
-
-        }
+        prikaziClanke();
 
     });
 
-    document.getElementById("empty").style.display =
-        found === 0 ? "block" : "none";
-}
+});
+
+// =====================================
+// POKRETANJE PORTALA
+// =====================================
+
+ucitajClanke();
 
 </script>
 
