@@ -191,9 +191,52 @@ textarea {
 .hidden { display: none !important; }
 small { color: #64748b; }
 
+.feature-section {
+  margin-top: 25px;
+  padding-top: 20px;
+  border-top: 1px solid #e3e9f2;
+}
+
+.feature-section h3 {
+  margin-top: 0;
+}
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.feature-box {
+  min-width: 0;
+  border: 1px solid #dce4ef;
+  border-radius: 13px;
+  padding: 16px;
+  background: #fbfdff;
+}
+
+.feature-box textarea {
+  min-height: 220px;
+  margin-top: 12px;
+}
+
+.feature-box select {
+  margin: 10px 0;
+}
+
+.export-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+
 @media(max-width:850px) {
   .viewer-grid { grid-template-columns: 1fr; }
   .viewer-body { height: 500px; }
+}
+@media(max-width:700px) {
+  .feature-grid { grid-template-columns: 1fr; }
 }
 @media(max-width:600px) {
   .panel { padding: 17px; }
@@ -363,9 +406,86 @@ small { color: #64748b; }
       spellcheck="false"></textarea>
   </div>
 
+  <!-- NOVO: PREUZIMANJE DOKUMENATA -->
+  <div class="feature-section">
+    <h3>Preuzimanje obrađenog dokumenta</h3>
+    <p class="muted">
+      Preuzmite OCR rezultat kao PDF, Word ili Excel dokument.
+    </p>
+
+    <div class="export-actions">
+      <button id="downloadPDF">Preuzmi pretraživi PDF</button>
+      <button id="downloadWord" class="secondary">Preuzmi Word DOCX</button>
+      <button id="downloadExcel" class="secondary">Preuzmi Excel XLSX</button>
+    </div>
+  </div>
+
+  <!-- NOVO: GOOGLE PREVOD -->
+  <div class="feature-section">
+    <h3>Automatski prevod dokumenta</h3>
+    <p class="muted">
+      Prevedite prepoznati tekst na odabrani jezik.
+    </p>
+
+    <div class="feature-box">
+      <label for="targetLanguage"><b>Jezik prevoda</b></label>
+
+      <select id="targetLanguage">
+        <option value="en">Engleski</option>
+        <option value="bs">Bosanski</option>
+        <option value="hr">Hrvatski</option>
+        <option value="sr">Srpski</option>
+        <option value="de">Njemački</option>
+        <option value="fr">Francuski</option>
+        <option value="it">Italijanski</option>
+        <option value="es">Španski</option>
+        <option value="tr">Turski</option>
+        <option value="ar">Arapski</option>
+        <option value="ru">Ruski</option>
+        <option value="zh">Kineski</option>
+      </select>
+
+      <button id="translateButton">Prevedi dokument</button>
+    </div>
+  </div>
+
+  <!-- NOVO: AI FUNKCIJE -->
+  <div class="feature-section">
+    <h3>AI analiza dokumenta</h3>
+    <p class="muted">
+      Koristite AI za sažimanje dokumenta i izdvajanje važnih informacija.
+    </p>
+
+    <div class="actions">
+      <button id="summaryButton">Napravi AI sažetak</button>
+      <button id="extractDataButton" class="secondary">
+        Izdvoji važne podatke
+      </button>
+    </div>
+  </div>
+
+  <!-- NOVO: REZULTATI PREVODA I AI ANALIZE -->
+  <div class="feature-section">
+    <h3>Rezultati prevoda i AI analize</h3>
+
+    <textarea id="translatedOutput"
+      placeholder="Ovdje će se prikazati prevod, AI sažetak ili izdvojeni podaci..."
+      spellcheck="false"></textarea>
+
+    <div class="actions">
+      <button id="copyTranslated" class="secondary">
+        Kopiraj rezultat
+      </button>
+      <button id="downloadTranslated" class="secondary">
+        Preuzmi rezultat TXT
+      </button>
+    </div>
+  </div>
+
   <p class="muted">
     OCR obrada se izvršava u pregledniku. Ova verzija ne sprema
-    dokumente trajno na server.
+    dokumente trajno na server. Prevod i AI analiza koriste Supabase
+    Edge Function i API ključeve spremljene na serveru.
   </p>
 
 </main>
@@ -378,6 +498,10 @@ small { color: #64748b; }
 <script src="https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 
+<!-- DODATNE BIBLIOTEKE ZA PDF I WORD EXPORT -->
+<script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+<script src="https://unpkg.com/docx@8.5.0/build/index.umd.js"></script>
+
 <script>
 (() => {
 "use strict";
@@ -385,6 +509,12 @@ small { color: #64748b; }
 /* SUPABASE */
 const SUPABASE_URL = "https://uduwpvdjmanrgpumdrfh.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_IfX6dxz-ILfYK_3VgelcMw_tYOX0y45";
+
+/*
+  OVO JE NAZIV SUPABASE EDGE FUNCTION.
+  Funkcija mora biti deployana pod ovim nazivom.
+*/
+const EDGE_FUNCTION_NAME = "docbizhub-tools";
 
 const client = window.supabase.createClient(
   SUPABASE_URL,
@@ -640,6 +770,19 @@ async function ocrImage(blob, label) {
   const imageURL = await readDataURL(blob);
   const img = await loadImage(imageURL);
 
+  /*
+    PDF i DOCX exportu treba PNG/JPG.
+    WEBP i BMP se zato dodatno pretvaraju u PNG.
+  */
+  const normalizedCanvas = document.createElement("canvas");
+  normalizedCanvas.width = img.naturalWidth;
+  normalizedCanvas.height = img.naturalHeight;
+
+  const normalizedContext = normalizedCanvas.getContext("2d");
+  normalizedContext.drawImage(img, 0, 0);
+
+  const pdfImageURL = normalizedCanvas.toDataURL("image/png");
+
   const result = await Tesseract.recognize(
     blob,
     $("lang").value,
@@ -672,6 +815,7 @@ async function ocrImage(blob, label) {
 
   return {
     imageURL,
+    pdfImageURL,
     width: img.naturalWidth,
     height: img.naturalHeight,
     words,
@@ -1105,6 +1249,798 @@ $("download").addEventListener("click", () => {
 });
 
 
+/* =====================================================
+   NOVE FUNKCIJE — PDF, WORD, EXCEL, PREVOD I AI
+===================================================== */
+
+
+/* -------------------------
+   POMOĆNA FUNKCIJA ZA PREUZIMANJE
+------------------------- */
+
+function downloadBlob(blob, filename) {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+
+  a.href = url;
+  a.download = filename;
+
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+
+  setTimeout(() => URL.revokeObjectURL(url), 1500);
+}
+
+
+/* -------------------------
+   PROVJERA DOKUMENTA
+------------------------- */
+
+function getCurrentDocumentText() {
+  return $("output").value || "";
+}
+
+function getAllDocumentPages() {
+  const result = [];
+
+  documents.forEach(doc => {
+    if (doc.pages?.length) {
+      doc.pages.forEach((page, index) => {
+        result.push({
+          documentName: doc.name,
+          pageNumber: index + 1,
+          page
+        });
+      });
+    }
+  });
+
+  return result;
+}
+
+
+/* -------------------------
+   POZIV SUPABASE EDGE FUNCTION
+------------------------- */
+
+async function callDocBizHubFunction(action, payload = {}) {
+  const { data, error } = await client.functions.invoke(
+    EDGE_FUNCTION_NAME,
+    {
+      body: {
+        action,
+        ...payload
+      }
+    }
+  );
+
+  if (error) {
+    throw new Error(
+      error.message || "Greška pri pozivu Supabase funkcije."
+    );
+  }
+
+  if (!data) {
+    throw new Error("Server nije vratio rezultat.");
+  }
+
+  if (data.error) {
+    throw new Error(data.error);
+  }
+
+  return data;
+}
+
+
+/* -------------------------
+   GOOGLE TRANSLATE
+------------------------- */
+
+async function translateDocument() {
+  const text = getCurrentDocumentText();
+
+  if (!text.trim()) {
+    say("Prvo učitaj dokument i pokreni OCR.");
+    return;
+  }
+
+  const button = $("translateButton");
+  const targetLanguage = $("targetLanguage").value;
+
+  button.disabled = true;
+  button.textContent = "Prevodim...";
+
+  try {
+    say("Slanje teksta na prevod...");
+
+    const result = await callDocBizHubFunction("translate", {
+      text,
+      targetLanguage
+    });
+
+    const translatedText =
+      result.translatedText ||
+      result.result ||
+      "";
+
+    if (!translatedText) {
+      throw new Error("Prevod nije vraćen.");
+    }
+
+    $("translatedOutput").value = translatedText;
+
+    say("Prevod je uspješno završen.");
+
+  } catch (error) {
+    console.error("Translation error:", error);
+    say("Greška pri prevođenju: " + error.message);
+  } finally {
+    button.disabled = false;
+    button.textContent = "Prevedi dokument";
+  }
+}
+
+$("translateButton").addEventListener(
+  "click",
+  translateDocument
+);
+
+
+/* -------------------------
+   GROQ AI — SAŽETAK
+------------------------- */
+
+async function summarizeDocument() {
+  const text = getCurrentDocumentText();
+
+  if (!text.trim()) {
+    say("Nema teksta za AI analizu.");
+    return;
+  }
+
+  const button = $("summaryButton");
+
+  button.disabled = true;
+  button.textContent = "AI analizira...";
+
+  try {
+    say("AI priprema sažetak dokumenta...");
+
+    const result = await callDocBizHubFunction("summary", {
+      text
+    });
+
+    const summary =
+      result.summary ||
+      result.result ||
+      "";
+
+    if (!summary) {
+      throw new Error("AI nije vratio sažetak.");
+    }
+
+    $("translatedOutput").value = summary;
+
+    say("AI sažetak je uspješno napravljen.");
+
+  } catch (error) {
+    console.error("Summary error:", error);
+    say("Greška pri AI sažetku: " + error.message);
+  } finally {
+    button.disabled = false;
+    button.textContent = "Napravi AI sažetak";
+  }
+}
+
+$("summaryButton").addEventListener(
+  "click",
+  summarizeDocument
+);
+
+
+/* -------------------------
+   GROQ AI — IZDVAJANJE PODATAKA
+------------------------- */
+
+async function extractDocumentData() {
+  const text = getCurrentDocumentText();
+
+  if (!text.trim()) {
+    say("Nema teksta za izdvajanje podataka.");
+    return;
+  }
+
+  const button = $("extractDataButton");
+
+  button.disabled = true;
+  button.textContent = "Izdvajam podatke...";
+
+  try {
+    say("AI izdvaja važne podatke iz dokumenta...");
+
+    const result = await callDocBizHubFunction("extract", {
+      text
+    });
+
+    const extracted =
+      result.extractedData ||
+      result.result ||
+      result.data ||
+      "";
+
+    if (!extracted) {
+      throw new Error("AI nije vratio izdvojene podatke.");
+    }
+
+    $("translatedOutput").value =
+      typeof extracted === "string"
+        ? extracted
+        : JSON.stringify(extracted, null, 2);
+
+    say("Važni podaci su izdvojeni.");
+
+  } catch (error) {
+    console.error("Extraction error:", error);
+    say("Greška pri izdvajanju podataka: " + error.message);
+  } finally {
+    button.disabled = false;
+    button.textContent = "Izdvoji važne podatke";
+  }
+}
+
+$("extractDataButton").addEventListener(
+  "click",
+  extractDocumentData
+);
+
+
+/* -------------------------
+   PDF EXPORT — ORIGINALNI IZGLED
+   + OCR TEKSTNI SLOJ
+------------------------- */
+
+async function downloadSearchablePDF() {
+  if (!documents.length) {
+    say("Nema obrađenih dokumenata za PDF.");
+    return;
+  }
+
+  if (!window.PDFLib) {
+    say("PDF biblioteka nije učitana.");
+    return;
+  }
+
+  const button = $("downloadPDF");
+  button.disabled = true;
+  button.textContent = "Pravim PDF...";
+
+  try {
+    const { PDFDocument, StandardFonts, rgb } = PDFLib;
+
+    const pdfDoc = await PDFDocument.create();
+    const font = await pdfDoc.embedFont(StandardFonts.Helvetica);
+
+    let pagesAdded = 0;
+
+    for (const doc of documents) {
+      if (!doc.pages?.length) {
+        continue;
+      }
+
+      for (let index = 0; index < doc.pages.length; index++) {
+        const pageData = doc.pages[index];
+
+        const imageURL =
+          pageData.pdfImageURL ||
+          pageData.imageURL;
+
+        if (!imageURL) {
+          continue;
+        }
+
+        say(
+          "Pravim PDF: " + doc.name +
+          " — stranica " + (index + 1)
+        );
+
+        const imageBytes = await fetch(imageURL)
+          .then(response => {
+            if (!response.ok) {
+              throw new Error("Ne mogu učitati sliku stranice.");
+            }
+            return response.arrayBuffer();
+          });
+
+        let embeddedImage;
+
+        if (imageURL.startsWith("data:image/png")) {
+          embeddedImage = await pdfDoc.embedPng(imageBytes);
+        } else if (imageURL.startsWith("data:image/jpeg") ||
+                   imageURL.startsWith("data:image/jpg")) {
+          embeddedImage = await pdfDoc.embedJpg(imageBytes);
+        } else {
+          throw new Error(
+            "Nepodržan format slike na stranici " + (index + 1)
+          );
+        }
+
+        const imageWidth = embeddedImage.width;
+        const imageHeight = embeddedImage.height;
+
+        const pdfPage = pdfDoc.addPage([
+          imageWidth,
+          imageHeight
+        ]);
+
+        // Originalni izgled stranice.
+        pdfPage.drawImage(embeddedImage, {
+          x: 0,
+          y: 0,
+          width: imageWidth,
+          height: imageHeight
+        });
+
+        // OCR tekst se dodaje preko slike.
+        // Providnost 0.01 čini tekst skoro nevidljivim.
+        const words = pageData.words || [];
+
+        const originalWidth =
+          Number(pageData.width || imageWidth);
+
+        const originalHeight =
+          Number(pageData.height || imageHeight);
+
+        const scaleX = imageWidth / originalWidth;
+        const scaleY = imageHeight / originalHeight;
+
+        for (const word of words) {
+          const value = String(word.text || "").trim();
+
+          if (!value) continue;
+
+          const bbox = word.bbox || {};
+
+          const x0 = Number(bbox.x0 ?? 0);
+          const y0 = Number(bbox.y0 ?? 0);
+          const x1 = Number(bbox.x1 ?? x0 + 10);
+          const y1 = Number(bbox.y1 ?? y0 + 10);
+
+          const boxHeight = Math.max(1, y1 - y0);
+          const fontSize = Math.max(
+            4,
+            Math.min(60, boxHeight * scaleY * 0.8)
+          );
+
+          const x = x0 * scaleX;
+          const y = imageHeight - (y1 * scaleY);
+
+          pdfPage.drawText(value, {
+            x,
+            y,
+            size: fontSize,
+            font,
+            color: rgb(0, 0, 0),
+            opacity: 0.01,
+            maxWidth: Math.max(10, (x1 - x0) * scaleX + 8)
+          });
+        }
+
+        pagesAdded++;
+      }
+    }
+
+    if (!pagesAdded) {
+      throw new Error(
+        "Nema slikovnih OCR stranica. Za TXT, DOCX ili XLSX fajlove koristi Word ili Excel izvoz."
+      );
+    }
+
+    const pdfBytes = await pdfDoc.save();
+
+    downloadBlob(
+      new Blob([pdfBytes], {
+        type: "application/pdf"
+      }),
+      "docbizhub-searchable.pdf"
+    );
+
+    say(
+      "Pretraživi PDF je napravljen. Broj stranica: " +
+      pagesAdded
+    );
+
+  } catch (error) {
+    console.error("PDF export error:", error);
+    say("Greška pri PDF izvozu: " + error.message);
+  } finally {
+    button.disabled = false;
+    button.textContent = "Preuzmi pretraživi PDF";
+  }
+}
+
+$("downloadPDF").addEventListener(
+  "click",
+  downloadSearchablePDF
+);
+
+
+/* -------------------------
+   WORD DOCX EXPORT
+   ORIGINALNE SLIKE + OCR TEKST
+------------------------- */
+
+function dataURLToUint8Array(dataURL) {
+  const base64 = dataURL.split(",")[1];
+
+  if (!base64) {
+    throw new Error("Neispravan format slike.");
+  }
+
+  const binary = atob(base64);
+  const bytes = new Uint8Array(binary.length);
+
+  for (let i = 0; i < binary.length; i++) {
+    bytes[i] = binary.charCodeAt(i);
+  }
+
+  return bytes;
+}
+
+async function downloadWordDocument() {
+  const text = getCurrentDocumentText();
+
+  if (!text.trim()) {
+    say("Nema teksta za Word dokument.");
+    return;
+  }
+
+  if (!window.docx) {
+    say("Word biblioteka nije učitana.");
+    return;
+  }
+
+  const button = $("downloadWord");
+  button.disabled = true;
+  button.textContent = "Pravim Word...";
+
+  try {
+    const {
+      Document,
+      Paragraph,
+      TextRun,
+      HeadingLevel,
+      ImageRun,
+      Packer
+    } = docx;
+
+    const children = [];
+
+    children.push(
+      new Paragraph({
+        text: "DOCBIZHUB — OCR dokument",
+        heading: HeadingLevel.TITLE
+      })
+    );
+
+    children.push(
+      new Paragraph({
+        text: "Prepoznati tekst dokumenta",
+        heading: HeadingLevel.HEADING_1
+      })
+    );
+
+    for (const doc of documents) {
+      children.push(
+        new Paragraph({
+          text: doc.name,
+          heading: HeadingLevel.HEADING_2
+        })
+      );
+
+      if (doc.pages?.length) {
+        for (let index = 0; index < doc.pages.length; index++) {
+          const page = doc.pages[index];
+
+          children.push(
+            new Paragraph({
+              text: "Stranica " + (index + 1),
+              heading: HeadingLevel.HEADING_3
+            })
+          );
+
+          const imageURL =
+            page.pdfImageURL ||
+            page.imageURL;
+
+          if (imageURL) {
+            try {
+              const imageBytes =
+                dataURLToUint8Array(imageURL);
+
+              const maxWidth = 580;
+              const ratio = Math.min(
+                1,
+                maxWidth / Number(page.width || maxWidth)
+              );
+
+              children.push(
+                new Paragraph({
+                  children: [
+                    new ImageRun({
+                      data: imageBytes,
+                      transformation: {
+                        width: Math.max(
+                          1,
+                          Math.round((page.width || maxWidth) * ratio)
+                        ),
+                        height: Math.max(
+                          1,
+                          Math.round((page.height || 800) * ratio)
+                        )
+                      }
+                    })
+                  ]
+                })
+              );
+            } catch (imageError) {
+              console.warn(
+                "Word image export warning:",
+                imageError
+              );
+            }
+          }
+
+          const recognizedText = pageText(page);
+
+          children.push(
+            new Paragraph({
+              children: [
+                new TextRun({
+                  text: recognizedText || "Nema prepoznatog teksta."
+                })
+              ]
+            })
+          );
+        }
+      } else {
+        const documentText = doc.text || "";
+
+        documentText.split(/\r?\n/).forEach(line => {
+          children.push(
+            new Paragraph({
+              children: [
+                new TextRun({
+                  text: line || " "
+                })
+              ]
+            })
+          );
+        });
+      }
+    }
+
+    const wordDoc = new Document({
+      sections: [{
+        properties: {},
+        children
+      }]
+    });
+
+    const blob = await Packer.toBlob(wordDoc);
+
+    downloadBlob(
+      blob,
+      "docbizhub-document.docx"
+    );
+
+    say("Word DOCX dokument je napravljen.");
+
+  } catch (error) {
+    console.error("Word export error:", error);
+    say("Greška pri Word izvozu: " + error.message);
+  } finally {
+    button.disabled = false;
+    button.textContent = "Preuzmi Word DOCX";
+  }
+}
+
+$("downloadWord").addEventListener(
+  "click",
+  downloadWordDocument
+);
+
+
+/* -------------------------
+   EXCEL EXPORT
+   TEKST + OCR RIJEČI
+------------------------- */
+
+function downloadExcelDocument() {
+  const text = getCurrentDocumentText();
+
+  if (!text.trim()) {
+    say("Nema teksta za Excel dokument.");
+    return;
+  }
+
+  if (!window.XLSX) {
+    say("Excel biblioteka nije učitana.");
+    return;
+  }
+
+  const button = $("downloadExcel");
+  button.disabled = true;
+  button.textContent = "Pravim Excel...";
+
+  try {
+    const workbook = XLSX.utils.book_new();
+
+    // Prvi list: kompletan OCR tekst po redovima.
+    const textRows = [];
+
+    documents.forEach(doc => {
+      if (doc.pages?.length) {
+        doc.pages.forEach((page, pageIndex) => {
+          const lines = pageText(page).split(/\r?\n/);
+
+          lines.forEach((line, lineIndex) => {
+            textRows.push({
+              "Dokument": doc.name,
+              "Stranica": pageIndex + 1,
+              "Red": lineIndex + 1,
+              "Prepoznati tekst": line
+            });
+          });
+        });
+      } else {
+        (doc.text || "").split(/\r?\n/).forEach((line, lineIndex) => {
+          textRows.push({
+            "Dokument": doc.name,
+            "Stranica": "",
+            "Red": lineIndex + 1,
+            "Prepoznati tekst": line
+          });
+        });
+      }
+    });
+
+    const textSheet = XLSX.utils.json_to_sheet(
+      textRows.length ? textRows : [{
+        "Dokument": "",
+        "Stranica": "",
+        "Red": "",
+        "Prepoznati tekst": text
+      }]
+    );
+
+    textSheet["!cols"] = [
+      { wch: 30 },
+      { wch: 12 },
+      { wch: 10 },
+      { wch: 90 }
+    ];
+
+    XLSX.utils.book_append_sheet(
+      workbook,
+      textSheet,
+      "OCR tekst"
+    );
+
+    // Drugi list: svaka prepoznata riječ i njene koordinate.
+    const wordRows = [];
+
+    documents.forEach(doc => {
+      if (!doc.pages?.length) return;
+
+      doc.pages.forEach((page, pageIndex) => {
+        (page.words || []).forEach(word => {
+          wordRows.push({
+            "Dokument": doc.name,
+            "Stranica": pageIndex + 1,
+            "Riječ": word.text || "",
+            "Pouzdanost OCR (%)": word.confidence || 0,
+            "X početak": word.bbox?.x0 ?? "",
+            "Y početak": word.bbox?.y0 ?? "",
+            "X kraj": word.bbox?.x1 ?? "",
+            "Y kraj": word.bbox?.y1 ?? ""
+          });
+        });
+      });
+    });
+
+    if (wordRows.length) {
+      const wordSheet = XLSX.utils.json_to_sheet(wordRows);
+
+      wordSheet["!cols"] = [
+        { wch: 30 },
+        { wch: 12 },
+        { wch: 25 },
+        { wch: 20 },
+        { wch: 12 },
+        { wch: 12 },
+        { wch: 12 },
+        { wch: 12 }
+      ];
+
+      XLSX.utils.book_append_sheet(
+        workbook,
+        wordSheet,
+        "OCR riječi"
+      );
+    }
+
+    XLSX.writeFile(
+      workbook,
+      "docbizhub-document.xlsx"
+    );
+
+    say("Excel dokument je napravljen.");
+
+  } catch (error) {
+    console.error("Excel export error:", error);
+    say("Greška pri Excel izvozu: " + error.message);
+  } finally {
+    button.disabled = false;
+    button.textContent = "Preuzmi Excel XLSX";
+  }
+}
+
+$("downloadExcel").addEventListener(
+  "click",
+  downloadExcelDocument
+);
+
+
+/* -------------------------
+   KOPIRANJE AI / PREVOD REZULTATA
+------------------------- */
+
+$("copyTranslated").addEventListener("click", async () => {
+  const text = $("translatedOutput").value;
+
+  if (!text.trim()) {
+    say("Nema rezultata za kopiranje.");
+    return;
+  }
+
+  try {
+    await navigator.clipboard.writeText(text);
+    say("Rezultat je kopiran.");
+  } catch (error) {
+    $("translatedOutput").select();
+    document.execCommand("copy");
+    say("Rezultat je kopiran.");
+  }
+});
+
+
+/* -------------------------
+   PREUZIMANJE AI / PREVOD REZULTATA
+------------------------- */
+
+$("downloadTranslated").addEventListener("click", () => {
+  const text = $("translatedOutput").value;
+
+  if (!text.trim()) {
+    say("Nema rezultata za preuzimanje.");
+    return;
+  }
+
+  const blob = new Blob(
+    [text],
+    { type: "text/plain;charset=utf-8" }
+  );
+
+  downloadBlob(
+    blob,
+    "docbizhub-ai-rezultat.txt"
+  );
+
+  say("Rezultat je preuzet.");
+});
+
+
 /* -------------------------
    ČIŠĆENJE
 ------------------------- */
@@ -1121,6 +2057,7 @@ function resetWorkspace() {
 
   $("files").value = "";
   $("output").value = "";
+  $("translatedOutput").value = "";
   $("progress").value = 0;
   $("extract").disabled = true;
 
