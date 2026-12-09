@@ -1,4 +1,4 @@
-```html
+
 <!DOCTYPE html>
 <html lang="bs">
 <head>
@@ -118,6 +118,11 @@
         background: #1d4ed8;
     }
 
+    .button:disabled {
+        opacity: .65;
+        cursor: not-allowed;
+    }
+
     .secondary {
         background: #e8eefc;
         color: #1d4ed8;
@@ -149,26 +154,57 @@
         margin-bottom: 8px;
     }
 
-    ul {
-        padding-left: 20px;
-        line-height: 1.8;
-    }
-
     .budget {
         font-size: 25px;
         font-weight: bold;
         color: #16a34a;
     }
 
-    .steps {
-        counter-reset: steps;
+    .ai-plan {
+        background: #ffffff;
+        border: 1px solid #dce4f0;
+        border-radius: 12px;
+        padding: 22px;
+        line-height: 1.8;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        font-size: 15px;
+        color: #172033;
     }
 
-    .step {
-        margin: 12px 0;
-        padding: 15px;
-        background: #f8fafc;
+    .ai-info {
+        margin-top: 15px;
+        padding: 12px;
+        background: #eff6ff;
+        border-radius: 8px;
+        color: #1e40af;
+        font-size: 13px;
+    }
+
+    .loading {
+        display: none;
+        margin-top: 18px;
+        padding: 16px;
+        background: #eff6ff;
         border-radius: 10px;
+        color: #1d4ed8;
+        line-height: 1.6;
+    }
+
+    .loading strong {
+        display: block;
+        margin-bottom: 5px;
+    }
+
+    .error-message {
+        display: none;
+        margin-top: 15px;
+        padding: 14px;
+        background: #fef2f2;
+        color: #b91c1c;
+        border: 1px solid #fecaca;
+        border-radius: 9px;
+        line-height: 1.5;
     }
 
     .footer {
@@ -190,8 +226,18 @@
         .secondary {
             margin-left: 0;
         }
+
+        .button {
+            width: 100%;
+        }
+
+        .ai-plan {
+            padding: 15px;
+            font-size: 14px;
+        }
     }
 </style>
+
 </head>
 
 <body>
@@ -199,35 +245,51 @@
 <header class="header">
     <div class="header-inner">
         <h1>🚀 Pokreni biznis</h1>
-        <p>Od ideje do prvog konkretnog plana poslovanja.</p>
+        <p>Od poslovne ideje do kompletnog poslovnog plana uz umjetnu inteligenciju.</p>
     </div>
 </header>
 
 <main class="container">
 
     <section class="card">
+
         <h2>💡 Tvoja poslovna ideja</h2>
 
         <div class="grid">
 
             <div class="field full">
                 <label for="ideja">Šta želiš pokrenuti?</label>
-                <textarea id="ideja"
-                    placeholder="Npr. servis računara, online prodaja odjeće, autopraonica..."></textarea>
+
+                <textarea
+                    id="ideja"
+                    placeholder="Npr. servis računara, online prodaja odjeće, autopraonica..."
+                ></textarea>
             </div>
 
             <div class="field">
-                <label for="lokacija">Grad / država</label>
-                <input id="lokacija" placeholder="Npr. Travnik, BiH">
+                <label for="lokacija">Grad, država</label>
+
+                <input
+                    id="lokacija"
+                    placeholder="Npr. Travnik, Bosna i Hercegovina"
+                >
             </div>
 
             <div class="field">
                 <label for="budzet">Početni budžet (€)</label>
-                <input id="budzet" type="number" placeholder="Npr. 5000">
+
+                <input
+                    id="budzet"
+                    type="number"
+                    min="1"
+                    step="0.01"
+                    placeholder="Npr. 5000"
+                >
             </div>
 
             <div class="field">
                 <label for="tip">Vrsta biznisa</label>
+
                 <select id="tip">
                     <option value="usluge">Usluge</option>
                     <option value="prodaja">Prodaja proizvoda</option>
@@ -240,6 +302,7 @@
 
             <div class="field">
                 <label for="iskustvo">Imaš li iskustva?</label>
+
                 <select id="iskustvo">
                     <option value="da">Da</option>
                     <option value="ne">Ne</option>
@@ -247,24 +310,51 @@
                 </select>
             </div>
 
+            <div class="field full">
+                <label for="dodatneInformacije">
+                    Dodatne informacije (nije obavezno)
+                </label>
+
+                <textarea
+                    id="dodatneInformacije"
+                    placeholder="Npr. imam lokal, imam opremu, planiram zaposliti dvije osobe..."
+                ></textarea>
+            </div>
+
         </div>
 
-        <button class="button" onclick="pokreniBiznis()">
-            🚀 Napravi moj plan
+        <button
+            class="button"
+            id="generisiPlan"
+            onclick="pokreniBiznis()"
+        >
+            🚀 Napravi moj poslovni plan
         </button>
 
-        <button class="button secondary" onclick="ocistiFormu()">
+        <button
+            class="button secondary"
+            id="ocistiDugme"
+            onclick="ocistiFormu()"
+        >
             🔄 Očisti
         </button>
-    </section>
 
+        <div class="loading" id="ucitavanje">
+            <strong>🤖 Umjetna inteligencija izrađuje tvoj poslovni plan...</strong>
+            Analiziraju se poslovna ideja, budžet, tržište, troškovi i mogućnosti razvoja.
+            Ovo može potrajati nekoliko trenutaka.
+        </div>
+
+        <div class="error-message" id="greska"></div>
+
+    </section>
 
     <section class="card" id="rezultat">
 
-        <h2 class="result-title">📋 Tvoj početni poslovni plan</h2>
+        <h2 class="result-title">📋 Tvoj poslovni plan</h2>
 
         <div class="result-box">
-            <h3>💡 Ideja</h3>
+            <h3>💡 Poslovna ideja</h3>
             <p id="rIdeja"></p>
         </div>
 
@@ -284,61 +374,13 @@
         </div>
 
         <div class="result-box">
-            <h3>💸 Predložena raspodjela budžeta</h3>
-            <ul id="troskovi"></ul>
-        </div>
 
-        <div class="result-box">
-            <h3>📅 Prvih 30 dana</h3>
+            <h3>🧠 Poslovni plan koji je izradila umjetna inteligencija</h3>
 
-            <div class="steps">
+            <div class="ai-plan" id="poslovniPlan"></div>
 
-                <div class="step">
-                    <strong>1. sedmica — Istraživanje</strong>
-                    <p>
-                        Definiši kupca, provjeri konkurenciju i potvrdi da postoji
-                        potražnja za tvojom ponudom.
-                    </p>
-                </div>
+            <div class="ai-info" id="modelInfo"></div>
 
-                <div class="step">
-                    <strong>2. sedmica — Ponuda</strong>
-                    <p>
-                        Napravi konkretnu ponudu, odredi cijene i pripremi osnovne
-                        materijale za prodaju.
-                    </p>
-                </div>
-
-                <div class="step">
-                    <strong>3. sedmica — Prvi klijenti</strong>
-                    <p>
-                        Kontaktiraj potencijalne kupce, koristi networking i
-                        testiraj ponudu na tržištu.
-                    </p>
-                </div>
-
-                <div class="step">
-                    <strong>4. sedmica — Poboljšanje</strong>
-                    <p>
-                        Analiziraj rezultate, razgovaraj s klijentima i popravi
-                        ono što ne funkcioniše.
-                    </p>
-                </div>
-
-            </div>
-        </div>
-
-        <div class="result-box">
-            <h3>✅ Sljedeći koraci</h3>
-            <ul>
-                <li>Definisati ciljnu grupu.</li>
-                <li>Provjeriti konkurenciju.</li>
-                <li>Napraviti osnovnu ponudu.</li>
-                <li>Izračunati stvarne troškove.</li>
-                <li>Provjeriti potrebnu registraciju i dozvole.</li>
-                <li>Pronaći prve potencijalne klijente.</li>
-                <li>Pokrenuti testnu prodaju.</li>
-            </ul>
         </div>
 
     </section>
@@ -349,79 +391,469 @@
     DocBizHub • Pokreni biznis
 </footer>
 
+<!-- SUPABASE JAVASCRIPT -->
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
 
-function pokreniBiznis() {
+/* =========================================================
+   SUPABASE KONFIGURACIJA
+========================================================= */
 
-    const ideja = document.getElementById("ideja").value.trim();
-    const lokacija = document.getElementById("lokacija").value.trim();
-    const budzet = Number(document.getElementById("budzet").value);
-    const tip = document.getElementById("tip").value;
+const SUPABASE_URL =
+    'https://uduwpvdjmanrgpumdrfh.supabase.co';
+
+const SUPABASE_ANON_KEY =
+    'sb_publishable_IfX6dxz-ILfYK_3VgelcMw_tYOX0y45';
+
+const _supabase =
+    window.supabase.createClient(
+        SUPABASE_URL,
+        SUPABASE_ANON_KEY
+    );
+
+/* =========================================================
+   NAZIV EDGE FUNCTION
+========================================================= */
+
+const NAZIV_GROQ_FUNKCIJE =
+    "GENERISI_POSLOVNI_PLAN";
+
+/* =========================================================
+   PRIKAZ GREŠKE
+========================================================= */
+
+function prikaziGresku(poruka) {
+
+    const element =
+        document.getElementById("greska");
+
+    element.textContent = poruka;
+
+    element.style.display = "block";
+
+}
+
+/* =========================================================
+   SAKRIJ GREŠKU
+========================================================= */
+
+function sakrijGresku() {
+
+    const element =
+        document.getElementById("greska");
+
+    element.textContent = "";
+
+    element.style.display = "none";
+
+}
+
+/* =========================================================
+   GENERISANJE POSLOVNOG PLANA
+========================================================= */
+
+async function pokreniBiznis() {
+
+    const dugme =
+        document.getElementById("generisiPlan");
+
+    const ucitavanje =
+        document.getElementById("ucitavanje");
+
+    const rezultat =
+        document.getElementById("rezultat");
+
+    /*
+       PREUZIMANJE PODATAKA
+    */
+
+    const ideja =
+        document.getElementById("ideja").value.trim();
+
+    const lokacija =
+        document.getElementById("lokacija").value.trim();
+
+    const budzet =
+        Number(document.getElementById("budzet").value);
+
+    const tip =
+        document.getElementById("tip").value;
+
+    const iskustvo =
+        document.getElementById("iskustvo").value;
+
+    const dodatneInformacije =
+        document.getElementById("dodatneInformacije").value.trim();
+
+    /*
+       PROVJERA UNOSA
+    */
+
+    sakrijGresku();
 
     if (!ideja) {
-        alert("Unesi svoju poslovnu ideju.");
+
+        prikaziGresku(
+            "Unesi svoju poslovnu ideju."
+        );
+
+        document.getElementById("ideja").focus();
+
         return;
     }
 
     if (!lokacija) {
-        alert("Unesi grad ili državu.");
+
+        prikaziGresku(
+            "Unesi grad i državu. Primjer: Travnik, Bosna i Hercegovina."
+        );
+
+        document.getElementById("lokacija").focus();
+
         return;
     }
 
-    if (!budzet || budzet <= 0) {
-        alert("Unesi početni budžet.");
+    if (!Number.isFinite(budzet) || budzet <= 0) {
+
+        prikaziGresku(
+            "Unesi ispravan početni budžet."
+        );
+
+        document.getElementById("budzet").focus();
+
         return;
     }
+
+    if (ideja.length > 3000) {
+
+        prikaziGresku(
+            "Opis poslovne ideje je predugačak."
+        );
+
+        return;
+    }
+
+    /*
+       RAZDVAJANJE GRADA I DRŽAVE
+
+       Primjer:
+       Travnik, Bosna i Hercegovina
+
+       Grad:
+       Travnik
+
+       Država:
+       Bosna i Hercegovina
+    */
+
+    const dijeloviLokacije =
+        lokacija.split(",");
+
+    let grad = "";
+
+    let drzava = "";
+
+    if (dijeloviLokacije.length >= 2) {
+
+        grad =
+            dijeloviLokacije[0].trim();
+
+        drzava =
+            dijeloviLokacije
+                .slice(1)
+                .join(",")
+                .trim();
+
+    } else {
+
+        /*
+           Ako korisnik unese samo jednu lokaciju,
+           šaljemo je kao državu/lokaciju.
+        */
+
+        drzava = lokacija;
+
+    }
+
+    /*
+       NAZIVI VRSTA BIZNISA
+    */
 
     const nazivi = {
-        usluge: "Biznis zasnovan na uslugama",
-        prodaja: "Prodaja proizvoda",
-        online: "Online biznis",
-        ugostiteljstvo: "Ugostiteljski biznis",
-        proizvodnja: "Proizvodni biznis",
-        drugo: "Drugi tip biznisa"
+
+        usluge:
+            "Biznis zasnovan na uslugama",
+
+        prodaja:
+            "Prodaja proizvoda",
+
+        online:
+            "Online biznis",
+
+        ugostiteljstvo:
+            "Ugostiteljski biznis",
+
+        proizvodnja:
+            "Proizvodni biznis",
+
+        drugo:
+            "Drugi tip biznisa"
+
     };
 
-    document.getElementById("rIdeja").textContent = ideja;
-    document.getElementById("rLokacija").textContent = lokacija;
+    /*
+       PRIKAZ PODATAKA
+    */
+
+    document.getElementById("rIdeja").textContent =
+        ideja;
+
+    document.getElementById("rLokacija").textContent =
+        lokacija;
+
     document.getElementById("rBudzet").textContent =
         budzet.toLocaleString("de-DE") + " €";
 
-    document.getElementById("rTip").textContent = nazivi[tip];
+    document.getElementById("rTip").textContent =
+        nazivi[tip] || tip;
 
-    const oprema = Math.round(budzet * 0.30);
-    const marketing = Math.round(budzet * 0.15);
-    const registracija = Math.round(budzet * 0.10);
-    const rezerva = Math.round(budzet * 0.25);
-    const ostalo = Math.round(budzet * 0.20);
+    /*
+       PRIKAZ UČITAVANJA
+    */
 
-    document.getElementById("troskovi").innerHTML = `
-        <li>Oprema / početna ulaganja: <strong>${oprema.toLocaleString("de-DE")} €</strong></li>
-        <li>Marketing: <strong>${marketing.toLocaleString("de-DE")} €</strong></li>
-        <li>Registracija / administracija: <strong>${registracija.toLocaleString("de-DE")} €</strong></li>
-        <li>Rezervni fond: <strong>${rezerva.toLocaleString("de-DE")} €</strong></li>
-        <li>Ostali troškovi: <strong>${ostalo.toLocaleString("de-DE")} €</strong></li>
-    `;
+    dugme.disabled = true;
 
-    document.getElementById("rezultat").style.display = "block";
+    dugme.textContent =
+        "🤖 AI izrađuje poslovni plan...";
 
-    document.getElementById("rezultat")
-        .scrollIntoView({ behavior: "smooth" });
+    ucitavanje.style.display = "block";
+
+    rezultat.style.display = "none";
+
+    /*
+       POZIV SUPABASE EDGE FUNCTION
+
+       Naziv:
+       GENERISI_POSLOVNI_PLAN
+    */
+
+    try {
+
+        console.log(
+            "POZIVAM GROQ POSLOVNU FUNKCIJU:",
+            NAZIV_GROQ_FUNKCIJE
+        );
+
+        const { data, error } =
+            await _supabase.functions.invoke(
+                NAZIV_GROQ_FUNKCIJE,
+                {
+
+                    body: {
+
+                        ideja: ideja,
+
+                        drzava: drzava,
+
+                        grad: grad,
+
+                        budzet: budzet + " EUR",
+
+                        vrsta_biznisa:
+                            nazivi[tip] || tip,
+
+                        iskustvo: iskustvo,
+
+                        dodatne_informacije:
+                            dodatneInformacije
+
+                    }
+
+                }
+            );
+
+        /*
+           PROVJERA SUPABASE GREŠKE
+        */
+
+        if (error) {
+
+            console.error(
+                "SUPABASE EDGE FUNCTION GREŠKA:",
+                error
+            );
+
+            let detalji = "";
+
+            if (typeof error.context?.json === "function") {
+
+                try {
+
+                    const odgovorServera =
+                        await error.context.json();
+
+                    detalji =
+                        odgovorServera?.error || "";
+
+                } catch (e) {
+
+                    detalji = "";
+
+                }
+
+            }
+
+            throw new Error(
+                detalji ||
+                error.message ||
+                "Greška prilikom povezivanja sa Groq funkcijom."
+            );
+
+        }
+
+        /*
+           PROVJERA ODGOVORA
+        */
+
+        if (!data) {
+
+            throw new Error(
+                "Supabase nije vratio podatke."
+            );
+
+        }
+
+        if (!data.success) {
+
+            throw new Error(
+                data.error ||
+                "AI nije uspio napraviti poslovni plan."
+            );
+
+        }
+
+        if (!data.poslovni_plan) {
+
+            throw new Error(
+                "Groq nije vratio sadržaj poslovnog plana."
+            );
+
+        }
+
+        /*
+           PRIKAZ AI POSLOVNOG PLANA
+
+           Koristimo textContent radi sigurnog prikaza.
+           AI tekst se ne izvršava kao HTML.
+        */
+
+        document.getElementById("poslovniPlan").textContent =
+            data.poslovni_plan;
+
+        /*
+           INFORMACIJE O MODELU
+        */
+
+        const model =
+            data.model_koristen || "Nije naveden";
+
+        const jezik =
+            data.jezik_naziv || "Nije naveden";
+
+        document.getElementById("modelInfo").textContent =
+            "Uspješno generisano pomoću Groq modela: " +
+            model +
+            " | Jezik: " +
+            jezik;
+
+        /*
+           PRIKAŽI REZULTAT
+        */
+
+        ucitavanje.style.display = "none";
+
+        rezultat.style.display = "block";
+
+        rezultat.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+
+        console.log(
+            "POSLOVNI PLAN USPJEŠNO GENERISAN."
+        );
+
+        console.log(
+            "GROQ MODEL:",
+            model
+        );
+
+    } catch (error) {
+
+        console.error(
+            "GREŠKA GENERISANJA POSLOVNOG PLANA:",
+            error
+        );
+
+        prikaziGresku(
+            error.message ||
+            "Došlo je do greške. Pokušaj ponovo."
+        );
+
+        rezultat.style.display = "none";
+
+    } finally {
+
+        /*
+           VRAĆANJE DUGMETA
+        */
+
+        dugme.disabled = false;
+
+        dugme.textContent =
+            "🚀 Napravi moj poslovni plan";
+
+        ucitavanje.style.display = "none";
+
+    }
+
 }
 
+/* =========================================================
+   ČIŠĆENJE FORME
+========================================================= */
 
 function ocistiFormu() {
 
     document.getElementById("ideja").value = "";
+
     document.getElementById("lokacija").value = "";
+
     document.getElementById("budzet").value = "";
 
+    document.getElementById("tip").value = "usluge";
+
+    document.getElementById("iskustvo").value = "da";
+
+    document.getElementById("dodatneInformacije").value = "";
+
+    document.getElementById("poslovniPlan").textContent = "";
+
+    document.getElementById("modelInfo").textContent = "";
+
     document.getElementById("rezultat").style.display = "none";
+
+    document.getElementById("ucitavanje").style.display = "none";
+
+    sakrijGresku();
+
+    document.getElementById("ideja").focus();
+
 }
 
 </script>
 
 </body>
 </html>
-```
