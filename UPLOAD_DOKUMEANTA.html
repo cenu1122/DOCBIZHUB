@@ -243,6 +243,38 @@ small { color: #64748b; }
   h1 { font-size: 22px; }
   body { padding: 10px; }
 }
+  /* OCR tekst preko originalne stranice */
+.ocr-image-wrapper {
+  position: relative;
+  width: 100%;
+  margin: 0 auto;
+  background: white;
+}
+
+.ocr-image-wrapper img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.ocr-text-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.ocr-word {
+  position: absolute;
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  line-height: 1;
+  color: #172033;
+  background: rgba(255,255,255,.88);
+  border-radius: 1px;
+  pointer-events: auto;
+  user-select: text;
+}
 </style>
 </head>
 
@@ -765,26 +797,42 @@ function loadImage(src) {
 ------------------------- */
 
 async function ocrImage(blob, label) {
-  say("OCR obrada: " + label);
+  say("Poboljšana OCR obrada: " + label);
 
   const imageURL = await readDataURL(blob);
   const img = await loadImage(imageURL);
 
-  /*
-    PDF i DOCX exportu treba PNG/JPG.
-    WEBP i BMP se zato dodatno pretvaraju u PNG.
-  */
-  const normalizedCanvas = document.createElement("canvas");
-  normalizedCanvas.width = img.naturalWidth;
-  normalizedCanvas.height = img.naturalHeight;
+  const upscale = 1.5;
 
-  const normalizedContext = normalizedCanvas.getContext("2d");
-  normalizedContext.drawImage(img, 0, 0);
+  const ocrCanvas = document.createElement("canvas");
+  ocrCanvas.width = Math.round(img.naturalWidth * upscale);
+  ocrCanvas.height = Math.round(img.naturalHeight * upscale);
 
-  const pdfImageURL = normalizedCanvas.toDataURL("image/png");
+  const ctx = ocrCanvas.getContext("2d", {
+    willReadFrequently: true
+  });
+
+  // Poboljšanje kontrasta i pretvaranje u sivu skalu.
+  ctx.filter = "grayscale(1) contrast(1.35)";
+  ctx.drawImage(
+    img,
+    0,
+    0,
+    ocrCanvas.width,
+    ocrCanvas.height
+  );
+  ctx.filter = "none";
+
+  const pdfCanvas = document.createElement("canvas");
+  pdfCanvas.width = img.naturalWidth;
+  pdfCanvas.height = img.naturalHeight;
+
+  pdfCanvas.getContext("2d").drawImage(img, 0, 0);
+
+  const pdfImageURL = pdfCanvas.toDataURL("image/png");
 
   const result = await Tesseract.recognize(
-    blob,
+    ocrCanvas,
     $("lang").value,
     {
       logger: m => {
@@ -806,10 +854,10 @@ async function ocrImage(blob, label) {
       originalText: w.text,
       confidence: w.confidence || 0,
       bbox: {
-        x0: w.bbox.x0,
-        y0: w.bbox.y0,
-        x1: w.bbox.x1,
-        y1: w.bbox.y1
+        x0: w.bbox.x0 / upscale,
+        y0: w.bbox.y0 / upscale,
+        x1: w.bbox.x1 / upscale,
+        y1: w.bbox.y1 / upscale
       }
     }));
 
@@ -900,7 +948,7 @@ async function processPDF(file) {
     );
 
     const page = await pdf.getPage(p);
-    const viewport = page.getViewport({ scale: 2 });
+   const viewport = page.getViewport({ scale: 3.5 });
 
     const canvas = document.createElement("canvas");
     const ctx = canvas.getContext("2d");
@@ -1066,39 +1114,63 @@ function renderOriginal() {
     return;
   }
 
-  if (!doc.originalURL) {
+  if (!doc.pages?.length) {
     area.innerHTML =
-      '<div class="original-empty">Originalni prikaz nije dostupan za ovaj format.</div>';
+      '<div class="original-empty">Vizuelni prikaz nije dostupan za ovaj format.</div>';
     return;
   }
 
-  if (doc.type === "pdf") {
-    const frame = document.createElement("iframe");
-    frame.className = "original-frame";
-    frame.title = "Originalni PDF dokument";
+  const page = doc.pages[currentPage];
 
-    // Otvara originalni PDF na izabranoj stranici.
-    frame.src = doc.originalURL + "#page=" + (currentPage + 1) +
-      "&zoom=page-width";
+  if (!page) return;
 
-    area.appendChild(frame);
-    return;
-  }
+  const wrapper = document.createElement("div");
+  wrapper.className = "ocr-image-wrapper";
 
-  if (doc.type === "image") {
-    const img = document.createElement("img");
-    img.className = "original-image";
-    img.src = doc.originalURL;
-    img.alt = "Originalna slika dokumenta";
+  const img = document.createElement("img");
+  img.src = page.imageURL;
+  img.alt = "Originalna stranica sa OCR tekstom";
 
-    area.appendChild(img);
-    return;
-  }
+  const layer = document.createElement("div");
+  layer.className = "ocr-text-layer";
 
-  area.innerHTML =
-    '<div class="original-empty">Ovaj dokument nema vizuelni PDF prikaz.</div>';
+  wrapper.appendChild(img);
+  wrapper.appendChild(layer);
+  area.appendChild(wrapper);
+
+  img.onload = () => {
+    layer.innerHTML = "";
+
+    const scale = img.clientWidth / page.width;
+
+    (page.words || []).forEach(word => {
+      const box = word.bbox;
+
+      if (!box || !word.text) return;
+
+      const span = document.createElement("span");
+      span.className = "ocr-word";
+      span.textContent = word.text;
+
+      span.style.left =
+        (box.x0 / page.width * 100) + "%";
+
+      span.style.top =
+        (box.y0 / page.height * 100) + "%";
+
+      span.style.width =
+        (Math.max(1, box.x1 - box.x0) / page.width * 100) + "%";
+
+      span.style.height =
+        (Math.max(1, box.y1 - box.y0) / page.height * 100) + "%";
+
+      span.style.fontSize =
+        Math.max(7, (box.y1 - box.y0) * scale * 0.8) + "px";
+
+      layer.appendChild(span);
+    });
+  };
 }
-
 
 /* -------------------------
    PRIKAZ OCR TEKSTA
