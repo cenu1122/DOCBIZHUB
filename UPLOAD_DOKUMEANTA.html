@@ -167,6 +167,12 @@ textarea {
   overflow-wrap: anywhere;
 }
 
+  .ocr-viewer {
+  tab-size: 8;
+  white-space: pre;
+  overflow-x: auto;
+}
+
 .auth-panel { max-width: 460px; margin: 45px auto; }
 .auth-panel h1 { margin-bottom: 10px; }
 .auth-panel input { margin: 7px 0 12px; }
@@ -871,43 +877,248 @@ async function ocrImage(blob, label) {
   };
 }
 
+
+/* -------------------------
+   NAPREDNIJE PREPOZNAVANJE RASPOREDA
+------------------------- */
+
+// Grupisanje riječi prema stvarnom vertikalnom položaju.
 function getOrderedWords(page) {
-  const sorted = [...page.words].sort((a, b) =>
-    a.bbox.y0 - b.bbox.y0 || a.bbox.x0 - b.bbox.x0
-  );
+  const sorted = [...(page.words || [])]
+    .filter(w => w.text && w.bbox)
+    .sort((a, b) => {
+      const ay = (a.bbox.y0 + a.bbox.y1) / 2;
+      const by = (b.bbox.y0 + b.bbox.y1) / 2;
+      return ay - by || a.bbox.x0 - b.bbox.x0;
+    });
 
   const rows = [];
 
   for (const word of sorted) {
-    const centerY = (word.bbox.y0 + word.bbox.y1) / 2;
-    const wordHeight = word.bbox.y1 - word.bbox.y0;
+    const top = word.bbox.y0;
+    const bottom = word.bbox.y1;
+    const center = (top + bottom) / 2;
+    const height = Math.max(1, bottom - top);
 
-    let row = rows.find(r =>
-      Math.abs(r.centerY - centerY) < Math.max(8, wordHeight * .5)
-    );
+    let bestRow = null;
+    let bestScore = Infinity;
 
-    if (!row) {
-      row = { centerY, words: [] };
-      rows.push(row);
+    for (const row of rows) {
+      const overlap = Math.max(
+        0,
+        Math.min(bottom, row.bottom) -
+        Math.max(top, row.top)
+      );
+
+      const minHeight = Math.min(height, row.height);
+      const overlapRatio = overlap / minHeight;
+
+      const distance = Math.abs(center - row.centerY);
+      const tolerance = Math.max(5, height * 0.45, row.height * 0.45);
+
+      if (overlapRatio >= 0.35 || distance <= tolerance) {
+        const score = distance / Math.max(1, tolerance);
+
+        if (score < bestScore) {
+          bestScore = score;
+          bestRow = row;
+        }
+      }
     }
 
-    row.words.push(word);
+    if (!bestRow) {
+      bestRow = {
+        top,
+        bottom,
+        centerY: center,
+        height,
+        words: []
+      };
+
+      rows.push(bestRow);
+    }
+
+    bestRow.words.push(word);
+
+    bestRow.top = Math.min(bestRow.top, top);
+    bestRow.bottom = Math.max(bestRow.bottom, bottom);
+    bestRow.centerY = (bestRow.top + bestRow.bottom) / 2;
+    bestRow.height = bestRow.bottom - bestRow.top;
   }
 
   rows.sort((a, b) => a.centerY - b.centerY);
 
-  return rows.map(row => {
+  rows.forEach(row => {
     row.words.sort((a, b) => a.bbox.x0 - b.bbox.x0);
-    return row.words;
   });
+
+  return rows.map(row => row.words);
 }
 
-function pageText(page) {
-  if (!page.words.length) return page.text || "";
+// Prepoznavanje kolona u zaglavlju fakture.
+function detectInvoiceColumns(rows) {
+  const normalize = value =>
+    String(value || "")
+      .toLowerCase()
+      .replace(/[^\p{L}\p{N}]/gu, "");
 
-  return getOrderedWords(page)
-    .map(row => row.map(w => w.text).join(" "))
-    .join("\n");
+  for (let i = 0; i < rows.length; i++) {
+    const words = rows[i];
+
+    const header = words.map(w => normalize(w.text));
+
+    const findIndex = patterns =>
+      header.findIndex(value =>
+        patterns.some(pattern => value.includes(pattern))
+      );
+
+    const descriptionIndex = findIndex(["description", "opis", "product"]);
+    const qtyIndex = findIndex(["qty", "quantity", "kolicina"]);
+    const unitIndex = findIndex(["unit", "price", "cijena"]);
+    const amountIndex = findIndex(["amount", "total", "iznos"]);
+
+    if (
+      descriptionIndex !== -1 &&
+      qtyIndex !== -1 &&
+      amountIndex !== -1
+    ) {
+      const descriptionX =
+        (words[descriptionIndex].bbox.x0 +
+         words[descriptionIndex].bbox.x1) / 2;
+
+      const qtyX =
+        (words[qtyIndex].bbox.x0 +
+         words[qtyIndex].bbox.x1) / 2;
+
+      const unitX = unitIndex !== -1
+        ? (words[unitIndex].bbox.x0 +
+           words[unitIndex].bbox.x1) / 2
+        : (qtyX + (
+            (words[amountIndex].bbox.x0 +
+             words[amountIndex].bbox.x1) / 2
+          )) / 2;
+
+      const amountX =
+        (words[amountIndex].bbox.x0 +
+         words[amountIndex].bbox.x1) / 2;
+
+      const anchors = [
+        descriptionX,
+        qtyX,
+        unitX,
+        amountX
+      ].sort((a, b) => a - b);
+
+      return {
+        headerIndex: i,
+        boundaries: [
+          (anchors[0] + anchors[1]) / 2,
+          (anchors[1] + anchors[2]) / 2,
+          (anchors[2] + anchors[3]) / 2
+        ]
+      };
+    }
+  }
+
+  return null;
+}
+
+// Raspoređivanje riječi u kolone.
+function formatTableRow(words, boundaries) {
+  const columns = ["", "", "", ""];
+
+  for (const word of words) {
+    const centerX =
+      (word.bbox.x0 + word.bbox.x1) / 2;
+
+    let column = 0;
+
+    while (
+      column < boundaries.length &&
+      centerX > boundaries[column]
+    ) {
+      column++;
+    }
+
+    columns[column] +=
+      (columns[column] ? " " : "") + word.text;
+  }
+
+  return columns.join("\t").trimEnd();
+}
+
+// Glavna funkcija za rekonstrukciju teksta.
+function pageText(page) {
+  if (!page.words?.length) {
+    return page.text || "";
+  }
+
+  const rows = getOrderedWords(page);
+  const table = detectInvoiceColumns(rows);
+
+  const output = [];
+
+  rows.forEach((words, index) => {
+    const line = words.map(w => w.text).join(" ");
+
+    if (!table) {
+      // Čuvanje razmaka između udaljenih tekstualnih blokova.
+      const parts = [];
+
+      for (let i = 0; i < words.length; i++) {
+        const word = words[i];
+
+        if (i > 0) {
+          const previous = words[i - 1];
+          const gap = word.bbox.x0 - previous.bbox.x1;
+          const averageHeight = Math.max(
+            1,
+            (word.bbox.y1 - word.bbox.y0 +
+             previous.bbox.y1 - previous.bbox.y0) / 2
+          );
+
+          parts.push(gap > averageHeight * 2 ? "    " : " ");
+        }
+
+        parts.push(word.text);
+      }
+
+      output.push(parts.join(""));
+      return;
+    }
+
+    if (index === table.headerIndex) {
+      output.push(
+        formatTableRow(words, table.boundaries)
+      );
+      output.push(
+        "------------------------------------------------------------"
+      );
+      return;
+    }
+
+    if (index > table.headerIndex) {
+      const normalized = line.toLowerCase();
+
+      // Završetak tabele kod fakture.
+      if (
+        /\b(subtotal|total|tax|gst|vat|ukupno|porez)\b/i.test(normalized)
+      ) {
+        output.push("");
+        output.push(line);
+        return;
+      }
+
+      output.push(
+        formatTableRow(words, table.boundaries)
+      );
+      return;
+    }
+
+    output.push(line);
+  });
+
+  return output.join("\n");
 }
 
 function buildDocumentText(doc) {
