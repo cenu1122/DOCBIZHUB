@@ -1,0 +1,549 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Welded Metal Structures & Fabrication | DOCBIZHUB</title>
+
+  <meta name="description" content="Looking for custom welded metal structures and fabricated steel components? DOCBIZHUB helps businesses find manufacturing partners for welded assemblies, frames and industrial metal fabrication.">
+
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://docbizhub.com/seo/welded-metal-structures/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Welded Metal Structures & Fabrication | DOCBIZHUB">
+  <meta property="og:description" content="Find manufacturing solutions for custom welded structures, steel frames and fabricated metal assemblies.">
+  <meta property="og:url" content="https://docbizhub.com/seo/welded-metal-structures/">
+  <meta property="og:site_name" content="DOCBIZHUB">
+
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Welded Metal Structures | DOCBIZHUB">
+  <meta name="twitter:description" content="Custom welded metal structures and fabricated components based on technical drawings.">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Welded Metal Structures and Fabrication",
+    "url": "https://docbizhub.com/seo/welded-metal-structures/",
+    "description": "DOCBIZHUB helps businesses find manufacturing partners for welded metal structures, steel frames and fabricated metal assemblies.",
+    "inLanguage": "en",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "DOCBIZHUB",
+      "url": "https://docbizhub.com/"
+    }
+  }
+  </script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --dark: #101827;
+      --blue: #1769e0;
+      --light: #f3f6fa;
+      --text: #263449;
+      --muted: #64748b;
+      --white: #ffffff;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--text);
+      line-height: 1.7;
+      background: var(--white);
+    }
+
+    a {
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1120px, 90%);
+      margin: auto;
+    }
+
+    header {
+      background: var(--dark);
+      padding: 20px 0;
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .logo {
+      color: white;
+      font-size: 25px;
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
+
+    .nav-link {
+      color: white;
+      font-size: 14px;
+    }
+
+    .hero {
+      background: linear-gradient(120deg, #101827, #203d60);
+      color: white;
+      padding: 90px 0;
+    }
+
+    .hero-content {
+      max-width: 800px;
+    }
+
+    .eyebrow {
+      color: #9ec5ff;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-size: 13px;
+    }
+
+    h1 {
+      font-size: clamp(36px, 6vw, 58px);
+      line-height: 1.13;
+      margin: 18px 0;
+    }
+
+    .hero p {
+      color: #d7e3f3;
+      font-size: 18px;
+      max-width: 720px;
+      margin-bottom: 28px;
+    }
+
+    .button {
+      display: inline-block;
+      background: var(--blue);
+      color: white;
+      padding: 14px 25px;
+      border-radius: 7px;
+      font-weight: bold;
+      transition: .2s;
+    }
+
+    .button:hover {
+      background: #0d55bb;
+      transform: translateY(-2px);
+    }
+
+    section {
+      padding: 70px 0;
+    }
+
+    .section-light {
+      background: var(--light);
+    }
+
+    h2 {
+      color: var(--dark);
+      font-size: clamp(27px, 4vw, 37px);
+      line-height: 1.25;
+      margin-bottom: 20px;
+    }
+
+    h3 {
+      color: var(--dark);
+      font-size: 20px;
+      margin-bottom: 10px;
+    }
+
+    .intro {
+      max-width: 820px;
+      font-size: 17px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+      margin-top: 32px;
+    }
+
+    .service {
+      background: white;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 27px;
+    }
+
+    .service p {
+      color: var(--muted);
+    }
+
+    .service-icon {
+      font-size: 30px;
+      margin-bottom: 12px;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
+      margin-top: 35px;
+    }
+
+    .step {
+      padding: 25px;
+      border-radius: 10px;
+      background: var(--light);
+    }
+
+    .step-number {
+      color: var(--blue);
+      font-size: 30px;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+
+    .cta {
+      background: var(--dark);
+      color: white;
+      text-align: center;
+    }
+
+    .cta h2 {
+      color: white;
+    }
+
+    .cta p {
+      color: #d7e3f3;
+      max-width: 720px;
+      margin: 0 auto 25px;
+    }
+
+    .faq {
+      border-bottom: 1px solid #e2e8f0;
+      padding: 22px 0;
+    }
+
+    .faq p {
+      color: var(--muted);
+    }
+
+    footer {
+      background: #0b1220;
+      color: #cbd5e1;
+      padding: 28px 0;
+      text-align: center;
+      font-size: 14px;
+    }
+
+    footer a {
+      color: white;
+    }
+
+    @media (max-width: 700px) {
+      .grid,
+      .steps {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding: 65px 0;
+      }
+
+      section {
+        padding: 52px 0;
+      }
+
+      .nav {
+        flex-wrap: wrap;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="container nav">
+    <a class="logo" href="https://docbizhub.com/">DOCBIZHUB</a>
+    <a class="nav-link" href="https://docbizhub.com/">Main Website</a>
+  </div>
+</header>
+
+<main>
+
+  <section class="hero">
+    <div class="container hero-content">
+      <div class="eyebrow">Custom Metal Fabrication</div>
+
+      <h1>Welded Metal Structures and Custom Fabrication</h1>
+
+      <p>
+        Looking for custom welded steel structures, metal frames
+        or fabricated assemblies? DOCBIZHUB helps businesses find
+        suitable manufacturing partners for industrial welding
+        and custom metal fabrication projects.
+      </p>
+
+      <a class="button" href="https://docbizhub.com/#contact">
+        Request a Fabrication Quote
+      </a>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <h2>Custom Welded Metal Structures for Industrial Projects</h2>
+
+      <p class="intro">
+        Welded metal structures are used in machinery, industrial
+        equipment, construction systems and many other applications.
+        <br><br>
+        Each project can involve specific dimensions, materials,
+        welding requirements and finishing specifications.
+        <br><br>
+        DOCBIZHUB helps buyers communicate their project requirements
+        and explore suitable manufacturing solutions for custom
+        fabricated metal products.
+      </p>
+    </div>
+  </section>
+
+  <section class="section-light">
+    <div class="container">
+      <h2>Metal Fabrication and Welding Solutions</h2>
+
+      <p class="intro">
+        We focus on helping companies find appropriate production
+        solutions for different fabrication requirements.
+      </p>
+
+      <div class="grid">
+
+        <article class="service">
+          <div class="service-icon">🏗️</div>
+          <h3>Welded Steel Structures</h3>
+          <p>
+            Custom steel structures, frames, supports and
+            fabricated assemblies based on technical drawings.
+          </p>
+        </article>
+
+        <article class="service">
+          <div class="service-icon">🔩</div>
+          <h3>Welded Metal Assemblies</h3>
+          <p>
+            Metal components joined into assemblies for machinery,
+            equipment and industrial applications.
+          </p>
+        </article>
+
+        <article class="service">
+          <div class="service-icon">⚙️</div>
+          <h3>Machine Frames and Supports</h3>
+          <p>
+            Custom frames, mounting structures, brackets
+            and equipment supports.
+          </p>
+        </article>
+
+        <article class="service">
+          <div class="service-icon">🛠️</div>
+          <h3>Custom Metal Fabrication</h3>
+          <p>
+            Fabricated metal products produced according
+            to customer drawings and project specifications.
+          </p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <h2>Materials and Fabrication Requirements</h2>
+
+      <p class="intro">
+        Different industrial applications require different
+        materials and fabrication methods. Include your preferred
+        material and technical requirements when submitting a project.
+      </p>
+
+      <div class="grid">
+
+        <article class="service">
+          <h3>Carbon Steel</h3>
+          <p>
+            Commonly specified for frames, supports,
+            structures and industrial assemblies.
+          </p>
+        </article>
+
+        <article class="service">
+          <h3>Stainless Steel</h3>
+          <p>
+            Used in applications requiring corrosion resistance
+            and particular surface properties.
+          </p>
+        </article>
+
+        <article class="service">
+          <h3>Aluminium</h3>
+          <p>
+            Lightweight fabricated components for suitable
+            industrial and mechanical applications.
+          </p>
+        </article>
+
+        <article class="service">
+          <h3>Other Specified Metals</h3>
+          <p>
+            Custom fabrication inquiries involving other
+            materials according to project requirements.
+          </p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="section-light">
+    <div class="container">
+      <h2>How to Request a Welding and Fabrication Quote</h2>
+
+      <div class="steps">
+
+        <article class="step">
+          <div class="step-number">01</div>
+          <h3>Submit Your Technical Drawings</h3>
+          <p>
+            Provide drawings, dimensions or CAD files
+            describing your required structure or assembly.
+          </p>
+        </article>
+
+        <article class="step">
+          <div class="step-number">02</div>
+          <h3>Specify Your Requirements</h3>
+          <p>
+            Include material, quantities, dimensions,
+            welding and surface finishing requirements.
+          </p>
+        </article>
+
+        <article class="step">
+          <div class="step-number">03</div>
+          <h3>Discuss the Project</h3>
+          <p>
+            We review your inquiry and explore appropriate
+            manufacturing partner options.
+          </p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <h2>Industries Using Welded Metal Fabrication</h2>
+
+      <p class="intro">
+        Custom fabricated and welded metal products can be used in:
+      </p>
+
+      <ul style="margin: 22px 0 0 22px;">
+        <li>Industrial machinery and equipment</li>
+        <li>Mechanical engineering</li>
+        <li>Construction and structural applications</li>
+        <li>Material handling systems</li>
+        <li>Industrial frames and supports</li>
+        <li>Custom equipment manufacturing</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section-light">
+    <div class="container">
+      <h2>Frequently Asked Questions</h2>
+
+      <div class="faq">
+        <h3>Can I request a welded structure based on my drawings?</h3>
+        <p>
+          Yes. You can submit your drawings and project specifications
+          for review.
+        </p>
+      </div>
+
+      <div class="faq">
+        <h3>What information should I provide?</h3>
+        <p>
+          Include dimensions, materials, quantities, welding
+          requirements and finishing specifications.
+        </p>
+      </div>
+
+      <div class="faq">
+        <h3>Can I request complete welded assemblies?</h3>
+        <p>
+          Yes. Describe the required assembly, its components
+          and intended application in your inquiry.
+        </p>
+      </div>
+
+      <div class="faq">
+        <h3>Does DOCBIZHUB manufacture welded structures directly?</h3>
+        <p>
+          DOCBIZHUB focuses on connecting buyers with suitable
+          manufacturing partners. Production is carried out
+          by the selected manufacturing partner.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="container">
+      <h2>Need Custom Welded Metal Structures?</h2>
+
+      <p>
+        Share your technical drawings, material requirements
+        and project quantities. Start your fabrication inquiry
+        with DOCBIZHUB.
+      </p>
+
+      <a class="button" href="https://docbizhub.com/#contact">
+        Request a Quote
+      </a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <p>
+      © <span id="year">2026</span> DOCBIZHUB.
+      All rights reserved.
+    </p>
+
+    <p>
+      <a href="https://docbizhub.com/">Visit DOCBIZHUB</a>
+    </p>
+  </div>
+</footer>
+
+<script>
+  document.getElementById("year").textContent =
+    new Date().getFullYear();
+</script>
+
+</body>
+</html>
