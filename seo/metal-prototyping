@@ -1,0 +1,546 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Metal Prototyping & Low-Volume Production | DOCBIZHUB</title>
+
+  <meta name="description" content="Looking for metal prototypes or small-batch metal production? DOCBIZHUB helps businesses connect with suitable manufacturing partners across Europe.">
+
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://docbizhub.com/seo/metal-prototyping/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Metal Prototyping & Low-Volume Production | DOCBIZHUB">
+  <meta property="og:description" content="Find potential manufacturing partners for metal prototypes, sample parts and low-volume production projects.">
+  <meta property="og:url" content="https://docbizhub.com/seo/metal-prototyping/">
+  <meta property="og:site_name" content="DOCBIZHUB">
+
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Metal Prototyping | DOCBIZHUB">
+  <meta name="twitter:description" content="Explore manufacturing options for custom metal prototypes and small production batches.">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Metal Prototyping and Low-Volume Production",
+    "description": "Information for businesses sourcing custom metal prototypes, sample parts and small production batches.",
+    "url": "https://docbizhub.com/seo/metal-prototyping/",
+    "inLanguage": "en",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "DOCBIZHUB",
+      "url": "https://docbizhub.com/"
+    }
+  }
+  </script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --dark: #101827;
+      --blue: #1769e0;
+      --light: #f3f6fa;
+      --text: #263449;
+      --muted: #64748b;
+      --white: #ffffff;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--text);
+      line-height: 1.7;
+      background: var(--white);
+    }
+
+    a {
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1120px, 90%);
+      margin: auto;
+    }
+
+    header {
+      background: var(--dark);
+      padding: 20px 0;
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .logo {
+      color: white;
+      font-size: 25px;
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
+
+    .nav-link {
+      color: white;
+      font-size: 14px;
+    }
+
+    .hero {
+      background: linear-gradient(120deg, #101827, #203d60);
+      color: white;
+      padding: 90px 0;
+    }
+
+    .hero-content {
+      max-width: 820px;
+    }
+
+    .eyebrow {
+      color: #9ec5ff;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-size: 13px;
+    }
+
+    h1 {
+      font-size: clamp(36px, 6vw, 58px);
+      line-height: 1.13;
+      margin: 18px 0;
+    }
+
+    .hero p {
+      color: #d7e3f3;
+      font-size: 18px;
+      max-width: 740px;
+      margin-bottom: 28px;
+    }
+
+    .button {
+      display: inline-block;
+      background: var(--blue);
+      color: white;
+      padding: 14px 25px;
+      border-radius: 7px;
+      font-weight: bold;
+      transition: .2s;
+    }
+
+    .button:hover {
+      background: #0d55bb;
+      transform: translateY(-2px);
+    }
+
+    section {
+      padding: 70px 0;
+    }
+
+    .section-light {
+      background: var(--light);
+    }
+
+    h2 {
+      color: var(--dark);
+      font-size: clamp(27px, 4vw, 37px);
+      line-height: 1.25;
+      margin-bottom: 20px;
+    }
+
+    h3 {
+      color: var(--dark);
+      font-size: 20px;
+      margin-bottom: 10px;
+    }
+
+    .intro {
+      max-width: 850px;
+      font-size: 17px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+      margin-top: 32px;
+    }
+
+    .service {
+      background: white;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 27px;
+    }
+
+    .service p {
+      color: var(--muted);
+    }
+
+    .service-icon {
+      font-size: 30px;
+      margin-bottom: 12px;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
+      margin-top: 35px;
+    }
+
+    .step {
+      padding: 25px;
+      border-radius: 10px;
+      background: var(--light);
+    }
+
+    .step-number {
+      color: var(--blue);
+      font-size: 30px;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+
+    .cta {
+      background: var(--dark);
+      color: white;
+      text-align: center;
+    }
+
+    .cta h2 {
+      color: white;
+    }
+
+    .cta p {
+      color: #d7e3f3;
+      max-width: 720px;
+      margin: 0 auto 25px;
+    }
+
+    .faq {
+      border-bottom: 1px solid #e2e8f0;
+      padding: 22px 0;
+    }
+
+    .faq p {
+      color: var(--muted);
+    }
+
+    footer {
+      background: #0b1220;
+      color: #cbd5e1;
+      padding: 28px 0;
+      text-align: center;
+      font-size: 14px;
+    }
+
+    footer a {
+      color: white;
+    }
+
+    @media (max-width: 700px) {
+      .grid,
+      .steps {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding: 65px 0;
+      }
+
+      section {
+        padding: 52px 0;
+      }
+
+      .nav {
+        flex-wrap: wrap;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="container nav">
+    <a class="logo" href="https://docbizhub.com/">DOCBIZHUB</a>
+    <a class="nav-link" href="https://docbizhub.com/">Main Website</a>
+  </div>
+</header>
+
+<main>
+
+  <section class="hero">
+    <div class="container hero-content">
+      <div class="eyebrow">Prototypes & Small-Batch Manufacturing</div>
+
+      <h1>Metal Prototyping and Low-Volume Production</h1>
+
+      <p>
+        Need custom metal prototypes, sample components or a small
+        production batch? DOCBIZHUB helps businesses communicate
+        their technical requirements and explore suitable
+        manufacturing partner options across Europe.
+      </p>
+
+      <a class="button" href="https://docbizhub.com/#contact">
+        Submit Your Project
+      </a>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <h2>From First Prototype to Small Production Runs</h2>
+
+      <p class="intro">
+        Before starting full-scale production, businesses often need
+        prototype components or a limited number of metal parts.
+        These parts can help evaluate dimensions, assembly,
+        functionality and design requirements.
+        <br><br>
+        DOCBIZHUB helps buyers present these projects and explore
+        potential manufacturing partners for prototype development
+        and low-volume production.
+      </p>
+    </div>
+  </section>
+
+  <section class="section-light">
+    <div class="container">
+      <h2>Metal Prototyping and Production Options</h2>
+
+      <p class="intro">
+        The appropriate manufacturing process depends on the part
+        geometry, material, tolerances, quantity and intended use.
+      </p>
+
+      <div class="grid">
+
+        <article class="service">
+          <div class="service-icon">⚙️</div>
+          <h3>CNC Machined Prototypes</h3>
+          <p>
+            Custom milled and turned metal components produced
+            according to engineering drawings and specifications.
+          </p>
+        </article>
+
+        <article class="service">
+          <div class="service-icon">✂️</div>
+          <h3>Laser-Cut Samples</h3>
+          <p>
+            Flat metal prototype parts and sample components
+            prepared from digital cutting files.
+          </p>
+        </article>
+
+        <article class="service">
+          <div class="service-icon">🔩</div>
+          <h3>Fabricated Metal Prototypes</h3>
+          <p>
+            Custom brackets, frames, sheet metal parts and
+            fabricated assemblies for design evaluation.
+          </p>
+        </article>
+
+        <article class="service">
+          <div class="service-icon">🏭</div>
+          <h3>Small-Batch Production</h3>
+          <p>
+            Limited production quantities for product launches,
+            testing, initial orders and specialized applications.
+          </p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <h2>When Do Businesses Need Metal Prototypes?</h2>
+
+      <div class="grid">
+
+        <article class="service">
+          <h3>New Product Development</h3>
+          <p>
+            Testing metal components before committing
+            to larger production quantities.
+          </p>
+        </article>
+
+        <article class="service">
+          <h3>Design Verification</h3>
+          <p>
+            Checking dimensions, fit, assembly and
+            functional requirements.
+          </p>
+        </article>
+
+        <article class="service">
+          <h3>Replacement Components</h3>
+          <p>
+            Producing limited quantities of custom parts
+            for maintenance or equipment projects.
+          </p>
+        </article>
+
+        <article class="service">
+          <h3>Initial Market Orders</h3>
+          <p>
+            Exploring production options before increasing
+            manufacturing volumes.
+          </p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="section-light">
+    <div class="container">
+      <h2>How to Submit a Prototype or Small-Batch Inquiry</h2>
+
+      <div class="steps">
+
+        <article class="step">
+          <div class="step-number">01</div>
+          <h3>Share Your Drawings</h3>
+          <p>
+            Provide technical drawings, CAD files, dimensions
+            or a clear description of the required component.
+          </p>
+        </article>
+
+        <article class="step">
+          <div class="step-number">02</div>
+          <h3>Define the Quantity</h3>
+          <p>
+            Specify the number of prototypes or parts required
+            and whether repeat orders are expected.
+          </p>
+        </article>
+
+        <article class="step">
+          <div class="step-number">03</div>
+          <h3>Describe Your Requirements</h3>
+          <p>
+            Include material, tolerances, surface finish,
+            application and delivery destination.
+          </p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <h2>What Information Helps with Manufacturing Evaluation?</h2>
+
+      <p class="intro">
+        A detailed inquiry makes it easier to assess whether
+        a potential manufacturing partner is suitable for
+        the requested project.
+      </p>
+
+      <ul style="margin: 22px 0 0 22px;">
+        <li>Technical drawings or 3D CAD files</li>
+        <li>Material type and grade</li>
+        <li>Dimensions and required tolerances</li>
+        <li>Prototype or batch quantity</li>
+        <li>Surface treatment and finishing requirements</li>
+        <li>Expected production schedule</li>
+        <li>Delivery destination</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section-light">
+    <div class="container">
+      <h2>Frequently Asked Questions</h2>
+
+      <div class="faq">
+        <h3>Can I submit a request for only one prototype?</h3>
+        <p>
+          You can submit an inquiry for a single prototype.
+          Whether it can be produced depends on the component
+          and the capabilities of an available manufacturing partner.
+        </p>
+      </div>
+
+      <div class="faq">
+        <h3>Can I request a small production batch?</h3>
+        <p>
+          Yes. Include your required quantity and technical
+          specifications so potential production options can be explored.
+        </p>
+      </div>
+
+      <div class="faq">
+        <h3>Which file formats can I provide?</h3>
+        <p>
+          You can describe the available files in your inquiry.
+          Common engineering formats include PDF, STEP, STP and DXF.
+          Confirm file requirements with the selected manufacturer.
+        </p>
+      </div>
+
+      <div class="faq">
+        <h3>Does DOCBIZHUB manufacture prototypes directly?</h3>
+        <p>
+          DOCBIZHUB focuses on connecting buyers with potential
+          manufacturing partners. Production is carried out
+          by the selected manufacturing company.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="container">
+      <h2>Looking for a Metal Prototyping Partner?</h2>
+
+      <p>
+        Send your drawings, material requirements and expected
+        quantities to start your project inquiry with DOCBIZHUB.
+      </p>
+
+      <a class="button" href="https://docbizhub.com/#contact">
+        Request a Quote
+      </a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <p>
+      © <span id="year">2026</span> DOCBIZHUB.
+      All rights reserved.
+    </p>
+
+    <p>
+      <a href="https://docbizhub.com/">Visit DOCBIZHUB</a>
+    </p>
+  </div>
+</footer>
+
+<script>
+  document.getElementById("year").textContent =
+    new Date().getFullYear();
+</script>
+
+</body>
+</html>
