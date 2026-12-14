@@ -1,0 +1,511 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Custom Metal Parts Manufacturing | DOCBIZHUB</title>
+
+  <meta name="description" content="Looking for custom metal parts? DOCBIZHUB helps European companies find manufacturing partners for CNC machining, laser cutting, sheet metal and welded assemblies. Request a quote.">
+
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://docbizhub.com/seo/custom-metal-parts/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Custom Metal Parts Manufacturing | DOCBIZHUB">
+  <meta property="og:description" content="Find manufacturing solutions for custom metal parts, CNC machining, laser cutting and welded assemblies.">
+  <meta property="og:url" content="https://docbizhub.com/seo/custom-metal-parts/">
+  <meta property="og:site_name" content="DOCBIZHUB">
+
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Custom Metal Parts | DOCBIZHUB">
+  <meta name="twitter:description" content="Request a quotation for custom metal parts and manufacturing services.">
+
+  <meta name="theme-color" content="#101827">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Custom Metal Parts Manufacturing",
+    "url": "https://docbizhub.com/seo/custom-metal-parts/",
+    "description": "DOCBIZHUB helps companies find manufacturing partners for custom metal parts, CNC machining, laser cutting, sheet metal and welded assemblies.",
+    "inLanguage": "en",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "DOCBIZHUB",
+      "url": "https://docbizhub.com/"
+    }
+  }
+  </script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --dark: #101827;
+      --blue: #1769e0;
+      --light: #f3f6fa;
+      --text: #263449;
+      --muted: #64748b;
+      --white: #ffffff;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--text);
+      line-height: 1.7;
+      background: var(--white);
+    }
+
+    a {
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1120px, 90%);
+      margin: auto;
+    }
+
+    header {
+      background: var(--dark);
+      padding: 20px 0;
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .logo {
+      color: white;
+      font-size: 25px;
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
+
+    .nav-link {
+      color: white;
+      font-size: 14px;
+    }
+
+    .hero {
+      background: linear-gradient(120deg, #101827, #203d60);
+      color: white;
+      padding: 90px 0;
+    }
+
+    .hero-content {
+      max-width: 780px;
+    }
+
+    .eyebrow {
+      color: #9ec5ff;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-size: 13px;
+    }
+
+    h1 {
+      font-size: clamp(36px, 6vw, 58px);
+      line-height: 1.13;
+      margin: 18px 0;
+    }
+
+    .hero p {
+      color: #d7e3f3;
+      font-size: 18px;
+      max-width: 700px;
+      margin-bottom: 28px;
+    }
+
+    .button {
+      display: inline-block;
+      background: var(--blue);
+      color: white;
+      padding: 14px 25px;
+      border-radius: 7px;
+      font-weight: bold;
+      transition: .2s;
+    }
+
+    .button:hover {
+      background: #0d55bb;
+      transform: translateY(-2px);
+    }
+
+    section {
+      padding: 70px 0;
+    }
+
+    .section-light {
+      background: var(--light);
+    }
+
+    h2 {
+      color: var(--dark);
+      font-size: clamp(27px, 4vw, 37px);
+      line-height: 1.25;
+      margin-bottom: 20px;
+    }
+
+    h3 {
+      color: var(--dark);
+      font-size: 20px;
+      margin-bottom: 10px;
+    }
+
+    .intro {
+      max-width: 790px;
+      font-size: 17px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+      margin-top: 32px;
+    }
+
+    .service {
+      background: white;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 27px;
+    }
+
+    .service p {
+      color: var(--muted);
+    }
+
+    .service-icon {
+      font-size: 30px;
+      margin-bottom: 12px;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
+      margin-top: 35px;
+    }
+
+    .step {
+      padding: 25px;
+      border-radius: 10px;
+      background: var(--light);
+    }
+
+    .step-number {
+      color: var(--blue);
+      font-size: 30px;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+
+    .cta {
+      background: var(--dark);
+      color: white;
+      text-align: center;
+    }
+
+    .cta h2 {
+      color: white;
+    }
+
+    .cta p {
+      color: #d7e3f3;
+      max-width: 720px;
+      margin: 0 auto 25px;
+    }
+
+    .faq {
+      border-bottom: 1px solid #e2e8f0;
+      padding: 22px 0;
+    }
+
+    .faq p {
+      color: var(--muted);
+    }
+
+    footer {
+      background: #0b1220;
+      color: #cbd5e1;
+      padding: 28px 0;
+      text-align: center;
+      font-size: 14px;
+    }
+
+    footer a {
+      color: white;
+    }
+
+    @media (max-width: 700px) {
+      .grid,
+      .steps {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding: 65px 0;
+      }
+
+      section {
+        padding: 52px 0;
+      }
+
+      .nav {
+        flex-wrap: wrap;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="container nav">
+    <a class="logo" href="https://docbizhub.com/">DOCBIZHUB</a>
+    <a class="nav-link" href="https://docbizhub.com/">Main Website</a>
+  </div>
+</header>
+
+<main>
+
+  <section class="hero">
+    <div class="container hero-content">
+      <div class="eyebrow">Manufacturing sourcing for European businesses</div>
+
+      <h1>Custom Metal Parts Manufacturing – Made to Your Specifications</h1>
+
+      <p>
+        Looking for a reliable solution for custom metal parts?
+        DOCBIZHUB helps businesses connect with suitable manufacturing
+        partners for CNC machining, laser cutting, sheet metal fabrication
+        and welded metal assemblies.
+      </p>
+
+      <a class="button" href="https://docbizhub.com/#contact">
+        Request a Quote
+      </a>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <h2>Custom Metal Parts for Your Industrial Requirements</h2>
+
+      <p class="intro">
+        Every manufacturing project has specific technical requirements.
+        Whether you need a single prototype, a replacement component or
+        a larger production batch, finding the right manufacturing partner
+        is an important part of the process.
+        <br><br>
+        DOCBIZHUB helps companies communicate their requirements and
+        identify suitable production solutions for custom metal components.
+      </p>
+    </div>
+  </section>
+
+  <section class="section-light">
+    <div class="container">
+      <h2>Manufacturing Services and Capabilities</h2>
+
+      <p class="intro">
+        We focus on helping buyers find suitable partners for a range
+        of metalworking and industrial manufacturing requirements.
+      </p>
+
+      <div class="grid">
+
+        <article class="service">
+          <div class="service-icon">⚙️</div>
+          <h3>CNC Machining</h3>
+          <p>
+            CNC milling and turning for precision metal components,
+            custom parts and technical drawing-based projects.
+          </p>
+        </article>
+
+        <article class="service">
+          <div class="service-icon">✂️</div>
+          <h3>Laser Cutting and Sheet Metal</h3>
+          <p>
+            Custom sheet metal parts, laser-cut components,
+            bending and fabrication requirements.
+          </p>
+        </article>
+
+        <article class="service">
+          <div class="service-icon">🔩</div>
+          <h3>Turned and Milled Components</h3>
+          <p>
+            Precision machined parts produced according to
+            customer drawings, dimensions and specifications.
+          </p>
+        </article>
+
+        <article class="service">
+          <div class="service-icon">🏗️</div>
+          <h3>Welded Structures and Assemblies</h3>
+          <p>
+            Custom welded metal structures, fabricated components
+            and industrial assemblies.
+          </p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <h2>How Does the Process Work?</h2>
+
+      <p class="intro">
+        Our goal is to make it easier for companies to communicate
+        their manufacturing requirements and find an appropriate solution.
+      </p>
+
+      <div class="steps">
+
+        <article class="step">
+          <div class="step-number">01</div>
+          <h3>Send Your Requirements</h3>
+          <p>
+            Share your technical drawings, material requirements,
+            quantities and project details.
+          </p>
+        </article>
+
+        <article class="step">
+          <div class="step-number">02</div>
+          <h3>Review the Project</h3>
+          <p>
+            We review the information and work to identify
+            a suitable manufacturing solution.
+          </p>
+        </article>
+
+        <article class="step">
+          <div class="step-number">03</div>
+          <h3>Discuss Your Quotation</h3>
+          <p>
+            Receive feedback about the project and discuss
+            the next steps for your quotation.
+          </p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="section-light">
+    <div class="container">
+      <h2>Manufacturing Based on Technical Drawings</h2>
+
+      <p class="intro">
+        Have a PDF drawing, CAD file or technical specification?
+        Detailed project information helps determine the manufacturing
+        requirements and identify suitable production capabilities.
+        <br><br>
+        When contacting DOCBIZHUB, include the following information:
+      </p>
+
+      <ul style="margin: 22px 0 0 22px;">
+        <li>Technical drawings or CAD files</li>
+        <li>Material and surface finish requirements</li>
+        <li>Required quantities</li>
+        <li>Dimensions and tolerances</li>
+        <li>Expected delivery requirements</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <h2>Frequently Asked Questions</h2>
+
+      <div class="faq">
+        <h3>Can I request custom metal parts based on my drawings?</h3>
+        <p>
+          Yes. You can contact DOCBIZHUB with your technical drawings
+          and project requirements so that a suitable manufacturing
+          solution can be explored.
+        </p>
+      </div>
+
+      <div class="faq">
+        <h3>What types of metal parts can I request?</h3>
+        <p>
+          Requests can include CNC machined components, turned parts,
+          laser-cut sheet metal, welded structures and custom industrial
+          components.
+        </p>
+      </div>
+
+      <div class="faq">
+        <h3>Can I request a quotation for a production batch?</h3>
+        <p>
+          Yes. Include the required quantity and technical specifications
+          when submitting your project inquiry.
+        </p>
+      </div>
+
+      <div class="faq">
+        <h3>Does DOCBIZHUB manufacture the parts directly?</h3>
+        <p>
+          DOCBIZHUB focuses on connecting buyers with suitable
+          manufacturing partners and coordinating manufacturing
+          inquiries. Production is carried out by the selected
+          manufacturing partner.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="container">
+      <h2>Have a Metal Parts Project?</h2>
+
+      <p>
+        Tell us what you need to manufacture.
+        Share your drawings and project requirements
+        to start a conversation about your project.
+      </p>
+
+      <a class="button" href="https://docbizhub.com/#contact">
+        Contact DOCBIZHUB
+      </a>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <p>
+      © <span id="year">2026</span> DOCBIZHUB.
+      All rights reserved.
+    </p>
+    <p>
+      <a href="https://docbizhub.com/">Visit DOCBIZHUB</a>
+    </p>
+  </div>
+</footer>
+
+<script>
+  document.getElementById("year").textContent =
+    new Date().getFullYear();
+</script>
+
+</body>
+</html>
