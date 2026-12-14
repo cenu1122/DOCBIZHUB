@@ -1,63 +1,101 @@
+
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+
+  <!-- GLAVNA STRANICA -->
   <url>
     <loc>https://docbizhub.com/</loc>
   </url>
-  <url>
-    <loc>https://docbizhub.com/DASHBOARD.html</loc>
-  </url>
-  <url>
-    <loc>https://docbizhub.com/DODAJ_SLIKU.html</loc>
-  </url>
+
+  <!-- POSTOJEĆE JAVNE STRANICE -->
   <url>
     <loc>https://docbizhub.com/FORUM.html</loc>
   </url>
+
   <url>
     <loc>https://docbizhub.com/INTERVJU.html</loc>
   </url>
+
   <url>
     <loc>https://docbizhub.com/JEZICI.html</loc>
   </url>
+
   <url>
     <loc>https://docbizhub.com/KONTAKT.html</loc>
   </url>
-  <url>
-    <loc>https://docbizhub.com/LOGIN.html</loc>
-  </url>
-  <url>
-    <loc>https://docbizhub.com/PORUKE.html</loc>
-  </url>
+
   <url>
     <loc>https://docbizhub.com/POSAO.html</loc>
   </url>
+
   <url>
     <loc>https://docbizhub.com/POSAO_FORUM.html</loc>
   </url>
+
   <url>
     <loc>https://docbizhub.com/POSAO_VIDEO.html</loc>
   </url>
-  <url>
-    <loc>https://docbizhub.com/PRETRAGA.html</loc>
-  </url>
-  <url>
-    <loc>https://docbizhub.com/PRETRAGA_INTERNET.html</loc>
-  </url>
-  <url>
-    <loc>https://docbizhub.com/PRETRAGA_WHATSAPP.html</loc>
-  </url>
-  <url>
-    <loc>https://docbizhub.com/PROFIL.html</loc>
-  </url>
-  <url>
-    <loc>https://docbizhub.com/REGISTRACIJA.html</loc>
-  </url>
+
   <url>
     <loc>https://docbizhub.com/ZABAVA.html</loc>
   </url>
-  <url>
-    <loc>https://docbizhub.com/index.html</loc>
-  </url>
+
   <url>
     <loc>https://docbizhub.com/posao_fpri_.html</loc>
   </url>
+
+  <!-- 13 ENGLESKIH SEO STRANICA -->
+
+  <url>
+    <loc>https://docbizhub.com/seo/custom-metal-parts/</loc>
+  </url>
+
+  <url>
+    <loc>https://docbizhub.com/seo/cnc-machining/</loc>
+  </url>
+
+  <url>
+    <loc>https://docbizhub.com/seo/laser-cutting/</loc>
+  </url>
+
+  <url>
+    <loc>https://docbizhub.com/seo/welded-metal-structures/</loc>
+  </url>
+
+  <url>
+    <loc>https://docbizhub.com/seo/industrial-metal-components/</loc>
+  </url>
+
+  <url>
+    <loc>https://docbizhub.com/seo/sheet-metal-fabrication/</loc>
+  </url>
+
+  <url>
+    <loc>https://docbizhub.com/seo/metal-prototyping/</loc>
+  </url>
+
+  <url>
+    <loc>https://docbizhub.com/seo/custom-aluminium-parts/</loc>
+  </url>
+
+  <url>
+    <loc>https://docbizhub.com/seo/custom-steel-parts/</loc>
+  </url>
+
+  <url>
+    <loc>https://docbizhub.com/seo/industrial-spare-parts/</loc>
+  </url>
+
+  <url>
+    <loc>https://docbizhub.com/seo/metal-enclosures/</loc>
+  </url>
+
+  <url>
+    <loc>https://docbizhub.com/seo/custom-metal-brackets/</loc>
+  </url>
+
+  <url>
+    <loc>https://docbizhub.com/seo/oem-metal-parts/</loc>
+  </url>
+
 </urlset>
