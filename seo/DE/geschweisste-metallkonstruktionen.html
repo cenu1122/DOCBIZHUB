@@ -399,35 +399,25 @@
     </a>
   </section>
 
-  <section class="related">
-    <h2>Weitere Themen und Fertigungsbereiche</h2>
+ 
+  <div id="shared-navigation"></div>
 
-    <p>
-      Entdecken Sie weitere Informationen zu Metallverarbeitung
-      und industrieller Fertigung:
-    </p>
+  <script>
+  fetch("/seo/DE/LINKOVI.html")
+      .then(response => {
+          if (!response.ok) {
+              throw new Error("LINKOVI.html konnte nicht geladen werden.");
+          }
+          return response.text();
+      })
+      .then(html => {
+          document.getElementById("shared-navigation").innerHTML = html;
+      })
+      .catch(error => {
+          console.error("Fehler beim Laden der Navigation:", error);
+      });
+  </script>
 
-    <ul>
-      <li><a href="cnc-bearbeitung.html">CNC-Bearbeitung</a></li>
-      <li><a href="sonderanfertigung-metallteile.html">Metallteile nach Maß</a></li>
-      <li><a href="laserschneiden.html">Laserschneiden</a></li>
-      <li><a href="industrielle-metallkomponenten.html">Industrielle Metallkomponenten</a></li>
-      <li><a href="blechbearbeitung.html">Blechbearbeitung</a></li>
-      <li><a href="metall-prototypen.html">Metallprototypen</a></li>
-      <li><a href="aluminiumteile-nach-mass.html">Aluminiumteile nach Maß</a></li>
-      <li><a href="stahlteile-nach-mass.html">Stahlteile nach Maß</a></li>
-      <li><a href="industrie-ersatzteile.html">Industrie-Ersatzteile</a></li>
-      <li><a href="metallgehaeuse.html">Metallgehäuse</a></li>
-      <li><a href="metallhalterungen.html">Metallhalterungen</a></li>
-      <li><a href="oem-metallteile.html">OEM-Metallteile</a></li>
-    </ul>
-
-    <p style="margin-top:22px;">
-      <a href="../welded-metal-structures/">Welded Metal Structures – English version</a>
-      |
-      <a href="https://docbizhub.com/">DOCBIZHUB Startseite</a>
-    </p>
-  </section>
 
 </main>
 
