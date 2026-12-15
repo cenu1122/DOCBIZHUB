@@ -77,9 +77,12 @@
     <loc>https://docbizhub.com/seo/oem-metal-parts/</loc>
   </url>
 
-  <!-- 14 NJEMAČKIH SEO STRANICA -->
+  <!-- NJEMACKE SEO STRANICE -->
   <url>
     <loc>https://docbizhub.com/seo/DE/cnc-bearbeitung.html</loc>
+  </url>
+  <url>
+    <loc>https://docbizhub.com/seo/DE/cnc-machining.html</loc>
   </url>
   <url>
     <loc>https://docbizhub.com/seo/DE/sonderanfertigung-metallteile.html</loc>
@@ -119,6 +122,9 @@
   </url>
   <url>
     <loc>https://docbizhub.com/seo/DE/anfrage-erstellen.html</loc>
+  </url>
+  <url>
+    <loc>https://docbizhub.com/seo/DE/ocr-dokumente.html</loc>
   </url>
 
 </urlset>
