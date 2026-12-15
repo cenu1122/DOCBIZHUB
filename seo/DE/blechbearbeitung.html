@@ -554,35 +554,25 @@
     </div>
   </section>
 
-  <section class="related">
-    <div class="container">
-      <h2 class="section-title">Weitere Fertigungsbereiche entdecken</h2>
 
-      <p class="section-intro">
-        Entdecken Sie weitere Themen rund um Metallverarbeitung,
-        industrielle Komponenten und kundenspezifische Fertigung.
-      </p>
+  <div id="shared-navigation"></div>
 
-      <div class="related-links">
-        <a href="./cnc-bearbeitung.html">CNC-Bearbeitung</a>
-        <a href="./sonderanfertigung-metallteile.html">Sonderanfertigung von Metallteilen</a>
-        <a href="./laserschneiden.html">Laserschneiden</a>
-        <a href="./geschweisste-metallkonstruktionen.html">Geschweißte Metallkonstruktionen</a>
-        <a href="./industrielle-metallkomponenten.html">Industrielle Metallkomponenten</a>
-        <a href="./metall-prototypen.html">Metall-Prototypen</a>
-        <a href="./aluminiumteile-nach-mass.html">Aluminiumteile nach Maß</a>
-        <a href="./stahlteile-nach-mass.html">Stahlteile nach Maß</a>
-        <a href="./industrie-ersatzteile.html">Industrie-Ersatzteile</a>
-        <a href="./metallgehaeuse.html">Metallgehäuse</a>
-        <a href="./metallhalterungen.html">Metallhalterungen</a>
-        <a href="./oem-metallteile.html">OEM-Metallteile</a>
+  <script>
+  fetch("/seo/DE/LINKOVI.html")
+      .then(response => {
+          if (!response.ok) {
+              throw new Error("LINKOVI.html konnte nicht geladen werden.");
+          }
+          return response.text();
+      })
+      .then(html => {
+          document.getElementById("shared-navigation").innerHTML = html;
+      })
+      .catch(error => {
+          console.error("Fehler beim Laden der Navigation:", error);
+      });
+  </script>
 
-        <a href="../cnc-machining/">CNC Machining</a>
-        <a href="../sheet-metal-fabrication/">Sheet Metal Fabrication</a>
-        <a href="https://docbizhub.com/">DOCBIZHUB – Startseite</a>
-      </div>
-    </div>
-  </section>
 
 </main>
 
