@@ -1,2333 +1,799 @@
 
-<!doctype html>
+<!DOCTYPE html>
 <html lang="de">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>DOCBIZHUB – OCR-Dokumente</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Geschäftsanzeige veröffentlichen – DOCBIZHUB</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
-:root {
-  font-family: Inter, Arial, sans-serif;
-  color: #172033;
-  background: #f4f7fb;
-}
 * { box-sizing: border-box; }
-body { margin: 0; padding: 24px 14px; }
-.wrap { max-width: 1450px; margin: auto; }
 
-.panel {
-  background: white;
-  border: 1px solid #e3e9f2;
-  border-radius: 18px;
-  padding: 24px;
-  box-shadow: 0 12px 35px #1720330c;
+body {
+    margin: 0;
+    padding: 25px 15px;
+    font-family: Arial, sans-serif;
+    background: #f2f5f8;
+    color: #253247;
 }
 
-h1 { margin: 0 0 8px; font-size: 26px; }
-h3 { margin-bottom: 12px; }
-.muted { color: #64748b; line-height: 1.55; }
-
-button, .filebtn {
-  border: 0;
-  border-radius: 10px;
-  background: #1d4ed8;
-  color: white;
-  padding: 11px 16px;
-  font-weight: 650;
-  cursor: pointer;
+.container {
+    max-width: 850px;
+    margin: auto;
+    background: white;
+    padding: 28px;
+    border-radius: 12px;
+    box-shadow: 0 4px 18px rgba(0,0,0,.08);
 }
-button:disabled { opacity: .5; cursor: wait; }
-.secondary { background: #e8eef8; color: #20304a; }
 
-input, select {
-  padding: 11px;
-  border: 1px solid #d6deea;
-  border-radius: 9px;
-  width: 100%;
-  font: inherit;
-}
-input[type=file] { display: none; }
+h1 { margin-top: 0; color: #173b63; }
+h2 { color: #173b63; font-size: 19px; }
+p { line-height: 1.5; }
 
-.actions, .row {
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
-  align-items: center;
+.section {
+    border-top: 1px solid #e3e8ef;
+    margin-top: 25px;
+    padding-top: 18px;
 }
-.row { justify-content: space-between; }
-.actions { margin: 15px 0; }
 
-.status {
-  padding: 12px;
-  background: #f1f5f9;
-  border-radius: 10px;
-  color: #334155;
-  margin: 14px 0;
-  white-space: pre-wrap;
+label {
+    display: block;
+    font-weight: bold;
+    margin: 14px 0 6px;
 }
-progress { width: 100%; height: 10px; }
+
+input, textarea, select {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #cbd4df;
+    border-radius: 6px;
+    font-size: 15px;
+    background: white;
+}
 
 textarea {
-  width: 100%;
-  min-height: 350px;
-  border: 1px solid #d6deea;
-  border-radius: 12px;
-  padding: 14px;
-  font: 14px/1.6 Arial, sans-serif;
-  resize: vertical;
+    min-height: 120px;
+    resize: vertical;
 }
 
-.drop {
-  margin: 22px 0;
-  border: 2px dashed #9aabc2;
-  border-radius: 15px;
-  padding: 34px 18px;
-  text-align: center;
-  background: #f8fbff;
-}
-.drop.drag {
-  border-color: #2563eb;
-  background: #eff6ff;
-}
-.drop strong {
-  display: block;
-  margin-bottom: 8px;
-  font-size: 18px;
+button {
+    border: 0;
+    border-radius: 6px;
+    padding: 12px 18px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: bold;
 }
 
-.preview-section {
-  margin-top: 25px;
-  border-top: 1px solid #e3e9f2;
-  padding-top: 20px;
+.primary { background: #1769aa; color: white; }
+.secondary { background: #e8edf3; color: #253247; }
+
+button:disabled {
+    opacity: .55;
+    cursor: not-allowed;
 }
 
-.viewer-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 18px;
-  margin-top: 16px;
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 14px;
 }
 
-.viewer-card {
-  min-width: 0;
-  border: 1px solid #dce4ef;
-  border-radius: 13px;
-  overflow: hidden;
-  background: white;
+.auth-box {
+    background: #f5f8fb;
+    border: 1px solid #dce4ed;
+    border-radius: 8px;
+    padding: 17px;
+    margin: 15px 0;
 }
 
-.viewer-heading {
-  padding: 13px 15px;
-  background: #f1f5f9;
-  border-bottom: 1px solid #dce4ef;
-  font-weight: 700;
+.hidden { display: none; }
+
+.status {
+    margin-top: 15px;
+    padding: 12px;
+    border-radius: 6px;
+    display: none;
+    white-space: pre-wrap;
 }
 
-.viewer-body {
-  height: 650px;
-  background: #e9eef5;
-  overflow: auto;
-  padding: 12px;
+.success { display: block; background: #e7f7ed; color: #176333; }
+.error { display: block; background: #fdecec; color: #a12626; }
+.info { display: block; background: #eaf2fb; color: #174b7c; }
+
+.small {
+    font-size: 13px;
+    color: #64748b;
 }
 
-.original-frame {
-  width: 100%;
-  height: 100%;
-  min-height: 600px;
-  border: 0;
-  background: white;
+.file-list {
+    margin-top: 10px;
+    font-size: 14px;
 }
 
-.original-image {
-  display: block;
-  max-width: 100%;
-  height: auto;
-  margin: 0 auto;
-  background: white;
-  box-shadow: 0 3px 15px #17203325;
-}
-
-.original-empty {
-  color: #64748b;
-  text-align: center;
-  padding: 50px 15px;
-  line-height: 1.6;
-}
-
-.ocr-viewer {
-  width: 100%;
-  min-height: 100%;
-  border: 0;
-  background: white;
-  padding: 16px;
-  color: #172033;
-  font: 14px/1.7 Arial, sans-serif;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-}
-
-.ocr-viewer {
-  tab-size: 8;
-  white-space: pre;
-  overflow-x: auto;
-}
-
-.auth-panel { max-width: 460px; margin: 45px auto; }
-.auth-panel h1 { margin-bottom: 10px; }
-.auth-panel input { margin: 7px 0 12px; }
-
-.auth-message {
-  padding: 12px;
-  margin-top: 12px;
-  border-radius: 9px;
-  background: #f1f5f9;
-  white-space: pre-wrap;
-  color: #334155;
-}
-
-.userbar {
-  background: #eff6ff;
-  border: 1px solid #dbeafe;
-  padding: 12px;
-  border-radius: 10px;
-  margin: 15px 0;
-}
-
-.hidden { display: none !important; }
-small { color: #64748b; }
-
-.feature-section {
-  margin-top: 25px;
-  padding-top: 20px;
-  border-top: 1px solid #e3e9f2;
-}
-
-.feature-section h3 {
-  margin-top: 0;
-}
-
-.feature-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
-}
-
-.feature-box {
-  min-width: 0;
-  border: 1px solid #dce4ef;
-  border-radius: 13px;
-  padding: 16px;
-  background: #fbfdff;
-}
-
-.feature-box textarea {
-  min-height: 220px;
-  margin-top: 12px;
-}
-
-.feature-box select {
-  margin: 10px 0;
-}
-
-.export-actions {
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
-  margin-top: 12px;
-}
-
-@media(max-width:850px) {
-  .viewer-grid { grid-template-columns: 1fr; }
-  .viewer-body { height: 500px; }
-}
-@media(max-width:700px) {
-  .feature-grid { grid-template-columns: 1fr; }
-}
 @media(max-width:600px) {
-  .panel { padding: 17px; }
-  h1 { font-size: 22px; }
-  body { padding: 10px; }
-}
-
-/* OCR-Textebene über der Originalseite */
-.ocr-image-wrapper {
-  position: relative;
-  width: 100%;
-  margin: 0 auto;
-  background: white;
-}
-
-.ocr-image-wrapper img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-.ocr-text-layer {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-
-.ocr-word {
-  position: absolute;
-  display: block;
-  overflow: hidden;
-  white-space: nowrap;
-  line-height: 1;
-  color: #172033;
-  background: rgba(255,255,255,.88);
-  border-radius: 1px;
-  pointer-events: auto;
-  user-select: text;
+    .container { padding: 18px; }
 }
 </style>
 </head>
 
 <body>
-<div class="wrap">
 
+<div class="container">
 
-<!-- ANMELDUNG -->
-<section id="authSection" class="panel auth-panel">
-
-  <h1>DOCBIZHUB</h1>
-  <p class="muted">
-    Melden Sie sich an. Wenn Sie noch kein Benutzerkonto haben,
-    wird dieses automatisch für Sie erstellt.
-  </p>
-
-  <div id="loginForm">
-    <h3>Anmeldung</h3>
-
-    <label>E-Mail-Adresse</label>
-    <input id="loginEmail" type="email" autocomplete="email">
-
-    <label>Passwort</label>
-    <input id="loginPassword" type="password" autocomplete="current-password">
-
-    <button id="loginButton" style="width:100%">
-      Anmelden / Konto automatisch erstellen
-    </button>
-  </div>
-
-  <div id="authMessage" class="auth-message">
-    Bitte geben Sie Ihre E-Mail-Adresse und Ihr Passwort ein.
-  </div>
-</section>
-
-
-<!-- OCR-ANWENDUNG -->
-<main id="appSection" class="panel hidden">
-
-  <div class="row">
-    <div>
-      <h1>DOCBIZHUB – OCR-Dokumente</h1>
-      <p class="muted">Benutzerbereich zur Dokumentenverarbeitung.</p>
-    </div>
-    <button id="logoutButton" class="secondary">Abmelden</button>
-  </div>
-
-  <div class="userbar">
-    <b>Angemeldeter Benutzer:</b>
-    <span id="userEmail"></span>
-  </div>
-
-  <div class="drop" id="drop">
-    <strong>Ziehen Sie ein Dokument oder Bild hierher</strong>
-    <span class="muted">
-      PDF, JPG, PNG, WEBP, BMP, TXT, DOCX und XLSX
-    </span>
-    <br><br>
-    <label class="filebtn" for="files">Dateien auswählen</label>
-    <input id="files" type="file" multiple
-      accept=".pdf,.jpg,.jpeg,.png,.webp,.bmp,.txt,.docx,.xlsx">
-  </div>
-
-  <div class="row">
-    <b>OCR-Sprache</b>
-    <select id="lang" style="max-width:260px">
-      <option value="eng">Englisch</option>
-      <option value="eng+deu">Englisch + Deutsch</option>
-      <option value="eng+hrv">Englisch + Kroatisch</option>
-    </select>
-  </div>
-
-  <div class="status" id="status">
-    Anmeldung erfolgreich. Bereit zum Hochladen.
-  </div>
-
-  <progress id="progress" value="0" max="100"></progress>
-
-  <div class="actions">
-    <button id="extract" disabled>OCR starten</button>
-    <button id="copy" class="secondary">Text kopieren</button>
-    <button id="download" class="secondary">TXT herunterladen</button>
-    <button id="clear" class="secondary">Leeren</button>
-  </div>
-
-  <!-- ORIGINALDOKUMENT UND OCR-TEXT -->
-  <div class="preview-section">
-
-    <div class="row">
-      <b>Originaldokument und OCR-Vorschau</b>
-
-      <select id="documentSelect" disabled style="max-width:260px">
-        <option value="">Dokument auswählen</option>
-      </select>
-
-      <select id="pageSelect" disabled style="max-width:160px">
-        <option value="0">Seite 1</option>
-      </select>
-    </div>
-
-    <div class="viewer-grid">
-
-      <!-- LINKS: ORIGINAL-PDF -->
-      <section class="viewer-card">
-        <div class="viewer-heading">
-          ORIGINALDOKUMENT
-        </div>
-
-        <div class="viewer-body" id="originalPreview">
-          <div class="original-empty">
-            <p>📄</p>
-            Das hochgeladene Original-PDF oder Bild
-            wird hier angezeigt.
-          </div>
-        </div>
-      </section>
-
-      <!-- RECHTS: OCR -->
-      <section class="viewer-card">
-        <div class="viewer-heading">
-          OCR – ERKANNTER TEXT
-        </div>
-
-        <div class="viewer-body" style="padding:0">
-          <pre id="ocrPreview" class="ocr-viewer">Der erkannte Text wird hier angezeigt.</pre>
-        </div>
-      </section>
-
-    </div>
-
-    <p class="muted">
-      Das Originaldokument wird links und das OCR-Ergebnis rechts angezeigt.
-      Die Originaldatei wird nicht verändert.
+    <h1>Geschäftsanzeige veröffentlichen</h1>
+    <p>
+        Veröffentlichen Sie eine Geschäftsanzeige und fügen Sie bei Bedarf
+        technische Zeichnungen, Dokumentationen und weitere Anlagen hinzu.
     </p>
 
-  </div>
+    <div class="section">
+        <h2>Benutzerkonto (optional)</h2>
 
-  <div style="margin-top:25px">
-    <label for="output">
-      <b>Erkannter und bearbeiteter Text</b>
-    </label>
+        <div id="authStatus" class="auth-box">
+            <p>
+                Sie können eine Anzeige als Gast veröffentlichen oder sich
+                mit Ihrem Benutzerkonto anmelden. Wenn Sie noch kein Konto
+                haben, können Sie sich registrieren.
+            </p>
 
-    <textarea id="output"
-      placeholder="Der aus den Dokumenten extrahierte Text wird hier angezeigt..."
-      spellcheck="false"></textarea>
-  </div>
+            <label for="authEmail">E-Mail-Adresse</label>
+            <input
+                type="email"
+                id="authEmail"
+                placeholder="Ihre E-Mail-Adresse"
+                autocomplete="email"
+            >
 
-  <!-- DOKUMENTE HERUNTERLADEN -->
-  <div class="feature-section">
-    <h3>Verarbeitetes Dokument herunterladen</h3>
-    <p class="muted">
-      Laden Sie das OCR-Ergebnis als PDF-, Word- oder Excel-Dokument herunter.
-    </p>
+            <label for="authPassword">Passwort</label>
+            <input
+                type="password"
+                id="authPassword"
+                placeholder="Passwort"
+                autocomplete="current-password"
+            >
 
-    <div class="export-actions">
-      <button id="downloadPDF">Durchsuchbares PDF herunterladen</button>
-      <button id="downloadWord" class="secondary">Word DOCX herunterladen</button>
-      <button id="downloadExcel" class="secondary">Excel XLSX herunterladen</button>
+            <div class="actions">
+                <button class="secondary" type="button" onclick="login()">
+                    Anmelden
+                </button>
+
+                <button class="secondary" type="button" onclick="register()">
+                    Registrieren
+                </button>
+            </div>
+        </div>
+
+        <div id="loggedInBox" class="auth-box hidden">
+            <p id="loggedInText"></p>
+            <button class="secondary" type="button" onclick="logout()">
+                Abmelden
+            </button>
+        </div>
     </div>
-  </div>
 
-  <!-- AUTOMATISCHE ÜBERSETZUNG -->
-  <div class="feature-section">
-    <h3>Automatische Dokumentübersetzung</h3>
-    <p class="muted">
-      Übersetzen Sie den erkannten Text in die ausgewählte Sprache.
-    </p>
+    <div class="section">
+        <h2>Kontaktdaten</h2>
+        <p class="small">
+            Gäste geben ihre Kontaktdaten manuell ein.
+            Registrierte Benutzer können die E-Mail-Adresse ihres Profils verwenden.
+        </p>
 
-    <div class="feature-box">
-      <label for="targetLanguage"><b>Zielsprache</b></label>
+        <label for="contactName">Ansprechpartner / Unternehmen *</label>
+        <input
+            id="contactName"
+            type="text"
+            required
+            placeholder="Vor- und Nachname oder Firmenname"
+        >
 
-      <select id="targetLanguage">
-        <option value="en">Englisch</option>
-        <option value="bs">Bosnisch</option>
-        <option value="hr">Kroatisch</option>
-        <option value="sr">Serbisch</option>
-        <option value="de">Deutsch</option>
-        <option value="fr">Französisch</option>
-        <option value="it">Italienisch</option>
-        <option value="es">Spanisch</option>
-        <option value="tr">Türkisch</option>
-        <option value="ar">Arabisch</option>
-        <option value="ru">Russisch</option>
-        <option value="zh">Chinesisch</option>
-      </select>
+        <label for="contactEmail">Kontakt-E-Mail-Adresse *</label>
+        <input
+            id="contactEmail"
+            type="email"
+            required
+            placeholder="kontakt@unternehmen.de"
+        >
 
-      <button id="translateButton">Dokument übersetzen</button>
+        <label for="contactPhone">Telefon</label>
+        <input
+            id="contactPhone"
+            type="tel"
+            placeholder="+49 ..."
+        >
     </div>
-  </div>
 
-  <!-- KI-FUNKTIONEN -->
-  <div class="feature-section">
-    <h3>KI-Dokumentenanalyse</h3>
-    <p class="muted">
-      Nutzen Sie KI, um das Dokument zusammenzufassen und wichtige Informationen zu extrahieren.
-    </p>
+    <div class="section">
+        <h2>Anzeigendaten</h2>
 
-    <div class="actions">
-      <button id="summaryButton">KI-Zusammenfassung erstellen</button>
-      <button id="extractDataButton" class="secondary">
-        Wichtige Daten extrahieren
-      </button>
+        <label for="title">Anzeigentitel *</label>
+        <input
+            id="title"
+            type="text"
+            required
+            placeholder="Geben Sie den Titel der Anzeige ein"
+        >
+
+        <label for="adType">Anzeigentyp *</label>
+        <select id="adType" required>
+            <option value="">Bitte auswählen</option>
+            <option value="POTRAŽNJA">Gesuch</option>
+            <option value="PONUDA">Angebot</option>
+            <option value="POSAO">Arbeit / Auftrag</option>
+            <option value="SARADNJA">Geschäftliche Zusammenarbeit</option>
+        </select>
+
+        <label for="jobType">Art der Tätigkeit</label>
+        <input
+            id="jobType"
+            type="text"
+            placeholder="Z. B. CNC-Bearbeitung, Montage, Konstruktion"
+        >
+
+        <label for="city">Stadt *</label>
+        <input id="city" type="text" required>
+
+        <label for="postalCode">Postleitzahl</label>
+        <input id="postalCode" type="text">
+
+        <label for="country">Land *</label>
+        <input id="country" type="text" required value="Deutschland">
+
+        <label for="market">Zielmarkt</label>
+        <input
+            id="market"
+            type="text"
+            placeholder="Z. B. Deutschland, Österreich, Schweiz"
+        >
+
+        <label for="seeking">Was suchen oder bieten Sie an?</label>
+        <textarea
+            id="seeking"
+            placeholder="Beschreiben Sie, was Sie suchen oder anbieten."
+        ></textarea>
+
+        <label for="description">Anzeigenbeschreibung *</label>
+        <textarea
+            id="description"
+            required
+            placeholder="Beschreiben Sie Ihre Anzeige ausführlich ..."
+        ></textarea>
+
+        <label for="expiry">Ablaufdatum der Anzeige</label>
+        <input id="expiry" type="date">
+
+        <label for="website">Webseite (optional)</label>
+        <input
+            id="website"
+            type="url"
+            placeholder="https://www.ihrefirma.de"
+        >
     </div>
-  </div>
 
-  <!-- ÜBERSETZUNGS- UND KI-ERGEBNISSE -->
-  <div class="feature-section">
-    <h3>Ergebnisse der Übersetzung und KI-Analyse</h3>
+    <div class="section">
+        <h2>Zeichnungen und Dokumentation</h2>
+        <p>
+            Sie können technische Zeichnungen, PDF-Dokumente, Bilder
+            und weitere geschäftliche Anlagen hinzufügen.
+        </p>
 
-    <textarea id="translatedOutput"
-      placeholder="Hier werden die Übersetzung, die KI-Zusammenfassung oder die extrahierten Daten angezeigt..."
-      spellcheck="false"></textarea>
+        <label for="documents">Dokumente auswählen</label>
+        <input
+            id="documents"
+            type="file"
+            multiple
+            accept=".pdf,.jpg,.jpeg,.png,.webp,.dwg,.dxf,.doc,.docx,.xls,.xlsx,.txt,.zip"
+        >
 
-    <div class="actions">
-      <button id="copyTranslated" class="secondary">
-        Ergebnis kopieren
-      </button>
-      <button id="downloadTranslated" class="secondary">
-        Ergebnis als TXT herunterladen
-      </button>
+        <p class="small">
+            Maximale Dateigröße pro Dokument: 25 MB.
+            Die Dokumente werden im Speicherbereich POSLOVNI_DOKUMENTI gespeichert.
+        </p>
+
+        <div id="fileList" class="file-list"></div>
     </div>
-  </div>
 
-  <p class="muted">
-    Die OCR-Verarbeitung erfolgt im Browser. Diese Version speichert
-    Dokumente nicht dauerhaft auf dem Server. Die Übersetzung und
-    KI-Analyse verwenden eine Supabase Edge Function und auf dem Server
-    gespeicherte API-Schlüssel.
-  </p>
+    <div class="section">
+        <h2>Veröffentlichung</h2>
+        <p class="small">
+            Mit dem Absenden des Formulars bestätigen Sie, dass Sie berechtigt
+            sind, die angegebenen Inhalte und beigefügten Dokumente zu veröffentlichen.
+            Eine Veröffentlichung als Gast erfordert weder eine Registrierung
+            noch eine E-Mail-Bestätigung.
+        </p>
 
-</main>
+        <button
+            id="publishButton"
+            class="primary"
+            type="button"
+            onclick="publishAd()"
+        >
+            ANZEIGE VERÖFFENTLICHEN
+        </button>
+
+        <div id="message" class="status"></div>
+    </div>
+
 </div>
 
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
-
-<!-- Zusätzliche Bibliotheken für PDF- und Word-Export -->
-<script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
-<script src="https://unpkg.com/docx@8.5.0/build/index.umd.js"></script>
-
 <script>
-(() => {
-"use strict";
+/* =====================================================
+   SUPABASE KONFIGURATION
+===================================================== */
 
-/* SUPABASE */
 const SUPABASE_URL = "https://uduwpvdjmanrgpumdrfh.supabase.co";
-const SUPABASE_ANON_KEY = "sb_publishable_IfX6dxz-ILfYK_3VgelcMw_tYOX0y45";
 
-/*
-  DIES IST DER NAME DER SUPABASE EDGE FUNCTION.
-  Die Funktion muss unter diesem Namen bereitgestellt sein.
-*/
-const EDGE_FUNCTION_NAME = "OCR_OREOIZNAVANJE_DOKUMENATA";
+const SUPABASE_ANON_KEY =
+"sb_publishable_IfX6dxz-ILfYK_3VgelcMw_tYOX0y45";
 
-const client = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_ANON_KEY
+const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_ANON_KEY
 );
 
-const $ = id => document.getElementById(id);
+const ADS_TABLE = "OGLASI_NJEMACKA";
+const FILES_TABLE = "OGLASI_UPLOADOVANI_CRTEZI";
+const STORAGE_BUCKET = "POSLOVNI_DOKUMENTI";
 
-let files = [];
-let documents = [];
-let currentDocument = 0;
-let currentPage = 0;
-let busy = false;
+let currentUser = null;
 
-if (window.pdfjsLib) {
-  pdfjsLib.GlobalWorkerOptions.workerSrc =
-    "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+const MAX_FILE_SIZE = 25 * 1024 * 1024;
+
+const allowedExtensions = [
+    "pdf", "jpg", "jpeg", "png", "webp",
+    "dwg", "dxf", "doc", "docx",
+    "xls", "xlsx", "txt", "zip"
+];
+
+/* =====================================================
+   HILFSFUNKTIONEN
+===================================================== */
+
+function showMessage(text, type = "info") {
+    const box = document.getElementById("message");
+    box.textContent = text;
+    box.className = "status " + type;
 }
 
-
-/* -------------------------
-   STATUS
-------------------------- */
-
-function say(message) {
-  $("status").textContent = message;
+function value(id) {
+    return document.getElementById(id).value.trim();
 }
 
-function authMessage(message) {
-  $("authMessage").textContent = message;
+function makeFileId() {
+    if (window.crypto && crypto.randomUUID) {
+        return crypto.randomUUID();
+    }
+
+    return Date.now() + "-" + Math.random().toString(36).slice(2);
 }
 
+function getExtension(filename) {
+    return filename.split(".").pop().toLowerCase();
+}
 
+function safeFileName(filename) {
+    return filename
+        .normalize("NFKD")
+        .replace(/[^a-zA-Z0-9._-]/g, "_")
+        .replace(/_+/g, "_");
+}
 
-/* -------------------------
-   ANMELDUNG UND AUTOMATISCHE REGISTRIERUNG
-------------------------- */
+/* =====================================================
+   ANMELDUNG UND REGISTRIERUNG
+===================================================== */
 
-function displayUser(user) {
-  $("authSection").classList.add("hidden");
-  $("appSection").classList.remove("hidden");
-  $("userEmail").textContent = user.email || "";
-  say("Anmeldung erfolgreich. Bereit zum Hochladen.");
+function displayLoggedIn(user) {
+    currentUser = user;
+
+    document.getElementById("authStatus").classList.add("hidden");
+    document.getElementById("loggedInBox").classList.remove("hidden");
+
+    document.getElementById("loggedInText").textContent =
+        "Sie sind angemeldet als: " + (user.email || "Benutzer");
+
+    if (user.email) {
+        document.getElementById("contactEmail").value = user.email;
+    }
 }
 
 function displayLoggedOut() {
-  $("appSection").classList.add("hidden");
-  $("authSection").classList.remove("hidden");
-  $("userEmail").textContent = "";
-  resetWorkspace();
+    currentUser = null;
+
+    document.getElementById("authStatus").classList.remove("hidden");
+    document.getElementById("loggedInBox").classList.add("hidden");
+    document.getElementById("loggedInText").textContent = "";
 }
 
-$("loginButton").addEventListener("click", async () => {
-  const email = $("loginEmail").value.trim();
-  const password = $("loginPassword").value;
-
-  if (!email || !password) {
-    authMessage("Bitte geben Sie Ihre E-Mail-Adresse und Ihr Passwort ein.");
-    return;
-  }
-
-  if (password.length < 8) {
-    authMessage("Das Passwort muss mindestens 8 Zeichen enthalten.");
-    return;
-  }
-
-  const button = $("loginButton");
-  button.disabled = true;
-  authMessage("Anmeldung wird durchgeführt...");
-
-  try {
-    // Zuerst versuchen, einen bestehenden Benutzer anzumelden.
-    const { data: loginData, error: loginError } =
-      await client.auth.signInWithPassword({
-        email,
-        password
-      });
-
-    if (!loginError && loginData.user) {
-      displayUser(loginData.user);
-      return;
-    }
-
-    // Nur bei ungültigen Anmeldedaten wird eine Registrierung versucht.
-    // Andere Fehler, z. B. fehlende E-Mail-Bestätigung, werden angezeigt.
-    if (
-      loginError &&
-      loginError.code !== "invalid_credentials" &&
-      loginError.code !== "user_not_found"
-    ) {
-      throw loginError;
-    }
-
-    authMessage("Noch kein Benutzerkonto gefunden. Konto wird automatisch erstellt...");
-
-    const { data: registerData, error: registerError } =
-      await client.auth.signUp({
-        email,
-        password
-      });
-
-    if (registerError) {
-      throw registerError;
-    }
-
-    // Bei deaktivierter E-Mail-Bestätigung sollte Supabase
-    // direkt eine aktive Sitzung zurückgeben.
-    if (registerData.session && registerData.user) {
-      displayUser(registerData.user);
-      return;
-    }
-
-    // Supabase kann bei bereits registrierten E-Mail-Adressen
-    // eine Registrierung ohne Sitzung zurückgeben.
-    if (
-      registerData.user &&
-      registerData.user.identities &&
-      registerData.user.identities.length === 0
-    ) {
-      throw new Error(
-        "Für diese E-Mail-Adresse besteht bereits ein Benutzerkonto. Bitte überprüfen Sie Ihr Passwort."
-      );
-    }
-
-    authMessage(
-      "Das Benutzerkonto wurde erstellt, aber es konnte keine aktive Sitzung gestartet werden. Bitte prüfen Sie die Supabase-Einstellungen: Die E-Mail-Bestätigung muss deaktiviert sein."
-    );
-
-  } catch (error) {
-    authMessage("Anmeldung fehlgeschlagen: " + error.message);
-  } finally {
-    button.disabled = false;
-  }
-});
-
-$("logoutButton").addEventListener("click", async () => {
-  $("logoutButton").disabled = true;
-
-  try {
-    const { error } = await client.auth.signOut();
-
-    if (error) throw error;
-
-    displayLoggedOut();
-
-  } catch (error) {
-    say("Fehler bei der Abmeldung: " + error.message);
-  } finally {
-    $("logoutButton").disabled = false;
-  }
-});
-
-async function checkSession() {
-  const { data, error } = await client.auth.getSession();
-
-  if (error) {
-    displayLoggedOut();
-    authMessage("Fehler: " + error.message);
-    return;
-  }
-
-  if (data.session?.user) {
-    displayUser(data.session.user);
-  } else {
-    displayLoggedOut();
-  }
-}
-
-client.auth.onAuthStateChange((event, session) => {
-  if (session?.user) {
-    displayUser(session.user);
-  } else {
-    displayLoggedOut();
-  }
-});
-
-checkSession();
-
-
-/* -------------------------
-   DOKUMENTE HOCHLADEN
-------------------------- */
-
-function setFiles(list) {
-  files = list;
-
-  say(files.length
-    ? `Ausgewählte Dateien: ${files.length}\n${files.map(f => f.name).join("\n")}`
-    : "Es wurde keine Datei ausgewählt."
-  );
-
-  $("extract").disabled = !files.length || busy;
-}
-
-$("files").addEventListener("change", e => {
-  setFiles([...e.target.files]);
-});
-
-["dragenter", "dragover"].forEach(event => {
-  $("drop").addEventListener(event, e => {
-    e.preventDefault();
-    $("drop").classList.add("drag");
-  });
-});
-
-["dragleave", "drop"].forEach(event => {
-  $("drop").addEventListener(event, e => {
-    e.preventDefault();
-    $("drop").classList.remove("drag");
-  });
-});
-
-$("drop").addEventListener("drop", e => {
-  setFiles([...e.dataTransfer.files]);
-});
-
-
-/* -------------------------
-   HILFSFUNKTIONEN
-------------------------- */
-
-function readDataURL(blob) {
-  return new Promise((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onload = () => resolve(reader.result);
-    reader.onerror = reject;
-    reader.readAsDataURL(blob);
-  });
-}
-
-function loadImage(src) {
-  return new Promise((resolve, reject) => {
-    const img = new Image();
-    img.onload = () => resolve(img);
-    img.onerror = reject;
-    img.src = src;
-  });
-}
-
-
-/* -------------------------
-   BILDER OCR-ERKENNUNG
-------------------------- */
-
-async function ocrImage(blob, label) {
-  say("Verbesserte OCR-Verarbeitung: " + label);
-
-  const imageURL = await readDataURL(blob);
-  const img = await loadImage(imageURL);
-
-  const upscale = 1.5;
-
-  const ocrCanvas = document.createElement("canvas");
-  ocrCanvas.width = Math.round(img.naturalWidth * upscale);
-  ocrCanvas.height = Math.round(img.naturalHeight * upscale);
-
-  const ctx = ocrCanvas.getContext("2d", {
-    willReadFrequently: true
-  });
-
-  // Kontrast verbessern und in Graustufen umwandeln.
-  ctx.filter = "grayscale(1) contrast(1.35)";
-  ctx.drawImage(
-    img,
-    0,
-    0,
-    ocrCanvas.width,
-    ocrCanvas.height
-  );
-  ctx.filter = "none";
-
-  const pdfCanvas = document.createElement("canvas");
-  pdfCanvas.width = img.naturalWidth;
-  pdfCanvas.height = img.naturalHeight;
-
-  pdfCanvas.getContext("2d").drawImage(img, 0, 0);
-
-  const pdfImageURL = pdfCanvas.toDataURL("image/png");
-
-  const result = await Tesseract.recognize(
-    ocrCanvas,
-    $("lang").value,
-    {
-      logger: m => {
-        if (m.progress != null) {
-          $("progress").value = Math.round(m.progress * 100);
-          say(
-            "OCR: " + label + " – " +
-            Math.round(m.progress * 100) + "%"
-          );
-        }
-      }
-    }
-  );
-
-  const words = (result.data.words || [])
-    .filter(w => w.text && w.bbox)
-    .map(w => ({
-      text: w.text,
-      originalText: w.text,
-      confidence: w.confidence || 0,
-      bbox: {
-        x0: w.bbox.x0 / upscale,
-        y0: w.bbox.y0 / upscale,
-        x1: w.bbox.x1 / upscale,
-        y1: w.bbox.y1 / upscale
-      }
-    }));
-
-  return {
-    imageURL,
-    pdfImageURL,
-    width: img.naturalWidth,
-    height: img.naturalHeight,
-    words,
-    text: result.data.text || ""
-  };
-}
-
-
-/* -------------------------
-   ERWEITERTE LAYOUT-ERKENNUNG
-------------------------- */
-
-// Wörter anhand ihrer tatsächlichen vertikalen Position gruppieren.
-function getOrderedWords(page) {
-  const sorted = [...(page.words || [])]
-    .filter(w => w.text && w.bbox)
-    .sort((a, b) => {
-      const ay = (a.bbox.y0 + a.bbox.y1) / 2;
-      const by = (b.bbox.y0 + b.bbox.y1) / 2;
-      return ay - by || a.bbox.x0 - b.bbox.x0;
-    });
-
-  const rows = [];
-
-  for (const word of sorted) {
-    const top = word.bbox.y0;
-    const bottom = word.bbox.y1;
-    const center = (top + bottom) / 2;
-    const height = Math.max(1, bottom - top);
-
-    let bestRow = null;
-    let bestScore = Infinity;
-
-    for (const row of rows) {
-      const overlap = Math.max(
-        0,
-        Math.min(bottom, row.bottom) -
-        Math.max(top, row.top)
-      );
-
-      const minHeight = Math.min(height, row.height);
-      const overlapRatio = overlap / minHeight;
-
-      const distance = Math.abs(center - row.centerY);
-      const tolerance = Math.max(5, height * 0.45, row.height * 0.45);
-
-      if (overlapRatio >= 0.35 || distance <= tolerance) {
-        const score = distance / Math.max(1, tolerance);
-
-        if (score < bestScore) {
-          bestScore = score;
-          bestRow = row;
-        }
-      }
-    }
-
-    if (!bestRow) {
-      bestRow = {
-        top,
-        bottom,
-        centerY: center,
-        height,
-        words: []
-      };
-
-      rows.push(bestRow);
-    }
-
-    bestRow.words.push(word);
-
-    bestRow.top = Math.min(bestRow.top, top);
-    bestRow.bottom = Math.max(bestRow.bottom, bottom);
-    bestRow.centerY = (bestRow.top + bestRow.bottom) / 2;
-    bestRow.height = bestRow.bottom - bestRow.top;
-  }
-
-  rows.sort((a, b) => a.centerY - b.centerY);
-
-  rows.forEach(row => {
-    row.words.sort((a, b) => a.bbox.x0 - b.bbox.x0);
-  });
-
-  return rows.map(row => row.words);
-}
-
-// Spalten in Rechnungsüberschriften erkennen.
-function detectInvoiceColumns(rows) {
-  const normalize = value =>
-    String(value || "")
-      .toLowerCase()
-      .replace(/[^\p{L}\p{N}]/gu, "");
-
-  for (let i = 0; i < rows.length; i++) {
-    const words = rows[i];
-
-    const header = words.map(w => normalize(w.text));
-
-    const findIndex = patterns =>
-      header.findIndex(value =>
-        patterns.some(pattern => value.includes(pattern))
-      );
-
-    const descriptionIndex = findIndex(["description", "beschreibung", "product"]);
-    const qtyIndex = findIndex(["qty", "quantity", "menge"]);
-    const unitIndex = findIndex(["unit", "price", "preis"]);
-    const amountIndex = findIndex(["amount", "total", "gesamtbetrag"]);
-
-    if (
-      descriptionIndex !== -1 &&
-      qtyIndex !== -1 &&
-      amountIndex !== -1
-    ) {
-      const descriptionX =
-        (words[descriptionIndex].bbox.x0 +
-         words[descriptionIndex].bbox.x1) / 2;
-
-      const qtyX =
-        (words[qtyIndex].bbox.x0 +
-         words[qtyIndex].bbox.x1) / 2;
-
-      const unitX = unitIndex !== -1
-        ? (words[unitIndex].bbox.x0 +
-           words[unitIndex].bbox.x1) / 2
-        : (qtyX + (
-            (words[amountIndex].bbox.x0 +
-             words[amountIndex].bbox.x1) / 2
-          )) / 2;
-
-      const amountX =
-        (words[amountIndex].bbox.x0 +
-         words[amountIndex].bbox.x1) / 2;
-
-      const anchors = [
-        descriptionX,
-        qtyX,
-        unitX,
-        amountX
-      ].sort((a, b) => a - b);
-
-      return {
-        headerIndex: i,
-        boundaries: [
-          (anchors[0] + anchors[1]) / 2,
-          (anchors[1] + anchors[2]) / 2,
-          (anchors[2] + anchors[3]) / 2
-        ]
-      };
-    }
-  }
-
-  return null;
-}
-
-// Wörter den entsprechenden Spalten zuordnen.
-function formatTableRow(words, boundaries) {
-  const columns = ["", "", "", ""];
-
-  for (const word of words) {
-    const centerX =
-      (word.bbox.x0 + word.bbox.x1) / 2;
-
-    let column = 0;
-
-    while (
-      column < boundaries.length &&
-      centerX > boundaries[column]
-    ) {
-      column++;
-    }
-
-    columns[column] +=
-      (columns[column] ? " " : "") + word.text;
-  }
-
-  return columns.join("\t").trimEnd();
-}
-
-// Hauptfunktion zur Rekonstruktion des Textes.
-function pageText(page) {
-  if (!page.words?.length) {
-    return page.text || "";
-  }
-
-  const rows = getOrderedWords(page);
-  const table = detectInvoiceColumns(rows);
-
-  const output = [];
-
-  rows.forEach((words, index) => {
-    const line = words.map(w => w.text).join(" ");
-
-    if (!table) {
-      // Abstände zwischen weit auseinanderliegenden Textblöcken erhalten.
-      const parts = [];
-
-      for (let i = 0; i < words.length; i++) {
-        const word = words[i];
-
-        if (i > 0) {
-          const previous = words[i - 1];
-          const gap = word.bbox.x0 - previous.bbox.x1;
-          const averageHeight = Math.max(
-            1,
-            (word.bbox.y1 - word.bbox.y0 +
-             previous.bbox.y1 - previous.bbox.y0) / 2
-          );
-
-          parts.push(gap > averageHeight * 2 ? "    " : " ");
-        }
-
-        parts.push(word.text);
-      }
-
-      output.push(parts.join(""));
-      return;
-    }
-
-    if (index === table.headerIndex) {
-      output.push(
-        formatTableRow(words, table.boundaries)
-      );
-      output.push(
-        "------------------------------------------------------------"
-      );
-      return;
-    }
-
-    if (index > table.headerIndex) {
-      const normalized = line.toLowerCase();
-
-      // Tabellenende bei Rechnungen erkennen.
-      if (
-        /\b(subtotal|total|tax|gst|vat|gesamtbetrag|steuer)\b/i.test(normalized)
-      ) {
-        output.push("");
-        output.push(line);
+async function refreshAuth() {
+    const { data, error } = await supabaseClient.auth.getUser();
+
+    if (error || !data.user) {
+        displayLoggedOut();
         return;
-      }
-
-      output.push(
-        formatTableRow(words, table.boundaries)
-      );
-      return;
     }
 
-    output.push(line);
-  });
-
-  return output.join("\n");
+    displayLoggedIn(data.user);
 }
 
-function buildDocumentText(doc) {
-  if (doc.pages?.length) {
-    return doc.pages.map((page, index) =>
-      `--- Seite ${index + 1} ---\n${pageText(page)}`
-    ).join("\n\n");
-  }
+async function login() {
+    const email = value("authEmail");
+    const password = document.getElementById("authPassword").value;
 
-  return doc.text || "";
-}
-
-function updateOutput() {
-  $("output").value = documents.map(doc =>
-    `========== ${doc.name} ==========\n${buildDocumentText(doc)}`
-  ).join("\n\n");
-}
-
-
-/* -------------------------
-   PDF-VERARBEITUNG
-------------------------- */
-
-async function processPDF(file) {
-  const data = new Uint8Array(await file.arrayBuffer());
-
-  // Das Original-PDF bleibt für die Anzeige erhalten.
-  const originalURL = URL.createObjectURL(file);
-
-  const pdf = await pdfjsLib.getDocument({ data }).promise;
-  const pages = [];
-
-  for (let p = 1; p <= pdf.numPages; p++) {
-    say(`PDF ${file.name}: Seite ${p}/${pdf.numPages}`);
-
-    $("progress").value = Math.round(
-      (p - 1) / pdf.numPages * 100
-    );
-
-    const page = await pdf.getPage(p);
-    const viewport = page.getViewport({ scale: 3.5 });
-
-    const canvas = document.createElement("canvas");
-    const ctx = canvas.getContext("2d");
-
-    canvas.width = viewport.width;
-    canvas.height = viewport.height;
-
-    await page.render({
-      canvasContext: ctx,
-      viewport
-    }).promise;
-
-    const blob = await new Promise(resolve =>
-      canvas.toBlob(resolve, "image/png")
-    );
-
-    if (!blob) {
-      throw new Error("Die PDF-Seite kann nicht verarbeitet werden.");
+    if (!email || !password) {
+        showMessage(
+            "Bitte geben Sie Ihre E-Mail-Adresse und Ihr Passwort ein.",
+            "error"
+        );
+        return;
     }
 
-    const result = await ocrImage(
-      blob,
-      `${file.name} – Seite ${p}`
-    );
-
-    pages.push({
-      ...result,
-      pageNumber: p
-    });
-  }
-
-  return {
-    name: file.name,
-    type: "pdf",
-    originalURL,
-    pageCount: pdf.numPages,
-    pages
-  };
-}
-
-
-/* -------------------------
-   VERARBEITUNG VON BILDERN UND ANDEREN DATEIEN
-------------------------- */
-
-async function processFile(file) {
-  const ext = file.name.split(".").pop().toLowerCase();
-
-  if (["jpg", "jpeg", "png", "webp", "bmp"].includes(ext)) {
-    const originalURL = URL.createObjectURL(file);
-    const result = await ocrImage(file, file.name);
-
-    return {
-      name: file.name,
-      type: "image",
-      originalURL,
-      pages: [{ ...result, pageNumber: 1 }]
-    };
-  }
-
-  if (ext === "pdf") {
-    return await processPDF(file);
-  }
-
-  if (ext === "txt") {
-    return {
-      name: file.name,
-      type: "text",
-      text: await file.text()
-    };
-  }
-
-  if (ext === "docx") {
-    const result = await mammoth.extractRawText({
-      arrayBuffer: await file.arrayBuffer()
-    });
-
-    return {
-      name: file.name,
-      type: "text",
-      text: result.value
-    };
-  }
-
-  if (ext === "xlsx") {
-    const wb = XLSX.read(
-      await file.arrayBuffer(),
-      { type: "array" }
-    );
-
-    const text = wb.SheetNames.map(name =>
-      `--- ${name} ---\n` +
-      XLSX.utils.sheet_to_csv(wb.Sheets[name])
-    ).join("\n\n");
-
-    return {
-      name: file.name,
-      type: "text",
-      text
-    };
-  }
-
-  throw new Error("Nicht unterstütztes Dateiformat: " + ext);
-}
-
-
-/* -------------------------
-   DOKUMENT AUSWÄHLEN
-------------------------- */
-
-function fillDocumentSelect() {
-  const select = $("documentSelect");
-  select.innerHTML = "";
-
-  documents.forEach((doc, index) => {
-    const option = document.createElement("option");
-    option.value = index;
-    option.textContent = doc.name;
-    select.appendChild(option);
-  });
-
-  select.disabled = !documents.length;
-}
-
-function fillPageSelect() {
-  const select = $("pageSelect");
-  const doc = documents[currentDocument];
-
-  select.innerHTML = "";
-
-  if (!doc?.pages?.length) {
-    select.disabled = true;
-    select.innerHTML =
-      '<option value="0">Keine visuellen Seiten vorhanden</option>';
-    return;
-  }
-
-  doc.pages.forEach((page, index) => {
-    const option = document.createElement("option");
-    option.value = index;
-    option.textContent = `Seite ${index + 1}`;
-    select.appendChild(option);
-  });
-
-  select.disabled = false;
-  select.value = currentPage;
-}
-
-/* -------------------------
-   ORIGINAL-PDF ANZEIGEN
-------------------------- */
-
-function renderOriginal() {
-  const doc = documents[currentDocument];
-  const area = $("originalPreview");
-
-  area.innerHTML = "";
-
-  if (!doc) {
-    area.innerHTML =
-      '<div class="original-empty">Es ist kein Dokument geladen.</div>';
-    return;
-  }
-
-  if (!doc.pages?.length) {
-    area.innerHTML =
-      '<div class="original-empty">Die visuelle Vorschau ist für dieses Dateiformat nicht verfügbar.</div>';
-    return;
-  }
-
-  const page = doc.pages[currentPage];
-
-  if (!page) return;
-
-  const wrapper = document.createElement("div");
-  wrapper.className = "ocr-image-wrapper";
-
-  const img = document.createElement("img");
-  img.src = page.imageURL;
-  img.alt = "Originalseite mit OCR-Text";
-
-  const layer = document.createElement("div");
-  layer.className = "ocr-text-layer";
-
-  wrapper.appendChild(img);
-  wrapper.appendChild(layer);
-  area.appendChild(wrapper);
-
-  img.onload = () => {
-    layer.innerHTML = "";
-
-    const scale = img.clientWidth / page.width;
-
-    (page.words || []).forEach(word => {
-      const box = word.bbox;
-
-      if (!box || !word.text) return;
-
-      const span = document.createElement("span");
-      span.className = "ocr-word";
-      span.textContent = word.text;
-
-      span.style.left =
-        (box.x0 / page.width * 100) + "%";
-
-      span.style.top =
-        (box.y0 / page.height * 100) + "%";
-
-      span.style.width =
-        (Math.max(1, box.x1 - box.x0) / page.width * 100) + "%";
-
-      span.style.height =
-        (Math.max(1, box.y1 - box.y0) / page.height * 100) + "%";
-
-      span.style.fontSize =
-        Math.max(7, (box.y1 - box.y0) * scale * 0.8) + "px";
-
-      layer.appendChild(span);
-    });
-  };
-}
-
-/* -------------------------
-   OCR-TEXT ANZEIGEN
-------------------------- */
-
-function renderOCR() {
-  const doc = documents[currentDocument];
-
-  if (!doc) {
-    $("ocrPreview").textContent =
-      "Der erkannte Text wird hier angezeigt.";
-    return;
-  }
-
-  if (doc.pages?.length) {
-    const page = doc.pages[currentPage];
-    $("ocrPreview").textContent = page ? pageText(page) : "";
-  } else {
-    $("ocrPreview").textContent = doc.text || "";
-  }
-}
-
-function renderPreview() {
-  renderOriginal();
-  renderOCR();
-}
-
-/* -------------------------
-   DOKUMENT- UND SEITENWECHSEL
-------------------------- */
-
-$("documentSelect").addEventListener("change", e => {
-  currentDocument = Number(e.target.value);
-  currentPage = 0;
-
-  fillPageSelect();
-  renderPreview();
-  updateOutput();
-});
-
-$("pageSelect").addEventListener("change", e => {
-  currentPage = Number(e.target.value);
-  renderPreview();
-});
-
-/* -------------------------
-   OCR STARTEN
-------------------------- */
-
-$("extract").addEventListener("click", async () => {
-  if (busy || !files.length) return;
-
-  busy = true;
-  $("extract").disabled = true;
-  $("progress").value = 0;
-
-  // Alte temporäre URLs freigeben.
-  documents.forEach(doc => {
-    if (doc.originalURL) URL.revokeObjectURL(doc.originalURL);
-  });
-
-  documents = [];
-  currentDocument = 0;
-  currentPage = 0;
-
-  try {
-    for (let i = 0; i < files.length; i++) {
-      const file = files[i];
-
-      say(`Datei ${i + 1}/${files.length} wird verarbeitet: ${file.name}`);
-
-      const doc = await processFile(file);
-      documents.push(doc);
-
-      currentDocument = documents.length - 1;
-      currentPage = 0;
-
-      updateOutput();
-      fillDocumentSelect();
-
-      $("documentSelect").value = currentDocument;
-
-      fillPageSelect();
-      renderPreview();
-
-      $("progress").value = Math.round(
-        (i + 1) / files.length * 100
-      );
+    const { data, error } =
+        await supabaseClient.auth.signInWithPassword({
+            email,
+            password
+        });
+
+    if (error) {
+        showMessage(
+            "Anmeldung fehlgeschlagen. Bitte überprüfen Sie Ihre E-Mail-Adresse und Ihr Passwort.",
+            "error"
+        );
+        return;
     }
 
-    say("Abgeschlossen. Die Dokumente wurden verarbeitet.");
+    if (data.user) {
+        displayLoggedIn(data.user);
+        showMessage("Sie wurden erfolgreich angemeldet.", "success");
+    }
+}
 
-  } catch (error) {
-    say("Fehler: " + (error.message || error));
-  } finally {
-    busy = false;
-    $("extract").disabled = !files.length;
-  }
-});
+async function register() {
+    const email = value("authEmail");
+    const password = document.getElementById("authPassword").value;
 
-/* -------------------------
-   TEXT KOPIEREN
-------------------------- */
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        showMessage(
+            "Bitte geben Sie eine gültige E-Mail-Adresse ein.",
+            "error"
+        );
+        return;
+    }
 
-$("copy").addEventListener("click", async () => {
-  if (!$("output").value) {
-    say("Es gibt keinen Text zum Kopieren.");
-    return;
-  }
+    if (password.length < 6) {
+        showMessage(
+            "Das Passwort muss mindestens 6 Zeichen enthalten.",
+            "error"
+        );
+        return;
+    }
 
-  try {
-    await navigator.clipboard.writeText($("output").value);
-    say("Der Text wurde kopiert.");
-  } catch (error) {
-    $("output").select();
-    document.execCommand("copy");
-    say("Der Text wurde kopiert.");
-  }
-});
+    const { data, error } = await supabaseClient.auth.signUp({
+        email,
+        password
+    });
 
-/* -------------------------
-   TXT HERUNTERLADEN
-------------------------- */
+    if (error) {
+        showMessage(
+            "Registrierung fehlgeschlagen: " + error.message,
+            "error"
+        );
+        return;
+    }
 
-$("download").addEventListener("click", () => {
-  if (!$("output").value) {
-    say("Es gibt keinen Text zum Herunterladen.");
-    return;
-  }
+    if (data.session && data.user) {
+        displayLoggedIn(data.user);
+        showMessage(
+            "Ihr Benutzerkonto wurde erfolgreich erstellt und Sie sind angemeldet.",
+            "success"
+        );
+    } else {
+        showMessage(
+            "Die Registrierung wurde gestartet. Bitte prüfen Sie Ihre E-Mail-Adresse und bestätigen Sie Ihr Konto, falls die E-Mail-Bestätigung in den Supabase-Einstellungen aktiviert ist. Danach können Sie sich anmelden. Sie können die Anzeige auch als Gast veröffentlichen.",
+            "info"
+        );
+    }
+}
 
-  const blob = new Blob(
-    [$("output").value],
-    { type: "text/plain;charset=utf-8" }
-  );
+async function logout() {
+    const { error } = await supabaseClient.auth.signOut();
 
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
+    if (error) {
+        showMessage(
+            "Abmeldung fehlgeschlagen: " + error.message,
+            "error"
+        );
+        return;
+    }
 
-  a.href = url;
-  a.download = "docbizhub-extrahierter-text.txt";
-  a.click();
+    displayLoggedOut();
+    showMessage("Sie wurden abgemeldet.", "success");
+}
 
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
+supabaseClient.auth.onAuthStateChange((event, session) => {
+    if (session && session.user) {
+        displayLoggedIn(session.user);
+    } else {
+        displayLoggedOut();
+    }
 });
 
 /* =====================================================
-   NEUE FUNKTIONEN — PDF, WORD, EXCEL, ÜBERSETZUNG UND KI
+   AUSGEWÄHLTE DOKUMENTE ANZEIGEN
 ===================================================== */
 
-/* -------------------------
-   HILFSFUNKTION ZUM HERUNTERLADEN
-------------------------- */
+document.getElementById("documents").addEventListener("change", function() {
+    const files = Array.from(this.files);
+    const output = document.getElementById("fileList");
 
-function downloadBlob(blob, filename) {
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-
-  a.href = url;
-  a.download = filename;
-
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-
-  setTimeout(() => URL.revokeObjectURL(url), 1500);
-}
-
-/* -------------------------
-   DOKUMENT ÜBERPRÜFEN
-------------------------- */
-
-function getCurrentDocumentText() {
-  return $("output").value || "";
-}
-
-function getAllDocumentPages() {
-  const result = [];
-
-  documents.forEach(doc => {
-    if (doc.pages?.length) {
-      doc.pages.forEach((page, index) => {
-        result.push({
-          documentName: doc.name,
-          pageNumber: index + 1,
-          page
-        });
-      });
+    if (!files.length) {
+        output.textContent = "Keine Dokumente ausgewählt.";
+        return;
     }
-  });
 
-  return result;
-}
+    output.innerHTML = "";
 
-/* -------------------------
-   SUPABASE EDGE FUNCTION AUFRUFEN
-------------------------- */
+    files.forEach(file => {
+        const line = document.createElement("div");
 
-async function callDocBizHubFunction(action, payload = {}) {
-  const { data, error } = await client.functions.invoke(
-    EDGE_FUNCTION_NAME,
-    {
-      body: {
-        action,
-        ...payload
-      }
-    }
-  );
+        line.textContent =
+            file.name + " (" +
+            (file.size / 1024 / 1024).toFixed(2) +
+            " MB)";
 
-  if (error) {
-    throw new Error(
-      error.message || "Fehler beim Aufruf der Supabase-Funktion."
-    );
-  }
-
-  if (!data) {
-    throw new Error("Der Server hat kein Ergebnis zurückgegeben.");
-  }
-
-  if (data.error) {
-    throw new Error(data.error);
-  }
-
-  return data;
-}
-
-/* -------------------------
-   GOOGLE TRANSLATE
-------------------------- */
-
-async function translateDocument() {
-  const text = getCurrentDocumentText();
-
-  if (!text.trim()) {
-    say("Bitte laden Sie zuerst ein Dokument hoch und starten Sie die OCR-Erkennung.");
-    return;
-  }
-
-  const button = $("translateButton");
-  const targetLanguage = $("targetLanguage").value;
-
-  button.disabled = true;
-  button.textContent = "Übersetzung läuft...";
-
-  try {
-    say("Text wird zur Übersetzung gesendet...");
-
-    const result = await callDocBizHubFunction("translate", {
-      text,
-      targetLanguage
+        output.appendChild(line);
     });
-
-    const translatedText =
-      result.translatedText ||
-      result.result ||
-      "";
-
-    if (!translatedText) {
-      throw new Error("Es wurde keine Übersetzung zurückgegeben.");
-    }
-
-    $("translatedOutput").value = translatedText;
-
-    say("Die Übersetzung wurde erfolgreich abgeschlossen.");
-
-  } catch (error) {
-    console.error("Translation error:", error);
-    say("Fehler bei der Übersetzung: " + error.message);
-  } finally {
-    button.disabled = false;
-    button.textContent = "Dokument übersetzen";
-  }
-}
-
-$("translateButton").addEventListener(
-  "click",
-  translateDocument
-);
-
-/* -------------------------
-   GROQ AI — ZUSAMMENFASSUNG
-------------------------- */
-
-async function summarizeDocument() {
-  const text = getCurrentDocumentText();
-
-  if (!text.trim()) {
-    say("Es gibt keinen Text für die KI-Analyse.");
-    return;
-  }
-
-  const button = $("summaryButton");
-
-  button.disabled = true;
-  button.textContent = "KI analysiert...";
-
-  try {
-    say("Die KI erstellt eine Dokumentzusammenfassung...");
-
-    const result = await callDocBizHubFunction("summary", {
-      text
-    });
-
-    const summary =
-      result.summary ||
-      result.result ||
-      "";
-
-    if (!summary) {
-      throw new Error("Die KI hat keine Zusammenfassung zurückgegeben.");
-    }
-
-    $("translatedOutput").value = summary;
-
-    say("Die KI-Zusammenfassung wurde erfolgreich erstellt.");
-
-  } catch (error) {
-    console.error("Summary error:", error);
-    say("Fehler bei der KI-Zusammenfassung: " + error.message);
-  } finally {
-    button.disabled = false;
-    button.textContent = "KI-Zusammenfassung erstellen";
-  }
-}
-
-$("summaryButton").addEventListener(
-  "click",
-  summarizeDocument
-);
-
-/* -------------------------
-   GROQ AI — DATEN EXTRAHIEREN
-------------------------- */
-
-async function extractDocumentData() {
-  const text = getCurrentDocumentText();
-
-  if (!text.trim()) {
-    say("Es gibt keinen Text zum Extrahieren von Daten.");
-    return;
-  }
-
-  const button = $("extractDataButton");
-
-  button.disabled = true;
-  button.textContent = "Daten werden extrahiert...";
-
-  try {
-    say("Die KI extrahiert wichtige Informationen aus dem Dokument...");
-
-    const result = await callDocBizHubFunction("extract", {
-      text
-    });
-
-    const extracted =
-      result.extractedData ||
-      result.result ||
-      result.data ||
-      "";
-
-    if (!extracted) {
-      throw new Error("Die KI hat keine Daten zurückgegeben.");
-    }
-
-    $("translatedOutput").value =
-      typeof extracted === "string"
-        ? extracted
-        : JSON.stringify(extracted, null, 2);
-
-    say("Die wichtigen Daten wurden extrahiert.");
-
-  } catch (error) {
-    console.error("Extraction error:", error);
-    say("Fehler beim Extrahieren der Daten: " + error.message);
-  } finally {
-    button.disabled = false;
-    button.textContent = "Wichtige Daten extrahieren";
-  }
-}
-
-$("extractDataButton").addEventListener(
-  "click",
-  extractDocumentData
-);
-
-/* -------------------------
-   PDF-EXPORT — ORIGINALANSICHT
-   + OCR-TEXTSCHICHT
-------------------------- */
-
-async function downloadSearchablePDF() {
-  if (!documents.length) {
-    say("Es gibt keine verarbeiteten Dokumente für den PDF-Export.");
-    return;
-  }
-
-  if (!window.PDFLib) {
-    say("Die PDF-Bibliothek wurde nicht geladen.");
-    return;
-  }
-
-  const button = $("downloadPDF");
-  button.disabled = true;
-  button.textContent = "PDF wird erstellt...";
-
-  try {
-    const { PDFDocument, StandardFonts, rgb } = PDFLib;
-
-    const pdfDoc = await PDFDocument.create();
-    const font = await pdfDoc.embedFont(StandardFonts.Helvetica);
-
-    let pagesAdded = 0;
-
-    for (const doc of documents) {
-      if (!doc.pages?.length) {
-        continue;
-      }
-
-      for (let index = 0; index < doc.pages.length; index++) {
-        const pageData = doc.pages[index];
-
-        const imageURL =
-          pageData.pdfImageURL ||
-          pageData.imageURL;
-
-        if (!imageURL) {
-          continue;
-        }
-
-        say(
-          "PDF wird erstellt: " + doc.name +
-          " — Seite " + (index + 1)
-        );
-
-        const imageBytes = await fetch(imageURL)
-          .then(response => {
-            if (!response.ok) {
-              throw new Error("Das Seitenbild kann nicht geladen werden.");
-            }
-            return response.arrayBuffer();
-          });
-
-        let embeddedImage;
-
-        if (imageURL.startsWith("data:image/png")) {
-          embeddedImage = await pdfDoc.embedPng(imageBytes);
-        } else if (imageURL.startsWith("data:image/jpeg") ||
-                   imageURL.startsWith("data:image/jpg")) {
-          embeddedImage = await pdfDoc.embedJpg(imageBytes);
-        } else {
-          throw new Error(
-            "Nicht unterstütztes Bildformat auf Seite " + (index + 1)
-          );
-        }
-
-        const imageWidth = embeddedImage.width;
-        const imageHeight = embeddedImage.height;
-
-        const pdfPage = pdfDoc.addPage([
-          imageWidth,
-          imageHeight
-        ]);
-
-        // Originalansicht der Seite.
-        pdfPage.drawImage(embeddedImage, {
-          x: 0,
-          y: 0,
-          width: imageWidth,
-          height: imageHeight
-        });
-
-        // OCR-Text wird über das Bild gelegt.
-        // Die Transparenz von 0.01 macht den Text nahezu unsichtbar.
-        const words = pageData.words || [];
-
-        const originalWidth =
-          Number(pageData.width || imageWidth);
-
-        const originalHeight =
-          Number(pageData.height || imageHeight);
-
-        const scaleX = imageWidth / originalWidth;
-        const scaleY = imageHeight / originalHeight;
-
-        for (const word of words) {
-          const value = String(word.text || "").trim();
-
-          if (!value) continue;
-
-          const bbox = word.bbox || {};
-
-          const x0 = Number(bbox.x0 ?? 0);
-          const y0 = Number(bbox.y0 ?? 0);
-          const x1 = Number(bbox.x1 ?? x0 + 10);
-          const y1 = Number(bbox.y1 ?? y0 + 10);
-
-          const boxHeight = Math.max(1, y1 - y0);
-          const fontSize = Math.max(
-            4,
-            Math.min(60, boxHeight * scaleY * 0.8)
-          );
-
-          const x = x0 * scaleX;
-          const y = imageHeight - (y1 * scaleY);
-
-          pdfPage.drawText(value, {
-            x,
-            y,
-            size: fontSize,
-            font,
-            color: rgb(0, 0, 0),
-            opacity: 0.01,
-            maxWidth: Math.max(10, (x1 - x0) * scaleX + 8)
-          });
-        }
-
-        pagesAdded++;
-      }
-    }
-
-    if (!pagesAdded) {
-      throw new Error(
-        "Es gibt keine OCR-Bildseiten. Für TXT-, DOCX- oder XLSX-Dateien verwenden Sie bitte den Word- oder Excel-Export."
-      );
-    }
-
-    const pdfBytes = await pdfDoc.save();
-
-    downloadBlob(
-      new Blob([pdfBytes], {
-        type: "application/pdf"
-      }),
-      "docbizhub-durchsuchbares-pdf.pdf"
-    );
-
-    say(
-      "Das durchsuchbare PDF wurde erstellt. Anzahl der Seiten: " +
-      pagesAdded
-    );
-
-  } catch (error) {
-    console.error("PDF export error:", error);
-    say("Fehler beim PDF-Export: " + error.message);
-  } finally {
-    button.disabled = false;
-    button.textContent = "Durchsuchbares PDF herunterladen";
-  }
-}
-
-$("downloadPDF").addEventListener(
-  "click",
-  downloadSearchablePDF
-);
-
-/* -------------------------
-   WORD DOCX-EXPORT
-   ORIGINALBILDER + OCR-TEXT
-------------------------- */
-
-function dataURLToUint8Array(dataURL) {
-  const base64 = dataURL.split(",")[1];
-
-  if (!base64) {
-    throw new Error("Ungültiges Bildformat.");
-  }
-
-  const binary = atob(base64);
-  const bytes = new Uint8Array(binary.length);
-
-  for (let i = 0; i < binary.length; i++) {
-    bytes[i] = binary.charCodeAt(i);
-  }
-
-  return bytes;
-}
-
-async function downloadWordDocument() {
-  const text = getCurrentDocumentText();
-
-  if (!text.trim()) {
-    say("Es gibt keinen Text für das Word-Dokument.");
-    return;
-  }
-
-  if (!window.docx) {
-    say("Die Word-Bibliothek wurde nicht geladen.");
-    return;
-  }
-
-  const button = $("downloadWord");
-  button.disabled = true;
-  button.textContent = "Word-Dokument wird erstellt...";
-
-  try {
-    const {
-      Document,
-      Paragraph,
-      TextRun,
-      HeadingLevel,
-      ImageRun,
-      Packer
-    } = docx;
-
-    const children = [];
-
-    children.push(
-      new Paragraph({
-        text: "DOCBIZHUB — OCR-Dokument",
-        heading: HeadingLevel.TITLE
-      })
-    );
-
-    children.push(
-      new Paragraph({
-        text: "Erkannter Dokumenttext",
-        heading: HeadingLevel.HEADING_1
-      })
-    );
-
-    for (const doc of documents) {
-      children.push(
-        new Paragraph({
-          text: doc.name,
-          heading: HeadingLevel.HEADING_2
-        })
-      );
-
-      if (doc.pages?.length) {
-        for (let index = 0; index < doc.pages.length; index++) {
-          const page = doc.pages[index];
-
-          children.push(
-            new Paragraph({
-              text: "Seite " + (index + 1),
-              heading: HeadingLevel.HEADING_3
-            })
-          );
-
-          const imageURL =
-            page.pdfImageURL ||
-            page.imageURL;
-
-          if (imageURL) {
-            try {
-              const imageBytes =
-                dataURLToUint8Array(imageURL);
-
-              const maxWidth = 580;
-              const ratio = Math.min(
-                1,
-                maxWidth / Number(page.width || maxWidth)
-              );
-
-              children.push(
-                new Paragraph({
-                  children: [
-                    new ImageRun({
-                      data: imageBytes,
-                      transformation: {
-                        width: Math.max(
-                          1,
-                          Math.round((page.width || maxWidth) * ratio)
-                        ),
-                        height: Math.max(
-                          1,
-                          Math.round((page.height || 800) * ratio)
-                        )
-                      }
-                    })
-                  ]
-                })
-              );
-            } catch (imageError) {
-              console.warn(
-                "Word-Bildexport-Hinweis:",
-                imageError
-              );
-            }
-          }
-
-          const recognizedText = pageText(page);
-
-          children.push(
-            new Paragraph({
-              children: [
-                new TextRun({
-                  text: recognizedText || "Kein erkannter Text vorhanden."
-                })
-              ]
-            })
-          );
-        }
-      } else {
-        const documentText = doc.text || "";
-
-        documentText.split(/\r?\n/).forEach(line => {
-          children.push(
-            new Paragraph({
-              children: [
-                new TextRun({
-                  text: line || " "
-                })
-              ]
-            })
-          );
-        });
-      }
-    }
-
-    const wordDoc = new Document({
-      sections: [{
-        properties: {},
-        children
-      }]
-    });
-
-    const blob = await Packer.toBlob(wordDoc);
-
-    downloadBlob(
-      blob,
-      "docbizhub-dokument.docx"
-    );
-
-    say("Das Word-DOCX-Dokument wurde erstellt.");
-
-  } catch (error) {
-    console.error("Word export error:", error);
-    say("Fehler beim Word-Export: " + error.message);
-  } finally {
-    button.disabled = false;
-    button.textContent = "Word-DOCX herunterladen";
-  }
-}
-
-$("downloadWord").addEventListener(
-  "click",
-  downloadWordDocument
-);
-
-/* -------------------------
-   EXCEL-EXPORT
-   TEXT + OCR-WÖRTER
-------------------------- */
-
-function downloadExcelDocument() {
-  const text = getCurrentDocumentText();
-
-  if (!text.trim()) {
-    say("Es gibt keinen Text für das Excel-Dokument.");
-    return;
-  }
-
-  if (!window.XLSX) {
-    say("Die Excel-Bibliothek wurde nicht geladen.");
-    return;
-  }
-
-  const button = $("downloadExcel");
-  button.disabled = true;
-  button.textContent = "Excel-Dokument wird erstellt...";
-
-  try {
-    const workbook = XLSX.utils.book_new();
-
-    // Erstes Tabellenblatt: vollständiger OCR-Text nach Zeilen.
-    const textRows = [];
-
-    documents.forEach(doc => {
-      if (doc.pages?.length) {
-        doc.pages.forEach((page, pageIndex) => {
-          const lines = pageText(page).split(/\r?\n/);
-
-          lines.forEach((line, lineIndex) => {
-            textRows.push({
-              "Dokument": doc.name,
-              "Seite": pageIndex + 1,
-              "Zeile": lineIndex + 1,
-              "Erkannter Text": line
-            });
-          });
-        });
-      } else {
-        (doc.text || "").split(/\r?\n/).forEach((line, lineIndex) => {
-          textRows.push({
-            "Dokument": doc.name,
-            "Seite": "",
-            "Zeile": lineIndex + 1,
-            "Erkannter Text": line
-          });
-        });
-      }
-    });
-
-    const textSheet = XLSX.utils.json_to_sheet(
-      textRows.length ? textRows : [{
-        "Dokument": "",
-        "Seite": "",
-        "Zeile": "",
-        "Erkannter Text": text
-      }]
-    );
-
-    textSheet["!cols"] = [
-      { wch: 30 },
-      { wch: 12 },
-      { wch: 10 },
-      { wch: 90 }
+});
+
+/* =====================================================
+   FORMULAR VALIDIEREN
+===================================================== */
+
+function validateForm() {
+    const requiredFields = [
+        ["title", "Anzeigentitel"],
+        ["adType", "Anzeigentyp"],
+        ["city", "Stadt"],
+        ["country", "Land"],
+        ["description", "Anzeigenbeschreibung"],
+        ["contactName", "Ansprechpartner"],
+        ["contactEmail", "Kontakt-E-Mail-Adresse"]
     ];
 
-    XLSX.utils.book_append_sheet(
-      workbook,
-      textSheet,
-      "OCR-Text"
-    );
+    for (const [id, label] of requiredFields) {
+        if (!value(id)) {
+            showMessage(
+                "Bitte füllen Sie das Pflichtfeld aus: " + label,
+                "error"
+            );
 
-    // Zweites Tabellenblatt: jedes erkannte Wort mit seinen Koordinaten.
-    const wordRows = [];
-
-    documents.forEach(doc => {
-      if (!doc.pages?.length) return;
-
-      doc.pages.forEach((page, pageIndex) => {
-        (page.words || []).forEach(word => {
-          wordRows.push({
-            "Dokument": doc.name,
-            "Seite": pageIndex + 1,
-            "Wort": word.text || "",
-            "OCR-Erkennungsgenauigkeit (%)": word.confidence || 0,
-            "X-Start": word.bbox?.x0 ?? "",
-            "Y-Start": word.bbox?.y0 ?? "",
-            "X-Ende": word.bbox?.x1 ?? "",
-            "Y-Ende": word.bbox?.y1 ?? ""
-          });
-        });
-      });
-    });
-
-    if (wordRows.length) {
-      const wordSheet = XLSX.utils.json_to_sheet(wordRows);
-
-      wordSheet["!cols"] = [
-        { wch: 30 },
-        { wch: 12 },
-        { wch: 25 },
-        { wch: 20 },
-        { wch: 12 },
-        { wch: 12 },
-        { wch: 12 },
-        { wch: 12 }
-      ];
-
-      XLSX.utils.book_append_sheet(
-        workbook,
-        wordSheet,
-        "OCR-Wörter"
-      );
+            document.getElementById(id).focus();
+            return false;
+        }
     }
 
-    XLSX.writeFile(
-      workbook,
-      "docbizhub-dokument.xlsx"
+    const email = value("contactEmail");
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        showMessage(
+            "Bitte geben Sie eine gültige E-Mail-Adresse ein.",
+            "error"
+        );
+        return false;
+    }
+
+    const files = Array.from(
+        document.getElementById("documents").files
     );
 
-    say("Das Excel-Dokument wurde erstellt.");
+    for (const file of files) {
+        const extension = getExtension(file.name);
 
-  } catch (error) {
-    console.error("Excel export error:", error);
-    say("Fehler beim Excel-Export: " + error.message);
-  } finally {
-    button.disabled = false;
-    button.textContent = "Excel-XLSX herunterladen";
-  }
+        if (!allowedExtensions.includes(extension)) {
+            showMessage(
+                "Dieses Dateiformat ist nicht erlaubt: " + file.name,
+                "error"
+            );
+            return false;
+        }
+
+        if (file.size > MAX_FILE_SIZE) {
+            showMessage(
+                "Die Datei ist größer als 25 MB: " + file.name,
+                "error"
+            );
+            return false;
+        }
+    }
+
+    return true;
 }
 
-$("downloadExcel").addEventListener(
-  "click",
-  downloadExcelDocument
-);
+/* =====================================================
+   DOKUMENTE HOCHLADEN
+===================================================== */
 
-/* -------------------------
-   KI- / ÜBERSETZUNGSERGEBNIS KOPIEREN
-------------------------- */
+async function uploadDocuments(adId) {
+    const files = Array.from(
+        document.getElementById("documents").files
+    );
 
-$("copyTranslated").addEventListener("click", async () => {
-  const text = $("translatedOutput").value;
+    const uploaded = [];
+    const failed = [];
 
-  if (!text.trim()) {
-    say("Es gibt kein Ergebnis zum Kopieren.");
-    return;
-  }
+    for (const file of files) {
+        const folder = currentUser ? currentUser.id : "gosti";
 
-  try {
-    await navigator.clipboard.writeText(text);
-    say("Das Ergebnis wurde kopiert.");
-  } catch (error) {
-    $("translatedOutput").select();
-    document.execCommand("copy");
-    say("Das Ergebnis wurde kopiert.");
-  }
-});
+        const path =
+            "oglasi/" +
+            folder +
+            "/" +
+            adId +
+            "/" +
+            makeFileId() +
+            "-" +
+            safeFileName(file.name);
 
-/* -------------------------
-   KI- / ÜBERSETZUNGSERGEBNIS HERUNTERLADEN
-------------------------- */
+        const { error: uploadError } = await supabaseClient
+            .storage
+            .from(STORAGE_BUCKET)
+            .upload(path, file, {
+                contentType: file.type || "application/octet-stream",
+                upsert: false
+            });
 
-$("downloadTranslated").addEventListener("click", () => {
-  const text = $("translatedOutput").value;
+        if (uploadError) {
+            failed.push(file.name + ": " + uploadError.message);
+            continue;
+        }
 
-  if (!text.trim()) {
-    say("Es gibt kein Ergebnis zum Herunterladen.");
-    return;
-  }
+        const { data: publicData } = supabaseClient
+            .storage
+            .from(STORAGE_BUCKET)
+            .getPublicUrl(path);
 
-  const blob = new Blob(
-    [text],
-    { type: "text/plain;charset=utf-8" }
-  );
+        const fileUrl = publicData?.publicUrl || null;
 
-  downloadBlob(
-    blob,
-    "docbizhub-ki-ergebnis.txt"
-  );
+        const metadata = {
+            oglas_id: adId,
+            user_id: currentUser ? currentUser.id : null,
+            uploader_email: value("contactEmail"),
+            file_name: file.name,
+            storage_path: path,
+            file_url: fileUrl,
+            mime_type: file.type || null,
+            file_size: file.size
+        };
 
-  say("Das Ergebnis wurde heruntergeladen.");
-});
+        const { error: dbError } = await supabaseClient
+            .from(FILES_TABLE)
+            .insert(metadata);
 
-/* -------------------------
-   ZURÜCKSETZEN
-------------------------- */
+        if (dbError) {
+            failed.push(
+                file.name +
+                ": Der Upload war erfolgreich, aber die Dateiinformationen konnten nicht gespeichert werden: " +
+                dbError.message
+            );
+            continue;
+        }
 
-function resetWorkspace() {
-  documents.forEach(doc => {
-    if (doc.originalURL) URL.revokeObjectURL(doc.originalURL);
-  });
+        uploaded.push(file.name);
+    }
 
-  files = [];
-  documents = [];
-  currentDocument = 0;
-  currentPage = 0;
-
-  $("files").value = "";
-  $("output").value = "";
-  $("translatedOutput").value = "";
-  $("progress").value = 0;
-  $("extract").disabled = true;
-
-  $("documentSelect").innerHTML =
-    '<option value="">Dokument auswählen</option>';
-  $("documentSelect").disabled = true;
-
-  $("pageSelect").innerHTML =
-    '<option value="0">Seite 1</option>';
-  $("pageSelect").disabled = true;
-
-  $("originalPreview").innerHTML =
-    '<div class="original-empty">Das Original-PDF oder Bild wird hier angezeigt.</div>';
-
-  $("ocrPreview").textContent =
-    "Der erkannte Text wird hier angezeigt.";
+    return { uploaded, failed };
 }
 
-$("clear").addEventListener("click", () => {
-  resetWorkspace();
-  say("Bereit zum Hochladen.");
-});
+/* =====================================================
+   ANZEIGE VERÖFFENTLICHEN
+===================================================== */
 
-})();
+async function publishAd() {
+    const button = document.getElementById("publishButton");
+
+    if (!validateForm()) return;
+
+    button.disabled = true;
+    button.textContent = "WIRD VERÖFFENTLICHT ...";
+
+    try {
+        const { data: authData } =
+            await supabaseClient.auth.getUser();
+
+        currentUser = authData?.user || null;
+
+        const ad = {
+            NASLOV: value("title"),
+            OPIS: value("description"),
+            STA_TRAZE: value("seeking"),
+            TIP_OGLASA: value("adType"),
+            VRSTA_POSLA: value("jobType"),
+            GRAD: value("city"),
+            POSTANSKI_BROJ: value("postalCode"),
+            DRZAVA: value("country"),
+            IZVOR: "WEB",
+            DATUM_OGLASA: new Date().toISOString().slice(0, 10),
+            DATUM_ISTEKA: value("expiry") || null,
+            STATUS_OGLASA: "AKTIVAN",
+            PRIORITET: 0,
+            CILJANO_TRZISTE: value("market"),
+            KONTAKT_EMAIL: value("contactEmail"),
+            KONTAKT_TELEFON: value("contactPhone"),
+            KONTAKT_OSOBA: value("contactName"),
+            NAPOMENA: value("website")
+                ? "Webseite: " + value("website")
+                : null,
+            KREIRANO: new Date().toISOString()
+        };
+
+        const { data: adData, error: adError } =
+            await supabaseClient
+                .from(ADS_TABLE)
+                .insert(ad)
+                .select("id")
+                .single();
+
+        if (adError) {
+            throw new Error(
+                "Die Anzeige konnte nicht gespeichert werden: " +
+                adError.message
+            );
+        }
+
+        const adId = adData.id;
+        const result = await uploadDocuments(adId);
+
+        let message =
+            "Ihre Anzeige wurde erfolgreich veröffentlicht.\nAnzeigen-ID: " +
+            adId;
+
+        if (result.uploaded.length) {
+            message +=
+                "\nErfolgreich hochgeladene Dokumente: " +
+                result.uploaded.length;
+        }
+
+        if (result.failed.length) {
+            message +=
+                "\n\nEinige Dokumente konnten nicht hochgeladen werden:\n" +
+                result.failed.join("\n");
+        }
+
+        showMessage(
+            message,
+            result.failed.length ? "info" : "success"
+        );
+
+        document.getElementById("title").value = "";
+        document.getElementById("description").value = "";
+        document.getElementById("seeking").value = "";
+        document.getElementById("jobType").value = "";
+        document.getElementById("city").value = "";
+        document.getElementById("postalCode").value = "";
+        document.getElementById("market").value = "";
+        document.getElementById("expiry").value = "";
+        document.getElementById("website").value = "";
+        document.getElementById("documents").value = "";
+        document.getElementById("fileList").textContent = "";
+        document.getElementById("adType").value = "";
+
+    } catch (error) {
+        showMessage(error.message, "error");
+    } finally {
+        button.disabled = false;
+        button.textContent = "ANZEIGE VERÖFFENTLICHEN";
+    }
+}
+
+/* =====================================================
+   INITIALISIERUNG
+===================================================== */
+
+refreshAuth();
+
 </script>
+
 </body>
 </html>
