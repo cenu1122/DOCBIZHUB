@@ -735,56 +735,24 @@
   </section>
 
   
-<section class="links-section">
-  <div class="container">
 
-    <div class="section-title">
-      <h2>Weitere Fertigungsbereiche bei DOCBIZHUB</h2>
-      <p>
-        Entdecken Sie weitere Bereiche der industriellen Fertigung
-        und finden Sie passende Produktionspartner.
-      </p>
-    </div>
+  <div id="shared-navigation"></div>
 
-    <div class="link-columns">
-
-      <div class="link-group">
-        <h3>Metallbearbeitung</h3>
-
-        <a href="./DE/cnc-bearbeitung.html">CNC-Bearbeitung</a>
-        <a href="./DE/sonderanfertigung-metallteile.html">Metallteile nach Maß</a>
-        <a href="./DE/laserschneiden.html">Laserschneiden</a>
-        <a href="./DE/blechbearbeitung.html">Blechbearbeitung</a>
-        <a href="./DE/aluminiumteile-nach-mass.html">Aluminiumteile nach Maß</a>
-        <a href="./DE/stahlteile-nach-mass.html">Stahlteile nach Maß</a>
-        <a href="./DE/metallhalterungen.html">Metallhalterungen</a>
-      </div>
-
-      <div class="link-group">
-        <h3>Industrielle Fertigung</h3>
-
-        <a href="./DE/geschweisste-metallkonstruktionen.html">Geschweißte Metallkonstruktionen</a>
-        <a href="./DE/industrielle-metallkomponenten.html">Industrielle Metallkomponenten</a>
-        <a href="./DE/metall-prototypen.html">Metall-Prototypen</a>
-        <a href="./DE/industrie-ersatzteile.html">Industrie-Ersatzteile</a>
-        <a href="./DE/metallgehaeuse.html">Metallgehäuse</a>
-        <a href="./DE/oem-metallteile.html">OEM-Metallteile</a>
-      </div>
-
-      <div class="link-group">
-        <h3>Weitere DOCBIZHUB-Dienste</h3>
-
-        <a href="./DE/anfrage-erstellen.html">Produktionsanfrage erstellen</a>
-        <a href="./DE/ocr-dokumente.html">OCR – Dokumente und technische Zeichnungen hochladen</a>
-        <a href="https://docbizhub.com/">DOCBIZHUB-Plattform</a>
-      </div>
-
-    </div>
-
-  </div>
-</section>
-
-
+  <script>
+  fetch("/seo/DE/LINKOVI.html")
+      .then(response => {
+          if (!response.ok) {
+              throw new Error("LINKOVI.html konnte nicht geladen werden.");
+          }
+          return response.text();
+      })
+      .then(html => {
+          document.getElementById("shared-navigation").innerHTML = html;
+      })
+      .catch(error => {
+          console.error("Fehler beim Laden der Navigation:", error);
+      });
+  </script>
 </main>
 
 <footer>
