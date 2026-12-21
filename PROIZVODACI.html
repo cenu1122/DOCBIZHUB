@@ -1,233 +1,515 @@
+
 <!DOCTYPE html>
 <html lang="bs">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>DocBizHub | Proizvođači dijelova</title>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <style>
-    :root {
-      --navy: #0b1730;
-      --blue: #3155ff;
-      --ink: #13213b;
-      --muted: #667085;
-      --bg: #f5f7fb;
-      --line: #e7ebf3;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: Inter, "Segoe UI", Arial, sans-serif; background: var(--bg); color: var(--ink); min-height: 100vh; }
-    a { text-decoration: none; color: inherit; }
-    button, input, textarea, select { font: inherit; }
-
-    header {
-      position: sticky; top: 0; z-index: 50;
-      background: var(--navy); color: #fff; padding: 14px 5%;
-      display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap;
-    }
-    .logo { font-weight: 900; font-size: 1.15rem; }
-    .nav { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-    .nav a, .nav select {
-      background: rgba(255,255,255,0.1); color: #fff; border: 1px solid rgba(255,255,255,0.16);
-      padding: 8px 12px; border-radius: 10px; font-size: 0.85rem; font-weight: 700;
-    }
-    .nav a.primary { background: var(--blue); border-color: var(--blue); }
-    .nav select { background: #fff; color: var(--ink); cursor: pointer; }
-
-    .wrap { max-width: 1060px; width: 92%; margin: 28px auto 60px; display: flex; flex-direction: column; gap: 20px; }
-
-    .card {
-      background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 24px;
-      box-shadow: 0 8px 24px rgba(19, 33, 59, 0.05);
-    }
-    .hero { background: linear-gradient(125deg, var(--navy), #19386e 60%, var(--blue)); color: #fff; }
-    .hero h1 { font-size: clamp(1.7rem, 3.5vw, 2.5rem); margin-bottom: 10px; }
-    .hero p { color: #dce6ff; max-width: 760px; line-height: 1.6; }
-
-    .links-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-    .link-box {
-      background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 18px;
-      display: flex; flex-direction: column; gap: 6px; transition: .18s;
-    }
-    .link-box:hover { border-color: var(--blue); transform: translateY(-2px); }
-    .link-box strong { font-size: 1rem; }
-    .link-box span { color: var(--muted); font-size: 0.85rem; }
-    .link-box em { font-style: normal; color: var(--blue); font-weight: 800; font-size: 0.85rem; margin-top: 6px; }
-
-    h2 { font-size: 1.3rem; margin-bottom: 12px; }
-    .row { display: flex; gap: 10px; flex-wrap: wrap; }
-    .row input { flex: 1; min-width: 220px; }
-    input, textarea {
-      width: 100%; border: 1px solid #d5dce8; border-radius: 10px; padding: 11px 13px; outline: none; margin-bottom: 10px;
-    }
-    button.btn {
-      background: var(--blue); color: #fff; border: 0; border-radius: 10px;
-      padding: 11px 18px; font-weight: 800; cursor: pointer;
-    }
-    .status { margin-top: 10px; font-size: 0.9rem; font-weight: 700; }
-    .results { margin-top: 12px; display: flex; flex-direction: column; gap: 8px; }
-    .result-item { background: #f5f7fb; border: 1px solid var(--line); border-radius: 10px; padding: 12px; font-size: 0.9rem; }
-
-    @media (max-width: 820px) { .links-grid { grid-template-columns: 1fr; } }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DocBizHub | Proizvođači</title>
+<style>
+:root{
+  --navy:#0b1730;
+  --blue:#3155ff;
+  --ink:#17243b;
+  --muted:#68758a;
+  --bg:#f3f6fb;
+  --line:#e4e9f2;
+  --green:#13865c;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:Arial,Helvetica,sans-serif;
+  background:var(--bg);
+  color:var(--ink);
+}
+a{text-decoration:none;color:inherit}
+button,input,select,textarea{font:inherit}
+header{
+  background:var(--navy);
+  color:white;
+  padding:15px 5%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  flex-wrap:wrap;
+}
+.logo{font-size:21px;font-weight:900}
+.nav{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.nav a,.nav select{
+  padding:9px 12px;
+  border-radius:9px;
+  background:#ffffff18;
+  border:1px solid #ffffff30;
+  color:white;
+  font-size:13px;
+  font-weight:bold;
+}
+.nav select{background:white;color:var(--ink)}
+.nav .primary{background:var(--blue)}
+.container{
+  width:92%;
+  max-width:1150px;
+  margin:28px auto 60px;
+  display:flex;
+  flex-direction:column;
+  gap:20px;
+}
+.hero{
+  padding:35px;
+  border-radius:19px;
+  color:white;
+  background:linear-gradient(120deg,#0b1730,#193b76,#3155ff);
+}
+.hero h1{font-size:clamp(26px,4vw,39px);margin-bottom:12px}
+.hero p{max-width:800px;line-height:1.7;color:#e0e9ff}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.btn{
+  display:inline-block;
+  background:var(--blue);
+  color:white;
+  border:0;
+  padding:12px 17px;
+  border-radius:10px;
+  font-weight:bold;
+  cursor:pointer;
+}
+.btn-light{background:white;color:var(--navy)}
+.section-title{font-size:22px;margin-bottom:7px}
+.section-desc{color:var(--muted);line-height:1.5;margin-bottom:18px}
+.card{
+  background:white;
+  border:1px solid var(--line);
+  border-radius:17px;
+  padding:23px;
+  box-shadow:0 5px 20px #10204008;
+}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:13px;
+}
+.link-card{
+  display:flex;
+  flex-direction:column;
+  gap:9px;
+  background:white;
+  padding:19px;
+  border:1px solid var(--line);
+  border-radius:14px;
+  transition:.2s;
+}
+.link-card:hover{
+  border-color:var(--blue);
+  transform:translateY(-3px);
+  box-shadow:0 8px 20px #3155ff12;
+}
+.link-icon{font-size:26px}
+.link-card strong{font-size:16px}
+.link-card span{font-size:13px;color:var(--muted);line-height:1.5}
+.link-card em{font-style:normal;color:var(--blue);font-size:13px;font-weight:bold;margin-top:4px}
+.form-row{display:flex;gap:10px;flex-wrap:wrap}
+input,textarea,select{
+  width:100%;
+  padding:12px 13px;
+  border:1px solid #d8dfeb;
+  border-radius:10px;
+  background:white;
+  outline:none;
+  margin-bottom:11px;
+}
+input:focus,textarea:focus,select:focus{border-color:var(--blue)}
+.form-row input{flex:1;min-width:220px}
+textarea{resize:vertical}
+.status{margin-top:10px;font-size:14px;font-weight:bold}
+.results{display:grid;gap:9px;margin-top:15px}
+.result{
+  padding:13px;
+  background:#f5f7fb;
+  border:1px solid var(--line);
+  border-radius:10px;
+}
+.result strong{display:block;margin-bottom:5px}
+.note{
+  background:#edf3ff;
+  border:1px solid #d7e3ff;
+  padding:14px;
+  border-radius:11px;
+  color:#27416d;
+  font-size:14px;
+  line-height:1.6;
+}
+footer{
+  text-align:center;
+  padding:25px;
+  color:var(--muted);
+  font-size:13px;
+}
+@media(max-width:850px){
+  .grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:560px){
+  .grid{grid-template-columns:1fr}
+  .hero{padding:25px}
+  header{align-items:flex-start}
+  .nav{width:100%}
+  .nav a,.nav select{font-size:12px}
+  .card{padding:17px}
+}
+</style>
 </head>
+
 <body>
-  <header>
-    <a href="index.html" class="logo">DocBizHub • Proizvođači dijelova</a>
-    <nav class="nav">
-      <a href="index.html" data-i18n="nav_home">Početna</a>
-      <a href="UPLOAD_OLGASI_CRTEZI.html" class="primary" data-i18n="nav_jobs">Oglasi i crteži</a>
-      <a href="DASHBOARD.html" data-i18n="nav_dash">Dashboard</a>
-      <a href="LOGIN.html" data-i18n="nav_login">Prijava</a>
-      <a href="REGISTER.html" data-i18n="nav_reg">Registracija</a>
-      <select onchange="setLang(this.value)">
-        <option value="bs">BS</option>
-        <option value="en">EN</option>
-        <option value="de">DE</option>
-      </select>
-    </nav>
-  </header>
 
-  <main class="wrap">
-    <section class="card hero">
-      <h1 data-i18n="hero_title">Radni prostor za proizvođače dijelova</h1>
-      <p data-i18n="hero_desc">
-        Pregled otvorenih upita po mašinama, otpremanje tehničkih crteža/oglasa i prijava slobodnih proizvodnih kapaciteta.
-      </p>
-    </section>
+<header>
+  <a href="index.html" class="logo">DOCBIZHUB</a>
+  <nav class="nav">
+    <a href="index.html" data-i18n="home">Početna</a>
+    <a href="LOGIN.html" data-i18n="login">Prijava</a>
+    <a href="REGISTER.html" class="primary" data-i18n="register">Registracija</a>
+    <select onchange="setLang(this.value)" aria-label="Language">
+      <option value="bs">BS</option>
+      <option value="en">EN</option>
+      <option value="de">DE</option>
+    </select>
+  </nav>
+</header>
 
-    <!-- SAMO LINKOVI IZ DASHBOARDA KOJI TREBAJU PROIZVOĐAČIMA -->
-    <section class="links-grid">
-      <a href="UPLOAD_OLGASI_CRTEZI.html" class="link-box">
-        <strong data-i18n="l1_t">Oglasi i crteži</strong>
-        <span data-i18n="l1_d">Pregled poslova i slanje ponuda/crteža</span>
-        <em>UPLOAD_OLGASI_CRTEZI.html →</em>
-      </a>
-      <a href="UPLOAD_DOKUMEANTA.html" class="link-box">
-        <strong data-i18n="l2_t">OCR i prevod dokumentacije</strong>
-        <span data-i18n="l2_d">Obrada specifikacija i certifikata</span>
-        <em>UPLOAD_DOKUMEANTA.html →</em>
-      </a>
-      <a href="PRETRAGA_INTERNET.html" class="link-box">
-        <strong data-i18n="l3_t">Pretraga tržišta</strong>
-        <span data-i18n="l3_d">Praćenje industrijske potražnje</span>
-        <em>PRETRAGA_INTERNET.html →</em>
-      </a>
-    </section>
+<main class="container">
 
-    <!-- 1. PRETRAGA OTVORENIH UPITA PO MAŠINAMA -->
-    <section class="card">
-      <h2 data-i18n="f1_t">Pretraga otvorenih upita po mašinama</h2>
-      <form id="rfqSearchForm" class="row">
-        <input type="text" id="rfqQuery" placeholder="Npr. CNC, glodanje, tokarenje, laser, zavarivanje" required>
-        <button type="submit" class="btn" data-i18n="f1_b">Nađi upite</button>
-      </form>
-      <div id="rfqStatus" class="status"></div>
-      <div id="rfqResults" class="results"></div>
-    </section>
+<section class="hero">
+  <h1 data-i18n="heroTitle">Poslovni centar za proizvođače</h1>
+  <p data-i18n="heroDesc">
+    Pronađite nove kupce, proizvodne narudžbe i poslovne partnere.
+    Predstavite svoje mašine i proizvodne kapacitete, pronađite tendere
+    i grantove, razmjenjujte tehničku dokumentaciju i razvijajte proizvodnju
+    kroz međunarodnu poslovnu mrežu DocBizHub.
+  </p>
+  <div class="hero-actions">
+    <a href="UPLOAD_OLGASI_CRTEZI.html" class="btn btn-light" data-i18n="drawings">
+      Oglasi i crteži
+    </a>
+    <a href="DODAJ_FIRMU.html" class="btn" data-i18n="addCompany">
+      Predstavi svoju firmu
+    </a>
+  </div>
+</section>
 
-    <!-- 2. PRIJAVA KAPACITETA PROIZVOĐAČA -->
-    <section class="card">
-      <h2 data-i18n="f2_t">Prijava slobodnih kapaciteta</h2>
-      <form id="capForm">
-        <input type="text" id="capCompany" placeholder="Naziv firme / radionice" required>
-        <input type="email" id="capEmail" placeholder="Kontakt E-mail" required>
-        <textarea id="capSpecs" rows="3" placeholder="Mašine, gabariti, tolerancije, certifikati, slobodni termini" required></textarea>
-        <button type="submit" class="btn" data-i18n="f2_b">Pošalji kapacitete</button>
-      </form>
-      <div id="capStatus" class="status"></div>
-    </section>
-  </main>
+<section class="card">
+  <h2 class="section-title" data-i18n="ordersTitle">Narudžbe, kupci i poslovne prilike</h2>
+  <p class="section-desc" data-i18n="ordersDesc">
+    Pronađite firme kojima su potrebni proizvodni partneri, kooperanti i dobavljači.
+  </p>
 
-  <script>
-    const SUPABASE_URL = 'https://uduwpvdjmanrgpumdrfh.supabase.co';
-    const SUPABASE_ANON_KEY = 'sb_publishable_IfX6dxz-ILfYK_3VgelcMw_tYOX0y45';
-    const _supabase = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  <div class="grid">
+    <a href="UPLOAD_OLGASI_CRTEZI.html" class="link-card">
+      <div class="link-icon">📐</div>
+      <strong data-i18n="drawTitle">Tehnički crteži i upiti</strong>
+      <span data-i18n="drawDesc">Pregledajte proizvodne zahtjeve, crteže i pošaljite ponudu.</span>
+      <em>Otvori →</em>
+    </a>
 
-    const txt = {
-      bs: {
-        nav_home: 'Početna', nav_jobs: 'Oglasi i crteži', nav_dash: 'Dashboard', nav_login: 'Prijava', nav_reg: 'Registracija',
-        hero_title: 'Radni prostor za proizvođače dijelova',
-        hero_desc: 'Pregled otvorenih upita po mašinama, otpremanje tehničkih crteža/oglasa i prijava slobodnih proizvodnih kapaciteta.',
-        l1_t: 'Oglasi i crteži', l1_d: 'Pregled poslova i slanje ponuda/crteža',
-        l2_t: 'OCR i prevod dokumentacije', l2_d: 'Obrada specifikacija i certifikata',
-        l3_t: 'Pretraga tržišta', l3_d: 'Praćenje industrijske potražnje',
-        f1_t: 'Pretraga otvorenih upita po mašinama', f1_b: 'Nađi upite',
-        f2_t: 'Prijava slobodnih kapaciteta', f2_b: 'Pošalji kapacitete'
-      },
-      en: {
-        nav_home: 'Home', nav_jobs: 'Listings & Drawings', nav_dash: 'Dashboard', nav_login: 'Login', nav_reg: 'Register',
-        hero_title: 'Workspace for Parts Manufacturers',
-        hero_desc: 'Filter open requests by machinery, upload drawings/listings, and submit available production capacity.',
-        l1_t: 'Listings & Drawings', l1_d: 'Browse jobs and submit quotes/drawings',
-        l2_t: 'OCR & Translation', l2_d: 'Process specs and certificates',
-        l3_t: 'Market Search', l3_d: 'Track industrial demand',
-        f1_t: 'Search Open RFQs by Machinery', f1_b: 'Find RFQs',
-        f2_t: 'Submit Available Capacity', f2_b: 'Send Capacity'
-      },
-      de: {
-        nav_home: 'Startseite', nav_jobs: 'Angebote & Zeichnungen', nav_dash: 'Dashboard', nav_login: 'Anmelden', nav_reg: 'Registrieren',
-        hero_title: 'Arbeitsbereich für Teilefertiger',
-        hero_desc: 'Offene Anfragen nach Maschinen filtern, Zeichnungen hochladen und freie Kapazitäten melden.',
-        l1_t: 'Angebote & Zeichnungen', l1_d: 'Aufträge prüfen und Angebote senden',
-        l2_t: 'OCR & Übersetzung', l2_d: 'Spezifikationen und Zertifikate prüfen',
-        l3_t: 'Marktsuche', l3_d: 'Branchennachfrage verfolgen',
-        f1_t: 'Offene Anfragen nach Maschinen suchen', f1_b: 'Anfragen finden',
-        f2_t: 'Freie Kapazitäten melden', f2_b: 'Kapazitäten senden'
-      }
-    };
+    <a href="KUPCI.html" class="link-card">
+      <div class="link-icon">🏭</div>
+      <strong data-i18n="buyersTitle">Kupci i poslovni partneri</strong>
+      <span data-i18n="buyersDesc">Pronađite potencijalne kupce i kompanije za saradnju.</span>
+      <em>Otvori →</em>
+    </a>
 
-    function setLang(lang) {
-      const d = txt[lang] || txt.bs;
-      document.documentElement.lang = lang;
-      document.querySelectorAll('[data-i18n]').forEach(el => {
-        const k = el.getAttribute('data-i18n');
-        if (d[k]) el.textContent = d[k];
-      });
-    }
+    <a href="OGLASI_KOOPERANTI.html" class="link-card">
+      <div class="link-icon">🤝</div>
+      <strong data-i18n="cooperationTitle">Kooperanti i proizvodnja</strong>
+      <span data-i18n="cooperationDesc">Pronađite proizvodne partnere i mogućnosti kooperacije.</span>
+      <em>Otvori →</em>
+    </a>
 
-    document.getElementById('rfqSearchForm').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const q = document.getElementById('rfqQuery').value.trim();
-      const status = document.getElementById('rfqStatus');
-      const results = document.getElementById('rfqResults');
-      status.textContent = 'Pretraga...';
-      results.innerHTML = '';
+    <a href="OGLASI.html" class="link-card">
+      <div class="link-icon">📋</div>
+      <strong data-i18n="adsTitle">Poslovni oglasi</strong>
+      <span data-i18n="adsDesc">Pregledajte oglase i objavite svoje poslovne potrebe.</span>
+      <em>Otvori →</em>
+    </a>
 
-      const { data, error } = await _supabase
-        .from('contact_messages')
-        .select('name, message')
-        .ilike('message', `%${q}%`)
-        .limit(10);
+    <a href="PRETRAGA.html" class="link-card">
+      <div class="link-icon">🔎</div>
+      <strong data-i18n="searchTitle">Pretraga poslovne mreže</strong>
+      <span data-i18n="searchDesc">Pronađite firme, kontakte i poslovne prilike.</span>
+      <em>Otvori →</em>
+    </a>
 
-      if (error || !data?.length) {
-        status.textContent = 'Nema pronađenih upita.';
-        return;
-      }
-      status.textContent = `Pronađeno: ${data.length}`;
-      results.innerHTML = '';
-      data.forEach(r => {
-        const div = document.createElement('div');
-        div.className = 'result-item';
-        const strong = document.createElement('strong');
-        strong.textContent = r.name || 'Upit';
-        div.appendChild(strong);
-        div.appendChild(document.createTextNode(': ' + (r.message || '')));
-        results.appendChild(div);
-      });
-    });
+    <a href="MREZA.html" class="link-card">
+      <div class="link-icon">🌍</div>
+      <strong data-i18n="networkTitle">Međunarodna poslovna mreža</strong>
+      <span data-i18n="networkDesc">Povežite se s kompanijama i stručnjacima iz drugih zemalja.</span>
+      <em>Otvori →</em>
+    </a>
+  </div>
+</section>
 
-    document.getElementById('capForm').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const status = document.getElementById('capStatus');
-      const { error } = await _supabase.from('contact_messages').insert([{
-        name: document.getElementById('capCompany').value.trim(),
-        email: document.getElementById('capEmail').value.trim(),
-        message: `[KAPACITETI PROIZVOĐAČA] ${document.getElementById('capSpecs').value.trim()}`
-      }]);
-      status.style.color = error ? '#b50322' : '#18a66b';
-      status.textContent = error ? 'Greška pri slanju.' : 'Kapaciteti su sačuvani.';
-      if (!error) e.target.reset();
-    });
-  </script>
+<section class="card">
+  <h2 class="section-title" data-i18n="financeTitle">Grantovi, subvencije i finansiranje proizvodnje</h2>
+  <p class="section-desc" data-i18n="financeDesc">
+    Pronađite mogućnosti finansiranja za modernizaciju opreme, proširenje kapaciteta,
+    energetsku efikasnost, digitalizaciju i razvoj proizvodnje.
+  </p>
+
+  <div class="grid">
+    <a href="GRANTOVI.html" class="link-card">
+      <div class="link-icon">💶</div>
+      <strong data-i18n="grantsTitle">Pretraga grantova i subvencija</strong>
+      <span data-i18n="grantsDesc">Pregledajte dostupne programe podrške i javne pozive.</span>
+      <em>Pronađi grantove →</em>
+    </a>
+
+    <a href="PRETRAGA_INTERNET.html" class="link-card">
+      <div class="link-icon">🌐</div>
+      <strong data-i18n="internetTitle">Pretraga interneta</strong>
+      <span data-i18n="internetDesc">Istražite javne pozive, dobavljače, tržišta i industrijske informacije.</span>
+      <em>Pokreni pretragu →</em>
+    </a>
+
+    <a href="BIZNIS_ALATI.html" class="link-card">
+      <div class="link-icon">🧰</div>
+      <strong data-i18n="toolsTitle">Poslovni alati</strong>
+      <span data-i18n="toolsDesc">Koristite digitalne alate za organizaciju i razvoj poslovanja.</span>
+      <em>Otvori alate →</em>
+    </a>
+  </div>
+</section>
+
+<section class="card">
+  <h2 class="section-title" data-i18n="productionTitle">Predstavite proizvodne kapacitete</h2>
+  <p class="section-desc" data-i18n="productionDesc">
+    Opišite svoje mašine, tehnologije, materijale i mogućnosti proizvodnje.
+    Tako potencijalni partneri mogu lakše prepoznati šta vaša firma može ponuditi.
+  </p>
+
+  <form id="capForm">
+    <input id="capCompany" type="text" placeholder="Naziv firme" required>
+    <input id="capEmail" type="email" placeholder="Kontakt e-mail" required>
+    <input id="capCountry" type="text" placeholder="Država i grad" required>
+    <textarea id="capMachines" rows="3" placeholder="Mašine i tehnologije (CNC, tokarenje, glodanje, laser, zavarivanje...)" required></textarea>
+    <textarea id="capProducts" rows="3" placeholder="Koje dijelove i proizvode izrađujete? Materijali, dimenzije, tolerancije..."></textarea>
+    <textarea id="capCertificates" rows="2" placeholder="Certifikati, kontrola kvaliteta i mogućnosti mjerenja"></textarea>
+    <textarea id="capAvailability" rows="2" placeholder="Slobodni proizvodni kapaciteti i mogući rokovi"></textarea>
+    <button type="submit" class="btn" data-i18n="sendCapacity">Pošalji proizvodne kapacitete</button>
+    <div id="capStatus" class="status" aria-live="polite"></div>
+  </form>
+
+  <div class="note" style="margin-top:18px" data-i18n="qualityNote">
+    Kontrola prije isporuke: navedite da li možete izvršiti pregled, mjerenje
+    i provjeru dijelova prije isporuke kupcu.
+  </div>
+</section>
+
+<section class="card">
+  <h2 class="section-title" data-i18n="documentsTitle">Dokumentacija i kontrola kvaliteta</h2>
+  <p class="section-desc" data-i18n="documentsDesc">
+    Pripremite i obradite tehničku dokumentaciju, certifikate i specifikacije.
+  </p>
+
+  <div class="grid">
+    <a href="UPLOAD_DOKUMEANTA.html" class="link-card">
+      <div class="link-icon">📄</div>
+      <strong data-i18n="ocrTitle">Dokumenti i OCR</strong>
+      <span data-i18n="ocrDesc">Otpremanje i obrada poslovne i tehničke dokumentacije.</span>
+      <em>Otvori →</em>
+    </a>
+
+    <a href="CERTIFIKATI/" class="link-card">
+      <div class="link-icon">📜</div>
+      <strong data-i18n="certTitle">Certifikati</strong>
+      <span data-i18n="certDesc">Pristup sekciji certifikata i dokumentacije kvaliteta.</span>
+      <em>Otvori →</em>
+    </a>
+
+    <a href="DASHBOARD.html" class="link-card">
+      <div class="link-icon">📊</div>
+      <strong data-i18n="dashboardTitle">Moj dashboard</strong>
+      <span data-i18n="dashboardDesc">Pristup poslovnom prostoru i dostupnim funkcijama.</span>
+      <em>Otvori →</em>
+    </a>
+  </div>
+</section>
+
+<section class="card">
+  <h2 class="section-title" data-i18n="marketTitle">Istražite nova tržišta</h2>
+  <p class="section-desc" data-i18n="marketDesc">
+    Koristite pretragu za pronalaženje novih tržišta, industrijskih kupaca,
+    dobavljača i mogućnosti međunarodne saradnje.
+  </p>
+  <form id="marketForm">
+    <div class="form-row">
+      <input id="marketQuery" type="text" placeholder="Npr. CNC dijelovi Njemačka, dobavljači metalnih dijelova..." required>
+      <button class="btn" type="submit" data-i18n="marketButton">Pretraži tržište</button>
+    </div>
+  </form>
+</section>
+
+<footer>
+  © <span id="year"></span> DocBizHub — Connecting Businesses Worldwide
+</footer>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL = 'https://uduwpvdjmanrgpumdrfh.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_IfX6dxz-ILfYK_3VgelcMw_tYOX0y45';
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+document.getElementById('year').textContent = new Date().getFullYear();
+
+const translations = {
+bs:{
+home:'Početna',login:'Prijava',register:'Registracija',
+heroTitle:'Poslovni centar za proizvođače',
+heroDesc:'Pronađite nove kupce, proizvodne narudžbe i poslovne partnere. Predstavite svoje mašine i proizvodne kapacitete, pronađite tendere i grantove, razmjenjujte tehničku dokumentaciju i razvijajte proizvodnju kroz međunarodnu poslovnu mrežu DocBizHub.',
+drawings:'Oglasi i crteži',addCompany:'Predstavi svoju firmu',
+ordersTitle:'Narudžbe, kupci i poslovne prilike',
+ordersDesc:'Pronađite firme kojima su potrebni proizvodni partneri, kooperanti i dobavljači.',
+drawTitle:'Tehnički crteži i upiti',drawDesc:'Pregledajte proizvodne zahtjeve, crteže i pošaljite ponudu.',
+buyersTitle:'Kupci i poslovni partneri',buyersDesc:'Pronađite potencijalne kupce i kompanije za saradnju.',
+cooperationTitle:'Kooperanti i proizvodnja',cooperationDesc:'Pronađite proizvodne partnere i mogućnosti kooperacije.',
+adsTitle:'Poslovni oglasi',adsDesc:'Pregledajte oglase i objavite svoje poslovne potrebe.',
+searchTitle:'Pretraga poslovne mreže',searchDesc:'Pronađite firme, kontakte i poslovne prilike.',
+networkTitle:'Međunarodna poslovna mreža',networkDesc:'Povežite se s kompanijama i stručnjacima iz drugih zemalja.',
+financeTitle:'Grantovi, subvencije i finansiranje proizvodnje',
+financeDesc:'Pronađite mogućnosti finansiranja za modernizaciju opreme, proširenje kapaciteta, energetsku efikasnost, digitalizaciju i razvoj proizvodnje.',
+grantsTitle:'Pretraga grantova i subvencija',grantsDesc:'Pregledajte dostupne programe podrške i javne pozive.',
+internetTitle:'Pretraga interneta',internetDesc:'Istražite javne pozive, dobavljače, tržišta i industrijske informacije.',
+toolsTitle:'Poslovni alati',toolsDesc:'Koristite digitalne alate za organizaciju i razvoj poslovanja.',
+productionTitle:'Predstavite proizvodne kapacitete',
+productionDesc:'Opišite svoje mašine, tehnologije, materijale i mogućnosti proizvodnje. Tako potencijalni partneri mogu lakše prepoznati šta vaša firma može ponuditi.',
+sendCapacity:'Pošalji proizvodne kapacitete',
+qualityNote:'Kontrola prije isporuke: navedite da li možete izvršiti pregled, mjerenje i provjeru dijelova prije isporuke kupcu.',
+documentsTitle:'Dokumentacija i kontrola kvaliteta',
+documentsDesc:'Pripremite i obradite tehničku dokumentaciju, certifikate i specifikacije.',
+ocrTitle:'Dokumenti i OCR',ocrDesc:'Otpremanje i obrada poslovne i tehničke dokumentacije.',
+certTitle:'Certifikati',certDesc:'Pristup sekciji certifikata i dokumentacije kvaliteta.',
+dashboardTitle:'Moj dashboard',dashboardDesc:'Pristup poslovnom prostoru i dostupnim funkcijama.',
+marketTitle:'Istražite nova tržišta',
+marketDesc:'Koristite pretragu za pronalaženje novih tržišta, industrijskih kupaca, dobavljača i mogućnosti međunarodne saradnje.',
+marketButton:'Pretraži tržište'
+},
+en:{
+home:'Home',login:'Login',register:'Register',
+heroTitle:'Business Hub for Manufacturers',
+heroDesc:'Find new customers, production orders and business partners. Present your machinery and production capacity, discover tenders and grants, exchange technical documents and grow your manufacturing business through the DocBizHub international network.',
+drawings:'Listings & Drawings',addCompany:'Present Your Company',
+ordersTitle:'Orders, Buyers and Business Opportunities',
+ordersDesc:'Find companies looking for manufacturing partners, subcontractors and suppliers.',
+drawTitle:'Technical Drawings & RFQs',drawDesc:'Review production requests and drawings and submit quotations.',
+buyersTitle:'Buyers & Business Partners',buyersDesc:'Find potential customers and companies to work with.',
+cooperationTitle:'Subcontracting & Manufacturing',cooperationDesc:'Find manufacturing partners and subcontracting opportunities.',
+adsTitle:'Business Listings',adsDesc:'Browse listings and publish your business requirements.',
+searchTitle:'Business Network Search',searchDesc:'Find companies, contacts and business opportunities.',
+networkTitle:'International Business Network',networkDesc:'Connect with companies and professionals in other countries.',
+financeTitle:'Grants, Subsidies & Manufacturing Finance',
+financeDesc:'Find funding opportunities for equipment upgrades, capacity expansion, energy efficiency, digitalisation and manufacturing development.',
+grantsTitle:'Search Grants & Subsidies',grantsDesc:'Explore available support programmes and funding calls.',
+internetTitle:'Internet Research',internetDesc:'Research funding calls, suppliers, markets and industry information.',
+toolsTitle:'Business Tools',toolsDesc:'Use digital tools to organise and develop your business.',
+productionTitle:'Present Your Production Capacity',
+productionDesc:'Describe your machinery, technologies, materials and manufacturing capabilities so potential partners can understand what your company can offer.',
+sendCapacity:'Submit Production Capacity',
+qualityNote:'Pre-delivery inspection: indicate whether you can inspect, measure and verify parts before delivery to the customer.',
+documentsTitle:'Documentation & Quality Control',
+documentsDesc:'Prepare and process technical documentation, certificates and specifications.',
+ocrTitle:'Documents & OCR',ocrDesc:'Upload and process business and technical documents.',
+certTitle:'Certificates',certDesc:'Access certificates and quality documentation.',
+dashboardTitle:'My Dashboard',dashboardDesc:'Access your business workspace and available functions.',
+marketTitle:'Explore New Markets',
+marketDesc:'Search for new markets, industrial buyers, suppliers and international cooperation opportunities.',
+marketButton:'Search Markets'
+},
+de:{
+home:'Startseite',login:'Anmelden',register:'Registrieren',
+heroTitle:'Business-Center für Hersteller',
+heroDesc:'Finden Sie neue Kunden, Produktionsaufträge und Geschäftspartner. Präsentieren Sie Ihre Maschinen und Produktionskapazitäten, entdecken Sie Ausschreibungen und Fördermittel und bauen Sie Ihr internationales Geschäftsnetzwerk aus.',
+drawings:'Angebote & Zeichnungen',addCompany:'Unternehmen vorstellen',
+ordersTitle:'Aufträge, Kunden und Geschäftsmöglichkeiten',
+ordersDesc:'Finden Sie Unternehmen, die Produktionspartner, Zulieferer und Unterauftragnehmer suchen.',
+drawTitle:'Technische Zeichnungen & Anfragen',drawDesc:'Prüfen Sie Produktionsanfragen und Zeichnungen und senden Sie Angebote.',
+buyersTitle:'Kunden & Geschäftspartner',buyersDesc:'Finden Sie potenzielle Kunden und Kooperationspartner.',
+cooperationTitle:'Kooperation & Fertigung',cooperationDesc:'Finden Sie Produktionspartner und Kooperationsmöglichkeiten.',
+adsTitle:'Geschäftsanzeigen',adsDesc:'Durchsuchen Sie Anzeigen und veröffentlichen Sie Ihren Bedarf.',
+searchTitle:'Geschäftsnetzwerk-Suche',searchDesc:'Finden Sie Unternehmen, Kontakte und Geschäftsmöglichkeiten.',
+networkTitle:'Internationales Geschäftsnetzwerk',networkDesc:'Vernetzen Sie sich mit Unternehmen und Fachleuten aus anderen Ländern.',
+financeTitle:'Fördermittel und Finanzierung für die Produktion',
+financeDesc:'Finden Sie Fördermöglichkeiten für Maschinen, Kapazitätserweiterung, Energieeffizienz und Digitalisierung.',
+grantsTitle:'Fördermittel suchen',grantsDesc:'Entdecken Sie Förderprogramme und öffentliche Ausschreibungen.',
+internetTitle:'Internetsuche',internetDesc:'Recherchieren Sie Förderaufrufe, Lieferanten, Märkte und Brancheninformationen.',
+toolsTitle:'Geschäftswerkzeuge',toolsDesc:'Nutzen Sie digitale Werkzeuge zur Organisation und Entwicklung Ihres Unternehmens.',
+productionTitle:'Produktionskapazitäten präsentieren',
+productionDesc:'Beschreiben Sie Ihre Maschinen, Technologien, Materialien und Fertigungsmöglichkeiten.',
+sendCapacity:'Produktionskapazitäten senden',
+qualityNote:'Prüfung vor Lieferung: Geben Sie an, ob Sie Teile vor der Lieferung prüfen und vermessen können.',
+documentsTitle:'Dokumentation & Qualitätskontrolle',
+documentsDesc:'Bereiten Sie technische Unterlagen, Zertifikate und Spezifikationen vor.',
+ocrTitle:'Dokumente & OCR',ocrDesc:'Geschäftliche und technische Dokumente hochladen und bearbeiten.',
+certTitle:'Zertifikate',certDesc:'Zugriff auf Zertifikate und Qualitätsdokumentation.',
+dashboardTitle:'Mein Dashboard',dashboardDesc:'Zugriff auf Ihren Geschäftsbereich und verfügbare Funktionen.',
+marketTitle:'Neue Märkte entdecken',
+marketDesc:'Finden Sie neue Märkte, Industriekunden, Lieferanten und internationale Kooperationsmöglichkeiten.',
+marketButton:'Märkte suchen'
+}
+};
+
+function setLang(lang){
+ const dict=translations[lang]||translations.bs;
+ document.documentElement.lang=lang;
+ document.querySelectorAll('[data-i18n]').forEach(el=>{
+  const key=el.getAttribute('data-i18n');
+  if(dict[key]) el.textContent=dict[key];
+ });
+}
+
+document.getElementById('capForm').addEventListener('submit',async e=>{
+ e.preventDefault();
+ const status=document.getElementById('capStatus');
+ status.style.color='#68758a';
+ status.textContent='Slanje podataka...';
+
+ const company=document.getElementById('capCompany').value.trim();
+ const email=document.getElementById('capEmail').value.trim();
+ const country=document.getElementById('capCountry').value.trim();
+ const machines=document.getElementById('capMachines').value.trim();
+ const products=document.getElementById('capProducts').value.trim();
+ const certificates=document.getElementById('capCertificates').value.trim();
+ const availability=document.getElementById('capAvailability').value.trim();
+
+ const message=[
+  '[PROIZVODNI KAPACITETI]',
+  'Lokacija: '+country,
+  'Mašine i tehnologije: '+machines,
+  'Proizvodi i materijali: '+products,
+  'Certifikati i kontrola kvaliteta: '+certificates,
+  'Slobodni kapaciteti: '+availability
+ ].join('\n');
+
+ const {error}=await db.from('contact_messages').insert([{
+  name:company,
+  email:email,
+  message:message
+ }]);
+
+ if(error){
+  status.style.color='#b42318';
+  status.textContent='Greška pri slanju. Provjerite vezu ili pokušajte ponovo.';
+  console.error(error);
+ }else{
+  status.style.color='#13865c';
+  status.textContent='Podaci o proizvodnim kapacitetima su uspješno poslani.';
+  e.target.reset();
+ }
+});
+
+document.getElementById('marketForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const q=document.getElementById('marketQuery').value.trim();
+ if(!q)return;
+ window.location.href='PRETRAGA_INTERNET.html?q='+encodeURIComponent(q);
+});
+</script>
 </body>
 </html>
