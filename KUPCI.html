@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="bs">
 <head>
@@ -51,7 +52,6 @@
       background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 12px 18px; font-size: 0.9rem;
     }
 
-    /* POČETNI MODAL: PRIJAVA ILI GOST */
     .entry-modal {
       position: fixed; inset: 0; z-index: 9999;
       background: rgba(5, 12, 26, 0.78); backdrop-filter: blur(6px);
@@ -155,17 +155,77 @@
     }
     #rfqStatus { font-weight: 700; font-size: 0.9rem; }
 
+    /* MOJI OGLASI */
+    .my-ads-section {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 32px;
+      box-shadow: 0 10px 30px rgba(20, 39, 76, 0.05);
+    }
+    .my-ads-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .my-ads-header h2 { font-size: 1.65rem; }
+    .publish-ad-btn {
+      display: inline-block;
+      background: var(--blue);
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-weight: 800;
+    }
+    .my-ad-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .my-ad-card {
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 18px;
+      background: #f9faff;
+    }
+    .my-ad-card h3 { margin-bottom: 9px; font-size: 1.05rem; }
+    .my-ad-card p {
+      color: var(--muted);
+      font-size: .88rem;
+      line-height: 1.55;
+      margin: 5px 0;
+    }
+    .my-ad-card a {
+      display: inline-block;
+      margin-top: 12px;
+      background: var(--blue);
+      color: #fff;
+      padding: 9px 13px;
+      border-radius: 9px;
+      font-size: .84rem;
+      font-weight: 800;
+    }
+    #myAdsStatus {
+      color: var(--muted);
+      margin: 12px 0;
+      line-height: 1.5;
+    }
+
     footer { background: var(--navy); color: #aebbd7; text-align: center; padding: 24px 0; font-size: 0.82rem; }
 
     @media (max-width: 900px) {
       .buyer-grid, #partnerMatchResults { grid-template-columns: 1fr; }
       .partner-match-form, .rfq-form { grid-template-columns: 1fr; }
       .hero { padding: 30px 22px; }
+      .my-ad-list { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
-  <!-- POČETNI UPIT PRI ULAZKU NA STRANICU -->
+
   <div id="entryModal" class="entry-modal" role="dialog" aria-modal="true" aria-labelledby="entryTitle">
     <div class="entry-box">
       <h2 id="entryTitle">Dobrodošli na DocBizHub za kupce</h2>
@@ -286,6 +346,23 @@
         </div>
       </form>
     </section>
+
+    <!-- MOJI OGLASI -->
+    <section id="my-ads-section" class="my-ads-section">
+      <div class="my-ads-header">
+        <h2>Moji oglasi</h2>
+        <a href="UPLOAD_OLGASI_CRTEZI.html" class="publish-ad-btn">
+          + Objavi novi oglas
+        </a>
+      </div>
+
+      <p>
+        Ovdje možete pregledati oglase koje ste objavili sa svojim korisničkim nalogom.
+      </p>
+
+      <div id="myAdsStatus">Provjera prijave...</div>
+      <div id="myAdsList" class="my-ad-list"></div>
+    </section>
   </main>
 
   <footer>
@@ -296,6 +373,10 @@
     const SUPABASE_URL = 'https://uduwpvdjmanrgpumdrfh.supabase.co';
     const SUPABASE_ANON_KEY = 'sb_publishable_IfX6dxz-ILfYK_3VgelcMw_tYOX0y45';
     const _supabase = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    // KOLONA PO KOJOJ SE FILTRIRAJU OGLASI
+    const MY_ADS_TABLE = 'OGLASI_NJEMACKA';
+    const OWNER_COLUMN = 'ID';
 
     const i18n = {
       bs: {
@@ -371,6 +452,86 @@
       }
     }
 
+    // UČITAVANJE OGLASA PRIJAVLJENOG KORISNIKA
+    async function loadMyAds() {
+      const statusEl = document.getElementById('myAdsStatus');
+      const listEl = document.getElementById('myAdsList');
+
+      if (!statusEl || !listEl) return;
+
+      listEl.innerHTML = '';
+
+      try {
+        const { data: sessionData, error: sessionError } =
+          await _supabase.auth.getSession();
+
+        if (sessionError) throw sessionError;
+
+        const user = sessionData?.session?.user;
+
+        if (!user) {
+          statusEl.textContent =
+            'Za pregled svojih oglasa morate se prijaviti na svoj nalog.';
+          return;
+        }
+
+        statusEl.textContent = 'Učitavanje vaših oglasa...';
+
+        const { data, error } = await _supabase
+          .from(MY_ADS_TABLE)
+          .select('*')
+          .eq(OWNER_COLUMN, user.id)
+          .order('KREIRANO', { ascending: false });
+
+        if (error) throw error;
+
+        if (!data || data.length === 0) {
+          statusEl.textContent =
+            'Trenutno nema oglasa povezanih s vašim korisničkim ID-em.';
+          return;
+        }
+
+        statusEl.textContent = `Pronađeno oglasa: ${data.length}`;
+
+        data.forEach(oglas => {
+          const card = document.createElement('article');
+          card.className = 'my-ad-card';
+
+          const title = document.createElement('h3');
+          title.textContent = oglas.NASLOV || 'Oglas bez naslova';
+
+          const description = document.createElement('p');
+          description.textContent = oglas.OPIS || '';
+
+          const type = document.createElement('p');
+          type.textContent =
+            'Vrsta oglasa: ' + (oglas.TIP_OGLASA || 'Nije navedeno');
+
+          const location = document.createElement('p');
+          location.textContent =
+            'Lokacija: ' +
+            [oglas.GRAD, oglas.DRZAVA].filter(Boolean).join(', ');
+
+          const adStatus = document.createElement('p');
+          adStatus.textContent =
+            'Status: ' + (oglas.STATUS_OGLASA || 'Nije navedeno');
+
+          const messagesLink = document.createElement('a');
+          messagesLink.href = 'PORUKE.html';
+          messagesLink.textContent = 'Otvori poruke';
+
+          card.append(title, description, type, location, adStatus, messagesLink);
+          listEl.appendChild(card);
+        });
+
+      } catch (error) {
+        console.error('Greška pri učitavanju oglasa:', error);
+
+        statusEl.textContent =
+          'Nije moguće učitati oglase. Provjerite da li kolona ID sadrži ID vlasnika, Supabase RLS pravila i pristup tabeli OGLASI_NJEMACKA.';
+      }
+    }
+
     async function initBuyerAuthState() {
       const modal = document.getElementById('entryModal');
       const statusEl = document.getElementById('authStatusText');
@@ -386,12 +547,16 @@
       try {
         const { data } = await _supabase.auth.getSession();
         const user = data?.session?.user;
+
         if (user) {
           statusEl.innerHTML = `<strong>Prijavljeni ste:</strong> ${user.email}`;
           loginBtn.textContent = 'Moj nalog';
           loginBtn.href = 'DASHBOARD.html';
           guestBtn.style.display = 'none';
           modal.classList.remove('active');
+
+          // Prikaži samo oglase ovog prijavljenog korisnika
+          await loadMyAds();
           return;
         }
       } catch {
@@ -400,8 +565,12 @@
 
       if (localStorage.getItem('docbizhub_guest_mode') === '1') {
         activateGuestMode(false);
+        document.getElementById('myAdsStatus').textContent =
+          'Prijavite se da biste pregledali svoje oglase.';
       } else {
         modal.classList.add('active');
+        document.getElementById('myAdsStatus').textContent =
+          'Prijavite se da biste pregledali svoje oglase.';
       }
     }
 
@@ -436,6 +605,7 @@
         }
 
         statusEl.textContent = `Pronađeno kandidata: ${data.length}${qcRequested ? ' (sa označenom QC provjerom)' : ''}.`;
+
         resultsEl.innerHTML = data.map(p => `
           <div class="partner-candidate">
             <h3>${p.company_name || 'Proizvodni partner'}</h3>
@@ -453,6 +623,7 @@
       e.preventDefault();
       const statusEl = document.getElementById('rfqStatus');
       const isGuest = localStorage.getItem('docbizhub_guest_mode') === '1';
+
       const payload = {
         company: document.getElementById('rfqCompany').value.trim(),
         email: document.getElementById('rfqEmail').value.trim(),
@@ -466,7 +637,9 @@
           email: payload.email,
           message: `[RFQ${isGuest ? ' - GOST' : ''}] ${payload.specs} (izvor: ${payload.source})`
         }]);
+
         if (error) throw error;
+
         statusEl.style.color = '#18a66b';
         statusEl.textContent = 'RFQ je zaprimljen.';
         e.target.reset();
