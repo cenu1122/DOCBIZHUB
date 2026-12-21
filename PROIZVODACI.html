@@ -260,12 +260,14 @@ footer {
   <!-- GLAVNE OPCIJE -->
   <section class="links-grid">
 
-    <a href="#oglasi" class="link-box">
-      <strong>🇩🇪 Oglasi iz Njemačke</strong>
-      <span>Pregled aktivnih oglasa i zahtjeva kupaca iz Njemačke.</span>
-      <em>Pregledaj oglase →</em>
-    </a>
 
+<a href="OGLASI_NJEMACKA.html" class="link-box">
+  <strong>🇩🇪 Oglasi Njemačka</strong>
+  <span>Otvori sve objavljene oglase za Njemačku.</span>
+  <em>OTVORI OGLASE →</em>
+</a>
+    
+ 
     <a href="PRETRAGA_INTERNET.html" class="link-box">
       <strong>🌐 Internet pretraga tržišta</strong>
       <span>Pronađite kupce, tendere, narudžbe i nove poslovne prilike.</span>
@@ -298,29 +300,7 @@ footer {
 
   </section>
 
-  <!-- OGLASI IZ NJEMACKE -->
-  <section class="card" id="oglasi">
-    <h2>🇩🇪 Aktivni oglasi iz Njemačke</h2>
-    <p class="intro">
-      Oglasi se učitavaju iz posebne Supabase tabele
-      <strong>OGLASI_NJEMACKA</strong>. Odaberite oglas kako biste
-      otvorili postojeću stranicu za kontakt i slanje ponude.
-    </p>
-
-    <div class="search-row">
-      <input
-        type="text"
-        id="adSearch"
-        placeholder="Pretraži oglase, kategorije ili gradove..."
-      >
-      <button class="btn" onclick="loadAds()">Osvježi oglase</button>
-    </div>
-
-    <div id="adsStatus" class="status">Učitavanje oglasa...</div>
-    <div id="adsResults" class="results"></div>
-  </section>
-
-  <!-- KAPACITETI -->
+    <!-- KAPACITETI -->
   <section class="card">
     <h2>Prijava slobodnih proizvodnih kapaciteta</h2>
     <p class="intro">
@@ -353,8 +333,6 @@ const SUPABASE_ANON_KEY = 'sb_publishable_IfX6dxz-ILfYK_3VgelcMw_tYOX0y45';
 
 const db = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-let allAds = [];
-let currentUser = null;
 
 /* JEZICI */
 const translations = {
@@ -381,120 +359,7 @@ function setLang(lang) {
   });
 }
 
-/* SIGURNI HTML TEKST */
-function escapeHTML(value) {
-  return String(value ?? '')
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#039;');
-}
 
-/* UČITAVANJE OGLASA IZ NJEMAČKE TABELE */
-async function loadAds() {
-  const status = document.getElementById('adsStatus');
-  const results = document.getElementById('adsResults');
-
-  status.textContent = 'Učitavanje oglasa...';
-  results.innerHTML = '';
-
-  const { data: authData } = await db.auth.getUser();
-  currentUser = authData?.user || null;
-
-  const { data, error } = await db
-    .from('OGLASI_NJEMACKA')
-    .select('*')
-    .eq('AKTIVAN', true)
-    .order('DATUM_OBJAVE', { ascending: false });
-
-  if (error) {
-    console.error('Greška pri učitavanju oglasa:', error);
-    status.textContent = 'Greška pri učitavanju oglasa. Provjerite pristup tabeli OGLASI_NJEMACKA.';
-    results.innerHTML = `
-      <div class="empty">
-        Oglasi trenutno nisu dostupni.
-      </div>`;
-    return;
-  }
-
-  allAds = data || [];
-  renderAds();
-}
-
-/* PRIKAZ OGLASA */
-function renderAds() {
-  const results = document.getElementById('adsResults');
-  const status = document.getElementById('adsStatus');
-  const query = document.getElementById('adSearch').value.toLowerCase().trim();
-
-  const filtered = allAds.filter(ad => {
-    const searchable = [
-      ad.NASLOV,
-      ad.OPIS,
-      ad.KATEGORIJA,
-      ad.PODKATEGORIJA,
-      ad.GRAD,
-      ad.ADRESA
-    ].filter(Boolean).join(' ').toLowerCase();
-
-    return searchable.includes(query);
-  });
-
-  results.innerHTML = '';
-
-  if (!filtered.length) {
-    status.textContent = 'Nema oglasa koji odgovaraju pretrazi.';
-    results.innerHTML = `
-      <div class="empty">
-        <h3>Nema pronađenih oglasa</h3>
-        <p>Pokušajte promijeniti pojam za pretragu.</p>
-      </div>`;
-    return;
-  }
-
-  status.textContent = `Pronađeno oglasa: ${filtered.length}`;
-
-  filtered.forEach(ad => {
-    const card = document.createElement('article');
-    card.className = 'ad-card';
-
-    const image = ad.SLIKA
-      ? `<img src="${escapeHTML(ad.SLIKA)}" alt="${escapeHTML(ad.NASLOV || 'Oglas')}" loading="lazy">`
-      : `<span>Nema slike</span>`;
-
-    const price = ad.CIJENA !== null && ad.CIJENA !== undefined && ad.CIJENA !== ''
-      ? `${escapeHTML(ad.CIJENA)}`
-      : 'Cijena po dogovoru';
-
-    const date = ad.DATUM_OBJAVE
-      ? new Date(ad.DATUM_OBJAVE).toLocaleDateString('bs-BA')
-      : '';
-
-    const applicationUrl =
-      `MAIL_GENERATOR.html?id_oglasa=${encodeURIComponent(ad.ID ?? '')}` +
-      `&id_korisnika=${encodeURIComponent(currentUser?.id || '')}` +
-      `&email=${encodeURIComponent(ad.EMAIL || '')}`;
-
-    card.innerHTML = `
-      <div class="ad-image">${image}</div>
-      <div class="ad-content">
-        ${ad.KATEGORIJA ? `<div class="ad-category">${escapeHTML(ad.KATEGORIJA)}</div>` : ''}
-        <div class="ad-title">${escapeHTML(ad.NASLOV || 'Oglas bez naslova')}</div>
-        <div class="ad-description">${escapeHTML(ad.OPIS || 'Detalji oglasa nisu navedeni.')}</div>
-        <div class="ad-price">${price}</div>
-        ${ad.GRAD ? `<div class="ad-meta">📍 ${escapeHTML(ad.GRAD)}${ad.ADRESA ? ', ' + escapeHTML(ad.ADRESA) : ''}</div>` : ''}
-        ${date ? `<div class="ad-meta">Objavljeno: ${escapeHTML(date)}</div>` : ''}
-        <a class="ad-button" href="${applicationUrl}">Otvori oglas / Pošalji ponudu →</a>
-      </div>
-    `;
-
-    results.appendChild(card);
-  });
-}
-
-/* PRETRAGA OGLASA */
-document.getElementById('adSearch').addEventListener('input', renderAds);
 
 /* SLANJE KAPACITETA */
 document.getElementById('capacityForm').addEventListener('submit', async event => {
@@ -520,8 +385,6 @@ document.getElementById('capacityForm').addEventListener('submit', async event =
   document.getElementById('capacityForm').reset();
 });
 
-/* START */
-loadAds();
 </script>
 
 </body>
