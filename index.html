@@ -66,7 +66,9 @@
 
     section { padding: 70px 20px; max-width: 1200px; margin: auto; }
     h2 { text-align: center; margin-bottom: 30px; color: #2b2d42; font-size: 2.2rem; position: relative; }
-    h2::after { content: '📁'; font-size: 1.2rem; display: block; margin-top: 5px; }
+   h2::after { content: ''; display: block; width: 60px; height: 4px; background: #d90429; margin: 10px auto 0; border-radius: 2px; }
+
+
 
     .grid-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; margin-top: 20px; }
     .card { background: #fff; padding: 30px; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); text-align: center; border-bottom: 4px solid #d90429; transition: transform 0.3s; }
@@ -175,20 +177,23 @@
     <h1 data-i18n="hero_title">Pronađite proizvođače, dobavljače i proizvodne partnere u Evropi.</h1>
 
     <p data-i18n="hero_desc">Tražite CNC obradu, mašinsku obradu metala, izradu metalnih dijelova ili pouzdanog proizvodnog kooperanta? DOCBIZHUB pomaže kompanijama da pronađu odgovarajuće proizvođače i proizvodne partnere širom Evrope.</p>
-    <div class="hero-buttons">
-      <a href="LOGIN.html" class="btn btn-primary" data-i18n="btn_login">Prijava</a>
-      <a href="REGISTER.html" class="btn btn-secondary" data-i18n="btn_register">Registracija</a>
+      <div class="hero-buttons" style="margin-bottom: 20px;">
+      <a href="PRETRAGA_INTERNET.html" class="btn btn-primary" data-i18n="btn_buyers">
+        Za kupce: Pronađi proizvođača
+      </a>
+      <a href="UPLOAD_OLGASI_CRTEZI.html" class="btn btn-secondary" data-i18n="btn_manufacturers">
+        Za proizvođače: Pronađi poslove i oglase
+      </a>
     </div>
 
-    <div class="hero-buttons">
-      <a href="DASHBOARD.html" class="btn btn-secondary" data-i18n="btn_dashboard">Otvori Dashboard</a>
-      <a href="PRETRAGA_INTERNET.html" class="btn btn-secondary" data-i18n="btn_search">Pretraga tržišta</a>
+    <div class="hero-buttons" style="gap: 12px; margin-top: 10px;">
+      <a href="LOGIN.html" style="color: #cbd5e1; text-decoration: none; font-size: 0.95rem;" data-i18n="btn_login">Prijava</a>
+      <span style="color: #64748b;">•</span>
+      <a href="REGISTER.html" style="color: #cbd5e1; text-decoration: none; font-size: 0.95rem;" data-i18n="btn_register">Registracija</a>
+      <span style="color: #64748b;">•</span>
+      <a href="DASHBOARD.html" style="color: #cbd5e1; text-decoration: none; font-size: 0.95rem;" data-i18n="btn_dashboard">Dashboard</a>
     </div>
-
-    <div class="hero-buttons">
-      <a href="UPLOAD_OLGASI_CRTEZI.html" class="btn btn-primary" data-i18n="btn_german_ads">Njemački oglasi – pronađite proizvodne partnere</a>
-    </div>
-  </section>
+</section>
 
   <!-- DODATAK: LIČNA POMOĆ MAŠINSKOG INŽENJERA -->
   <section id="partner-service">
@@ -326,15 +331,15 @@
     <div class="reviews-container">
       <div class="review-card">
         <p data-i18n="rev_1_text">"DocBizHub nam je uštedio mnogo vremena u organizaciji poslovnih dokumenata."</p>
-        <strong>- Emir H., Direktor 📁</strong>
+        <strong>- Emir H., Direktor </strong>
       </div>
       <div class="review-card">
         <p data-i18n="rev_2_text">"Jednostavnije upravljanje poslovnom dokumentacijom i pristup korisnim poslovnim alatima."</p>
-        <strong>- Selma K., Menadžer 💼</strong>
+        <strong>- Selma K., Menadžer </strong>
       </div>
       <div class="review-card">
         <p data-i18n="rev_3_text">"Platforma sa velikim potencijalom za međunarodno poslovno povezivanje."</p>
-        <strong>- Nermin M., Preduzetnik ✨</strong>
+        <strong>- Nermin M., Preduzetnik </strong>
       </div>
     </div>
   </section>
@@ -410,6 +415,8 @@
 
   const translations = {
     bs: {
+         btn_buyers: "Za kupce: Pronađi proizvođača",
+btn_manufacturers: "Za proizvođače: Pronađi poslove i oglase",
       nav_home: "Početna",
       nav_about: "O nama",
       nav_why: "Zašto mi",
@@ -510,6 +517,10 @@
       partner_free: "Finding a manufacturing partner and our brokerage service are completely free of charge for you as the buyer.",
       partner_commission: "My compensation comes exclusively from a commission paid by the selected subcontractor if a business cooperation is established. You do not pay any brokerage fee.",
 
+btn_buyers: "For Buyers: Find Manufacturers",
+btn_manufacturers: "For Manufacturers: Find Orders & RFQs",
+
+             
       about_title: "About DocBizHub",
       about_text1: "DocBizHub is being developed as an international digital B2B platform designed to simplify business networking, partner discovery and business document management.",
       about_text2: "Our goal is to help companies access international markets, organize their documents more efficiently and manage their existing business certificates with ease.",
@@ -579,6 +590,9 @@
       btn_dashboard: "Dashboard öffnen",
       btn_search: "Marktsuche",
       btn_german_ads: "Deutsche Anzeigen – Finden Sie Fertigungspartner",
+         btn_buyers: "Für Einkäufer: Hersteller finden",
+btn_manufacturers: "Für Hersteller: Aufträge & Anfragen finden",
+
 
       hero_title: "Finden Sie Hersteller, Lieferanten und Fertigungspartner in Europa.",
       hero_desc: "Suchen Sie CNC-Bearbeitung, Metallverarbeitung, Metallteile oder einen zuverlässigen Fertigungszulieferer? DOCBIZHUB hilft Unternehmen, passende Hersteller und Fertigungspartner in ganz Europa zu finden.",
