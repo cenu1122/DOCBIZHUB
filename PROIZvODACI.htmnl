@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DocBizHub | Portal za kupce (RFQ & Partneri)</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    :root {
+      --navy: #0b1730;
+      --blue: #3155ff;
+      --blue2: #6d7cff;
+      --ink: #13213b;
+      --muted: #667085;
+      --bg: #f5f7fb;
+      --line: #e7ebf3;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: Inter, "Segoe UI", Arial, sans-serif; background: var(--bg); color: var(--ink); min-height: 100vh; }
+    a { text-decoration: none; color: inherit; }
+    button, input, textarea, select { font: inherit; }
+
+    header {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(11, 23, 48, 0.95); backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 14px 5%; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    }
+    .logo { color: #fff; font-weight: 900; font-size: 1.2rem; display: flex; align-items: center; gap: 10px; }
+    .logo-mark {
+      width: 34px; height: 34px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--blue2), var(--blue));
+      display: grid; place-items: center; font-size: 0.95rem;
+    }
+    .nav-actions { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
+    .btn-nav {
+      border: 1px solid rgba(255, 255, 255, 0.14); background: rgba(255, 255, 255, 0.08);
+      color: #fff; padding: 9px 14px; border-radius: 11px; font-weight: 700; font-size: 0.85rem; cursor: pointer;
+    }
+    .btn-nav.primary { background: var(--blue); border-color: var(--blue); }
+    .lang-select {
+      border: 0; background: #fff; color: var(--ink); font-weight: 800;
+      font-size: 0.82rem; padding: 8px 12px; border-radius: 11px; cursor: pointer;
+    }
+
+    .main-container { max-width: 1160px; width: 92%; margin: 0 auto; padding: 26px 0 60px; display: flex; flex-direction: column; gap: 24px; }
+
+    #guestBanner {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+      background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 12px 18px; font-size: 0.9rem;
+    }
+
+    /* POČETNI MODAL: PRIJAVA ILI GOST */
+    .entry-modal {
+      position: fixed; inset: 0; z-index: 9999;
+      background: rgba(5, 12, 26, 0.78); backdrop-filter: blur(6px);
+      display: none; align-items: center; justify-content: center; padding: 20px;
+    }
+    .entry-modal.active { display: flex; }
+    .entry-box {
+      width: 100%; max-width: 480px; background: #fff; color: var(--ink);
+      border-radius: 24px; padding: 30px; box-shadow: 0 28px 70px rgba(0, 0, 0, 0.35);
+    }
+    .entry-box h2 { font-size: 1.55rem; margin-bottom: 10px; }
+    .entry-box p { color: var(--muted); font-size: 0.94rem; line-height: 1.6; margin-bottom: 22px; }
+    .entry-actions { display: flex; flex-direction: column; gap: 11px; }
+    .entry-btn {
+      width: 100%; padding: 13px 18px; border-radius: 13px; font-weight: 800;
+      font-size: 0.96rem; cursor: pointer; text-align: center; border: 1px solid var(--line);
+    }
+    .entry-btn.login { background: var(--blue); color: #fff; border-color: var(--blue); }
+    .entry-btn.guest { background: #f5f7fb; color: var(--navy); }
+    .entry-btn.register { background: #fff; color: var(--ink); }
+
+    .hero {
+      position: relative; overflow: hidden; border-radius: 28px;
+      background: linear-gradient(120deg, #0b1730 0%, #132b56 58%, #294bd1 100%);
+      color: #fff; padding: 44px; box-shadow: 0 24px 60px rgba(11, 23, 48, 0.18);
+    }
+    .eyebrow {
+      display: inline-block; padding: 6px 12px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.18);
+      font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 16px;
+    }
+    .hero h1 { font-size: clamp(2rem, 4.2vw, 3.2rem); line-height: 1.08; max-width: 780px; margin-bottom: 14px; }
+    .hero p { color: #dbe4ff; max-width: 760px; line-height: 1.7; font-size: 1.02rem; }
+    .qc-banner {
+      margin-top: 20px; padding: 13px 18px; border-radius: 14px; max-width: 780px;
+      background: rgba(255, 255, 255, 0.12); border: 1px solid rgba(255, 255, 255, 0.28);
+      font-weight: 700; font-size: 0.96rem; color: #fff;
+    }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
+    .hero-btn { padding: 12px 18px; border-radius: 13px; font-weight: 800; display: inline-flex; align-items: center; gap: 8px; }
+    .hero-btn.primary { background: #fff; color: var(--navy); }
+    .hero-btn.secondary { background: rgba(255, 255, 255, 0.1); color: #fff; border: 1px solid rgba(255, 255, 255, 0.22); }
+
+    .buyer-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .buyer-card {
+      background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 22px;
+      display: flex; flex-direction: column; gap: 10px; box-shadow: 0 8px 25px rgba(20, 39, 76, 0.05);
+    }
+    .buyer-card h3 { font-size: 1.05rem; }
+    .buyer-card p { color: var(--muted); font-size: 0.86rem; line-height: 1.55; }
+    .buyer-card a { margin-top: auto; color: var(--blue); font-weight: 800; font-size: 0.86rem; }
+
+    .partner-match-section {
+      border-radius: 26px; padding: clamp(24px, 4vw, 40px); color: #fff;
+      background: linear-gradient(125deg, #0b1730 0%, #17356d 58%, #3155ff 100%);
+      box-shadow: 0 22px 55px rgba(11, 23, 48, 0.16);
+    }
+    .partner-match-section h2 { font-size: clamp(1.6rem, 3.2vw, 2.3rem); margin-bottom: 10px; }
+    .partner-lead { color: #dce6ff; max-width: 760px; line-height: 1.65; margin-bottom: 20px; }
+    .partner-match-form { display: grid; grid-template-columns: 1fr auto; gap: 12px; }
+    .partner-match-form textarea {
+      width: 100%; min-height: 104px; resize: vertical; border: 0; border-radius: 14px;
+      padding: 14px; background: #fff; color: var(--ink); outline: none;
+    }
+    .partner-match-form button {
+      border: 0; border-radius: 14px; padding: 0 22px; background: #fff; color: var(--navy);
+      font-weight: 900; cursor: pointer;
+    }
+    .partner-match-examples { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .partner-match-examples button {
+      border: 1px solid rgba(255, 255, 255, 0.22); background: rgba(255, 255, 255, 0.1);
+      color: #fff; padding: 7px 12px; border-radius: 999px; font-size: 0.78rem; cursor: pointer;
+    }
+    .partner-auto-contact {
+      display: flex; gap: 11px; align-items: flex-start; margin-top: 16px; padding: 14px 16px;
+      border: 1px solid rgba(255, 255, 255, 0.22); border-radius: 14px; background: rgba(255, 255, 255, 0.08);
+      cursor: pointer; font-size: 0.9rem;
+    }
+    .partner-auto-contact small { display: block; color: #dce6ff; margin-top: 3px; font-size: 0.8rem; }
+    #partnerMatchStatus { margin-top: 14px; color: #e3eaff; font-size: 0.9rem; }
+    #partnerMatchResults { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
+    .partner-candidate { background: #fff; color: var(--ink); border-radius: 16px; padding: 17px; }
+    .partner-candidate h3 { font-size: 1rem; margin-bottom: 6px; }
+    .partner-candidate p { font-size: 0.86rem; color: #526078; margin: 4px 0; }
+    .partner-candidate a { display: inline-block; margin-top: 8px; color: var(--blue); font-weight: 800; font-size: 0.84rem; }
+
+    .rfq-panel {
+      background: #fff; border: 1px solid var(--line); border-radius: 24px; padding: 32px;
+      box-shadow: 0 10px 30px rgba(20, 39, 76, 0.05);
+    }
+    .rfq-panel h2 { font-size: 1.65rem; margin-bottom: 8px; }
+    .rfq-panel p { color: var(--muted); margin-bottom: 20px; font-size: 0.92rem; }
+    .rfq-form { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .rfq-form .full { grid-column: 1 / -1; }
+    .rfq-form input, .rfq-form textarea {
+      width: 100%; border: 1px solid #d5dce8; border-radius: 12px; padding: 12px 14px; outline: none;
+    }
+    .rfq-form button {
+      background: var(--blue); color: #fff; border: 0; border-radius: 12px;
+      padding: 13px 22px; font-weight: 800; cursor: pointer;
+    }
+    #rfqStatus { font-weight: 700; font-size: 0.9rem; }
+
+    footer { background: var(--navy); color: #aebbd7; text-align: center; padding: 24px 0; font-size: 0.82rem; }
+
+    @media (max-width: 900px) {
+      .buyer-grid, #partnerMatchResults { grid-template-columns: 1fr; }
+      .partner-match-form, .rfq-form { grid-template-columns: 1fr; }
+      .hero { padding: 30px 22px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- POČETNI UPIT PRI ULAZKU NA STRANICU -->
+  <div id="entryModal" class="entry-modal" role="dialog" aria-modal="true" aria-labelledby="entryTitle">
+    <div class="entry-box">
+      <h2 id="entryTitle">Dobrodošli na DocBizHub za kupce</h2>
+      <p>
+        Želite li se prijaviti na svoj nalog ili odmah nastaviti kao gost (pretraga dobavljača i slanje RFQ upita bez registracije)?
+      </p>
+      <div class="entry-actions">
+        <a href="LOGIN.html" class="entry-btn login">Prijavi se</a>
+        <button type="button" id="modalGuestBtn" class="entry-btn guest">Nastavi kao gost</button>
+        <a href="REGISTER.html" class="entry-btn register">Registruj nalog</a>
+      </div>
+    </div>
+  </div>
+
+  <header>
+    <a href="index.html" class="logo">
+      <span class="logo-mark">DBH</span>
+      <span>DocBizHub • Kupci</span>
+    </a>
+    <div class="nav-actions">
+      <a href="index.html" class="btn-nav" data-i18n="nav_home">Početna</a>
+      <a href="#rfq-section" class="btn-nav primary" data-i18n="nav_rfq">Pošalji upit (RFQ)</a>
+      <a href="LOGIN.html" id="loginPromptBtn" class="btn-nav" data-i18n="nav_login">Prijava</a>
+      <select id="langSelect" class="lang-select" onchange="setLang(this.value)">
+        <option value="bs">BS</option>
+        <option value="en">EN</option>
+        <option value="de">DE</option>
+      </select>
+    </div>
+  </header>
+
+  <main class="main-container">
+    <div id="guestBanner">
+      <span id="authStatusText"><strong>Režim: Gost</strong> — možete pretraživati i poslati RFQ bez registracije.</span>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <button type="button" id="continueGuestBtn" class="btn-nav" style="background:#eef1ff;color:#13213b;border-color:#c9d1ff;">Nastavi kao gost</button>
+        <button type="button" id="reopenEntryBtn" class="btn-nav" style="background:#fff;color:#13213b;border-color:#d5dce8;">Promijeni režim</button>
+      </div>
+    </div>
+
+    <section class="hero">
+      <span class="eyebrow" data-i18n="eyebrow">B2B Nabavka • EU & DACH</span>
+      <h1 data-i18n="hero_title">Pronađite provjerene proizvođače za CNC obradu i metalne dijelove.</h1>
+      <p data-i18n="hero_desc">
+        Direktno povezivanje sa radionicama, uporedba tehničkih kapaciteta i slanje upita (RFQ) bez posredničkih troškova za kupca.
+      </p>
+      <div class="qc-banner" data-i18n="hero_qc">
+        Kontrola kvaliteta i mjerenje svih dijelova u partnerskoj firmi prije isporuke – rasterećuje vaš ulazni prijem i čini isporuku sigurnijom.
+      </div>
+      <div class="hero-actions">
+        <a href="#rfq-section" class="hero-btn primary" data-i18n="btn_rfq">Pošalji upit i crtež (RFQ)</a>
+        <a href="#partner-matching" class="hero-btn secondary" data-i18n="btn_match">AI pretraga proizvođača</a>
+      </div>
+    </section>
+
+    <section class="buyer-grid">
+      <article class="buyer-card">
+        <h3 data-i18n="c1_title">Pretraga tržišta i dobavljača</h3>
+        <p data-i18n="c1_desc">Filtrirajte radionice po tehnologiji (CNC glodanje, tokarenje, laser, zavarivanje) i serijama.</p>
+        <a href="PRETRAGA_INTERNET.html" data-i18n="c1_link">Otvori pretragu →</a>
+      </article>
+      <article class="buyer-card">
+        <h3 data-i18n="c2_title">OCR crteža i specifikacija</h3>
+        <p data-i18n="c2_desc">Brzo izvucite tekst iz PDF-a ili slike i prevedite tehničke zahtjeve na EN/DE/BS.</p>
+        <a href="UPLOAD_DOKUMEANTA.html" data-i18n="c2_link">Otvori OCR alat →</a>
+      </article>
+      <article class="buyer-card">
+        <h3 data-i18n="c3_title">Pregled prije isporuke (QC)</h3>
+        <p data-i18n="c3_desc">Dodatna provjera dimenzija i dokumentacije u partnerskoj firmi prije slanja na vašu adresu.</p>
+        <a href="#rfq-section" data-i18n="c3_link">Zatraži QC u upitu →</a>
+      </article>
+    </section>
+
+    <section id="partner-matching" class="partner-match-section">
+      <span class="partner-match-kicker">AI Partner Matching</span>
+      <h2 data-i18n="match_title">Opišite dio koji trebate</h2>
+      <p class="partner-lead" data-i18n="match_desc">
+        Unesite materijal, tolerancije, količinu i rok isporuke kako biste suzili kandidate prije slanja formalnog RFQ upita.
+      </p>
+
+      <form id="partnerMatchForm" class="partner-match-form">
+        <textarea
+          id="partnerMatchInput"
+          placeholder="Npr. 5-axis CNC milling of 6082-T6 aluminium brackets, 250 pcs, ISO 2768-m, delivery to Germany..."
+          required
+        ></textarea>
+        <button type="submit" id="partnerMatchSubmit" data-i18n="match_btn">Pronađi kandidate</button>
+      </form>
+
+      <div class="partner-match-examples">
+        <button type="button" data-example="CNC milling 6082-T6 aluminium, 250 pcs, Germany">CNC Alu 250 kom</button>
+        <button type="button" data-example="Laser cutting and bending stainless steel 1.4301, 3mm, Austria">Inox limarija</button>
+        <button type="button" data-example="Welded steel frames S355 with QC measurement report">Zavarene konstrukcije + QC</button>
+      </div>
+
+      <label class="partner-auto-contact">
+        <input type="checkbox" id="partnerAutoContact">
+        <span>
+          <strong data-i18n="auto_title">Zatraži ličnu inženjersku provjeru i kontakt kooperanata</strong>
+          <small data-i18n="auto_desc">Usluga posredovanja je za kupca besplatna; po želji uključujemo i pre-dispatch kontrolu.</small>
+        </span>
+      </label>
+
+      <div id="partnerMatchStatus"></div>
+      <div id="partnerMatchResults"></div>
+    </section>
+
+    <section id="rfq-section" class="rfq-panel">
+      <h2 data-i18n="rfq_title">Direktan upit za ponudu (RFQ)</h2>
+      <p data-i18n="rfq_desc">Unesite osnovne podatke — upit se bilježi za brzu tehničku obradu.</p>
+      <form id="rfqForm" class="rfq-form">
+        <input type="text" id="rfqCompany" placeholder="Firma / Kontakt osoba" required>
+        <input type="email" id="rfqEmail" placeholder="E-mail za ponudu" required>
+        <textarea id="rfqSpecs" class="full" rows="4" placeholder="Materijal, količina, tolerancije, napomena za premjeravanje prije isporuke..." required></textarea>
+        <div class="full" style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+          <button type="submit" data-i18n="rfq_submit">Pošalji RFQ</button>
+          <span id="rfqStatus"></span>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    © 2026 DocBizHub • Portal za kupce
+  </footer>
+
+  <script>
+    const SUPABASE_URL = 'https://uduwpvdjmanrgpumdrfh.supabase.co';
+    const SUPABASE_ANON_KEY = 'sb_publishable_IfX6dxz-ILfYK_3VgelcMw_tYOX0y45';
+    const _supabase = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    const i18n = {
+      bs: {
+        nav_home: 'Početna', nav_rfq: 'Pošalji upit (RFQ)', nav_login: 'Prijava',
+        eyebrow: 'B2B Nabavka • EU & DACH',
+        hero_title: 'Pronađite provjerene proizvođače za CNC obradu i metalne dijelove.',
+        hero_desc: 'Direktno povezivanje sa radionicama, uporedba tehničkih kapaciteta i slanje upita (RFQ) bez posredničkih troškova za kupca.',
+        hero_qc: 'Kontrola kvaliteta i mjerenje svih dijelova u partnerskoj firmi prije isporuke – rasterećuje vaš ulazni prijem i čini isporuku sigurnijom.',
+        btn_rfq: 'Pošalji upit i crtež (RFQ)', btn_match: 'AI pretraga proizvođača',
+        c1_title: 'Pretraga tržišta i dobavljača', c1_desc: 'Filtrirajte radionice po tehnologiji (CNC glodanje, tokarenje, laser, zavarivanje) i serijama.', c1_link: 'Otvori pretragu →',
+        c2_title: 'OCR crteža i specifikacija', c2_desc: 'Brzo izvucite tekst iz PDF-a ili slike i prevedite tehničke zahtjeve na EN/DE/BS.', c2_link: 'Otvori OCR alat →',
+        c3_title: 'Pregled prije isporuke (QC)', c3_desc: 'Dodatna provjera dimenzija i dokumentacije u partnerskoj firmi prije slanja na vašu adresu.', c3_link: 'Zatraži QC u upitu →',
+        match_title: 'Opišite dio koji trebate',
+        match_desc: 'Unesite materijal, tolerancije, količinu i rok isporuke kako biste suzili kandidate prije slanja formalnog RFQ upita.',
+        match_btn: 'Pronađi kandidate',
+        auto_title: 'Zatraži ličnu inženjersku provjeru i kontakt kooperanata',
+        auto_desc: 'Usluga posredovanja je za kupca besplatna; po želji uključujemo i pre-dispatch kontrolu.',
+        rfq_title: 'Direktan upit za ponudu (RFQ)', rfq_desc: 'Unesite osnovne podatke — upit se bilježi za brzu tehničku obradu.', rfq_submit: 'Pošalji RFQ'
+      },
+      en: {
+        nav_home: 'Home', nav_rfq: 'Send RFQ', nav_login: 'Login',
+        eyebrow: 'B2B Sourcing • EU & DACH',
+        hero_title: 'Find vetted manufacturers for CNC machining and metal parts.',
+        hero_desc: 'Direct workshop matching, capability comparison, and RFQ submission with zero sourcing fees for buyers.',
+        hero_qc: 'Pre-dispatch quality check and dimensional verification at a partner facility – reducing your incoming inspection and ensuring safer delivery.',
+        btn_rfq: 'Send RFQ & Drawing', btn_match: 'AI Supplier Match',
+        c1_title: 'Market & Supplier Search', c1_desc: 'Filter workshops by process (CNC milling, turning, laser, welding) and batch size.', c1_link: 'Open search →',
+        c2_title: 'Drawing & Spec OCR', c2_desc: 'Extract text from PDFs or images and translate technical specs across EN/DE/BS.', c2_link: 'Open OCR tool →',
+        c3_title: 'Pre-Dispatch QC', c3_desc: 'Optional dimensional inspection and documentation check at a partner facility before shipping.', c3_link: 'Request QC in RFQ →',
+        match_title: 'Describe the part you need',
+        match_desc: 'Enter material, tolerances, volume, and lead time to shortlist suppliers before sending a formal RFQ.',
+        match_btn: 'Find candidates',
+        auto_title: 'Request personal engineering review & supplier outreach',
+        auto_desc: 'Sourcing is free for buyers; optional pre-dispatch inspection can be included.',
+        rfq_title: 'Direct Request for Quote (RFQ)', rfq_desc: 'Enter your requirements for fast technical review.', rfq_submit: 'Submit RFQ'
+      },
+      de: {
+        nav_home: 'Startseite', nav_rfq: 'RFQ senden', nav_login: 'Anmelden',
+        eyebrow: 'B2B-Beschaffung • EU & DACH',
+        hero_title: 'Geprüfte Fertiger für CNC-Bearbeitung und Metallteile finden.',
+        hero_desc: 'Direkte Anbindung an Betriebe, Kapazitätsvergleich und RFQ-Anfragen ohne Vermittlungsgebühren für Einkäufer.',
+        hero_qc: 'Qualitätsprüfung und Vermessung aller Teile im Partnerbetrieb vor dem Versand – entlastet Ihre Wareneingangskontrolle und sorgt für eine sicherere Lieferung.',
+        btn_rfq: 'RFQ & Zeichnung senden', btn_match: 'KI-Lieferantensuche',
+        c1_title: 'Markt- & Lieferantensuche', c1_desc: 'Betriebe nach Verfahren (CNC-Fräsen, Drehen, Laser, Schweißen) und Losgröße filtern.', c1_link: 'Suche öffnen →',
+        c2_title: 'OCR für Zeichnungen', c2_desc: 'Text aus PDF oder Bild erkennen und Spezifikationen zwischen DE/EN/BS übersetzen.', c2_link: 'OCR-Tool öffnen →',
+        c3_title: 'Vorabprüfung (QC)', c3_desc: 'Zusätzliche Maß- und Dokumentenprüfung im Partnerbetrieb vor dem Versand.', c3_link: 'QC im RFQ anfragen →',
+        match_title: 'Beschreiben Sie das benötigte Teil',
+        match_desc: 'Material, Toleranzen, Stückzahl und Lieferzeit angeben, um passende Partner einzugrenzen.',
+        match_btn: 'Kandidaten finden',
+        auto_title: 'Persönliche Ingenieurprüfung & Lieferantenkontakt anfordern',
+        auto_desc: 'Für Einkäufer kostenlos; optionale Vorabprüfung vor Versand möglich.',
+        rfq_title: 'Direkte Angebotsanfrage (RFQ)', rfq_desc: 'Eckdaten eintragen – die Anfrage wird für die Prüfung erfasst.', rfq_submit: 'RFQ absenden'
+      }
+    };
+
+    function setLang(lang) {
+      const dict = i18n[lang] || i18n.bs;
+      document.documentElement.lang = lang;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.textContent = dict[key];
+      });
+    }
+
+    function activateGuestMode(closeModal = true) {
+      localStorage.setItem('docbizhub_guest_mode', '1');
+      const banner = document.getElementById('guestBanner');
+      const statusEl = document.getElementById('authStatusText');
+      banner.style.borderColor = '#18a66b';
+      statusEl.innerHTML = '<strong>Režim: Gost aktivan</strong> — RFQ upiti se šalju direktno bez naloga.';
+      if (closeModal) {
+        document.getElementById('entryModal').classList.remove('active');
+      }
+    }
+
+    async function initBuyerAuthState() {
+      const modal = document.getElementById('entryModal');
+      const statusEl = document.getElementById('authStatusText');
+      const loginBtn = document.getElementById('loginPromptBtn');
+      const guestBtn = document.getElementById('continueGuestBtn');
+      const modalGuestBtn = document.getElementById('modalGuestBtn');
+      const reopenBtn = document.getElementById('reopenEntryBtn');
+
+      guestBtn.addEventListener('click', () => activateGuestMode(true));
+      modalGuestBtn.addEventListener('click', () => activateGuestMode(true));
+      reopenBtn.addEventListener('click', () => modal.classList.add('active'));
+
+      try {
+        const { data } = await _supabase.auth.getSession();
+        const user = data?.session?.user;
+        if (user) {
+          statusEl.innerHTML = `<strong>Prijavljeni ste:</strong> ${user.email}`;
+          loginBtn.textContent = 'Moj nalog';
+          loginBtn.href = 'DASHBOARD.html';
+          guestBtn.style.display = 'none';
+          modal.classList.remove('active');
+          return;
+        }
+      } catch {
+        // Ako auth provjera ne uspije, nastavljamo ispod
+      }
+
+      if (localStorage.getItem('docbizhub_guest_mode') === '1') {
+        activateGuestMode(false);
+      } else {
+        modal.classList.add('active');
+      }
+    }
+
+    initBuyerAuthState();
+
+    document.querySelectorAll('[data-example]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.getElementById('partnerMatchInput').value = btn.getAttribute('data-example');
+      });
+    });
+
+    document.getElementById('partnerMatchForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const spec = document.getElementById('partnerMatchInput').value.trim();
+      const qcRequested = document.getElementById('partnerAutoContact').checked;
+      const statusEl = document.getElementById('partnerMatchStatus');
+      const resultsEl = document.getElementById('partnerMatchResults');
+      if (!spec) return;
+
+      statusEl.textContent = 'Pretraga profila partnera...';
+      resultsEl.innerHTML = '';
+
+      try {
+        const { data, error } = await _supabase
+          .from('profiles')
+          .select('id, company_name, country, capabilities, email')
+          .limit(6);
+
+        if (error || !data || !data.length) {
+          statusEl.textContent = 'Nema direktnih javnih profila u bazi za ovaj upit — pošaljite RFQ ispod za ručni inženjerski match.';
+          return;
+        }
+
+        statusEl.textContent = `Pronađeno kandidata: ${data.length}${qcRequested ? ' (sa označenom QC provjerom)' : ''}.`;
+        resultsEl.innerHTML = data.map(p => `
+          <div class="partner-candidate">
+            <h3>${p.company_name || 'Proizvodni partner'}</h3>
+            <p>${p.capabilities || spec}</p>
+            <p><strong>Lokacija:</strong> ${p.country || 'Evropa'}</p>
+            <a href="#rfq-section">Pošalji RFQ za ovaj profil →</a>
+          </div>
+        `).join('');
+      } catch {
+        statusEl.textContent = 'Greška pri čitanju baze; koristite RFQ formu ispod.';
+      }
+    });
+
+    document.getElementById('rfqForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const statusEl = document.getElementById('rfqStatus');
+      const isGuest = localStorage.getItem('docbizhub_guest_mode') === '1';
+      const payload = {
+        company: document.getElementById('rfqCompany').value.trim(),
+        email: document.getElementById('rfqEmail').value.trim(),
+        specs: document.getElementById('rfqSpecs').value.trim(),
+        source: localStorage.getItem('dolazni_izvor') || 'kupci.html'
+      };
+
+      try {
+        const { error } = await _supabase.from('contact_messages').insert([{
+          name: payload.company,
+          email: payload.email,
+          message: `[RFQ${isGuest ? ' - GOST' : ''}] ${payload.specs} (izvor: ${payload.source})`
+        }]);
+        if (error) throw error;
+        statusEl.style.color = '#18a66b';
+        statusEl.textContent = 'RFQ je zaprimljen.';
+        e.target.reset();
+      } catch {
+        statusEl.style.color = '#b50322';
+        statusEl.textContent = 'Slanje nije uspjelo (provjerite Supabase RLS/tabelu contact_messages).';
+      }
+    });
+  </script>
+</body>
+</html>
