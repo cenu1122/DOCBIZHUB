@@ -783,65 +783,71 @@ document.addEventListener('DOMContentLoaded', async function () {
 
 
 
+
 async function ucitajDrzavuKorisnika() {
     try {
-        const { data: { user }, error: authError } =
-            await _supabase.auth.getUser();
+        const { data: sessionData, error: authError } =
+            await _supabase.auth.getSession();
 
         if (authError) throw authError;
 
+        const user = sessionData?.session?.user || null;
+
         if (!user) {
-            console.warn("Korisnik nije prijavljen.");
+            drzavaKorisnika = '';
+            automatskiJezik = 'bs-BA';
+
+            const countryInfo = document.getElementById('countryInfo');
+            if (countryInfo) {
+                countryInfo.textContent =
+                    'Gost – država nije učitana. Jezik možete izabrati ručno.';
+            }
+
+            postaviAktivniJezik();
             return;
         }
 
         const { data, error } = await _supabase
-            .from("POSAO_KORISNICI")
-            .select("DRZAVA, DRZAVA_FIRME")
-           .eq("AUTH_USER_ID", user.id)
+            .from('POSAO_KORISNICI')
+            .select('DRZAVA, DRZAVA_FIRME')
+            .eq('AUTH_USER_ID', user.id)
             .maybeSingle();
 
-        if (error) {
-            console.error("Supabase greška:", error.message, error.details, error.hint);
-            return;
-        }
+        if (error) throw error;
 
-        if (!data) {
-            console.warn("Nije pronađen zapis za korisnika:", user.id);
-            return;
-        }
-
-        const drzava = data.DRZAVA_FIRME || data.DRZAVA || "";
-
-        // ISPRAVKA: čuvanje države u globalnoj varijabli
+        const drzava = data?.DRZAVA_FIRME || data?.DRZAVA || '';
         drzavaKorisnika = drzava;
 
-        console.log("Učitana država:", drzavaKorisnika);
-
-        const countryInfo = document.getElementById("countryInfo");
-
+        const countryInfo = document.getElementById('countryInfo');
         if (countryInfo) {
-            countryInfo.textContent = drzava || "Država nije navedena";
+            countryInfo.textContent = drzava || 'Država nije navedena';
         }
 
-        // ISPRAVKA: automatsko određivanje jezika prema državi
-        const normalizovanaDrzava = normalizujTekst(drzava);
+        const podaciDrzave =
+            drzavaJezici[normalizujTekst(drzava)];
 
-        const podaciDrzave = drzavaJezici[normalizovanaDrzava];
+        automatskiJezik =
+            podaciDrzave?.jezik || 'bs-BA';
 
-        if (podaciDrzave) {
-            automatskiJezik = podaciDrzave.jezik;
-        }
-
-        // Ako je izabran automatski jezik, primijeni novi jezik
         postaviAktivniJezik();
 
     } catch (error) {
-        console.error("Greška pri učitavanju države:", error);
+        console.error('Greška pri učitavanju države:', error);
+
+        drzavaKorisnika = '';
+        automatskiJezik = 'bs-BA';
+        postaviAktivniJezik();
+
+        const countryInfo = document.getElementById('countryInfo');
+        if (countryInfo) {
+            countryInfo.textContent =
+                'Država nije učitana. Jezik možete izabrati ručno.';
+        }
     }
 }
 
 
+           
 
 // ============================================================
 // 8. POSTAVLJANJE AKTIVNOG JEZIKA
@@ -1532,24 +1538,12 @@ async function PRETRAGA_GLAVNA(faza = 'pocetak') {
         // PROVJERA PRIJAVLJENOG KORISNIKA
         // --------------------------------------
 
-        const {
-            data: authData,
-            error: authError
-        } = await _supabase.auth.getUser();
+      const { data: sessionData } = await _supabase.auth.getSession();
+const user = sessionData?.session?.user || null;
 
-        if (authError) {
-            throw authError;
-        }
+korisnikMail = user?.email || '';
+const korisnikID = user?.id || null;
 
-        const user = authData?.user;
-
-        if (!user) {
-
-            throw new Error(
-                'Morate biti prijavljeni da biste koristili AI pretragu.'
-            );
-
-        }
 
         korisnikMail = user.email || korisnikMail;
 
