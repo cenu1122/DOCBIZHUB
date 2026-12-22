@@ -50,6 +50,8 @@
     nav ul { display: flex; list-style: none; align-items: center; flex-wrap: wrap; gap: 15px; }
     nav ul li a { color: #fff; text-decoration: none; font-weight: 500; transition: color 0.3s; }
     nav ul li a:hover { color: #d90429; }
+    nav ul li a.nav-btn-login:hover { background: #fff; color: #2b2d42; }
+    nav ul li a.nav-btn-register:hover { background: #b50322; color: #fff; }
 
     .lang-select { background: #4f46e5; color: #fff; border: 1px solid #818cf8; padding: 6px 12px; border-radius: 20px; cursor: pointer; font-size: 0.9rem; outline: none; font-weight: bold; }
 
@@ -163,9 +165,9 @@
         <li><a href="#reviews" data-i18n="nav_reviews">Iskustva</a></li>
         <li><a href="#contact" data-i18n="nav_contact">Kontakt</a></li>
        
-                                 <li><a href="LOGIN.html" style="padding: 8px 16px; border: 1px solid #fff; border-radius: 20px;" data-i18n="btn_login">Prijava</a></li>
-        <li><a href="REGISTER.html" style="padding: 8px 16px; background: #d90429; border-radius: 20px;" data-i18n="btn_register">Registracija</a></li>
-        <li>
+     <li><a href="LOGIN.html" style="padding: 9px 18px; border: 2px solid #fff; border-radius: 25px; font-weight: 700; font-size: 0.98rem;" data-i18n="btn_login">Prijava</a></li>
+<li><a href="REGISTER.html" style="padding: 9px 18px; background: #d90429; border-radius: 25px; font-weight: 700; font-size: 0.98rem;" data-i18n="btn_register">Registracija</a></li>
+<li>
           <select id="langSwitcher" class="lang-select" onchange="changeLanguage(this.value)">
             <option value="bs">BS 🇧🇦</option>
             <option value="en">EN 🇬🇧</option>
@@ -196,11 +198,12 @@
       </a>
     </div>
 
-        <div class="hero-buttons" style="gap: 15px; margin-top: 15px;">
-      <a href="LOGIN.html" class="btn btn-secondary" style="padding: 10px 26px; font-size: 0.98rem;" data-i18n="btn_login">Prijava</a>
-      <a href="REGISTER.html" class="btn btn-primary" style="padding: 10px 26px; font-size: 0.98rem;" data-i18n="btn_register">Registracija</a>
-      <a href="DASHBOARD.html" class="btn btn-secondary" style="padding: 10px 26px; font-size: 0.98rem;" data-i18n="btn_dashboard">Dashboard</a>
-    </div>
+       <div class="hero-buttons" style="gap: 16px; margin-top: 18px;">
+  <a href="LOGIN.html" class="btn btn-secondary" style="padding: 13px 32px; font-size: 1.08rem;" data-i18n="btn_login">Prijava</a>
+  <a href="REGISTER.html" class="btn btn-primary" style="padding: 13px 32px; font-size: 1.08rem;" data-i18n="btn_register">Registracija</a>
+  <a href="DASHBOARD.html" class="btn btn-secondary" style="padding: 13px 32px; font-size: 1.08rem;" data-i18n="btn_dashboard">Otvori Dashboard</a>
+</div>
+
 
   </section>
 
