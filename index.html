@@ -1,806 +1,1523 @@
+
 <!DOCTYPE html>
 <html lang="bs">
 <head>
-     <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="author" content="DOCBIZHUB">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="author" content="DOCBIZHUB">
 
-   <title>Proizvodni partneri i dobavljači u Evropi | DOCBIZHUB</title>
+<title>Proizvodni partneri i dobavljači u Evropi | DOCBIZHUB</title>
 
-  <meta name="description" content="Pronađite proizvođače, CNC obradu metala i pouzdane proizvodne kooperante širom Evrope. Povežite se s poslovnim partnerima preko DOCBIZHUB-a.">
+<meta name="description" content="Pronađite proizvođače, dobavljače, poslovne partnere i mogućnosti zaposlenja širom Evrope preko DOCBIZHUB platforme.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://docbizhub.com/">
 
-  <meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DOCBIZHUB">
+<meta property="og:title" content="DOCBIZHUB – Business & Jobs in Europe">
+<meta property="og:description" content="Povezivanje kupaca, proizvođača, radnika i poslodavaca širom Evrope.">
+<meta property="og:url" content="https://docbizhub.com/">
+<meta property="og:locale" content="bs_BA">
 
-  <link rel="canonical" href="https://docbizhub.com/">
+<script type="application/ld+json">
+{
+ "@context":"https://schema.org",
+ "@type":"WebSite",
+ "name":"DOCBIZHUB",
+ "url":"https://docbizhub.com/",
+ "description":"Međunarodna B2B platforma za poslovno povezivanje, proizvodnju i zapošljavanje.",
+ "inLanguage":["bs","en","de","nl","nl-BE","fr","fr-BE"]
+}
+</script>
 
-  <!-- Open Graph -->
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="DOCBIZHUB">
-  <meta property="og:title" content="Proizvodni partneri i dobavljači u Evropi | DOCBIZHUB">
-  <meta property="og:description" content="Pronađite proizvođače, CNC obradu metala i pouzdane proizvodne kooperante širom Evrope. Povežite se s poslovnim partnerima preko DOCBIZHUB-a.">
-  <meta property="og:url" content="https://docbizhub.com/">
-  <meta property="og:locale" content="bs_BA">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-  <!-- Twitter -->
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Proizvodni partneri i dobavljači u Evropi | DOCBIZHUB">
-  <meta name="twitter:description" content="Pronađite proizvođače, CNC obradu metala i pouzdane proizvodne kooperante širom Evrope.">
+<style>
+* {
+ margin:0;
+ padding:0;
+ box-sizing:border-box;
+}
 
-  <!-- Strukturirani podaci -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    "name": "DOCBIZHUB",
-    "url": "https://docbizhub.com/",
-    "description": "B2B platforma za pronalazak proizvođača, dobavljača, CNC obrade metala i proizvodnih kooperanata širom Evrope.",
-    "inLanguage": ["bs", "en", "de"]
-  }
-  </script>
+body {
+ font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;
+ line-height:1.6;
+ background:#f4f6f9;
+ color:#2b2d42;
+}
 
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+header {
+ background:#2b2d42;
+ color:white;
+ padding:15px 5%;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ position:sticky;
+ top:0;
+ z-index:1000;
+ box-shadow:0 2px 10px rgba(0,0,0,.15);
+ flex-wrap:wrap;
+ gap:15px;
+}
 
-  <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; background-color: #f4f6f9; color: #2b2d42; }
+.logo {
+ font-size:1.6rem;
+ font-weight:bold;
+ color:white;
+ text-decoration:none;
+}
 
-    header { background-color: #2b2d42; color: #fff; padding: 15px 5%; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 10px rgba(0,0,0,0.15); flex-wrap: wrap; gap: 15px; }
-    .logo { font-size: 1.6rem; font-weight: bold; color: #fff; text-decoration: none; display: flex; align-items: center; gap: 8px; }
+nav ul {
+ display:flex;
+ list-style:none;
+ align-items:center;
+ flex-wrap:wrap;
+ gap:15px;
+}
 
-    nav ul { display: flex; list-style: none; align-items: center; flex-wrap: wrap; gap: 15px; }
-    nav ul li a { color: #fff; text-decoration: none; font-weight: 500; transition: color 0.3s; }
-    nav ul li a:hover { color: #d90429; }
-    nav ul li a.nav-btn-login:hover { background: #fff; color: #2b2d42; }
-    nav ul li a.nav-btn-register:hover { background: #b50322; color: #fff; }
+nav ul li a {
+ color:white;
+ text-decoration:none;
+ font-weight:600;
+ transition:.3s;
+}
 
-    .lang-select { background: #4f46e5; color: #fff; border: 1px solid #818cf8; padding: 6px 12px; border-radius: 20px; cursor: pointer; font-size: 0.9rem; outline: none; font-weight: bold; }
+nav ul li a:hover {
+ color:#d90429;
+}
 
-    #hero { background: linear-gradient(rgba(43, 45, 66, 0.85), rgba(26, 28, 41, 0.9)), url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1350&q=80') center/cover no-repeat; color: #fff; text-align: center; padding: 130px 20px; }
-    #hero h1 { font-size: 3.2rem; margin-bottom: 15px; font-weight: 800; }
-    #hero p { font-size: 1.3rem; max-width: 750px; margin: 0 auto 35px auto; color: #cbd5e1; }
+.lang-select {
+ background:#4f46e5;
+ color:white;
+ border:1px solid #818cf8;
+ padding:8px 12px;
+ border-radius:20px;
+ cursor:pointer;
+ font-size:.9rem;
+ font-weight:bold;
+}
 
-    .hero-buttons { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; margin-bottom: 15px; }
-    .btn { padding: 14px 32px; font-size: 1.1rem; font-weight: bold; border-radius: 30px; text-decoration: none; transition: all 0.3s ease; cursor: pointer; border: none; display: inline-block; }
-    .btn-primary { background-color: #d90429; color: #fff; box-shadow: 0 4px 15px rgba(217, 4, 41, 0.4); }
-    .btn-primary:hover { background-color: #b50322; transform: translateY(-3px); }
-    .btn-secondary { background-color: transparent; color: #fff; border: 2px solid #fff; }
-    .btn-secondary:hover { background-color: #fff; color: #2b2d42; transform: translateY(-3px); }
+#hero {
+ background:
+ linear-gradient(rgba(43,45,66,.87),rgba(26,28,41,.93)),
+ url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1350&q=80')
+ center/cover no-repeat;
+ color:white;
+ text-align:center;
+ padding:110px 20px;
+}
 
-    section { padding: 70px 20px; max-width: 1200px; margin: auto; }
-    h2 { text-align: center; margin-bottom: 30px; color: #2b2d42; font-size: 2.2rem; position: relative; }
-   h2::after { content: ''; display: block; width: 60px; height: 4px; background: #d90429; margin: 10px auto 0; border-radius: 2px; }
+#hero h1 {
+ font-size:clamp(2rem,5vw,3.2rem);
+ margin-bottom:15px;
+ font-weight:800;
+}
 
+#hero p {
+ font-size:1.2rem;
+ max-width:850px;
+ margin:0 auto 30px;
+ color:#cbd5e1;
+}
 
+.hero-buttons {
+ display:flex;
+ justify-content:center;
+ gap:15px;
+ flex-wrap:wrap;
+ margin:20px auto;
+ max-width:1100px;
+}
 
-    .grid-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; margin-top: 20px; }
-    .card { background: #fff; padding: 30px; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); text-align: center; border-bottom: 4px solid #d90429; transition: transform 0.3s; }
-    .card:hover { transform: translateY(-5px); }
-    .card h3 { margin-bottom: 15px; color: #2b2d42; }
+.btn {
+ padding:14px 25px;
+ font-size:1rem;
+ font-weight:bold;
+ border-radius:30px;
+ text-decoration:none;
+ transition:.3s;
+ cursor:pointer;
+ border:none;
+ display:inline-block;
+}
 
-    .reviews-container { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; }
-    .review-card { background: #fff; padding: 25px; border-radius: 15px; width: 320px; box-shadow: 0 4px 12px rgba(0,0,0,0.06); font-style: italic; border-left: 5px solid #4f46e5; }
-    .review-card p { margin-bottom: 12px; color: #4a4e69; }
-    .review-card strong { display: block; font-style: normal; color: #2b2d42; text-align: right; }
+.btn-primary {
+ background:#d90429;
+ color:white;
+ box-shadow:0 4px 15px rgba(217,4,41,.3);
+}
 
-    form { max-width: 600px; margin: auto; display: flex; flex-direction: column; background: #fff; padding: 35px; border-radius: 15px; box-shadow: 0 5px 20px rgba(0,0,0,0.05); }
-    input, textarea { padding: 12px; margin-bottom: 15px; border-radius: 8px; border: 1px solid #ddd; font-size: 1rem; outline: none; }
-    input:focus, textarea:focus { border-color: #d90429; }
+.btn-primary:hover {
+ background:#b50322;
+ transform:translateY(-3px);
+}
 
-    #formStatus { margin-top: 15px; text-align: center; font-weight: bold; font-size: 0.95rem; }
+.btn-secondary {
+ background:transparent;
+ color:white;
+ border:2px solid white;
+}
 
-    footer { background-color: #2b2d42; color: #fff; text-align: center; padding: 25px 0; margin-top: 50px; }
+.btn-secondary:hover {
+ background:white;
+ color:#2b2d42;
+ transform:translateY(-3px);
+}
 
-    /* NOVI OCR DUGMIĆ U KARTICI */
-    .ocr-card {
-      border-bottom-color: #4f46e5;
-    }
+.btn-worker {
+ background:#16803c;
+ color:white;
+}
 
-    .ocr-card .ocr-icon {
-      font-size: 48px;
-      margin-bottom: 15px;
-    }
+.btn-worker:hover {
+ background:#11632e;
+ transform:translateY(-3px);
+}
 
-    .ocr-card .btn {
-      margin-top: 20px;
-      font-size: 1rem;
-    }
+.btn-employer {
+ background:#4f46e5;
+ color:white;
+}
 
-    /* DODATAK: DIO O LIČNOJ POMOĆI PRI PRONALASKU KOOPERANTA */
-    .partner-info {
-      background: #fff;
-      border-radius: 15px;
-      padding: 35px;
-      box-shadow: 0 5px 20px rgba(0,0,0,0.06);
-      border-left: 5px solid #d90429;
-      max-width: 950px;
-      margin: auto;
-      text-align: center;
-    }
+.btn-employer:hover {
+ background:#3730a3;
+ transform:translateY(-3px);
+}
 
-    .partner-info h2 {
-      margin-bottom: 20px;
-    }
+section {
+ padding:65px 20px;
+ max-width:1200px;
+ margin:auto;
+}
 
-    .partner-info p {
-      margin-bottom: 15px;
-      color: #4a4e69;
-      font-size: 1.05rem;
-    }
+h2 {
+ text-align:center;
+ margin-bottom:30px;
+ color:#2b2d42;
+ font-size:2rem;
+}
 
-    .partner-info .free-service {
-      font-weight: bold;
-      color: #16803c;
-      font-size: 1.15rem;
-      margin-top: 20px;
-    }
+h2::after {
+ content:'';
+ display:block;
+ width:60px;
+ height:4px;
+ background:#d90429;
+ margin:10px auto 0;
+ border-radius:2px;
+}
 
+.grid-container {
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+ gap:22px;
+ margin-top:20px;
+}
 
-    /* SEO KATEGORIJE - INTERNI LINKOVI */
-    #seo-categories { max-width: 1200px; }
-    #seo-categories .seo-intro { max-width: 850px; margin: 0 auto 28px; text-align: center; color: #4a4e69; font-size: 1.05rem; }
-    #seo-categories .seo-card { display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 14px; }
-    #seo-categories .seo-card p { color: #4a4e69; }
-    #seo-categories .seo-links { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
-    #seo-categories .seo-links a { display: inline-block; padding: 8px 15px; border-radius: 20px; background: #2b2d42; color: #fff; text-decoration: none; font-size: .9rem; font-weight: 600; }
-    #seo-categories .seo-links a:hover { background: #d90429; }
+.card {
+ background:white;
+ padding:27px;
+ border-radius:15px;
+ box-shadow:0 5px 15px rgba(0,0,0,.05);
+ text-align:center;
+ border-bottom:4px solid #d90429;
+ transition:.3s;
+}
 
-    @media (max-width: 768px) {
-      header { flex-direction: column; gap: 15px; text-align: center; }
-      nav ul { justify-content: center; }
-      #hero h1 { font-size: 2.3rem; }
-    }
-  </style>
+.card:hover {
+ transform:translateY(-5px);
+}
+
+.card h3 {
+ margin-bottom:12px;
+ color:#2b2d42;
+}
+
+.card p {
+ color:#4a4e69;
+}
+
+.partner-info {
+ background:white;
+ border-radius:15px;
+ padding:35px;
+ box-shadow:0 5px 20px rgba(0,0,0,.06);
+ border-left:5px solid #d90429;
+ max-width:950px;
+ margin:auto;
+ text-align:center;
+}
+
+.partner-info p {
+ margin-bottom:15px;
+ color:#4a4e69;
+ font-size:1.05rem;
+}
+
+.free-service {
+ font-weight:bold;
+ color:#16803c!important;
+ font-size:1.1rem!important;
+}
+
+.ocr-card {
+ border-bottom-color:#4f46e5;
+}
+
+.ocr-icon {
+ font-size:45px;
+ margin-bottom:15px;
+}
+
+.ocr-card .btn {
+ margin-top:20px;
+}
+
+.reviews-container {
+ display:flex;
+ flex-wrap:wrap;
+ justify-content:center;
+ gap:20px;
+}
+
+.review-card {
+ background:white;
+ padding:25px;
+ border-radius:15px;
+ width:320px;
+ box-shadow:0 4px 12px rgba(0,0,0,.06);
+ font-style:italic;
+ border-left:5px solid #4f46e5;
+}
+
+.review-card p {
+ margin-bottom:12px;
+ color:#4a4e69;
+}
+
+.review-card strong {
+ display:block;
+ font-style:normal;
+ text-align:right;
+}
+
+form {
+ max-width:600px;
+ margin:auto;
+ display:flex;
+ flex-direction:column;
+ background:white;
+ padding:30px;
+ border-radius:15px;
+ box-shadow:0 5px 20px rgba(0,0,0,.05);
+}
+
+input,textarea {
+ padding:12px;
+ margin-bottom:15px;
+ border-radius:8px;
+ border:1px solid #ddd;
+ font-size:1rem;
+ width:100%;
+}
+
+input:focus,textarea:focus {
+ border-color:#d90429;
+ outline:none;
+}
+
+#formStatus {
+ margin-top:15px;
+ text-align:center;
+ font-weight:bold;
+}
+
+.seo-intro {
+ max-width:850px;
+ margin:0 auto 25px;
+ text-align:center;
+ color:#4a4e69;
+}
+
+.seo-links {
+ display:flex;
+ justify-content:center;
+ flex-wrap:wrap;
+ gap:10px;
+ margin-top:15px;
+}
+
+.seo-links a {
+ padding:8px 15px;
+ border-radius:20px;
+ background:#2b2d42;
+ color:white;
+ text-decoration:none;
+ font-size:.9rem;
+}
+
+.seo-links a:hover {
+ background:#d90429;
+}
+
+footer {
+ background:#2b2d42;
+ color:white;
+ text-align:center;
+ padding:25px;
+ margin-top:50px;
+}
+
+@media(max-width:768px) {
+ header {
+  flex-direction:column;
+  text-align:center;
+ }
+ nav ul {
+  justify-content:center;
+  gap:12px;
+ }
+ #hero {
+  padding:75px 15px;
+ }
+ .btn {
+  width:100%;
+  max-width:400px;
+ }
+ section {
+  padding:45px 15px;
+ }
+}
+</style>
 </head>
 
 <body>
 
-  <header>
-    <a href="#hero" class="logo">📄 DocBizHub</a>
-    <nav>
-      <ul>
-        <li><a href="#hero" data-i18n="nav_home">Početna</a></li>
-        <li><a href="#about" data-i18n="nav_about">O nama</a></li>
-        <li><a href="#why-us" data-i18n="nav_why">Zašto mi</a></li>
-        <li><a href="#seo-categories" data-i18n="nav_seo">Proizvodne kategorije</a></li>
-        <li><a href="#reviews" data-i18n="nav_reviews">Iskustva</a></li>
-        <li><a href="#contact" data-i18n="nav_contact">Kontakt</a></li>
-       
-     <li><a href="LOGIN.html" style="padding: 9px 18px; border: 2px solid #fff; border-radius: 25px; font-weight: 700; font-size: 0.98rem;" data-i18n="btn_login">Prijava</a></li>
-<li><a href="REGISTER.html" style="padding: 9px 18px; background: #d90429; border-radius: 25px; font-weight: 700; font-size: 0.98rem;" data-i18n="btn_register">Registracija</a></li>
-<li>
-          <select id="langSwitcher" class="lang-select" onchange="changeLanguage(this.value)">
-            <option value="bs">BS 🇧🇦</option>
-            <option value="en">EN 🇬🇧</option>
-            <option value="de">DE 🇩🇪</option>
-          </select>
-        </li>
-
-          
-      </ul>
-    </nav>
-  </header>
-
-    <section id="hero">
-    <h1 data-i18n="hero_title">Pronađite proizvođače, dobavljače i proizvodne partnere u Evropi.</h1>
-
-    <p data-i18n="hero_desc">Tražite CNC obradu, mašinsku obradu metala, izradu metalnih dijelova ili pouzdanog proizvodnog kooperanta? DOCBIZHUB pomaže kompanijama da pronađu odgovarajuće proizvođače i proizvodne partnere širom Evrope.</p>
-
-    <div style="max-width:780px;margin:0 auto 24px;padding:12px 18px;border-radius:10px;background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.28);font-size:1.05rem;font-weight:700;color:#fff;" data-i18n="hero_qc">
-      Kontrola kvaliteta i mjerenje svih dijelova u partnerskoj firmi prije isporuke – rasterećuje vaš ulazni prijem i čini isporuku sigurnijom.
-    </div>
-
-    <div class="hero-buttons" style="margin-bottom: 20px;">
-      <a href="KUPCI.html" class="btn btn-primary" data-i18n="btn_buyers">
-        Za kupce: Pronađi proizvođača
-      </a>
-      <a href="PROIZVODACI.html" class="btn btn-secondary" data-i18n="btn_manufacturers">
-        Za proizvođače: Pronađi poslove i oglase
-      </a>
-    </div>
-
-       <div class="hero-buttons" style="gap: 16px; margin-top: 18px;">
-  <a href="LOGIN.html" class="btn btn-secondary" style="padding: 13px 32px; font-size: 1.08rem;" data-i18n="btn_login">Prijava</a>
-  <a href="REGISTER.html" class="btn btn-primary" style="padding: 13px 32px; font-size: 1.08rem;" data-i18n="btn_register">Registracija</a>
-  <a href="DASHBOARD.html" class="btn btn-secondary" style="padding: 13px 32px; font-size: 1.08rem;" data-i18n="btn_dashboard">Otvori Dashboard</a>
-</div>
-
-
-  </section>
-
-
-  <!-- DODATAK: LIČNA POMOĆ MAŠINSKOG INŽENJERA -->
-  <section id="partner-service">
-    <div class="partner-info">
-      <h2 data-i18n="partner_title">Vaš lični kontakt za pronalazak kvalitetnog kooperanta</h2>
-
-      <p data-i18n="partner_text1">
-        Kao mašinski inženjer, lično ću se potruditi da vam pronađem odgovarajućeg i pouzdanog proizvodnog partnera za vaše potrebe u oblasti obrade metala i proizvodnje dijelova.
-      </p>
-
-      <p data-i18n="partner_text2">
-        Pomoći ću vam da pronađete evropske proizvođače i kooperante koji odgovaraju vašim tehničkim zahtjevima i potrebama proizvodnje.
-      </p>
-
-      <p class="free-service" data-i18n="partner_free">
-        Za vas kao kupca pronalazak i posredovanje su potpuno besplatni.
-      </p>
-
-      <p data-i18n="partner_commission">
-        Moja naknada dolazi isključivo od provizije koju plaća uključeni kooperant, ukoliko se ostvari poslovna saradnja. Vi ne plaćate uslugu posredovanja.
-      </p>
-    </div>
-  </section>
-
-  <!-- OCR KARTICA - POSTOJEĆI ZASEBNI HTML FAJL -->
-  <section id="ocr-tool">
-    <h2>📄 OCR dokumenti</h2>
-
-    <div class="grid-container">
-      <div class="card ocr-card">
-        <div class="ocr-icon">📑</div>
-        <h3>Automatsko skeniranje i prevođenje</h3>
-
-        <p>
-          Učitaj PDF dokument ili sliku, automatski prepoznaj tekst,
-          uređuj sadržaj i prevedi dokument na bosanski, engleski ili njemački jezik.
-        </p>
-
-        <a href="UPLOAD_DOKUMEANTA.html" class="btn btn-primary">
-          Otvori OCR alat
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <section id="about">
-    <h2 data-i18n="about_title">O DocBizHub platformi</h2>
-    <div style="text-align: center; max-width: 800px; margin: auto;">
-      <p data-i18n="about_text1">DocBizHub razvijamo kao međunarodnu digitalnu B2B platformu koja pojednostavljuje povezivanje kompanija, pronalaženje poslovnih partnera i upravljanje poslovnom dokumentacijom.</p>
-      <br>
-      <p data-i18n="about_text2">Naš cilj je omogućiti kompanijama jednostavniji pristup međunarodnom tržištu, efikasniju organizaciju dokumenata i praktičnije upravljanje postojećim poslovnim certifikatima.</p>
-    </div>
-  </section>
-
-  <section id="why-us">
-    <h2 data-i18n="why_title">Zašto izabrati DocBizHub</h2>
-    <div class="grid-container">
-      <div class="card">
-        <h3 data-i18n="why_1_title">🌍 Međunarodno B2B povezivanje</h3>
-        <p data-i18n="why_1_desc">Pronađite kompanije, proizvođače, dobavljače, distributere i nove poslovne partnere na međunarodnom tržištu.</p>
-      </div>
-      <div class="card">
-        <h3 data-i18n="why_2_title">📁 Pametno upravljanje dokumentima</h3>
-        <p data-i18n="why_2_desc">Učitajte, organizujte i obrađujte poslovne dokumente uz moderne alate za OCR i digitalno upravljanje.</p>
-      </div>
-      <div class="card">
-        <h3 data-i18n="why_3_title">📜 Upravljanje poslovnim certifikatima</h3>
-        <p data-i18n="why_3_desc">Sačuvajte postojeće poslovne certifikate i koristite ih ponovo u vlastitim poslovnim obrascima i dokumentaciji.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- SEO KATEGORIJE: INTERNI LINKOVI PREMA STRANICAMA USLUGA -->
-  <section id="seo-categories">
-    <h2 data-i18n="seo_section_title">Proizvodne kategorije i usluge</h2>
-    <p class="seo-intro" data-i18n="seo_section_intro">Istražite naše tematske stranice o obradi metala i proizvodnji dijelova. DOCBIZHUB pomaže kupcima da pronađu potencijalne proizvodne partnere u Evropi.</p>
-    <div class="grid-container">
-      <article class="card seo-card">
-        <div><h3 data-i18n="seo_cnc_title">CNC obrada metala</h3><p data-i18n="seo_cnc_desc">Pronađite potencijalne partnere za CNC glodanje, tokarenje i preciznu mašinsku obradu.</p></div>
-        <div class="seo-links"><a href="/seo/DE/cnc-bearbeitung.html">Deutsch</a></div>
-      </article>
-      <article class="card seo-card">
-        <div><h3 data-i18n="seo_aluminium_title">Aluminijski dijelovi po mjeri</h3><p data-i18n="seo_aluminium_desc">Dijelovi i komponente od aluminija prema crtežima i tehničkim zahtjevima.</p></div>
-        <div class="seo-links"><a href="/seo/custom-aluminium-parts/">English</a> <a href="/seo/DE/aluminiumteile-nach-mass.html">Deutsch</a></div>
-      </article>
-      <article class="card seo-card">
-        <div><h3 data-i18n="seo_brackets_title">Metalni nosači i konzole</h3><p data-i18n="seo_brackets_desc">Nosači, konzole i montažni elementi izrađeni prema specifikaciji.</p></div>
-        <div class="seo-links"><a href="/seo/custom-metal-brackets/">English</a> <a href="/seo/DE/metallhalterungen.html">Deutsch</a></div>
-      </article>
-      <article class="card seo-card">
-        <div><h3 data-i18n="seo_custom_title">Metalni dijelovi po narudžbi</h3><p data-i18n="seo_custom_desc">Povežite se s potencijalnim proizvođačima za posebne metalne dijelove.</p></div>
-        <div class="seo-links"><a href="/seo/custom-metal-parts/">English</a> <a href="/seo/DE/sonderanfertigung-metallteile.html">Deutsch</a></div>
-      </article>
-      <article class="card seo-card">
-        <div><h3 data-i18n="seo_steel_title">Čelični dijelovi po mjeri</h3><p data-i18n="seo_steel_desc">Čelični dijelovi i komponente prema crtežima, materijalu i namjeni.</p></div>
-        <div class="seo-links"><a href="/seo/custom-steel-parts/">English</a> <a href="/seo/DE/stahlteile-nach-mass.html">Deutsch</a></div>
-      </article>
-      <article class="card seo-card">
-        <div><h3 data-i18n="seo_industrial_title">Industrijske metalne komponente</h3><p data-i18n="seo_industrial_desc">Metalne komponente za mašine, opremu i industrijske sklopove.</p></div>
-        <div class="seo-links"><a href="/seo/industrial-metal-components/">English</a> <a href="/seo/DE/industrielle-metallkomponenten.html">Deutsch</a></div>
-      </article>
-      <article class="card seo-card">
-        <div><h3 data-i18n="seo_spares_title">Industrijski rezervni dijelovi</h3><p data-i18n="seo_spares_desc">Potencijalni partneri za izradu zamjenskih i rezervnih dijelova.</p></div>
-        <div class="seo-links"><a href="/seo/industrial-spare-parts/">English</a> <a href="/seo/DE/industrie-ersatzteile.html">Deutsch</a></div>
-      </article>
-      <article class="card seo-card">
-        <div><h3 data-i18n="seo_laser_title">Lasersko rezanje metala</h3><p data-i18n="seo_laser_desc">Usluge laserskog rezanja i izrade limenih dijelova prema crtežima.</p></div>
-        <div class="seo-links"><a href="/seo/laser-cutting/">English</a> <a href="/seo/DE/laserschneiden.html">Deutsch</a></div>
-      </article>
-      <article class="card seo-card">
-        <div><h3 data-i18n="seo_enclosures_title">Metalna kućišta i ormari</h3><p data-i18n="seo_enclosures_desc">Kućišta, zaštitni poklopci i metalni ormari prema zahtjevima projekta.</p></div>
-        <div class="seo-links"><a href="/seo/metal-enclosures/">English</a> <a href="/seo/DE/metallgehaeuse.html">Deutsch</a></div>
-      </article>
-      <article class="card seo-card">
-        <div><h3 data-i18n="seo_prototype_title">Prototipovi metalnih dijelova</h3><p data-i18n="seo_prototype_desc">Razvoj prototipova i malih serija metalnih komponenti.</p></div>
-        <div class="seo-links"><a href="/seo/metal-prototyping/">English</a> <a href="/seo/DE/metall-prototypen.html">Deutsch</a></div>
-      </article>
-      <article class="card seo-card">
-        <div><h3 data-i18n="seo_oem_title">Metalni dijelovi za OEM proizvođače</h3><p data-i18n="seo_oem_desc">Povezivanje s potencijalnim dobavljačima za OEM proizvodne potrebe.</p></div>
-        <div class="seo-links"><a href="/seo/oem-metal-parts/">English</a> <a href="/seo/DE/oem-metallteile.html">Deutsch</a></div>
-      </article>
-      <article class="card seo-card">
-        <div><h3 data-i18n="seo_sheet_title">Obrada i izrada limenih dijelova</h3><p data-i18n="seo_sheet_desc">Savijanje, rezanje i izrada limenih komponenti prema specifikaciji.</p></div>
-        <div class="seo-links"><a href="/seo/sheet-metal-fabrication/">English</a> <a href="/seo/DE/blechbearbeitung.html">Deutsch</a></div>
-      </article>
-      <article class="card seo-card">
-        <div><h3 data-i18n="seo_welded_title">Zavarene metalne konstrukcije</h3><p data-i18n="seo_welded_desc">Zavarene konstrukcije, sklopovi i metalni nosači prema projektu.</p></div>
-        <div class="seo-links"><a href="/seo/welded-metal-structures/">English</a> <a href="/seo/DE/geschweisste-metallkonstruktionen.html">Deutsch</a></div>
-      </article>
-    </div>
-  </section>
-
-    <section id="reviews">
-    <h2 data-i18n="reviews_title">Iskustva naših korisnika</h2>
-    <div class="reviews-container">
-      <div class="review-card">
-        <p data-i18n="rev_1_text">"DocBizHub nam je uštedio mnogo vremena u organizaciji poslovnih dokumenata."</p>
-        <strong>- Emir H., Direktor </strong>
-      </div>
-      <div class="review-card">
-        <p data-i18n="rev_2_text">"Jednostavnije upravljanje poslovnom dokumentacijom i pristup korisnim poslovnim alatima."</p>
-        <strong>- Selma K., Menadžer </strong>
-      </div>
-      <div class="review-card">
-        <p data-i18n="rev_3_text">"Platforma sa velikim potencijalom za međunarodno poslovno povezivanje."</p>
-        <strong>- Nermin M., Preduzetnik </strong>
-      </div>
-    </div>
-  </section>
-
-  <section id="contact">
-    <h2 data-i18n="contact_title">Imate pitanja? Kontaktirajte nas</h2>
-    <form id="contactForm" onsubmit="handleContactSubmit(event)">
-      <input type="text" id="contactName" placeholder="Vaše ime" data-i18n-ph="ph_name" required>
-      <input type="email" id="contactEmail" placeholder="Vaš E-mail" data-i18n-ph="ph_email" required>
-      <textarea id="contactMessage" placeholder="Vaša poruka" rows="5" data-i18n-ph="ph_message" required></textarea>
-      <button type="submit" class="btn btn-primary" style="background-color: #2b2d42; color: white;" data-i18n="btn_send">Pošalji upit</button>
-      <div id="formStatus"></div>
-    </form>
-  </section>
-
-  <footer>
-    <p>© 2026 DocBizHub. <span data-i18n="footer_rights">Sva prava zadržana.</span></p>
-  </footer>
-
-<script>
-(() => {
-  const odredisnaStranica =
-    "https://cenu1122.github.io/SALJI_AKTIVACIJSKE_MAILVOE/";
-
-  let brojKlikova = 0;
-  let zadnjiKlik = 0;
-  let tajmer;
-
-  document.addEventListener("click", (event) => {
-    if (event.target.closest("a, button, input, textarea, select")) {
-      return;
-    }
-
-    const sada = Date.now();
-
-    if (sada - zadnjiKlik > 800) {
-      brojKlikova = 1;
-    } else {
-      brojKlikova++;
-    }
-
-    zadnjiKlik = sada;
-    clearTimeout(tajmer);
-
-    if (brojKlikova >= 3) {
-      window.location.href = odredisnaStranica;
-      return;
-    }
-
-    tajmer = setTimeout(() => {
-      brojKlikova = 0;
-    }, 800);
-  });
-})();
-</script>
-
-<script>
-  // SUPABASE KONFIGURACIJA
-  const SUPABASE_URL = 'https://uduwpvdjmanrgpumdrfh.supabase.co';
-  const SUPABASE_ANON_KEY = 'sb_publishable_IfX6dxz-ILfYK_3VgelcMw_tYOX0y45';
-  const _supabase = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-
-  // PAMĆENJE DOLAZNOG IZVORA
-  (function sacuvajDolazniIzvor() {
-    const params = new URLSearchParams(window.location.search);
-    const izvorIzUrl = params.get('izvor');
-
-    if (izvorIzUrl) {
-      localStorage.setItem('dolazni_izvor', izvorIzUrl);
-      console.log("Zapamćen dolazni izvor:", izvorIzUrl);
-    }
-  })();
-
-  const translations = {
-    bs: {
-         btn_buyers: "Za kupce: Pronađi proizvođača",
-btn_manufacturers: "Za proizvođače: Pronađi poslove i oglase",
-      nav_home: "Početna",
-      nav_about: "O nama",
-      nav_why: "Zašto mi",
-      nav_seo: "Proizvodne kategorije",
-      nav_reviews: "Iskustva",
-      nav_contact: "Kontakt",
-
-      btn_login: "Prijava",
-      btn_register: "Registracija",
-      btn_dashboard: "Otvori Dashboard",
-      btn_search: "Pretraga tržišta",
-      btn_german_ads: "Njemački oglasi – pronađite proizvodne partnere",
-
-             hero_title: "Pronađite proizvođače, dobavljače i proizvodne partnere u Evropi.",
-      hero_desc: "Tražite CNC obradu, mašinsku obradu metala, izradu metalnih dijelova ili pouzdanog proizvodnog kooperanta? DOCBIZHUB pomaže kompanijama da pronađu odgovarajuće proizvođače i proizvodne partnere širom Evrope.",
-      hero_qc: "Kontrola kvaliteta i mjerenje svih dijelova u partnerskoj firmi prije isporuke – rasterećuje vaš ulazni prijem i čini isporuku sigurnijom.",
-
-      partner_title: "Vaš lični kontakt za pronalazak kvalitetnog kooperanta",
-      partner_text1: "Kao mašinski inženjer, lično ću se potruditi da vam pronađem odgovarajućeg i pouzdanog proizvodnog partnera za vaše potrebe u oblasti obrade metala i proizvodnje dijelova.",
-      partner_text2: "Pomoći ću vam da pronađete evropske proizvođače i kooperante koji odgovaraju vašim tehničkim zahtjevima i potrebama proizvodnje.",
-      partner_free: "Za vas kao kupca pronalazak i posredovanje su potpuno besplatni.",
-      partner_commission: "Moja naknada dolazi isključivo od provizije koju plaća uključeni kooperant, ukoliko se ostvari poslovna saradnja. Vi ne plaćate uslugu posredovanja.",
-
-      about_title: "O DocBizHub platformi",
-      about_text1: "DocBizHub razvijamo kao međunarodnu digitalnu B2B platformu koja pojednostavljuje povezivanje kompanija, pronalaženje poslovnih partnera i upravljanje poslovnom dokumentacijom.",
-      about_text2: "Naš cilj je omogućiti kompanijama jednostavniji pristup međunarodnom tržištu, efikasniju organizaciju dokumenata i praktičnije upravljanje postojećim poslovnim certifikatima.",
-
-      why_title: "Zašto izabrati DocBizHub",
-      why_1_title: "🌍 Međunarodno B2B povezivanje",
-      why_1_desc: "Pronađite kompanije, proizvođače, dobavljače, distributere i nove poslovne partnere na međunarodnom tržištu.",
-
-      why_2_title: "📁 Pametno upravljanje dokumentima",
-      why_2_desc: "Učitajte, organizujte i obrađujte poslovne dokumente uz moderne alate za OCR i digitalno upravljanje.",
-
-      why_3_title: "📜 Upravljanje poslovnim certifikatima",
-      why_3_desc: "Sačuvajte postojeće poslovne certifikate i koristite ih ponovo u vlastitim poslovnim obrascima i dokumentaciji.",
-
-      seo_section_title: "Proizvodne kategorije i usluge",
-      seo_section_intro: "Istražite naše tematske stranice o obradi metala i proizvodnji dijelova. DOCBIZHUB pomaže kupcima da pronađu potencijalne proizvodne partnere u Evropi.",
-      seo_cnc_title: "CNC obrada metala",
-      seo_cnc_desc: "Pronađite potencijalne partnere za CNC glodanje, tokarenje i preciznu mašinsku obradu.",
-      seo_aluminium_title: "Aluminijski dijelovi po mjeri",
-      seo_aluminium_desc: "Dijelovi i komponente od aluminija prema crtežima i tehničkim zahtjevima.",
-      seo_brackets_title: "Metalni nosači i konzole",
-      seo_brackets_desc: "Nosači, konzole i montažni elementi izrađeni prema specifikaciji.",
-      seo_custom_title: "Metalni dijelovi po narudžbi",
-      seo_custom_desc: "Povežite se s potencijalnim proizvođačima za posebne metalne dijelove.",
-      seo_steel_title: "Čelični dijelovi po mjeri",
-      seo_steel_desc: "Čelični dijelovi i komponente prema crtežima, materijalu i namjeni.",
-      seo_industrial_title: "Industrijske metalne komponente",
-      seo_industrial_desc: "Metalne komponente za mašine, opremu i industrijske sklopove.",
-      seo_spares_title: "Industrijski rezervni dijelovi",
-      seo_spares_desc: "Potencijalni partneri za izradu zamjenskih i rezervnih dijelova.",
-      seo_laser_title: "Lasersko rezanje metala",
-      seo_laser_desc: "Usluge laserskog rezanja i izrade limenih dijelova prema crtežima.",
-      seo_enclosures_title: "Metalna kućišta i ormari",
-      seo_enclosures_desc: "Kućišta, zaštitni poklopci i metalni ormari prema zahtjevima projekta.",
-      seo_prototype_title: "Prototipovi metalnih dijelova",
-      seo_prototype_desc: "Razvoj prototipova i malih serija metalnih komponenti.",
-      seo_oem_title: "Metalni dijelovi za OEM proizvođače",
-      seo_oem_desc: "Povezivanje s potencijalnim dobavljačima za OEM proizvodne potrebe.",
-      seo_sheet_title: "Obrada i izrada limenih dijelova",
-      seo_sheet_desc: "Savijanje, rezanje i izrada limenih komponenti prema specifikaciji.",
-      seo_welded_title: "Zavarene metalne konstrukcije",
-      seo_welded_desc: "Zavarene konstrukcije, sklopovi i metalni nosači prema projektu.",
-
-      reviews_title: "Iskustva naših korisnika",
-      rev_1_text: '"DocBizHub nam je uštedio mnogo vremena u organizaciji poslovnih dokumenata."',
-      rev_2_text: '"Jednostavnije upravljanje poslovnom dokumentacijom i pristup korisnim poslovnim alatima."',
-      rev_3_text: '"Platforma sa velikim potencijalom za međunarodno poslovno povezivanje."',
-
-      contact_title: "Imate pitanja? Kontaktirajte nas",
-      ph_name: "Vaše ime",
-      ph_email: "Vaš E-mail",
-      ph_message: "Vaša poruka",
-      btn_send: "Pošalji upit",
-      footer_rights: "Sva prava zadržana."
-    },
-        en: {
-      nav_home: "Home",
-      nav_about: "About Us",
-      nav_why: "Why Us",
-      nav_seo: "Manufacturing Categories",
-      nav_reviews: "Reviews",
-      nav_contact: "Contact",
-
-      btn_login: "Login",
-      btn_register: "Register",
-      btn_dashboard: "Open Dashboard",
-      btn_search: "Market Search",
-      btn_german_ads: "German Listings – Find Manufacturing Partners",
-
-      hero_title: "Find Manufacturers, Suppliers and Production Partners in Europe.",
-      hero_desc: "Looking for CNC machining, metalworking, metal parts manufacturing or a reliable production subcontractor? DOCBIZHUB helps companies find suitable manufacturers and production partners across Europe.",
-      hero_qc: "Pre-dispatch quality check and dimensional verification at a partner facility – reducing your incoming inspection and ensuring safer delivery.",
-
-      partner_title: "Your Personal Contact for Finding Qualified Manufacturing Partners",
-      partner_text1: "As a mechanical engineer, I will personally do my best to find a suitable and reliable manufacturing partner for your metalworking and parts production requirements.",
-      partner_text2: "I will help you find European manufacturers and subcontractors who match your technical specifications and production needs.",
-      partner_free: "Finding a manufacturing partner and our brokerage service are completely free of charge for you as the buyer.",
-      partner_commission: "My compensation comes exclusively from a commission paid by the selected subcontractor if a business cooperation is established. You do not pay any brokerage fee.",
-
-btn_buyers: "For Buyers: Find Manufacturers",
-btn_manufacturers: "For Manufacturers: Find Orders & RFQs",
-
-             
-      about_title: "About DocBizHub",
-      about_text1: "DocBizHub is being developed as an international digital B2B platform designed to simplify business networking, partner discovery and business document management.",
-      about_text2: "Our goal is to help companies access international markets, organize their documents more efficiently and manage their existing business certificates with ease.",
-
-      why_title: "Why Choose DocBizHub",
-      why_1_title: "🌍 Global B2B Networking",
-      why_1_desc: "Discover companies, manufacturers, suppliers, distributors and new business partners in international markets.",
-
-      why_2_title: "📁 Smart Document Management",
-      why_2_desc: "Upload, organize and process business documents using modern OCR and digital document management tools.",
-
-      why_3_title: "📜 Business Certificate Management",
-      why_3_desc: "Store your existing business certificates and reuse them in your own business forms and documentation.",
-
-      seo_section_title: "Manufacturing categories and services",
-      seo_section_intro: "Explore our topic pages about metalworking and parts manufacturing. DOCBIZHUB helps buyers find potential manufacturing partners in Europe.",
-      seo_cnc_title: "CNC machining",
-      seo_cnc_desc: "Find potential partners for CNC milling, turning and precision machining.",
-      seo_aluminium_title: "Custom aluminium parts",
-      seo_aluminium_desc: "Aluminium parts and components based on drawings and technical requirements.",
-      seo_brackets_title: "Custom metal brackets",
-      seo_brackets_desc: "Brackets, supports and mounting parts made to specification.",
-      seo_custom_title: "Custom metal parts",
-      seo_custom_desc: "Connect with potential manufacturers for custom metal parts.",
-      seo_steel_title: "Custom steel parts",
-      seo_steel_desc: "Steel parts and components based on drawings, material and application.",
-      seo_industrial_title: "Industrial metal components",
-      seo_industrial_desc: "Metal components for machines, equipment and industrial assemblies.",
-      seo_spares_title: "Industrial spare parts",
-      seo_spares_desc: "Potential partners for manufacturing replacement and spare parts.",
-      seo_laser_title: "Laser cutting",
-      seo_laser_desc: "Laser cutting and sheet metal parts based on technical drawings.",
-      seo_enclosures_title: "Metal enclosures",
-      seo_enclosures_desc: "Enclosures, protective covers and metal cabinets to project requirements.",
-      seo_prototype_title: "Metal prototyping",
-      seo_prototype_desc: "Prototyping and low-volume production of metal components.",
-      seo_oem_title: "OEM metal parts",
-      seo_oem_desc: "Connect with potential suppliers for OEM manufacturing requirements.",
-      seo_sheet_title: "Sheet metal fabrication",
-      seo_sheet_desc: "Bending, cutting and fabrication of sheet metal components to specification.",
-      seo_welded_title: "Welded metal structures",
-      seo_welded_desc: "Welded structures, assemblies and metal supports based on project requirements.",
-
-      reviews_title: "User Experiences",
-      rev_1_text: '"DocBizHub has helped us save time when organizing business documents."',
-      rev_2_text: '"Simpler business document management and access to useful business tools."',
-      rev_3_text: '"A platform with great potential for international business networking."',
-
-      contact_title: "Have Questions? Contact Us",
-      ph_name: "Your Name",
-      ph_email: "Your E-mail",
-      ph_message: "Your Message",
-      btn_send: "Send Inquiry",
-      footer_rights: "All rights reserved."
-    },
-
-    de: {
-      nav_home: "Startseite",
-      nav_about: "Über uns",
-      nav_why: "Warum wir",
-      nav_seo: "Fertigungskategorien",
-      nav_reviews: "Erfahrungen",
-      nav_contact: "Kontakt",
-
-      btn_login: "Anmelden",
-      btn_register: "Registrieren",
-      btn_dashboard: "Dashboard öffnen",
-      btn_search: "Marktsuche",
-      btn_german_ads: "Deutsche Anzeigen – Finden Sie Fertigungspartner",
-         btn_buyers: "Für Einkäufer: Hersteller finden",
-btn_manufacturers: "Für Hersteller: Aufträge & Anfragen finden",
-
-
-            btn_buyers: "Für Einkäufer: Hersteller finden",
-      btn_manufacturers: "Für Hersteller: Aufträge & Anfragen finden",
-      hero_qc: "Qualitätsprüfung und Vermessung aller Teile im Partnerbetrieb vor dem Versand – entlastet Ihre Wareneingangskontrolle und sorgt für eine sicherere Lieferung.",
- 
-      partner_title: "Ihr persönlicher Ansprechpartner für die Suche nach qualifizierten Fertigungspartnern",
-      partner_text1: "Als Maschinenbauingenieur werde ich mich persönlich bemühen, einen geeigneten und zuverlässigen Fertigungspartner für Ihre Anforderungen in der Metallbearbeitung und Teilefertigung zu finden.",
-      partner_text2: "Ich unterstütze Sie dabei, europäische Hersteller und Zulieferer zu finden, die Ihren technischen Anforderungen und Produktionsbedürfnissen entsprechen.",
-      partner_free: "Für Sie als Auftraggeber ist die Suche nach einem Fertigungspartner und die Vermittlung vollständig kostenlos.",
-      partner_commission: "Meine Vergütung erhalte ich ausschließlich über eine Provision des vermittelten Zulieferers, wenn eine geschäftliche Zusammenarbeit zustande kommt. Für Sie entstehen keine Vermittlungskosten.",
-
-      about_title: "Über DocBizHub",
-      about_text1: "DocBizHub wird als internationale digitale B2B-Plattform entwickelt, um Geschäftskontakte, die Suche nach Geschäftspartnern und die Verwaltung von Geschäftsdokumenten zu vereinfachen.",
-      about_text2: "Unser Ziel ist es, Unternehmen den Zugang zu internationalen Märkten zu erleichtern, die Dokumentenorganisation zu verbessern und die Verwaltung bestehender Unternehmenszertifikate zu vereinfachen.",
-
-      why_title: "Warum DocBizHub wählen",
-      why_1_title: "🌍 Internationale B2B-Vernetzung",
-      why_1_desc: "Finden Sie Unternehmen, Hersteller, Lieferanten, Händler und neue Geschäftspartner auf internationalen Märkten.",
-
-      why_2_title: "📁 Intelligentes Dokumentenmanagement",
-      why_2_desc: "Laden Sie Geschäftsdokumente hoch, organisieren und bearbeiten Sie diese mit modernen OCR- und digitalen Verwaltungstools.",
-
-      why_3_title: "📜 Verwaltung von Unternehmenszertifikaten",
-      why_3_desc: "Speichern Sie Ihre bestehenden Unternehmenszertifikate und verwenden Sie diese erneut in Ihren eigenen Geschäftsformularen und Unterlagen.",
-
-      seo_section_title: "Fertigungskategorien und Leistungen",
-      seo_section_intro: "Entdecken Sie unsere Themenseiten zur Metallbearbeitung und Teilefertigung. DOCBIZHUB unterstützt Einkäufer dabei, potenzielle Fertigungspartner in Europa zu finden.",
-      seo_cnc_title: "CNC-Bearbeitung",
-      seo_cnc_desc: "Finden Sie potenzielle Partner für CNC-Fräsen, Drehen und Präzisionsbearbeitung.",
-      seo_aluminium_title: "Aluminiumteile nach Maß",
-      seo_aluminium_desc: "Aluminiumteile und Komponenten nach Zeichnungen und technischen Anforderungen.",
-      seo_brackets_title: "Metallhalterungen",
-      seo_brackets_desc: "Halterungen, Konsolen und Befestigungsteile nach Spezifikation.",
-      seo_custom_title: "Metallteile nach Maß",
-      seo_custom_desc: "Finden Sie potenzielle Hersteller für individuell gefertigte Metallteile.",
-      seo_steel_title: "Stahlteile nach Maß",
-      seo_steel_desc: "Stahlteile und Komponenten nach Zeichnung, Werkstoff und Anwendung.",
-      seo_industrial_title: "Industrielle Metallkomponenten",
-      seo_industrial_desc: "Metallkomponenten für Maschinen, Anlagen und industrielle Baugruppen.",
-      seo_spares_title: "Industrielle Ersatzteile",
-      seo_spares_desc: "Potenzielle Partner für die Fertigung von Ersatz- und Verschleißteilen.",
-      seo_laser_title: "Laserschneiden",
-      seo_laser_desc: "Laserzuschnitt und Blechbearbeitung nach technischen Zeichnungen.",
-      seo_enclosures_title: "Metallgehäuse",
-      seo_enclosures_desc: "Gehäuse, Schutzabdeckungen und Metallschränke nach Projektanforderungen.",
-      seo_prototype_title: "Metall-Prototypen",
-      seo_prototype_desc: "Prototypen und Kleinserienfertigung von Metallkomponenten.",
-      seo_oem_title: "OEM-Metallteile",
-      seo_oem_desc: "Finden Sie potenzielle Lieferanten für OEM-Fertigungsanforderungen.",
-      seo_sheet_title: "Blechbearbeitung",
-      seo_sheet_desc: "Biegen, Schneiden und Fertigen von Blechteilen nach Spezifikation.",
-      seo_welded_title: "Geschweißte Metallkonstruktionen",
-      seo_welded_desc: "Geschweißte Konstruktionen, Baugruppen und Metallträger nach Projektanforderungen.",
-
-      reviews_title: "Erfahrungen unserer Nutzer",
-      rev_1_text: '"DocBizHub hat uns geholfen, bei der Organisation von Geschäftsdokumenten Zeit zu sparen."',
-      rev_2_text: '"Einfachere Verwaltung von Geschäftsdokumenten und Zugang zu nützlichen Geschäftswerkzeugen."',
-      rev_3_text: '"Eine Plattform mit großem Potenzial für internationale Geschäftskontakte."',
-
-      contact_title: "Haben Sie Fragen? Kontaktieren Sie uns",
-      ph_name: "Ihr Name",
-      ph_email: "Ihre E-Mail",
-      ph_message: "Ihre Nachricht",
-      btn_send: "Anfrage senden",
-      footer_rights: "Alle Rechte vorbehalten."
-    }
-  };
-
-  function changeLanguage(lang) {
-    document.querySelectorAll('[data-i18n]').forEach(el => {
-      const key = el.getAttribute('data-i18n');
-      if (translations[lang] && translations[lang][key]) {
-        el.textContent = translations[lang][key];
-      }
-    });
-
-    document.querySelectorAll('[data-i18n-ph]').forEach(el => {
-      const key = el.getAttribute('data-i18n-ph');
-      if (translations[lang] && translations[lang][key]) {
-        el.setAttribute('placeholder', translations[lang][key]);
-      }
-    });
-  }
-
-  async function handleContactSubmit(event) {
-    event.preventDefault();
-
-    const ime = document.getElementById('contactName').value.trim();
-    const mail = document.getElementById('contactEmail').value.trim();
-    const poruka = document.getElementById('contactMessage').value.trim();
-    const statusDiv = document.getElementById('formStatus');
-
-    statusDiv.style.color = '#0056b3';
-    statusDiv.textContent = 'Slanje poruke u toku...';
-
-    try {
-      const { error } = await _supabase
-        .from('KONTAKT_PORUKE')
-        .insert([
-          { ime: ime, mail: mail, poruka: poruka, status: 'Nova' }
-        ]);
-
-      if (error) throw error;
-
-      statusDiv.style.color = 'green';
-      statusDiv.textContent = 'Vaša poruka je uspješno poslata! Odgovorit ćemo vam uskoro.';
-      document.getElementById('contactForm').reset();
-    } catch (err) {
-      statusDiv.style.color = 'red';
-      statusDiv.textContent = 'Došlo je do greške pri slanju: ' + err.message;
-    }
-  }
-
-  // Postavi početni jezik
-  changeLanguage(document.getElementById('langSwitcher').value);
-</script>
-
-<!-- ISKAČUĆI PROZOR ZA TROSTRUKI KLIK -->
-<div id="copyModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.6); z-index:10000; justify-content:center; align-items:center; padding:20px;">
-  <div style="background:#fff; width:100%; max-width:450px; padding:30px; border-radius:15px; text-align:center; box-shadow:0 10px 25px rgba(0,0,0,0.3); border-top:5px solid #d90429;">
-    <h3 style="color:#2b2d42; margin-bottom:15px;">🚀 Podijeli DocBizHub</h3>
-    <p style="color:#666; font-size:0.95rem; margin-bottom:15px;">Kliknuo si 3 puta! Kopiraj poruku i pozovi partnere na našu platformu:</p>
-
-    <textarea id="shareText" style="width:100%; height:100px; padding:10px; border:1px solid #ddd; border-radius:8px; font-size:0.9rem; resize:none; margin-bottom:15px; outline:none; background:#f9f9f9;">Pozdrav! Pozivam te da posjetiš DocBizHub – centralnu platformu za pretragu provjerenih firmi, poslovnih resursa i sigurnu saradnju. Pogledaj ovdje: https://docbizhub.com</textarea>
-
-    <div style="display:flex; flex-direction:column; gap:12px;">
-      <button onclick="kopirajTekst()" style="width:100%; background:#d90429; color:white; border:none; padding:14px; border-radius:8px; font-weight:bold; cursor:pointer;">
-        📋 Kopiraj tekst
-      </button>
-
-      <button type="button" onclick="window.open('https://cenu1122.github.io/SALJI_AKTIVACIJSKE_MAILVOE/', '_blank')" style="width:100%; background:#16a34a; color:white; border:none; padding:14px; border-radius:8px; font-weight:bold; cursor:pointer;">
-        📧 OTVORI AKTIVACIJSKE EMAILOVE
-      </button>
-
-      <button onclick="zatvoriCopyModal()" style="width:100%; background:#2b2d42; color:white; border:none; padding:14px; border-radius:8px; font-weight:bold; cursor:pointer;">
-        Zatvori
-      </button>
-    </div>
-
-    <p id="copyStatus" style="margin-top:12px; font-weight:bold;"></p>
+<header>
+ <a href="#hero" class="logo">📄 DocBizHub</a>
+
+ <nav>
+  <ul>
+   <li><a href="#hero" data-i18n="nav_home">Početna</a></li>
+   <li><a href="#about" data-i18n="nav_about">O nama</a></li>
+   <li><a href="#why-us" data-i18n="nav_why">Zašto mi</a></li>
+   <li><a href="#seo-categories" data-i18n="nav_seo">Kategorije</a></li>
+   <li><a href="#reviews" data-i18n="nav_reviews">Iskustva</a></li>
+   <li><a href="#contact" data-i18n="nav_contact">Kontakt</a></li>
+
+   <li>
+    <a href="LOGIN.html" style="padding:9px 15px;border:2px solid white;border-radius:25px" data-i18n="btn_login">Prijava</a>
+   </li>
+
+   <li>
+    <a href="REGISTER.html" style="padding:9px 15px;background:#d90429;border-radius:25px" data-i18n="btn_register">Registracija</a>
+   </li>
+
+   <li>
+    <select id="langSwitcher" class="lang-select" onchange="changeLanguage(this.value)">
+     <option value="bs">BS 🇧🇦</option>
+     <option value="en">EN 🇬🇧</option>
+     <option value="de">DE 🇩🇪</option>
+     <option value="nl">NL 🇳🇱</option>
+     <option value="nl-BE">NL-BE 🇧🇪</option>
+     <option value="fr">FR 🇫🇷</option>
+     <option value="fr-BE">FR-BE 🇧🇪</option>
+    </select>
+   </li>
+  </ul>
+ </nav>
+</header>
+
+<!-- GLAVNA NASLOVNA SEKCIJA -->
+
+<section id="hero">
+
+ <h1 data-i18n="hero_title">
+  Pronađite proizvođače, dobavljače i proizvodne partnere u Evropi.
+ </h1>
+
+ <p data-i18n="hero_desc">
+  Tražite CNC obradu, mašinsku obradu metala, izradu metalnih dijelova ili pouzdanog proizvodnog kooperanta? DOCBIZHUB pomaže kompanijama da pronađu odgovarajuće proizvođače i proizvodne partnere širom Evrope.
+ </p>
+
+ <div style="max-width:850px;margin:0 auto 25px;padding:14px 18px;border-radius:10px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);font-weight:700" data-i18n="hero_qc">
+  Kontrola kvaliteta i mjerenje svih dijelova u partnerskoj firmi prije isporuke – rasterećuje vaš ulazni prijem i čini isporuku sigurnijom.
+ </div>
+
+ <!-- ČETIRI GLAVNA DUGMETA -->
+
+ <div class="hero-buttons">
+
+  <a href="KUPCI.html" class="btn btn-primary" data-i18n="btn_buyers">
+   🛒 Za kupce: Pronađi proizvođača
+  </a>
+
+  <a href="PROIZVODACI.html" class="btn btn-secondary" data-i18n="btn_manufacturers">
+   🏭 Za proizvođače: Pronađi poslove i oglase
+  </a>
+
+  <a href="RADNICI.html" class="btn btn-worker" data-i18n="btn_workers">
+   👷 Za radnike: Pronađi posao
+  </a>
+
+  <a href="POSLODAVCI.html" class="btn btn-employer" data-i18n="btn_employers">
+   🏢 Za poslodavce: Pronađi radnike
+  </a>
+
+ </div>
+
+ <div class="hero-buttons">
+
+  <a href="LOGIN.html" class="btn btn-secondary" data-i18n="btn_login">Prijava</a>
+
+  <a href="REGISTER.html" class="btn btn-primary" data-i18n="btn_register">Registracija</a>
+
+  <a href="DASHBOARD.html" class="btn btn-secondary" data-i18n="btn_dashboard">Otvori Dashboard</a>
+
+ </div>
+
+</section>
+
+<!-- LIČNA POMOĆ -->
+
+<section id="partner-service">
+
+ <div class="partner-info">
+
+  <h2 data-i18n="partner_title">
+   Vaš lični kontakt za pronalazak kvalitetnog kooperanta
+  </h2>
+
+  <p data-i18n="partner_text1">
+   Kao mašinski inženjer, lično ću se potruditi da vam pronađem odgovarajućeg i pouzdanog proizvodnog partnera za vaše potrebe u oblasti obrade metala i proizvodnje dijelova.
+  </p>
+
+  <p data-i18n="partner_text2">
+   Pomoći ću vam da pronađete evropske proizvođače i kooperante koji odgovaraju vašim tehničkim zahtjevima i potrebama proizvodnje.
+  </p>
+
+  <p class="free-service" data-i18n="partner_free">
+   Za vas kao kupca pronalazak i posredovanje su potpuno besplatni.
+  </p>
+
+  <p data-i18n="partner_commission">
+   Moja naknada dolazi isključivo od provizije koju plaća uključeni kooperant, ukoliko se ostvari poslovna saradnja. Vi ne plaćate uslugu posredovanja.
+  </p>
+
+ </div>
+
+</section>
+
+<!-- OCR -->
+
+<section id="ocr-tool">
+
+ <h2 data-i18n="ocr_title">📄 OCR dokumenti</h2>
+
+ <div class="grid-container">
+
+  <div class="card ocr-card">
+
+   <div class="ocr-icon">📑</div>
+
+   <h3 data-i18n="ocr_card_title">Automatsko skeniranje i prevođenje</h3>
+
+   <p data-i18n="ocr_desc">
+    Učitaj PDF dokument ili sliku, automatski prepoznaj tekst, uređuj sadržaj i prevedi dokument.
+   </p>
+
+   <a href="UPLOAD_DOKUMEANTA.html" class="btn btn-primary" data-i18n="ocr_button">
+    Otvori OCR alat
+   </a>
+
   </div>
-</div>
+
+ </div>
+
+</section>
+
+<!-- O NAMA -->
+
+<section id="about">
+
+ <h2 data-i18n="about_title">O DocBizHub platformi</h2>
+
+ <div style="text-align:center;max-width:850px;margin:auto">
+
+  <p data-i18n="about_text1">
+   DocBizHub razvijamo kao međunarodnu digitalnu B2B platformu koja pojednostavljuje povezivanje kompanija, pronalaženje poslovnih partnera i upravljanje poslovnom dokumentacijom.
+  </p>
+
+  <br>
+
+  <p data-i18n="about_text2">
+   Naš cilj je omogućiti kompanijama jednostavniji pristup međunarodnom tržištu, efikasniju organizaciju dokumenata i praktičnije upravljanje poslovnim certifikatima.
+  </p>
+
+ </div>
+
+</section>
+
+<!-- ZAŠTO DOCBIZHUB -->
+
+<section id="why-us">
+
+ <h2 data-i18n="why_title">Zašto izabrati DocBizHub</h2>
+
+ <div class="grid-container">
+
+  <div class="card">
+   <h3 data-i18n="why_1_title">🌍 Međunarodno povezivanje</h3>
+   <p data-i18n="why_1_desc">
+    Pronađite kompanije, proizvođače, dobavljače, distributere i nove poslovne partnere.
+   </p>
+  </div>
+
+  <div class="card">
+   <h3 data-i18n="why_2_title">📁 Pametno upravljanje dokumentima</h3>
+   <p data-i18n="why_2_desc">
+    Učitajte, organizujte i obrađujte poslovne dokumente uz moderne OCR alate.
+   </p>
+  </div>
+
+  <div class="card">
+   <h3 data-i18n="why_3_title">📜 Poslovni certifikati</h3>
+   <p data-i18n="why_3_desc">
+    Sačuvajte postojeće poslovne certifikate i koristite ih u vlastitoj dokumentaciji.
+   </p>
+  </div>
+
+ </div>
+
+</section>
+
+<!-- SEO KATEGORIJE -->
+
+<section id="seo-categories">
+
+ <h2 data-i18n="seo_title">Proizvodne kategorije i usluge</h2>
+
+ <p class="seo-intro" data-i18n="seo_intro">
+  Istražite naše stranice o obradi metala i proizvodnji dijelova.
+ </p>
+
+ <div class="grid-container">
+
+  <div class="card">
+   <h3 data-i18n="seo_cnc">CNC obrada metala</h3>
+   <p data-i18n="seo_cnc_desc">CNC glodanje, tokarenje i precizna mašinska obrada.</p>
+   <div class="seo-links"><a href="/seo/DE/cnc-bearbeitung.html">Deutsch</a></div>
+  </div>
+
+  <div class="card">
+   <h3 data-i18n="seo_aluminium">Aluminijski dijelovi po mjeri</h3>
+   <p data-i18n="seo_aluminium_desc">Aluminijski dijelovi prema tehničkim crtežima.</p>
+   <div class="seo-links">
+    <a href="/seo/custom-aluminium-parts/">English</a>
+    <a href="/seo/DE/aluminiumteile-nach-mass.html">Deutsch</a>
+   </div>
+  </div>
+
+  <div class="card">
+   <h3 data-i18n="seo_brackets">Metalni nosači i konzole</h3>
+   <p data-i18n="seo_brackets_desc">Nosači, konzole i montažni elementi po specifikaciji.</p>
+   <div class="seo-links">
+    <a href="/seo/custom-metal-brackets/">English</a>
+    <a href="/seo/DE/metallhalterungen.html">Deutsch</a>
+   </div>
+  </div>
+
+  <div class="card">
+   <h3 data-i18n="seo_custom">Metalni dijelovi po narudžbi</h3>
+   <p data-i18n="seo_custom_desc">Posebni metalni dijelovi prema zahtjevima kupca.</p>
+   <div class="seo-links">
+    <a href="/seo/custom-metal-parts/">English</a>
+    <a href="/seo/DE/sonderanfertigung-metallteile.html">Deutsch</a>
+   </div>
+  </div>
+
+  <div class="card">
+   <h3 data-i18n="seo_steel">Čelični dijelovi po mjeri</h3>
+   <p data-i18n="seo_steel_desc">Čelični dijelovi i komponente prema crtežima.</p>
+   <div class="seo-links">
+    <a href="/seo/custom-steel-parts/">English</a>
+    <a href="/seo/DE/stahlteile-nach-mass.html">Deutsch</a>
+   </div>
+  </div>
+
+  <div class="card">
+   <h3 data-i18n="seo_industrial">Industrijske metalne komponente</h3>
+   <p data-i18n="seo_industrial_desc">Komponente za mašine, opremu i industrijske sklopove.</p>
+   <div class="seo-links">
+    <a href="/seo/industrial-metal-components/">English</a>
+    <a href="/seo/DE/industrielle-metallkomponenten.html">Deutsch</a>
+   </div>
+  </div>
+
+  <div class="card">
+   <h3 data-i18n="seo_spares">Industrijski rezervni dijelovi</h3>
+   <p data-i18n="seo_spares_desc">Izrada zamjenskih i rezervnih dijelova.</p>
+   <div class="seo-links">
+    <a href="/seo/industrial-spare-parts/">English</a>
+    <a href="/seo/DE/industrie-ersatzteile.html">Deutsch</a>
+   </div>
+  </div>
+
+  <div class="card">
+   <h3 data-i18n="seo_laser">Lasersko rezanje metala</h3>
+   <p data-i18n="seo_laser_desc">Lasersko rezanje i izrada limenih dijelova.</p>
+   <div class="seo-links">
+    <a href="/seo/laser-cutting/">English</a>
+    <a href="/seo/DE/laserschneiden.html">Deutsch</a>
+   </div>
+  </div>
+
+  <div class="card">
+   <h3 data-i18n="seo_enclosures">Metalna kućišta i ormari</h3>
+   <p data-i18n="seo_enclosures_desc">Kućišta, zaštitni poklopci i metalni ormari.</p>
+   <div class="seo-links">
+    <a href="/seo/metal-enclosures/">English</a>
+    <a href="/seo/DE/metallgehaeuse.html">Deutsch</a>
+   </div>
+  </div>
+
+  <div class="card">
+   <h3 data-i18n="seo_prototype">Prototipovi metalnih dijelova</h3>
+   <p data-i18n="seo_prototype_desc">Prototipovi i male serije metalnih komponenti.</p>
+   <div class="seo-links">
+    <a href="/seo/metal-prototyping/">English</a>
+    <a href="/seo/DE/metall-prototypen.html">Deutsch</a>
+   </div>
+  </div>
+
+  <div class="card">
+   <h3 data-i18n="seo_oem">Metalni dijelovi za OEM proizvođače</h3>
+   <p data-i18n="seo_oem_desc">Dobavljači za OEM proizvodne potrebe.</p>
+   <div class="seo-links">
+    <a href="/seo/oem-metal-parts/">English</a>
+    <a href="/seo/DE/oem-metallteile.html">Deutsch</a>
+   </div>
+  </div>
+
+  <div class="card">
+   <h3 data-i18n="seo_sheet">Obrada i izrada limenih dijelova</h3>
+   <p data-i18n="seo_sheet_desc">Savijanje, rezanje i izrada limenih komponenti.</p>
+   <div class="seo-links">
+    <a href="/seo/sheet-metal-fabrication/">English</a>
+    <a href="/seo/DE/blechbearbeitung.html">Deutsch</a>
+   </div>
+  </div>
+
+  <div class="card">
+   <h3 data-i18n="seo_welded">Zavarene metalne konstrukcije</h3>
+   <p data-i18n="seo_welded_desc">Zavarene konstrukcije i metalni sklopovi.</p>
+   <div class="seo-links">
+    <a href="/seo/welded-metal-structures/">English</a>
+    <a href="/seo/DE/geschweisste-metallkonstruktionen.html">Deutsch</a>
+   </div>
+  </div>
+
+ </div>
+
+</section>
+
+<!-- ISKUSTVA -->
+
+<section id="reviews">
+
+ <h2 data-i18n="reviews_title">Iskustva naših korisnika</h2>
+
+ <div class="reviews-container">
+
+  <div class="review-card">
+   <p data-i18n="rev1">"DocBizHub nam je uštedio mnogo vremena u organizaciji poslovnih dokumenata."</p>
+   <strong>- Emir H., Direktor</strong>
+  </div>
+
+  <div class="review-card">
+   <p data-i18n="rev2">"Jednostavnije upravljanje poslovnom dokumentacijom i pristup korisnim alatima."</p>
+   <strong>- Selma K., Menadžer</strong>
+  </div>
+
+  <div class="review-card">
+   <p data-i18n="rev3">"Platforma sa velikim potencijalom za međunarodno poslovno povezivanje."</p>
+   <strong>- Nermin M., Preduzetnik</strong>
+  </div>
+
+ </div>
+
+</section>
+
+<!-- KONTAKT -->
+
+<section id="contact">
+
+ <h2 data-i18n="contact_title">Imate pitanja? Kontaktirajte nas</h2>
+
+ <form id="contactForm">
+
+  <input type="text" id="contactName" placeholder="Vaše ime" required data-i18n-ph="ph_name">
+
+  <input type="email" id="contactEmail" placeholder="Vaš E-mail" required data-i18n-ph="ph_email">
+
+  <textarea id="contactMessage" placeholder="Vaša poruka" rows="5" required data-i18n-ph="ph_message"></textarea>
+
+  <button type="submit" class="btn btn-primary" data-i18n="btn_send">
+   Pošalji upit
+  </button>
+
+  <div id="formStatus"></div>
+
+ </form>
+
+</section>
+
+<footer>
+ <p>© 2026 DocBizHub. <span data-i18n="footer_rights">Sva prava zadržana.</span></p>
+</footer>
 
 <script>
-  let clickCount = 0;
-  let clickTimer = null;
+// SUPABASE KONFIGURACIJA
 
-  document.addEventListener('click', function(e) {
-    if (e.target.closest('a, button, input, textarea, select')) {
-      return;
+const SUPABASE_URL = 'https://uduwpvdjmanrgpumdrfh.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_IfX6dxz-ILfYK_3VgelcMw_tYOX0y45';
+
+const _supabase = supabase.createClient(
+ SUPABASE_URL,
+ SUPABASE_ANON_KEY
+);
+
+
+// PREVODI
+
+const translations = {
+
+bs: {
+ nav_home:"Početna",
+ nav_about:"O nama",
+ nav_why:"Zašto mi",
+ nav_seo:"Proizvodne kategorije",
+ nav_reviews:"Iskustva",
+ nav_contact:"Kontakt",
+
+ btn_login:"Prijava",
+ btn_register:"Registracija",
+ btn_dashboard:"Otvori Dashboard",
+
+ btn_buyers:"🛒 Za kupce: Pronađi proizvođača",
+ btn_manufacturers:"🏭 Za proizvođače: Pronađi poslove i oglase",
+ btn_workers:"👷 Za radnike: Pronađi posao",
+ btn_employers:"🏢 Za poslodavce: Pronađi radnike",
+
+ hero_title:"Pronađite proizvođače, dobavljače i proizvodne partnere u Evropi.",
+ hero_desc:"Tražite CNC obradu, mašinsku obradu metala, izradu metalnih dijelova ili pouzdanog proizvodnog kooperanta? DOCBIZHUB pomaže kompanijama da pronađu odgovarajuće proizvođače i proizvodne partnere širom Evrope.",
+ hero_qc:"Kontrola kvaliteta i mjerenje svih dijelova u partnerskoj firmi prije isporuke – rasterećuje vaš ulazni prijem i čini isporuku sigurnijom.",
+
+ partner_title:"Vaš lični kontakt za pronalazak kvalitetnog kooperanta",
+ partner_text1:"Kao mašinski inženjer, lično ću se potruditi da vam pronađem odgovarajućeg i pouzdanog proizvodnog partnera za vaše potrebe u oblasti obrade metala i proizvodnje dijelova.",
+ partner_text2:"Pomoći ću vam da pronađete evropske proizvođače i kooperante koji odgovaraju vašim tehničkim zahtjevima i potrebama proizvodnje.",
+ partner_free:"Za vas kao kupca pronalazak i posredovanje su potpuno besplatni.",
+ partner_commission:"Moja naknada dolazi isključivo od provizije koju plaća uključeni kooperant, ukoliko se ostvari poslovna saradnja. Vi ne plaćate uslugu posredovanja.",
+
+ ocr_title:"📄 OCR dokumenti",
+ ocr_card_title:"Automatsko skeniranje i prevođenje",
+ ocr_desc:"Učitaj PDF dokument ili sliku, automatski prepoznaj tekst, uređuj sadržaj i prevedi dokument.",
+ ocr_button:"Otvori OCR alat",
+
+ about_title:"O DocBizHub platformi",
+ about_text1:"DocBizHub razvijamo kao međunarodnu digitalnu B2B platformu koja pojednostavljuje povezivanje kompanija, pronalaženje poslovnih partnera i upravljanje poslovnom dokumentacijom.",
+ about_text2:"Naš cilj je omogućiti kompanijama jednostavniji pristup međunarodnom tržištu, efikasniju organizaciju dokumenata i praktičnije upravljanje poslovnim certifikatima.",
+
+ why_title:"Zašto izabrati DocBizHub",
+ why_1_title:"🌍 Međunarodno povezivanje",
+ why_1_desc:"Pronađite kompanije, proizvođače, dobavljače, distributere i nove poslovne partnere.",
+ why_2_title:"📁 Pametno upravljanje dokumentima",
+ why_2_desc:"Učitajte, organizujte i obrađujte poslovne dokumente uz moderne OCR alate.",
+ why_3_title:"📜 Poslovni certifikati",
+ why_3_desc:"Sačuvajte postojeće poslovne certifikate i koristite ih u vlastitoj dokumentaciji.",
+
+ seo_title:"Proizvodne kategorije i usluge",
+ seo_intro:"Istražite naše stranice o obradi metala i proizvodnji dijelova.",
+ seo_cnc:"CNC obrada metala",
+ seo_cnc_desc:"CNC glodanje, tokarenje i precizna mašinska obrada.",
+ seo_aluminium:"Aluminijski dijelovi po mjeri",
+ seo_aluminium_desc:"Aluminijski dijelovi prema tehničkim crtežima.",
+ seo_brackets:"Metalni nosači i konzole",
+ seo_brackets_desc:"Nosači, konzole i montažni elementi po specifikaciji.",
+ seo_custom:"Metalni dijelovi po narudžbi",
+ seo_custom_desc:"Posebni metalni dijelovi prema zahtjevima kupca.",
+ seo_steel:"Čelični dijelovi po mjeri",
+ seo_steel_desc:"Čelični dijelovi i komponente prema crtežima.",
+ seo_industrial:"Industrijske metalne komponente",
+ seo_industrial_desc:"Komponente za mašine, opremu i industrijske sklopove.",
+ seo_spares:"Industrijski rezervni dijelovi",
+ seo_spares_desc:"Izrada zamjenskih i rezervnih dijelova.",
+ seo_laser:"Lasersko rezanje metala",
+ seo_laser_desc:"Lasersko rezanje i izrada limenih dijelova.",
+ seo_enclosures:"Metalna kućišta i ormari",
+ seo_enclosures_desc:"Kućišta, zaštitni poklopci i metalni ormari.",
+ seo_prototype:"Prototipovi metalnih dijelova",
+ seo_prototype_desc:"Prototipovi i male serije metalnih komponenti.",
+ seo_oem:"Metalni dijelovi za OEM proizvođače",
+ seo_oem_desc:"Dobavljači za OEM proizvodne potrebe.",
+ seo_sheet:"Obrada i izrada limenih dijelova",
+ seo_sheet_desc:"Savijanje, rezanje i izrada limenih komponenti.",
+ seo_welded:"Zavarene metalne konstrukcije",
+ seo_welded_desc:"Zavarene konstrukcije i metalni sklopovi.",
+
+ reviews_title:"Iskustva naših korisnika",
+ rev1:'"DocBizHub nam je uštedio mnogo vremena u organizaciji poslovnih dokumenata."',
+ rev2:'"Jednostavnije upravljanje poslovnom dokumentacijom i pristup korisnim alatima."',
+ rev3:'"Platforma sa velikim potencijalom za međunarodno poslovno povezivanje."',
+
+ contact_title:"Imate pitanja? Kontaktirajte nas",
+ ph_name:"Vaše ime",
+ ph_email:"Vaš E-mail",
+ ph_message:"Vaša poruka",
+ btn_send:"Pošalji upit",
+ footer_rights:"Sva prava zadržana."
+},
+
+en: {
+ nav_home:"Home",
+ nav_about:"About Us",
+ nav_why:"Why Us",
+ nav_seo:"Manufacturing Categories",
+ nav_reviews:"Reviews",
+ nav_contact:"Contact",
+
+ btn_login:"Login",
+ btn_register:"Register",
+ btn_dashboard:"Open Dashboard",
+
+ btn_buyers:"🛒 For Buyers: Find Manufacturers",
+ btn_manufacturers:"🏭 For Manufacturers: Find Orders & RFQs",
+ btn_workers:"👷 For Workers: Find a Job",
+ btn_employers:"🏢 For Employers: Find Workers",
+
+ hero_title:"Find Manufacturers, Suppliers and Production Partners in Europe.",
+ hero_desc:"Looking for CNC machining, metalworking, metal parts manufacturing or a reliable production subcontractor? DOCBIZHUB helps companies find suitable manufacturers and production partners across Europe.",
+ hero_qc:"Pre-dispatch quality inspection and dimensional verification at a partner facility – reducing your incoming inspection workload and ensuring safer delivery.",
+
+ partner_title:"Your Personal Contact for Finding Qualified Manufacturing Partners",
+ partner_text1:"As a mechanical engineer, I will personally do my best to find a suitable and reliable manufacturing partner for your metalworking and parts production requirements.",
+ partner_text2:"I will help you find European manufacturers and subcontractors who match your technical specifications and production needs.",
+ partner_free:"Finding a manufacturing partner and our brokerage service are completely free of charge for you as the buyer.",
+ partner_commission:"My compensation comes exclusively from a commission paid by the selected subcontractor if a business cooperation is established. You do not pay any brokerage fee.",
+
+ ocr_title:"📄 OCR Documents",
+ ocr_card_title:"Automatic Scanning and Translation",
+ ocr_desc:"Upload a PDF document or image, automatically recognize the text, edit the content and translate the document.",
+ ocr_button:"Open OCR Tool",
+
+ about_title:"About DocBizHub",
+ about_text1:"DocBizHub is being developed as an international digital B2B platform designed to simplify business networking, partner discovery and business document management.",
+ about_text2:"Our goal is to help companies access international markets, organize documents efficiently and manage business certificates.",
+
+ why_title:"Why Choose DocBizHub",
+ why_1_title:"🌍 International Business Networking",
+ why_1_desc:"Discover companies, manufacturers, suppliers, distributors and new business partners.",
+ why_2_title:"📁 Smart Document Management",
+ why_2_desc:"Upload, organize and process business documents using modern OCR tools.",
+ why_3_title:"📜 Business Certificates",
+ why_3_desc:"Store your existing business certificates and reuse them in your documentation.",
+
+ seo_title:"Manufacturing Categories and Services",
+ seo_intro:"Explore our pages about metalworking and parts manufacturing.",
+ seo_cnc:"CNC Machining",
+ seo_cnc_desc:"CNC milling, turning and precision machining.",
+ seo_aluminium:"Custom Aluminium Parts",
+ seo_aluminium_desc:"Aluminium parts based on technical drawings.",
+ seo_brackets:"Custom Metal Brackets",
+ seo_brackets_desc:"Brackets, supports and mounting parts to specification.",
+ seo_custom:"Custom Metal Parts",
+ seo_custom_desc:"Special metal parts according to customer requirements.",
+ seo_steel:"Custom Steel Parts",
+ seo_steel_desc:"Steel parts and components based on drawings.",
+ seo_industrial:"Industrial Metal Components",
+ seo_industrial_desc:"Components for machines, equipment and industrial assemblies.",
+ seo_spares:"Industrial Spare Parts",
+ seo_spares_desc:"Manufacturing replacement and spare parts.",
+ seo_laser:"Laser Cutting",
+ seo_laser_desc:"Laser cutting and sheet metal parts.",
+ seo_enclosures:"Metal Enclosures",
+ seo_enclosures_desc:"Enclosures, protective covers and metal cabinets.",
+ seo_prototype:"Metal Prototypes",
+ seo_prototype_desc:"Prototypes and small production runs of metal components.",
+ seo_oem:"OEM Metal Parts",
+ seo_oem_desc:"Suppliers for OEM manufacturing requirements.",
+ seo_sheet:"Sheet Metal Fabrication",
+ seo_sheet_desc:"Bending, cutting and manufacturing sheet metal components.",
+ seo_welded:"Welded Metal Structures",
+ seo_welded_desc:"Welded structures and metal assemblies.",
+
+ reviews_title:"Our User Experiences",
+ rev1:'"DocBizHub has helped us save time organizing business documents."',
+ rev2:'"Simpler business document management and access to useful tools."',
+ rev3:'"A platform with great potential for international business networking."',
+
+ contact_title:"Have Questions? Contact Us",
+ ph_name:"Your Name",
+ ph_email:"Your E-mail",
+ ph_message:"Your Message",
+ btn_send:"Send Inquiry",
+ footer_rights:"All rights reserved."
+},
+
+de: {
+ nav_home:"Startseite",
+ nav_about:"Über uns",
+ nav_why:"Warum wir",
+ nav_seo:"Fertigungskategorien",
+ nav_reviews:"Erfahrungen",
+ nav_contact:"Kontakt",
+
+ btn_login:"Anmelden",
+ btn_register:"Registrieren",
+ btn_dashboard:"Dashboard öffnen",
+
+ btn_buyers:"🛒 Für Einkäufer: Hersteller finden",
+ btn_manufacturers:"🏭 Für Hersteller: Aufträge finden",
+ btn_workers:"👷 Für Arbeitnehmer: Job finden",
+ btn_employers:"🏢 Für Arbeitgeber: Mitarbeiter finden",
+
+ hero_title:"Finden Sie Hersteller, Lieferanten und Fertigungspartner in Europa.",
+ hero_desc:"Suchen Sie CNC-Bearbeitung, Metallbearbeitung, Metallteilefertigung oder einen zuverlässigen Fertigungszulieferer? DOCBIZHUB hilft Unternehmen, passende Hersteller und Fertigungspartner in ganz Europa zu finden.",
+ hero_qc:"Qualitätsprüfung und Vermessung aller Teile im Partnerbetrieb vor dem Versand – entlastet Ihre Wareneingangskontrolle und sorgt für eine sicherere Lieferung.",
+
+ partner_title:"Ihr persönlicher Ansprechpartner für qualifizierte Fertigungspartner",
+ partner_text1:"Als Maschinenbauingenieur bemühe ich mich persönlich, einen geeigneten und zuverlässigen Fertigungspartner für Ihre Anforderungen in der Metallbearbeitung und Teilefertigung zu finden.",
+ partner_text2:"Ich unterstütze Sie bei der Suche nach europäischen Herstellern und Zulieferern, die Ihren technischen Anforderungen entsprechen.",
+ partner_free:"Die Suche nach einem Fertigungspartner und die Vermittlung sind für Sie als Auftraggeber kostenlos.",
+ partner_commission:"Meine Vergütung erfolgt ausschließlich über eine Provision des vermittelten Zulieferers, wenn eine Zusammenarbeit zustande kommt.",
+
+ ocr_title:"📄 OCR-Dokumente",
+ ocr_card_title:"Automatisches Scannen und Übersetzen",
+ ocr_desc:"Laden Sie ein PDF oder Bild hoch, erkennen Sie den Text automatisch, bearbeiten und übersetzen Sie das Dokument.",
+ ocr_button:"OCR-Tool öffnen",
+
+ about_title:"Über DocBizHub",
+ about_text1:"DocBizHub wird als internationale digitale B2B-Plattform entwickelt, um Geschäftskontakte, die Suche nach Geschäftspartnern und die Verwaltung von Geschäftsdokumenten zu vereinfachen.",
+ about_text2:"Unser Ziel ist es, Unternehmen den Zugang zu internationalen Märkten und die Organisation ihrer Dokumente zu erleichtern.",
+
+ why_title:"Warum DocBizHub wählen",
+ why_1_title:"🌍 Internationale Vernetzung",
+ why_1_desc:"Finden Sie Unternehmen, Hersteller, Lieferanten, Händler und neue Geschäftspartner.",
+ why_2_title:"📁 Intelligentes Dokumentenmanagement",
+ why_2_desc:"Laden Sie Geschäftsdokumente hoch und bearbeiten Sie diese mit modernen OCR-Tools.",
+ why_3_title:"📜 Unternehmenszertifikate",
+ why_3_desc:"Speichern Sie bestehende Zertifikate und verwenden Sie diese erneut.",
+
+ seo_title:"Fertigungskategorien und Leistungen",
+ seo_intro:"Entdecken Sie unsere Seiten zur Metallbearbeitung und Teilefertigung.",
+ seo_cnc:"CNC-Bearbeitung",
+ seo_cnc_desc:"CNC-Fräsen, Drehen und Präzisionsbearbeitung.",
+ seo_aluminium:"Aluminiumteile nach Maß",
+ seo_aluminium_desc:"Aluminiumteile nach technischen Zeichnungen.",
+ seo_brackets:"Metallhalterungen",
+ seo_brackets_desc:"Halterungen und Befestigungsteile nach Spezifikation.",
+ seo_custom:"Metallteile nach Maß",
+ seo_custom_desc:"Individuelle Metallteile nach Kundenanforderungen.",
+ seo_steel:"Stahlteile nach Maß",
+ seo_steel_desc:"Stahlteile und Komponenten nach Zeichnungen.",
+ seo_industrial:"Industrielle Metallkomponenten",
+ seo_industrial_desc:"Komponenten für Maschinen und Anlagen.",
+ seo_spares:"Industrielle Ersatzteile",
+ seo_spares_desc:"Fertigung von Ersatz- und Austauschteilen.",
+ seo_laser:"Laserschneiden",
+ seo_laser_desc:"Laserzuschnitt und Blechbearbeitung.",
+ seo_enclosures:"Metallgehäuse",
+ seo_enclosures_desc:"Gehäuse, Schutzabdeckungen und Metallschränke.",
+ seo_prototype:"Metallprototypen",
+ seo_prototype_desc:"Prototypen und Kleinserien von Metallteilen.",
+ seo_oem:"OEM-Metallteile",
+ seo_oem_desc:"Lieferanten für OEM-Fertigungsanforderungen.",
+ seo_sheet:"Blechbearbeitung",
+ seo_sheet_desc:"Biegen, Schneiden und Fertigen von Blechteilen.",
+ seo_welded:"Geschweißte Metallkonstruktionen",
+ seo_welded_desc:"Geschweißte Konstruktionen und Baugruppen.",
+
+ reviews_title:"Erfahrungen unserer Nutzer",
+ rev1:'"DocBizHub hat uns geholfen, bei der Organisation von Geschäftsdokumenten Zeit zu sparen."',
+ rev2:'"Einfachere Verwaltung von Geschäftsdokumenten und Zugang zu nützlichen Werkzeugen."',
+ rev3:'"Eine Plattform mit großem Potenzial für internationale Geschäftskontakte."',
+
+ contact_title:"Haben Sie Fragen? Kontaktieren Sie uns",
+ ph_name:"Ihr Name",
+ ph_email:"Ihre E-Mail",
+ ph_message:"Ihre Nachricht",
+ btn_send:"Anfrage senden",
+ footer_rights:"Alle Rechte vorbehalten."
+},
+
+nl: {
+ nav_home:"Home",
+ nav_about:"Over ons",
+ nav_why:"Waarom wij",
+ nav_seo:"Productcategorieën",
+ nav_reviews:"Ervaringen",
+ nav_contact:"Contact",
+
+ btn_login:"Inloggen",
+ btn_register:"Registreren",
+ btn_dashboard:"Dashboard openen",
+
+ btn_buyers:"🛒 Voor kopers: Vind fabrikanten",
+ btn_manufacturers:"🏭 Voor fabrikanten: Vind opdrachten",
+ btn_workers:"👷 Voor werknemers: Vind een baan",
+ btn_employers:"🏢 Voor werkgevers: Vind personeel",
+
+ hero_title:"Vind fabrikanten, leveranciers en productiepartners in Europa.",
+ hero_desc:"Op zoek naar CNC-bewerking, metaalbewerking, metalen onderdelen of een betrouwbare productiepartner? DOCBIZHUB helpt bedrijven geschikte fabrikanten en productiepartners in Europa te vinden.",
+ hero_qc:"Kwaliteitscontrole en maatcontrole van onderdelen bij de partner vóór verzending – voor een veiligere levering.",
+
+ partner_title:"Uw persoonlijke contact voor het vinden van productiepartners",
+ partner_text1:"Als werktuigbouwkundig ingenieur help ik u persoonlijk bij het vinden van een geschikte en betrouwbare productiepartner voor metaalbewerking en onderdelenproductie.",
+ partner_text2:"Ik help u Europese fabrikanten en onderaannemers te vinden die aan uw technische eisen voldoen.",
+ partner_free:"Het zoeken naar een productiepartner en onze bemiddeling zijn volledig gratis voor u als koper.",
+ partner_commission:"Mijn vergoeding bestaat uitsluitend uit een commissie die door de geselecteerde onderaannemer wordt betaald wanneer een samenwerking tot stand komt.",
+
+ ocr_title:"📄 OCR-documenten",
+ ocr_card_title:"Automatisch scannen en vertalen",
+ ocr_desc:"Upload een PDF of afbeelding, herken automatisch de tekst, bewerk de inhoud en vertaal het document.",
+ ocr_button:"OCR-tool openen",
+
+ about_title:"Over het DocBizHub-platform",
+ about_text1:"DocBizHub wordt ontwikkeld als een internationaal digitaal B2B-platform dat zakelijke contacten, het vinden van partners en documentbeheer eenvoudiger maakt.",
+ about_text2:"Ons doel is bedrijven gemakkelijker toegang te geven tot internationale markten en hun documenten efficiënt te beheren.",
+
+ why_title:"Waarom DocBizHub kiezen",
+ why_1_title:"🌍 Internationale zakelijke contacten",
+ why_1_desc:"Ontdek bedrijven, fabrikanten, leveranciers, distributeurs en nieuwe zakenpartners.",
+ why_2_title:"📁 Slim documentbeheer",
+ why_2_desc:"Upload, organiseer en verwerk zakelijke documenten met moderne OCR-tools.",
+ why_3_title:"📜 Bedrijfscertificaten",
+ why_3_desc:"Bewaar bestaande bedrijfscertificaten en gebruik ze opnieuw.",
+
+ seo_title:"Productcategorieën en diensten",
+ seo_intro:"Ontdek onze pagina's over metaalbewerking en de productie van onderdelen.",
+ seo_cnc:"CNC-bewerking",
+ seo_cnc_desc:"CNC-frezen, draaien en precisiebewerking.",
+ seo_aluminium:"Aluminium onderdelen op maat",
+ seo_aluminium_desc:"Aluminium onderdelen volgens technische tekeningen.",
+ seo_brackets:"Metalen beugels en steunen",
+ seo_brackets_desc:"Beugels en montageonderdelen volgens specificatie.",
+ seo_custom:"Metalen onderdelen op maat",
+ seo_custom_desc:"Speciale metalen onderdelen volgens uw wensen.",
+ seo_steel:"Stalen onderdelen op maat",
+ seo_steel_desc:"Stalen onderdelen volgens technische tekeningen.",
+ seo_industrial:"Industriële metalen componenten",
+ seo_industrial_desc:"Onderdelen voor machines en industriële installaties.",
+ seo_spares:"Industriële reserveonderdelen",
+ seo_spares_desc:"Productie van vervangings- en reserveonderdelen.",
+ seo_laser:"Lasersnijden",
+ seo_laser_desc:"Lasersnijden en plaatbewerking.",
+ seo_enclosures:"Metalen behuizingen",
+ seo_enclosures_desc:"Behuizingen, beschermkappen en metalen kasten.",
+ seo_prototype:"Metalen prototypes",
+ seo_prototype_desc:"Prototypes en kleine series metalen onderdelen.",
+ seo_oem:"OEM-metalen onderdelen",
+ seo_oem_desc:"Leveranciers voor OEM-productiebehoeften.",
+ seo_sheet:"Plaatbewerking",
+ seo_sheet_desc:"Buigen, snijden en produceren van plaatwerkonderdelen.",
+ seo_welded:"Gelaste metaalconstructies",
+ seo_welded_desc:"Gelaste constructies en metalen assemblages.",
+
+ reviews_title:"Ervaringen van onze gebruikers",
+ rev1:'"DocBizHub heeft ons veel tijd bespaard bij het organiseren van zakelijke documenten."',
+ rev2:'"Eenvoudiger documentbeheer en toegang tot nuttige zakelijke hulpmiddelen."',
+ rev3:'"Een platform met veel potentieel voor internationale zakelijke contacten."',
+
+ contact_title:"Heeft u vragen? Neem contact met ons op",
+ ph_name:"Uw naam",
+ ph_email:"Uw e-mailadres",
+ ph_message:"Uw bericht",
+ btn_send:"Verstuur aanvraag",
+ footer_rights:"Alle rechten voorbehouden."
+},
+
+"nl-BE": {
+ nav_home:"Startpagina",
+ nav_about:"Over ons",
+ nav_why:"Waarom wij",
+ nav_seo:"Productcategorieën",
+ nav_reviews:"Ervaringen",
+ nav_contact:"Contact",
+
+ btn_login:"Aanmelden",
+ btn_register:"Registreren",
+ btn_dashboard:"Dashboard openen",
+
+ btn_buyers:"🛒 Voor kopers: Vind fabrikanten",
+ btn_manufacturers:"🏭 Voor fabrikanten: Vind opdrachten",
+ btn_workers:"👷 Voor werknemers: Vind werk",
+ btn_employers:"🏢 Voor werkgevers: Vind medewerkers",
+
+ hero_title:"Vind fabrikanten, leveranciers en productiepartners in Europa.",
+ hero_desc:"Op zoek naar CNC-bewerking, metaalbewerking of een betrouwbare productiepartner? DOCBIZHUB helpt ondernemingen geschikte fabrikanten en productiepartners in Europa te vinden.",
+ hero_qc:"Kwaliteitscontrole en maatcontrole bij de productiepartner vóór levering – voor een veiligere levering.",
+
+ partner_title:"Uw persoonlijk aanspreekpunt voor het vinden van productiepartners",
+ partner_text1:"Als werktuigbouwkundig ingenieur help ik u persoonlijk bij het vinden van een geschikte en betrouwbare productiepartner voor metaalbewerking en onderdelenproductie.",
+ partner_text2:"Ik help u Europese fabrikanten en toeleveranciers te vinden die aan uw technische vereisten voldoen.",
+ partner_free:"Het zoeken naar een productiepartner en de bemiddeling zijn volledig gratis voor u als opdrachtgever.",
+ partner_commission:"Mijn vergoeding komt uitsluitend uit een commissie die door de geselecteerde toeleverancier wordt betaald wanneer een samenwerking tot stand komt.",
+
+ ocr_title:"📄 OCR-documenten",
+ ocr_card_title:"Automatisch scannen en vertalen",
+ ocr_desc:"Upload een PDF of afbeelding, herken automatisch de tekst, bewerk de inhoud en vertaal het document.",
+ ocr_button:"OCR-tool openen",
+
+ about_title:"Over het DocBizHub-platform",
+ about_text1:"DocBizHub wordt ontwikkeld als een internationaal digitaal B2B-platform dat zakelijke contacten en documentbeheer eenvoudiger maakt.",
+ about_text2:"Ons doel is ondernemingen gemakkelijker toegang te geven tot internationale markten en hun documenten efficiënt te beheren.",
+
+ why_title:"Waarom DocBizHub kiezen",
+ why_1_title:"🌍 Internationale zakelijke contacten",
+ why_1_desc:"Ontdek ondernemingen, fabrikanten, leveranciers en nieuwe zakenpartners.",
+ why_2_title:"📁 Slim documentbeheer",
+ why_2_desc:"Upload, organiseer en verwerk documenten met moderne OCR-tools.",
+ why_3_title:"📜 Bedrijfscertificaten",
+ why_3_desc:"Bewaar bestaande bedrijfscertificaten en gebruik ze opnieuw.",
+
+ seo_title:"Productcategorieën en diensten",
+ seo_intro:"Ontdek onze pagina's over metaalbewerking en onderdelenproductie.",
+ seo_cnc:"CNC-bewerking",
+ seo_cnc_desc:"CNC-frezen, draaien en precisiebewerking.",
+ seo_aluminium:"Aluminium onderdelen op maat",
+ seo_aluminium_desc:"Aluminium onderdelen volgens technische tekeningen.",
+ seo_brackets:"Metalen beugels en steunen",
+ seo_brackets_desc:"Beugels en montageonderdelen volgens specificatie.",
+ seo_custom:"Metalen onderdelen op maat",
+ seo_custom_desc:"Speciale metalen onderdelen volgens uw wensen.",
+ seo_steel:"Stalen onderdelen op maat",
+ seo_steel_desc:"Stalen onderdelen volgens technische tekeningen.",
+ seo_industrial:"Industriële metalen componenten",
+ seo_industrial_desc:"Onderdelen voor machines en industriële installaties.",
+ seo_spares:"Industriële reserveonderdelen",
+ seo_spares_desc:"Productie van vervangings- en reserveonderdelen.",
+ seo_laser:"Lasersnijden",
+ seo_laser_desc:"Lasersnijden en plaatbewerking.",
+ seo_enclosures:"Metalen behuizingen",
+ seo_enclosures_desc:"Behuizingen, beschermkappen en metalen kasten.",
+ seo_prototype:"Metalen prototypes",
+ seo_prototype_desc:"Prototypes en kleine series metalen onderdelen.",
+ seo_oem:"OEM-metalen onderdelen",
+ seo_oem_desc:"Leveranciers voor OEM-productiebehoeften.",
+ seo_sheet:"Plaatbewerking",
+ seo_sheet_desc:"Buigen, snijden en produceren van plaatwerkonderdelen.",
+ seo_welded:"Gelaste metaalconstructies",
+ seo_welded_desc:"Gelaste constructies en metalen assemblages.",
+
+ reviews_title:"Ervaringen van onze gebruikers",
+ rev1:'"DocBizHub heeft ons veel tijd bespaard bij het organiseren van zakelijke documenten."',
+ rev2:'"Eenvoudiger documentbeheer en toegang tot nuttige zakelijke hulpmiddelen."',
+ rev3:'"Een platform met veel potentieel voor internationale zakelijke contacten."',
+
+ contact_title:"Heeft u vragen? Contacteer ons",
+ ph_name:"Uw naam",
+ ph_email:"Uw e-mailadres",
+ ph_message:"Uw bericht",
+ btn_send:"Verstuur aanvraag",
+ footer_rights:"Alle rechten voorbehouden."
+},
+
+fr: {
+ nav_home:"Accueil",
+ nav_about:"À propos",
+ nav_why:"Pourquoi nous",
+ nav_seo:"Catégories de production",
+ nav_reviews:"Avis",
+ nav_contact:"Contact",
+
+ btn_login:"Connexion",
+ btn_register:"Inscription",
+ btn_dashboard:"Ouvrir le tableau de bord",
+
+ btn_buyers:"🛒 Pour les acheteurs : Trouver des fabricants",
+ btn_manufacturers:"🏭 Pour les fabricants : Trouver des commandes",
+ btn_workers:"👷 Pour les travailleurs : Trouver un emploi",
+ btn_employers:"🏢 Pour les employeurs : Trouver des travailleurs",
+
+ hero_title:"Trouvez des fabricants, des fournisseurs et des partenaires de production en Europe.",
+ hero_desc:"Vous recherchez de l'usinage CNC, du travail des métaux ou un sous-traitant fiable ? DOCBIZHUB aide les entreprises à trouver des fabricants et partenaires de production dans toute l'Europe.",
+ hero_qc:"Contrôle qualité et vérification dimensionnelle des pièces chez le partenaire avant expédition, pour une livraison plus sûre.",
+
+ partner_title:"Votre contact personnel pour trouver des partenaires de production qualifiés",
+ partner_text1:"En tant qu'ingénieur en mécanique, je m'efforcerai personnellement de trouver un partenaire de production fiable pour vos besoins en usinage des métaux et fabrication de pièces.",
+ partner_text2:"Je vous aiderai à trouver des fabricants et sous-traitants européens correspondant à vos exigences techniques.",
+ partner_free:"La recherche d'un partenaire de production et notre service d'intermédiation sont entièrement gratuits pour vous en tant qu'acheteur.",
+ partner_commission:"Ma rémunération provient exclusivement d'une commission payée par le sous-traitant sélectionné lorsqu'une collaboration commerciale est conclue.",
+
+ ocr_title:"📄 Documents OCR",
+ ocr_card_title:"Numérisation et traduction automatiques",
+ ocr_desc:"Téléchargez un document PDF ou une image, reconnaissez automatiquement le texte, modifiez-le et traduisez le document.",
+ ocr_button:"Ouvrir l'outil OCR",
+
+ about_title:"À propos de DocBizHub",
+ about_text1:"DocBizHub est développé comme une plateforme B2B numérique internationale qui simplifie les relations commerciales, la recherche de partenaires et la gestion documentaire.",
+ about_text2:"Notre objectif est de faciliter l'accès des entreprises aux marchés internationaux et d'améliorer la gestion de leurs documents.",
+
+ why_title:"Pourquoi choisir DocBizHub",
+ why_1_title:"🌍 Réseau professionnel international",
+ why_1_desc:"Découvrez des entreprises, fabricants, fournisseurs, distributeurs et nouveaux partenaires.",
+ why_2_title:"📁 Gestion intelligente des documents",
+ why_2_desc:"Téléchargez, organisez et traitez vos documents avec des outils OCR modernes.",
+ why_3_title:"📜 Certificats professionnels",
+ why_3_desc:"Conservez vos certificats professionnels et réutilisez-les dans vos documents.",
+
+ seo_title:"Catégories de production et services",
+ seo_intro:"Découvrez nos pages consacrées au travail des métaux et à la fabrication de pièces.",
+ seo_cnc:"Usinage CNC",
+ seo_cnc_desc:"Fraisage CNC, tournage et usinage de précision.",
+ seo_aluminium:"Pièces en aluminium sur mesure",
+ seo_aluminium_desc:"Pièces en aluminium selon des plans techniques.",
+ seo_brackets:"Supports et consoles métalliques",
+ seo_brackets_desc:"Supports et éléments de fixation selon spécifications.",
+ seo_custom:"Pièces métalliques sur mesure",
+ seo_custom_desc:"Pièces métalliques spéciales selon les exigences du client.",
+ seo_steel:"Pièces en acier sur mesure",
+ seo_steel_desc:"Pièces et composants en acier selon les plans.",
+ seo_industrial:"Composants métalliques industriels",
+ seo_industrial_desc:"Composants pour machines et équipements industriels.",
+ seo_spares:"Pièces de rechange industrielles",
+ seo_spares_desc:"Fabrication de pièces de rechange et de remplacement.",
+ seo_laser:"Découpe laser",
+ seo_laser_desc:"Découpe laser et fabrication de pièces en tôle.",
+ seo_enclosures:"Boîtiers et armoires métalliques",
+ seo_enclosures_desc:"Boîtiers, protections et armoires métalliques.",
+ seo_prototype:"Prototypes de pièces métalliques",
+ seo_prototype_desc:"Prototypes et petites séries de composants métalliques.",
+ seo_oem:"Pièces métalliques pour fabricants OEM",
+ seo_oem_desc:"Fournisseurs pour les besoins de fabrication OEM.",
+ seo_sheet:"Fabrication de tôlerie",
+ seo_sheet_desc:"Pliage, découpe et fabrication de pièces en tôle.",
+ seo_welded:"Structures métalliques soudées",
+ seo_welded_desc:"Structures soudées et assemblages métalliques.",
+
+ reviews_title:"Avis de nos utilisateurs",
+ rev1:'"DocBizHub nous a fait gagner beaucoup de temps dans l'organisation de nos documents professionnels."',
+ rev2:'"Une gestion simplifiée des documents professionnels et un accès à des outils utiles."',
+ rev3:'"Une plateforme avec un grand potentiel pour les relations commerciales internationales."',
+
+ contact_title:"Des questions ? Contactez-nous",
+ ph_name:"Votre nom",
+ ph_email:"Votre adresse e-mail",
+ ph_message:"Votre message",
+ btn_send:"Envoyer la demande",
+ footer_rights:"Tous droits réservés."
+},
+
+"fr-BE": {
+ nav_home:"Accueil",
+ nav_about:"À propos",
+ nav_why:"Pourquoi nous",
+ nav_seo:"Catégories de production",
+ nav_reviews:"Témoignages",
+ nav_contact:"Contact",
+
+ btn_login:"Connexion",
+ btn_register:"Inscription",
+ btn_dashboard:"Ouvrir le tableau de bord",
+
+ btn_buyers:"🛒 Pour les acheteurs : Trouver des fabricants",
+ btn_manufacturers:"🏭 Pour les fabricants : Trouver des commandes",
+ btn_workers:"👷 Pour les travailleurs : Trouver un emploi",
+ btn_employers:"🏢 Pour les employeurs : Recruter du personnel",
+
+ hero_title:"Trouvez des fabricants, des fournisseurs et des partenaires de production en Europe.",
+ hero_desc:"Vous recherchez de l'usinage CNC, du travail des métaux ou un sous-traitant fiable ? DOCBIZHUB aide les entreprises à trouver des fabricants et partenaires de production dans toute l'Europe.",
+ hero_qc:"Contrôle qualité et vérification dimensionnelle des pièces chez le partenaire avant livraison, pour une livraison plus sûre.",
+
+ partner_title:"Votre interlocuteur personnel pour trouver des partenaires de production qualifiés",
+ partner_text1:"En tant qu'ingénieur en mécanique, je m'engage personnellement à trouver un partenaire de production fiable pour vos besoins en travail des métaux et fabrication de pièces.",
+ partner_text2:"Je vous aide à trouver des fabricants et sous-traitants européens qui répondent à vos exigences techniques.",
+ partner_free:"La recherche d'un partenaire de production et le service d'intermédiation sont entièrement gratuits pour vous en tant qu'acheteur.",
+ partner_commission:"Ma rémunération provient exclusivement d'une commission payée par le sous-traitant sélectionné lorsqu'une collaboration commerciale est conclue.",
+
+ ocr_title:"📄 Documents OCR",
+ ocr_card_title:"Numérisation et traduction automatiques",
+ ocr_desc:"Téléchargez un PDF ou une image, reconnaissez automatiquement le texte, modifiez-le et traduisez le document.",
+ ocr_button:"Ouvrir l'outil OCR",
+
+ about_title:"À propos de DocBizHub",
+ about_text1:"DocBizHub est développé comme une plateforme B2B numérique internationale qui facilite les contacts commerciaux et la gestion documentaire.",
+ about_text2:"Notre objectif est de faciliter l'accès des entreprises aux marchés internationaux et d'améliorer la gestion de leurs documents.",
+
+ why_title:"Pourquoi choisir DocBizHub",
+ why_1_title:"🌍 Réseau professionnel international",
+ why_1_desc:"Découvrez des entreprises, fabricants, fournisseurs et nouveaux partenaires.",
+ why_2_title:"📁 Gestion intelligente des documents",
+ why_2_desc:"Téléchargez et traitez vos documents grâce à des outils OCR modernes.",
+ why_3_title:"📜 Certificats professionnels",
+ why_3_desc:"Conservez vos certificats professionnels et réutilisez-les dans vos documents.",
+
+ seo_title:"Catégories de production et services",
+ seo_intro:"Découvrez nos pages consacrées au travail des métaux et à la fabrication de pièces.",
+ seo_cnc:"Usinage CNC",
+ seo_cnc_desc:"Fraisage CNC, tournage et usinage de précision.",
+ seo_aluminium:"Pièces en aluminium sur mesure",
+ seo_aluminium_desc:"Pièces en aluminium selon des plans techniques.",
+ seo_brackets:"Supports et consoles métalliques",
+ seo_brackets_desc:"Supports et éléments de fixation selon spécifications.",
+ seo_custom:"Pièces métalliques sur mesure",
+ seo_custom_desc:"Pièces métalliques spéciales selon les exigences du client.",
+ seo_steel:"Pièces en acier sur mesure",
+ seo_steel_desc:"Pièces et composants en acier selon les plans.",
+ seo_industrial:"Composants métalliques industriels",
+ seo_industrial_desc:"Composants pour machines et équipements industriels.",
+ seo_spares:"Pièces de rechange industrielles",
+ seo_spares_desc:"Fabrication de pièces de rechange et de remplacement.",
+ seo_laser:"Découpe laser",
+ seo_laser_desc:"Découpe laser et fabrication de pièces en tôle.",
+ seo_enclosures:"Boîtiers et armoires métalliques",
+ seo_enclosures_desc:"Boîtiers, protections et armoires métalliques.",
+ seo_prototype:"Prototypes de pièces métalliques",
+ seo_prototype_desc:"Prototypes et petites séries de composants métalliques.",
+ seo_oem:"Pièces métalliques pour fabricants OEM",
+ seo_oem_desc:"Fournisseurs pour les besoins de fabrication OEM.",
+ seo_sheet:"Fabrication de tôlerie",
+ seo_sheet_desc:"Pliage, découpe et fabrication de pièces en tôle.",
+ seo_welded:"Structures métalliques soudées",
+ seo_welded_desc:"Structures soudées et assemblages métalliques.",
+
+ reviews_title:"Témoignages de nos utilisateurs",
+ rev1:'"DocBizHub nous a fait gagner du temps dans l'organisation de nos documents professionnels."',
+ rev2:'"Une gestion simplifiée des documents et un accès à des outils professionnels utiles."',
+ rev3:'"Une plateforme avec un grand potentiel pour les relations commerciales internationales."',
+
+ contact_title:"Des questions ? Contactez-nous",
+ ph_name:"Votre nom",
+ ph_email:"Votre adresse e-mail",
+ ph_message:"Votre message",
+ btn_send:"Envoyer la demande",
+ footer_rights:"Tous droits réservés."
+}
+
+};
+
+
+// FUNKCIJA ZA PREVOD
+
+function changeLanguage(lang) {
+
+ const t = translations[lang] || translations.bs;
+
+ document.documentElement.lang = lang;
+
+ document.querySelectorAll('[data-i18n]').forEach(el => {
+
+  const key = el.getAttribute('data-i18n');
+
+  if (t[key] !== undefined) {
+   el.textContent = t[key];
+  }
+
+ });
+
+ document.querySelectorAll('[data-i18n-ph]').forEach(el => {
+
+  const key = el.getAttribute('data-i18n-ph');
+
+  if (t[key] !== undefined) {
+   el.setAttribute('placeholder',t[key]);
+  }
+
+ });
+
+ try {
+  localStorage.setItem('docbizhub_language',lang);
+ } catch(e) {}
+
+}
+
+
+// KONTAKT FORMA
+
+document.getElementById('contactForm').addEventListener('submit',async function(event) {
+
+ event.preventDefault();
+
+ const ime = document.getElementById('contactName').value.trim();
+ const mail = document.getElementById('contactEmail').value.trim();
+ const poruka = document.getElementById('contactMessage').value.trim();
+
+ const statusDiv = document.getElementById('formStatus');
+
+ statusDiv.style.color = '#0056b3';
+ statusDiv.textContent = 'Slanje poruke u toku...';
+
+ try {
+
+  const {error} = await _supabase
+   .from('KONTAKT_PORUKE')
+   .insert([
+    {
+     ime:ime,
+     mail:mail,
+     poruka:poruka,
+     status:'Nova'
     }
+   ]);
 
-    clickCount++;
+  if(error) throw error;
 
-    if (clickCount === 1) {
-      clickTimer = setTimeout(function() {
-        clickCount = 0;
-      }, 600);
-    } else if (clickCount === 3) {
-      clearTimeout(clickTimer);
-      clickCount = 0;
-      otvoriCopyModal();
-    }
-  });
+  statusDiv.style.color = 'green';
+  statusDiv.textContent = 'Vaša poruka je uspješno poslata! Odgovorit ćemo vam uskoro.';
 
-  function otvoriCopyModal() {
-    document.getElementById('copyModal').style.display = 'flex';
-  }
+  document.getElementById('contactForm').reset();
 
-  function zatvoriCopyModal() {
-    document.getElementById('copyModal').style.display = 'none';
-    document.getElementById('copyStatus').textContent = '';
-  }
+ } catch(err) {
 
-  function kopirajTekst() {
-    const textarea = document.getElementById('shareText');
-    textarea.select();
-    textarea.setSelectionRange(0, 99999);
+  console.error(err);
 
-    navigator.clipboard.writeText(textarea.value).then(() => {
-      const status = document.getElementById('copyStatus');
-      status.style.color = 'green';
-      status.textContent = 'Uspješno kopirano u clipboard! 🎉';
+  statusDiv.style.color = 'red';
+  statusDiv.textContent = 'Došlo je do greške pri slanju. Pokušajte ponovo.';
 
-      setTimeout(() => {
-        zatvoriCopyModal();
-      }, 1500);
-    }).catch(() => {
-      const status = document.getElementById('copyStatus');
-      status.style.color = 'red';
-      status.textContent = 'Greška pri kopiranju.';
-    });
-  }
+ }
+
+});
+
+
+// PAMĆENJE DOLAZNOG IZVORA
+
+(function() {
+
+ const params = new URLSearchParams(window.location.search);
+ const izvor = params.get('izvor');
+
+ if(izvor) {
+  try {
+   localStorage.setItem('dolazni_izvor',izvor);
+  } catch(e) {}
+ }
+
+})();
+
+
+// POSTAVLJANJE POČETNOG JEZIKA
+
+(function() {
+
+ let savedLanguage = 'bs';
+
+ try {
+  savedLanguage = localStorage.getItem('docbizhub_language') || 'bs';
+ } catch(e) {}
+
+ const select = document.getElementById('langSwitcher');
+
+ if(translations[savedLanguage]) {
+  select.value = savedLanguage;
+ } else {
+  select.value = 'bs';
+ }
+
+ changeLanguage(select.value);
+
+})();
+
 </script>
 
 </body>
