@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Za radnike | DOCBIZHUB</title>
+<style>
+:root{--navy:#172554;--blue:#2563eb;--red:#d90429;--bg:#f4f7fb;--muted:#64748b}*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:#172033}header{background:var(--navy);color:white;padding:16px max(5%,calc((100% - 1120px)/2));display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}.logo{font-size:22px;font-weight:800;color:white;text-decoration:none}.nav a{color:white;text-decoration:none;margin-left:15px;font-weight:600}.hero{background:linear-gradient(120deg,#172554,#2563eb);color:white;text-align:center;padding:65px 20px}.hero h1{font-size:clamp(30px,5vw,46px);margin:0 0 12px}.hero p{max-width:720px;margin:auto;line-height:1.6;color:#e2e8f0}.wrap{max-width:1120px;margin:30px auto;padding:0 18px}.search{display:grid;grid-template-columns:2fr 1fr auto;gap:10px;background:white;padding:18px;border-radius:14px;box-shadow:0 5px 20px #0f172a10;margin-top:-48px;position:relative}input,select{width:100%;padding:13px;border:1px solid #cbd5e1;border-radius:8px;font-size:15px;background:white}button,.btn{border:0;border-radius:8px;padding:13px 18px;background:var(--red);color:white;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block}.section-title{margin:32px 0 16px}.jobs{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px}.job{background:white;padding:20px;border-radius:13px;border:1px solid #e2e8f0;box-shadow:0 3px 12px #0f172a08}.job h3{margin:0 0 8px;color:var(--navy)}.company,.meta{color:var(--muted);font-size:14px}.tag{display:inline-block;background:#eff6ff;color:#1d4ed8;padding:6px 9px;border-radius:20px;font-size:12px;margin:10px 5px 0 0}.empty{background:white;border-radius:12px;padding:24px;color:var(--muted);text-align:center;grid-column:1/-1}.info{background:#eaf1ff;padding:20px;border-radius:12px;line-height:1.6;margin:28px 0}footer{text-align:center;padding:28px;color:var(--muted)}@media(max-width:650px){.search{grid-template-columns:1fr;margin-top:-25px}.nav a{margin-left:8px;font-size:14px}}
+</style></head>
+<body>
+<header><a class="logo" href="index.html">DOCBIZHUB</a><nav class="nav"><a href="index.html">Početna</a><a href="POSLODAVCI.html">Za poslodavce</a><a href="LOGIN.html">Prijava</a></nav></header>
+<section class="hero"><h1>Pronađi posao koji ti odgovara</h1><p>Pregledaj otvorene pozicije, pronađi poslodavca i napravi sljedeći korak u svojoj karijeri. Pretraži oglase prema zanimanju i lokaciji.</p></section>
+<main class="wrap">
+<form class="search" id="searchForm"><input id="keyword" placeholder="Zanimanje ili ključna riječ (npr. vozač, električar)"><input id="location" placeholder="Grad ili država"><button type="submit">Pretraži poslove</button></form>
+<h2 class="section-title">Aktuelni oglasi za posao</h2><div class="jobs" id="jobs"><div class="empty">Oglasi će se prikazati ovdje kada ih poslodavci objave.</div></div>
+<div class="info"><strong>Tražiš posao?</strong><br>Pripremi CV i kontakt podatke, a zatim se prijavi direktno na oglas. Ako želiš objaviti oglas kao firma, posjeti stranicu <a href="POSLODAVCI.html">Za poslodavce</a>.</div>
+</main><footer>© 2026 DOCBIZHUB · Povezujemo ljude i poslovne prilike.</footer>
+<script>
+const KEY='docbizhub_jobs_v1';let allJobs=[];
+function readJobs(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return []}}
+function render(list){const root=document.getElementById('jobs');if(!list.length){root.innerHTML='<div class="empty">Trenutno nema oglasa koji odgovaraju pretrazi. Pokušaj s drugim pojmom ili lokacijom.</div>';return}root.innerHTML=list.slice().reverse().map(j=>`<article class="job"><h3>${esc(j.title)}</h3><div class="company">${esc(j.company)} · ${esc(j.location)}</div><p>${esc(j.description)}</p><span class="tag">${esc(j.type||'Vrsta rada nije navedena')}</span><span class="tag">${esc(j.salary||'Plata po dogovoru')}</span><p class="meta">Kontakt: ${esc(j.email||'Nije naveden')}</p>${j.email?`<a class="btn" href="mailto:${encodeURIComponent(j.email)}?subject=${encodeURIComponent('Prijava za posao: '+j.title)}">Prijavi se</a>`:''}</article>`).join('')}
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+document.getElementById('searchForm').addEventListener('submit',e=>{e.preventDefault();const k=document.getElementById('keyword').value.toLowerCase(),l=document.getElementById('location').value.toLowerCase();render(allJobs.filter(j=>(!k||[j.title,j.company,j.description].join(' ').toLowerCase().includes(k))&&(!l||(j.location||'').toLowerCase().includes(l))))});
+allJobs=readJobs();render(allJobs);
+</script></body></html>
