@@ -262,7 +262,17 @@ footer {
 
                 <div class="form-group">
                     <label for="dimenzije">Dimenzije obrade *</label>
-                    <input type="text" id="dimenzije" required placeholder="Npr. 1200 x 800 x 600 mm">
+                    <select id="dimenzije" required>
+                        <option value="">Izaberi raspon dimenzija</option>
+                        <option value="Do 100 mm">Do 100 mm</option>
+                        <option value="Od 100 do 350 mm">Od 100 do 350 mm</option>
+                        <option value="Od 350 do 1000 mm">Od 350 do 1000 mm</option>
+                        <option value="Od 1000 do 3000 mm">Od 1000 do 3000 mm</option>
+                        <option value="Od 3000 do 10000 mm">Od 3000 do 10000 mm</option>
+                        <option value="Preko 10000 mm">Preko 10000 mm</option>
+                        <option value="custom">Drugo (upiši ručno)</option>
+                    </select>
+                    <input type="text" id="dimenzijeCustom" style="display:none; margin-top:6px;" placeholder="Npr. 1200 x 800 x 600 mm">
                 </div>
 
                 <div class="form-group">
@@ -284,6 +294,7 @@ footer {
                     <label for="rezim">Režim rada</label>
                     <select id="rezim">
                         <option value="">Nije navedeno</option>
+                        <option value="odmah">Početak rada odmah</option>
                         <option value="pojedinacno">Pojedinačni komadi</option>
                         <option value="male_serije">Male serije</option>
                         <option value="srednje_serije">Srednje serije</option>
@@ -294,6 +305,8 @@ footer {
                 <div class="form-group">
                     <label for="slobodnoOd">Slobodno od</label>
                     <input type="date" id="slobodnoOd">
+                    <label for="terminPocetakMoguceg" style="margin-top:6px;">Termin — početak mogućeg rada</label>
+                    <input type="text" id="terminPocetakMoguceg" placeholder="Npr. odmah, od ponedjeljka, početak sljedećeg mjeseca">
                 </div>
 
                 <div class="form-group">
@@ -327,7 +340,24 @@ const _supabase = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
 let trenutniKorisnik = null;
 
+function setupDimenzijeToggle() {
+    const selectEl = document.getElementById("dimenzije");
+    const customEl = document.getElementById("dimenzijeCustom");
+    if (!selectEl || !customEl) return;
+
+    const sync = () => {
+        const isCustom = selectEl.value === "custom";
+        customEl.style.display = isCustom ? "block" : "none";
+        customEl.required = isCustom;
+    };
+
+    selectEl.addEventListener("change", sync);
+    sync();
+}
+
 async function init() {
+    setupDimenzijeToggle();
+
     const statusEl = document.getElementById("statusPrijave");
     const blokNeprijavljen = document.getElementById("blokNeprijavljen");
     const forma = document.getElementById("formaMasine");
@@ -380,7 +410,7 @@ async function ucitajMasine() {
 
     const { data: masine, error } = await _supabase
         .from("POSAO_KORISNICI_MASINE")
-        .select("id, masina, kategorija_obrade, dimenzije_obrade, materijali, max_tezina_kg, tolerancija, rezim_rada, slobodno_od, slobodni_sati_mjesec")
+        .select("id, masina, kategorija_obrade, dimenzije_obrade, materijali, max_tezina_kg, tolerancija, rezim_rada, slobodno_od, termin_pocetak_moguceg, slobodni_sati_mjesec")
         .eq("auth_user_id", trenutniKorisnik.id)
         .order("kreirano_at", { ascending: false });
 
@@ -405,6 +435,7 @@ async function ucitajMasine() {
             m.tolerancija && `Tolerancija: ${m.tolerancija}`,
             m.rezim_rada && `Režim: ${m.rezim_rada}`,
             m.slobodno_od && `Slobodno od: ${m.slobodno_od}`,
+            m.termin_pocetak_moguceg && `Termin — početak mogućeg rada: ${m.termin_pocetak_moguceg}`,
             m.slobodni_sati_mjesec != null && `Sati/mj: ${m.slobodni_sati_mjesec}`
         ].filter(Boolean).join(" | ");
 
@@ -440,6 +471,10 @@ async function sacuvajMasinu(event) {
     btn.disabled = true;
     poruka.textContent = "Čuvanje...";
 
+    const dimSelect = document.getElementById("dimenzije").value;
+    const dimCustom = document.getElementById("dimenzijeCustom").value.trim();
+    const dimenzijeFinal = dimSelect === "custom" ? dimCustom : dimSelect;
+
     const maxTezinaRaw = document.getElementById("maxTezina").value;
     const satiRaw = document.getElementById("slobodniSati").value;
 
@@ -447,12 +482,13 @@ async function sacuvajMasinu(event) {
         auth_user_id: trenutniKorisnik.id,
         masina: document.getElementById("masina").value.trim(),
         kategorija_obrade: document.getElementById("kategorija").value,
-        dimenzije_obrade: document.getElementById("dimenzije").value.trim(),
+        dimenzije_obrade: dimenzijeFinal,
         materijali: document.getElementById("materijali").value.trim() || null,
         max_tezina_kg: maxTezinaRaw === "" ? null : Number(maxTezinaRaw),
         tolerancija: document.getElementById("tolerancija").value.trim() || null,
         rezim_rada: document.getElementById("rezim").value || null,
         slobodno_od: document.getElementById("slobodnoOd").value || null,
+        termin_pocetak_moguceg: document.getElementById("terminPocetakMoguceg").value.trim() || null,
         slobodni_sati_mjesec: satiRaw === "" ? null : Number(satiRaw)
     };
 
@@ -469,6 +505,7 @@ async function sacuvajMasinu(event) {
 
     poruka.textContent = "Mašina je sačuvana i povezana sa vašom firmom.";
     event.target.reset();
+    setupDimenzijeToggle();
     await ucitajMasine();
 }
 
