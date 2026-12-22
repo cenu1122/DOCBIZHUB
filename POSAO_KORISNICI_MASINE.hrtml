@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mašinski park i kapaciteti | DOCBIZHUB</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #f4f6f9;
+    color: #2b2d42;
+    line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+header {
+    background: #2b2d42;
+    color: white;
+    padding: 15px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.logo {
+    font-size: 1.4rem;
+    font-weight: bold;
+    color: white;
+    text-decoration: none;
+}
+
+nav {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    padding: 8px 14px;
+    border-radius: 20px;
+    font-size: 0.92rem;
+}
+
+nav a:hover {
+    background: rgba(255, 255, 255, 0.14);
+}
+
+.container {
+    max-width: 1050px;
+    width: 100%;
+    margin: 30px auto;
+    padding: 0 20px;
+    flex: 1;
+}
+
+.card {
+    background: white;
+    border-radius: 12px;
+    padding: 28px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+    margin-bottom: 24px;
+}
+
+h1 {
+    font-size: 1.7rem;
+    color: #1e293b;
+    margin-bottom: 6px;
+}
+
+h2 {
+    font-size: 1.25rem;
+    color: #d90429;
+    margin-bottom: 14px;
+}
+
+.sub {
+    color: #64748b;
+    margin-bottom: 18px;
+}
+
+.firma-banner {
+    display: none;
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-left: 4px solid #d90429;
+    border-radius: 8px;
+    padding: 14px 16px;
+    margin-bottom: 20px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 16px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 14px;
+}
+
+.form-group label {
+    font-weight: 600;
+    font-size: 0.92rem;
+    color: #334155;
+}
+
+.form-group input,
+.form-group select {
+    padding: 11px 13px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    background: white;
+    outline: none;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: #d90429;
+}
+
+.btn-primary {
+    background: #d90429;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.98rem;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.btn-primary:hover {
+    background: #b50322;
+}
+
+.btn-primary:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.btn-secondary {
+    background: #e2e8f0;
+    color: #1e293b;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-secondary:hover {
+    background: #cbd5e1;
+}
+
+.status-msg {
+    margin-top: 12px;
+    font-size: 0.95rem;
+    font-weight: 500;
+}
+
+.masina-card {
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-top: 12px;
+    background: #fff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.masina-meta {
+    font-size: 0.9rem;
+    color: #475569;
+    margin-top: 4px;
+}
+
+footer {
+    background: #2b2d42;
+    color: white;
+    text-align: center;
+    padding: 18px;
+    font-size: 0.9rem;
+    margin-top: auto;
+}
+</style>
+</head>
+<body>
+
+<header>
+    <a href="index.html" class="logo">DocBizHub</a>
+    <nav>
+        <a href="index.html">Početna</a>
+        <a href="proizvodjaci.html">Proizvođači</a>
+        <a href="DASHBOARD.html">Dashboard</a>
+    </nav>
+</header>
+
+<div class="container">
+    <div class="card">
+        <h1>Mašinski park i kapaciteti proizvođača</h1>
+        <p class="sub">
+            Unos i upravljanje mašinama dostupni su isključivo prijavljenim proizvođačima. Svaka mašina se automatski povezuje sa vašom firmom.
+        </p>
+
+        <p id="statusPrijave">Provjera prijave...</p>
+
+        <div id="firmaBanner" class="firma-banner">
+            <strong>Povezana firma:</strong> <span id="nazivFirme"></span>
+        </div>
+
+        <div id="blokNeprijavljen" style="display:none; margin-top:14px;">
+            <p style="margin-bottom:12px;">
+                Niste prijavljeni. Prijavite se na svoj nalog da biste unijeli mašine i kapacitete.
+            </p>
+            <a href="prijava.html" class="btn-primary">Prijavi se</a>
+        </div>
+
+        <form id="formaMasine" style="display:none; margin-top:14px;">
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="masina">Mašina *</label>
+                    <input type="text" id="masina" required placeholder="Npr. DMG Mori DMU 50 (5-osni CNC)">
+                </div>
+
+                <div class="form-group">
+                    <label for="kategorija">Kategorija obrade *</label>
+                    <select id="kategorija" required>
+                        <option value="">Izaberi kategoriju</option>
+                        <option value="cnc_glodanje">CNC glodanje</option>
+                        <option value="cnc_tokarenje">CNC tokarenje</option>
+                        <option value="laser_lim">Lasersko rezanje lima</option>
+                        <option value="laser_cijevi">Lasersko rezanje cijevi</option>
+                        <option value="abkant_savijanje">CNC abkant savijanje</option>
+                        <option value="zavarivanje">Zavarivanje i konstrukcije</option>
+                        <option value="povrsinska_zastita">Površinska zaštita</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="dimenzije">Dimenzije obrade *</label>
+                    <input type="text" id="dimenzije" required placeholder="Npr. 1200 x 800 x 600 mm">
+                </div>
+
+                <div class="form-group">
+                    <label for="materijali">Materijali</label>
+                    <input type="text" id="materijali" placeholder="Npr. celik, inox, aluminij">
+                </div>
+
+                <div class="form-group">
+                    <label for="maxTezina">Max težina (kg)</label>
+                    <input type="number" id="maxTezina" min="0" step="any" placeholder="Npr. 1500">
+                </div>
+
+                <div class="form-group">
+                    <label for="tolerancija">Tolerancija / standard</label>
+                    <input type="text" id="tolerancija" placeholder="Npr. ±0.02 mm / ISO 2768-m">
+                </div>
+
+                <div class="form-group">
+                    <label for="rezim">Režim rada</label>
+                    <select id="rezim">
+                        <option value="">Nije navedeno</option>
+                        <option value="pojedinacno">Pojedinačni komadi</option>
+                        <option value="male_serije">Male serije</option>
+                        <option value="srednje_serije">Srednje serije</option>
+                        <option value="velike_serije">Velike serije</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="slobodnoOd">Slobodno od</label>
+                    <input type="date" id="slobodnoOd">
+                </div>
+
+                <div class="form-group">
+                    <label for="slobodniSati">Slobodni sati / mjesec</label>
+                    <input type="number" id="slobodniSati" min="0" placeholder="Npr. 160">
+                </div>
+            </div>
+
+            <button type="submit" class="btn-primary" id="btnSacuvaj">
+                Sačuvaj i poveži sa firmom
+            </button>
+            <div id="poruka" class="status-msg"></div>
+        </form>
+    </div>
+
+    <div class="card" id="listaCard" style="display:none;">
+        <h2>Unesene mašine vaše firme</h2>
+        <div id="listaMasina"></div>
+    </div>
+</div>
+
+<footer>
+    <p>© 2026 DocBizHub. Sva prava zadržana.</p>
+</footer>
+
+<script>
+const SUPABASE_URL = "https://uduwpvdjmanrgpumdrfh.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_IfX6dxz-ILfYK_3VgelcMw_tYOX0y45";
+
+const _supabase = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+let trenutniKorisnik = null;
+
+async function init() {
+    const statusEl = document.getElementById("statusPrijave");
+    const blokNeprijavljen = document.getElementById("blokNeprijavljen");
+    const forma = document.getElementById("formaMasine");
+    const firmaBanner = document.getElementById("firmaBanner");
+    const nazivFirmeEl = document.getElementById("nazivFirme");
+    const listaCard = document.getElementById("listaCard");
+
+    const { data: sessionData, error: sessionError } = await _supabase.auth.getSession();
+    const user = sessionData?.session?.user || null;
+
+    if (sessionError || !user) {
+        statusEl.textContent = "Niste prijavljeni.";
+        blokNeprijavljen.style.display = "block";
+        return;
+    }
+
+    trenutniKorisnik = user;
+
+    const { data: firma, error: firmaError } = await _supabase
+        .from("POSAO_KORISNICI")
+        .select("NAZIV_FIRME, DRZAVA_FIRME, GRAD_FIRME")
+        .eq("AUTH_USER_ID", user.id)
+        .maybeSingle();
+
+    if (firmaError) {
+        statusEl.textContent = "Greška pri učitavanju firme: " + firmaError.message;
+        return;
+    }
+
+    if (!firma?.NAZIV_FIRME) {
+        statusEl.textContent = "Profil firme u POSAO_KORISNICI nije pronađen. Prvo popunite podatke o firmi.";
+        return;
+    }
+
+    const lokacija = [firma.DRZAVA_FIRME, firma.GRAD_FIRME].filter(Boolean).join(", ");
+    nazivFirmeEl.textContent = lokacija ? `${firma.NAZIV_FIRME} (${lokacija})` : firma.NAZIV_FIRME;
+    firmaBanner.style.display = "block";
+    statusEl.textContent = `Prijavljeni ste kao: ${user.email}`;
+
+    forma.style.display = "block";
+    listaCard.style.display = "block";
+
+    forma.addEventListener("submit", sacuvajMasinu);
+    await ucitajMasine();
+}
+
+async function ucitajMasine() {
+    const listaEl = document.getElementById("listaMasina");
+
+    const { data: masine, error } = await _supabase
+        .from("POSAO_KORISNICI_MASINE")
+        .select("id, masina, kategorija_obrade, dimenzije_obrade, materijali, max_tezina_kg, tolerancija, rezim_rada, slobodno_od, slobodni_sati_mjesec")
+        .eq("auth_user_id", trenutniKorisnik.id)
+        .order("kreirano_at", { ascending: false });
+
+    if (error) {
+        listaEl.textContent = "Greška pri učitavanju mašina: " + error.message;
+        return;
+    }
+
+    if (!masine || masine.length === 0) {
+        listaEl.innerHTML = "<p>Još nemate unesenih mašina.</p>";
+        return;
+    }
+
+    listaEl.innerHTML = "";
+
+    masine.forEach((m) => {
+        const detalji = [
+            m.kategorija_obrade && `Kategorija: ${m.kategorija_obrade}`,
+            `Dimenzije: ${m.dimenzije_obrade}`,
+            m.materijali && `Materijali: ${m.materijali}`,
+            m.max_tezina_kg != null && `Max težina: ${m.max_tezina_kg} kg`,
+            m.tolerancija && `Tolerancija: ${m.tolerancija}`,
+            m.rezim_rada && `Režim: ${m.rezim_rada}`,
+            m.slobodno_od && `Slobodno od: ${m.slobodno_od}`,
+            m.slobodni_sati_mjesec != null && `Sati/mj: ${m.slobodni_sati_mjesec}`
+        ].filter(Boolean).join(" | ");
+
+        const card = document.createElement("div");
+        card.className = "masina-card";
+
+        const info = document.createElement("div");
+        const title = document.createElement("strong");
+        title.textContent = m.masina;
+        const meta = document.createElement("div");
+        meta.className = "masina-meta";
+        meta.textContent = detalji;
+        info.appendChild(title);
+        info.appendChild(meta);
+
+        const btnDelete = document.createElement("button");
+        btnDelete.type = "button";
+        btnDelete.className = "btn-secondary";
+        btnDelete.textContent = "Obriši";
+        btnDelete.addEventListener("click", () => obrisiMasinu(m.id));
+
+        card.appendChild(info);
+        card.appendChild(btnDelete);
+        listaEl.appendChild(card);
+    });
+}
+
+async function sacuvajMasinu(event) {
+    event.preventDefault();
+
+    const btn = document.getElementById("btnSacuvaj");
+    const poruka = document.getElementById("poruka");
+    btn.disabled = true;
+    poruka.textContent = "Čuvanje...";
+
+    const maxTezinaRaw = document.getElementById("maxTezina").value;
+    const satiRaw = document.getElementById("slobodniSati").value;
+
+    const payload = {
+        auth_user_id: trenutniKorisnik.id,
+        masina: document.getElementById("masina").value.trim(),
+        kategorija_obrade: document.getElementById("kategorija").value,
+        dimenzije_obrade: document.getElementById("dimenzije").value.trim(),
+        materijali: document.getElementById("materijali").value.trim() || null,
+        max_tezina_kg: maxTezinaRaw === "" ? null : Number(maxTezinaRaw),
+        tolerancija: document.getElementById("tolerancija").value.trim() || null,
+        rezim_rada: document.getElementById("rezim").value || null,
+        slobodno_od: document.getElementById("slobodnoOd").value || null,
+        slobodni_sati_mjesec: satiRaw === "" ? null : Number(satiRaw)
+    };
+
+    const { error } = await _supabase
+        .from("POSAO_KORISNICI_MASINE")
+        .insert(payload);
+
+    btn.disabled = false;
+
+    if (error) {
+        poruka.textContent = "Greška pri čuvanju: " + error.message;
+        return;
+    }
+
+    poruka.textContent = "Mašina je sačuvana i povezana sa vašom firmom.";
+    event.target.reset();
+    await ucitajMasine();
+}
+
+async function obrisiMasinu(id) {
+    const { error } = await _supabase
+        .from("POSAO_KORISNICI_MASINE")
+        .delete()
+        .eq("id", id)
+        .eq("auth_user_id", trenutniKorisnik.id);
+
+    if (error) {
+        alert("Greška pri brisanju: " + error.message);
+        return;
+    }
+
+    await ucitajMasine();
+}
+
+document.addEventListener("DOMContentLoaded", init);
+</script>
+
+</body>
+</html>
