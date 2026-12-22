@@ -338,7 +338,7 @@ async function init() {
     const { data: sessionData, error: sessionError } = await _supabase.auth.getSession();
     const user = sessionData?.session?.user || null;
 
-    if (sessionError || !user) {
+    if (sessionError || !user || !user.email) {
         statusEl.textContent = "Niste prijavljeni.";
         blokNeprijavljen.style.display = "block";
         return;
@@ -346,24 +346,25 @@ async function init() {
 
     trenutniKorisnik = user;
 
-    const { data: firma, error: firmaError } = await _supabase
+    let firma = null;
+    const { data: firmaData, error: firmaError } = await _supabase
         .from("POSAO_KORISNICI")
         .select("NAZIV_FIRME, DRZAVA_FIRME, GRAD_FIRME")
         .eq("AUTH_USER_ID", user.id)
         .maybeSingle();
 
-    if (firmaError) {
-        statusEl.textContent = "Greška pri učitavanju firme: " + firmaError.message;
-        return;
+    if (!firmaError) {
+        firma = firmaData;
     }
 
-    if (!firma?.NAZIV_FIRME) {
-        statusEl.textContent = "Profil firme u POSAO_KORISNICI nije pronađen. Prvo popunite podatke o firmi.";
-        return;
+    if (firma?.NAZIV_FIRME) {
+        const lokacija = [firma.DRZAVA_FIRME, firma.GRAD_FIRME].filter(Boolean).join(", ");
+        nazivFirmeEl.textContent = lokacija ? `${firma.NAZIV_FIRME} (${lokacija})` : firma.NAZIV_FIRME;
+    } else {
+        const lokacija = [firma?.DRZAVA_FIRME, firma?.GRAD_FIRME].filter(Boolean).join(", ");
+        nazivFirmeEl.textContent = lokacija ? `${user.email} (${lokacija})` : user.email;
     }
 
-    const lokacija = [firma.DRZAVA_FIRME, firma.GRAD_FIRME].filter(Boolean).join(", ");
-    nazivFirmeEl.textContent = lokacija ? `${firma.NAZIV_FIRME} (${lokacija})` : firma.NAZIV_FIRME;
     firmaBanner.style.display = "block";
     statusEl.textContent = `Prijavljeni ste kao: ${user.email}`;
 
