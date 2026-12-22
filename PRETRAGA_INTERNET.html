@@ -1538,16 +1538,14 @@ async function PRETRAGA_GLAVNA(faza = 'pocetak') {
         // PROVJERA PRIJAVLJENOG KORISNIKA
         // --------------------------------------
 
-      const { data: sessionData } = await _supabase.auth.getSession();
+const { data: sessionData } = await _supabase.auth.getSession();
 const user = sessionData?.session?.user || null;
 
 korisnikMail = user?.email || '';
 const korisnikID = user?.id || null;
 
+console.log("ID korisnika (null za gosta):", korisnikID);
 
-        korisnikMail = user.email || korisnikMail;
-
-const korisnikID = user.id;
 
 console.log("ID prijavljenog korisnika:", korisnikID);
         
