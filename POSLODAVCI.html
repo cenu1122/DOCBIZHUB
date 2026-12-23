@@ -143,6 +143,44 @@ nav a:hover{background:#24577e}
     font-weight:bold;
 }
 
+/* STRUČNI SARADNICI I INSTRUKTORI */
+
+.instructors-section{
+    margin-top:45px;
+}
+
+.instructors-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+    gap:18px;
+}
+
+.instructor-card{
+    background:white;
+    padding:24px;
+    border-radius:10px;
+    box-shadow:0 3px 12px #00000012;
+    border-top:4px solid #176b87;
+    text-align:center;
+    transition:transform .2s,box-shadow .2s;
+}
+
+.instructor-card:hover{
+    transform:translateY(-3px);
+    box-shadow:0 6px 18px #00000018;
+}
+
+.instructor-card h3{
+    color:#12395c;
+    margin-bottom:10px;
+    font-size:19px;
+}
+
+.instructor-card p{
+    color:#596579;
+    font-size:14px;
+}
+
 .form-section{
     background:white;
     padding:28px;
@@ -253,6 +291,7 @@ footer{
     .hero h1{font-size:27px}
     .form-grid{grid-template-columns:1fr}
     .form-group.full{grid-column:auto}
+    .section-title{font-size:24px}
 }
 </style>
 </head>
@@ -340,6 +379,47 @@ footer{
 
     </div>
 
+    <!-- STRUČNI SARADNICI I INSTRUKTORI -->
+
+    <section class="instructors-section">
+
+        <h2 class="section-title" data-t="instructorsTitle">
+            Naši stručni saradnici i instruktori
+        </h2>
+
+        <div class="instructors-grid">
+
+            <div class="instructor-card">
+                <h3>CAMIL Omerović</h3>
+                <p data-t="instructorCamil">
+                    Poslodavac s iskustvom na mnogim svjetskim projektima.
+                </p>
+            </div>
+
+            <div class="instructor-card">
+                <h3>Džemal Aljukić</h3>
+                <p data-t="instructorDzemal">
+                    Profesionalnu karijeru završio u Institutu za zavarivanje u Tuzli.
+                </p>
+            </div>
+
+            <div class="instructor-card">
+                <h3>Zihnija Mahovkić</h3>
+                <p data-t="instructorZihnija">
+                    General Foreman za GVA sistem; prethodno radio u firmi KBR u BiH.
+                </p>
+            </div>
+
+            <div class="instructor-card">
+                <h3>Nusret Halilković</h3>
+                <p data-t="instructorNusret">
+                    Inženjer mašinstva i vlasnik DOCBIZHUB-a, s iskustvom u struci.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
     <section class="form-section">
         <h2 data-t="requestTitle">Zatražite obuku za svoje radnike</h2>
 
@@ -417,158 +497,497 @@ footer{
 
 <script>
 const translations = {
+
 bs:{
-home:"Početna",workers:"Radnici",profile:"Moj profil",ads:"Oglasi za radnike",training:"Obuka",contact:"Kontakt",
-heroTitle:"Dobro došli, poslodavci!",heroText:"Pronađite kvalifikovane radnike, pregledajte oglase i pronađite odgovarajuće programe stručnog osposobljavanja.",
-quickTitle:"Brzi pristup",trainingTitle:"Programi stručnog osposobljavanja",
-locksmith:"Bravar / metalac",locksmithDesc:"Stručno osposobljavanje za obradu metala, montažu i rad u metalnoj industriji.",
-welder:"Varioc",welderDesc:"Obuka za zavarivanje, rad sa metalnim konstrukcijama i sigurnosne procedure.",
-pipefitter:"Cjevar",pipefitterDesc:"Obuka za montažu, instalaciju i održavanje cjevovodnih sistema.",
-electrician:"Električar",electricianDesc:"Osposobljavanje za elektroinstalacije, održavanje i sigurnost na radu.",
-climate:"Klima-majstor",climateDesc:"Obuka za montažu, servisiranje i održavanje klima-uređaja i ventilacije.",
-german:"Njemački jezik",germanDesc:"Kursevi njemačkog jezika od početnog do naprednog nivoa A1–B2.",
+home:"Početna",
+workers:"Radnici",
+profile:"Moj profil",
+ads:"Oglasi za radnike",
+training:"Obuka",
+contact:"Kontakt",
+
+heroTitle:"Dobro došli, poslodavci!",
+heroText:"Pronađite kvalifikovane radnike, pregledajte oglase i pronađite odgovarajuće programe stručnog osposobljavanja.",
+
+quickTitle:"Brzi pristup",
+trainingTitle:"Programi stručnog osposobljavanja",
+
+locksmith:"Bravar / metalac",
+locksmithDesc:"Stručno osposobljavanje za obradu metala, montažu i rad u metalnoj industriji.",
+
+welder:"Varioc",
+welderDesc:"Obuka za zavarivanje, rad sa metalnim konstrukcijama i sigurnosne procedure.",
+
+pipefitter:"Cjevar",
+pipefitterDesc:"Obuka za montažu, instalaciju i održavanje cjevovodnih sistema.",
+
+electrician:"Električar",
+electricianDesc:"Osposobljavanje za elektroinstalacije, održavanje i sigurnost na radu.",
+
+climate:"Klima-majstor",
+climateDesc:"Obuka za montažu, servisiranje i održavanje klima-uređaja i ventilacije.",
+
+german:"Njemački jezik",
+germanDesc:"Kursevi njemačkog jezika od početnog do naprednog nivoa A1–B2.",
+
 languageA2:"Uz obuku: njemački ili drugi jezik – nivo A2.",
 languageChoice:"Jezik uz obuku",
-requestTitle:"Zatražite obuku za svoje radnike",company:"Naziv firme",contactPerson:"Kontakt osoba",email:"E-mail",phone:"Telefon",chooseTraining:"Odaberite željenu obuku",message:"Dodatne informacije",sendRequest:"Pošalji zahtjev za obuku",
-jobTitle:"Oglasi za posao",jobInfo:"Pregledajte stranicu s oglasima za posao i koristite postojeći sistem za objavu oglasa.",viewAds:"Otvori stranicu oglasa",
+
+instructorsTitle:"Naši stručni saradnici i instruktori",
+instructorCamil:"Poslodavac s iskustvom na mnogim svjetskim projektima.",
+instructorDzemal:"Profesionalnu karijeru završio u Institutu za zavarivanje u Tuzli.",
+instructorZihnija:"General Foreman za GVA sistem; prethodno radio u firmi KBR u BiH.",
+instructorNusret:"Inženjer mašinstva i vlasnik DOCBIZHUB-a, s iskustvom u struci.",
+
+requestTitle:"Zatražite obuku za svoje radnike",
+company:"Naziv firme",
+contactPerson:"Kontakt osoba",
+email:"E-mail",
+phone:"Telefon",
+chooseTraining:"Odaberite željenu obuku",
+message:"Dodatne informacije",
+sendRequest:"Pošalji zahtjev za obuku",
+
+jobTitle:"Oglasi za posao",
+jobInfo:"Pregledajte stranicu s oglasima za posao i koristite postojeći sistem za objavu oglasa.",
+viewAds:"Otvori stranicu oglasa",
+
 footerText:"Povezujemo poslodavce i radnike.",
+
 selectTrainingError:"Molimo odaberite najmanje jednu obuku.",
 trainingNotice:"Ovaj formular trenutno nije povezan sa sistemom za slanje zahtjeva. Za dogovor o obuci kontaktirajte nas putem kontakt stranice."
 },
+
 en:{
-home:"Home",workers:"Workers",profile:"My profile",ads:"Jobs for workers",training:"Training",contact:"Contact",
-heroTitle:"Welcome, employers!",heroText:"Find qualified workers, browse job advertisements and discover suitable professional training programmes.",
-quickTitle:"Quick access",trainingTitle:"Professional training programmes",
-locksmith:"Locksmith / Metalworker",locksmithDesc:"Professional training in metalworking, assembly and the metal industry.",
-welder:"Welder",welderDesc:"Training in welding, metal structures and workplace safety procedures.",
-pipefitter:"Pipefitter",pipefitterDesc:"Training in the installation, assembly and maintenance of piping systems.",
-electrician:"Electrician",electricianDesc:"Training in electrical installations, maintenance and workplace safety.",
-climate:"HVAC Technician",climateDesc:"Training in the installation, servicing and maintenance of air conditioning and ventilation systems.",
-german:"German language",germanDesc:"German language courses from beginner to advanced levels A1–B2.",
+home:"Home",
+workers:"Workers",
+profile:"My profile",
+ads:"Jobs for workers",
+training:"Training",
+contact:"Contact",
+
+heroTitle:"Welcome, employers!",
+heroText:"Find qualified workers, browse job advertisements and discover suitable professional training programmes.",
+
+quickTitle:"Quick access",
+trainingTitle:"Professional training programmes",
+
+locksmith:"Locksmith / Metalworker",
+locksmithDesc:"Professional training in metalworking, assembly and the metal industry.",
+
+welder:"Welder",
+welderDesc:"Training in welding, metal structures and workplace safety procedures.",
+
+pipefitter:"Pipefitter",
+pipefitterDesc:"Training in the installation, assembly and maintenance of piping systems.",
+
+electrician:"Electrician",
+electricianDesc:"Training in electrical installations, maintenance and workplace safety.",
+
+climate:"HVAC Technician",
+climateDesc:"Training in the installation, servicing and maintenance of air conditioning and ventilation systems.",
+
+german:"German language",
+germanDesc:"German language courses from beginner to advanced levels A1–B2.",
+
 languageA2:"Included with training: German or another language – A2 level.",
 languageChoice:"Language with training",
-requestTitle:"Request training for your employees",company:"Company name",contactPerson:"Contact person",email:"Email",phone:"Phone",chooseTraining:"Choose the desired training",message:"Additional information",sendRequest:"Send training request",
-jobTitle:"Job advertisements",jobInfo:"Visit the job advertisements page and use the existing job publication system.",viewAds:"Open job advertisements",
+
+instructorsTitle:"Our Professional Associates and Instructors",
+instructorCamil:"Employer with experience on numerous international projects.",
+instructorDzemal:"Completed his professional career at the Welding Institute in Tuzla.",
+instructorZihnija:"General Foreman for the GVA system; previously worked at KBR in Bosnia and Herzegovina.",
+instructorNusret:"Mechanical engineer and owner of DOCBIZHUB, with professional experience in the field.",
+
+requestTitle:"Request training for your employees",
+company:"Company name",
+contactPerson:"Contact person",
+email:"Email",
+phone:"Phone",
+chooseTraining:"Choose the desired training",
+message:"Additional information",
+sendRequest:"Send training request",
+
+jobTitle:"Job advertisements",
+jobInfo:"Visit the job advertisements page and use the existing job publication system.",
+viewAds:"Open job advertisements",
+
 footerText:"Connecting employers and workers.",
+
 selectTrainingError:"Please select at least one training programme.",
 trainingNotice:"This form is not currently connected to a request submission system. Please contact us through the contact page to arrange training."
 },
+
 de:{
-home:"Startseite",workers:"Arbeitnehmer",profile:"Mein Profil",ads:"Stellenangebote",training:"Schulungen",contact:"Kontakt",
-heroTitle:"Willkommen, Arbeitgeber!",heroText:"Finden Sie qualifizierte Arbeitskräfte, sehen Sie Stellenangebote an und entdecken Sie passende Weiterbildungsprogramme.",
-quickTitle:"Schnellzugriff",trainingTitle:"Berufliche Weiterbildungsprogramme",
-locksmith:"Schlosser / Metallbauer",locksmithDesc:"Berufliche Ausbildung in Metallbearbeitung, Montage und Metallindustrie.",
-welder:"Schweißer",welderDesc:"Schulung im Schweißen, Metallbau und Arbeitsschutz.",
-pipefitter:"Rohrleitungsbauer",pipefitterDesc:"Schulung zur Montage, Installation und Wartung von Rohrleitungssystemen.",
-electrician:"Elektriker",electricianDesc:"Ausbildung in Elektroinstallationen, Wartung und Arbeitssicherheit.",
-climate:"Klimatechniker",climateDesc:"Schulung zur Montage, Wartung und Reparatur von Klima- und Lüftungsanlagen.",
-german:"Deutsch",germanDesc:"Deutschkurse vom Anfänger- bis zum fortgeschrittenen Niveau A1–B2.",
+home:"Startseite",
+workers:"Arbeitnehmer",
+profile:"Mein Profil",
+ads:"Stellenangebote",
+training:"Schulungen",
+contact:"Kontakt",
+
+heroTitle:"Willkommen, Arbeitgeber!",
+heroText:"Finden Sie qualifizierte Arbeitskräfte, sehen Sie Stellenangebote an und entdecken Sie passende Weiterbildungsprogramme.",
+
+quickTitle:"Schnellzugriff",
+trainingTitle:"Berufliche Weiterbildungsprogramme",
+
+locksmith:"Schlosser / Metallbauer",
+locksmithDesc:"Berufliche Ausbildung in Metallbearbeitung, Montage und Metallindustrie.",
+
+welder:"Schweißer",
+welderDesc:"Schulung im Schweißen, Metallbau und Arbeitsschutz.",
+
+pipefitter:"Rohrleitungsbauer",
+pipefitterDesc:"Schulung zur Montage, Installation und Wartung von Rohrleitungssystemen.",
+
+electrician:"Elektriker",
+electricianDesc:"Ausbildung in Elektroinstallationen, Wartung und Arbeitssicherheit.",
+
+climate:"Klimatechniker",
+climateDesc:"Schulung zur Montage, Wartung und Reparatur von Klima- und Lüftungsanlagen.",
+
+german:"Deutsch",
+germanDesc:"Deutschkurse vom Anfänger- bis zum fortgeschrittenen Niveau A1–B2.",
+
 languageA2:"Zusätzlich zur Ausbildung: Deutsch oder eine andere Sprache – Niveau A2.",
 languageChoice:"Sprache zur Ausbildung",
-requestTitle:"Schulung für Ihre Mitarbeiter anfragen",company:"Firmenname",contactPerson:"Ansprechpartner",email:"E-Mail",phone:"Telefon",chooseTraining:"Gewünschte Schulung auswählen",message:"Zusätzliche Informationen",sendRequest:"Schulungsanfrage senden",
-jobTitle:"Stellenangebote",jobInfo:"Besuchen Sie die Seite mit Stellenangeboten und nutzen Sie das bestehende Veröffentlichungssystem.",viewAds:"Stellenangebote öffnen",
+
+instructorsTitle:"Unsere Fachkräfte und Ausbilder",
+instructorCamil:"Arbeitgeber mit Erfahrung bei zahlreichen internationalen Projekten.",
+instructorDzemal:"Beendete seine berufliche Laufbahn am Schweißinstitut in Tuzla.",
+instructorZihnija:"General Foreman für das GVA-System; zuvor bei KBR in Bosnien und Herzegowina tätig.",
+instructorNusret:"Maschinenbauingenieur und Inhaber von DOCBIZHUB mit Berufserfahrung.",
+
+requestTitle:"Schulung für Ihre Mitarbeiter anfragen",
+company:"Firmenname",
+contactPerson:"Ansprechpartner",
+email:"E-Mail",
+phone:"Telefon",
+chooseTraining:"Gewünschte Schulung auswählen",
+message:"Zusätzliche Informationen",
+sendRequest:"Schulungsanfrage senden",
+
+jobTitle:"Stellenangebote",
+jobInfo:"Besuchen Sie die Seite mit Stellenangeboten und nutzen Sie das bestehende Veröffentlichungssystem.",
+viewAds:"Stellenangebote öffnen",
+
 footerText:"Wir verbinden Arbeitgeber und Arbeitnehmer.",
+
 selectTrainingError:"Bitte wählen Sie mindestens ein Schulungsprogramm aus.",
 trainingNotice:"Dieses Formular ist derzeit nicht mit einem Anfragesystem verbunden. Bitte kontaktieren Sie uns über die Kontaktseite."
 },
+
 fr:{
-home:"Accueil",workers:"Travailleurs",profile:"Mon profil",ads:"Offres d'emploi",training:"Formation",contact:"Contact",
-heroTitle:"Bienvenue aux employeurs !",heroText:"Trouvez des travailleurs qualifiés, consultez les offres d'emploi et découvrez des programmes de formation professionnelle adaptés.",
-quickTitle:"Accès rapide",trainingTitle:"Programmes de formation professionnelle",
-locksmith:"Serrurier / métallier",locksmithDesc:"Formation professionnelle en métallurgie, assemblage et industrie métallurgique.",
-welder:"Soudeur",welderDesc:"Formation au soudage, aux structures métalliques et aux procédures de sécurité.",
-pipefitter:"Tuyauteur",pipefitterDesc:"Formation à l'installation, au montage et à l'entretien des systèmes de tuyauterie.",
-electrician:"Électricien",electricianDesc:"Formation aux installations électriques, à la maintenance et à la sécurité au travail.",
-climate:"Technicien en climatisation",climateDesc:"Formation à l'installation, à l'entretien et à la réparation des systèmes de climatisation et de ventilation.",
-german:"Langue allemande",germanDesc:"Cours d'allemand du niveau débutant au niveau avancé A1–B2.",
+home:"Accueil",
+workers:"Travailleurs",
+profile:"Mon profil",
+ads:"Offres d'emploi",
+training:"Formation",
+contact:"Contact",
+
+heroTitle:"Bienvenue aux employeurs !",
+heroText:"Trouvez des travailleurs qualifiés, consultez les offres d'emploi et découvrez des programmes de formation professionnelle adaptés.",
+
+quickTitle:"Accès rapide",
+trainingTitle:"Programmes de formation professionnelle",
+
+locksmith:"Serrurier / métallier",
+locksmithDesc:"Formation professionnelle en métallurgie, assemblage et industrie métallurgique.",
+
+welder:"Soudeur",
+welderDesc:"Formation au soudage, aux structures métalliques et aux procédures de sécurité.",
+
+pipefitter:"Tuyauteur",
+pipefitterDesc:"Formation à l'installation, au montage et à l'entretien des systèmes de tuyauterie.",
+
+electrician:"Électricien",
+electricianDesc:"Formation aux installations électriques, à la maintenance et à la sécurité au travail.",
+
+climate:"Technicien en climatisation",
+climateDesc:"Formation à l'installation, à l'entretien et à la réparation des systèmes de climatisation et de ventilation.",
+
+german:"Langue allemande",
+germanDesc:"Cours d'allemand du niveau débutant au niveau avancé A1–B2.",
+
 languageA2:"Avec la formation : allemand ou une autre langue – niveau A2.",
 languageChoice:"Langue avec la formation",
-requestTitle:"Demandez une formation pour vos employés",company:"Nom de l'entreprise",contactPerson:"Personne de contact",email:"E-mail",phone:"Téléphone",chooseTraining:"Choisissez la formation souhaitée",message:"Informations supplémentaires",sendRequest:"Envoyer la demande de formation",
-jobTitle:"Offres d'emploi",jobInfo:"Consultez la page des offres d'emploi et utilisez le système de publication existant.",viewAds:"Voir les offres d'emploi",
+
+instructorsTitle:"Nos collaborateurs spécialisés et formateurs",
+instructorCamil:"Employeur ayant de l'expérience sur de nombreux projets internationaux.",
+instructorDzemal:"A terminé sa carrière professionnelle à l'Institut de soudage de Tuzla.",
+instructorZihnija:"General Foreman pour le système GVA ; a auparavant travaillé chez KBR en Bosnie-Herzégovine.",
+instructorNusret:"Ingénieur en mécanique et propriétaire de DOCBIZHUB, avec une expérience professionnelle dans son domaine.",
+
+requestTitle:"Demandez une formation pour vos employés",
+company:"Nom de l'entreprise",
+contactPerson:"Personne de contact",
+email:"E-mail",
+phone:"Téléphone",
+chooseTraining:"Choisissez la formation souhaitée",
+message:"Informations supplémentaires",
+sendRequest:"Envoyer la demande de formation",
+
+jobTitle:"Offres d'emploi",
+jobInfo:"Consultez la page des offres d'emploi et utilisez le système de publication existant.",
+viewAds:"Voir les offres d'emploi",
+
 footerText:"Nous mettons en relation employeurs et travailleurs.",
+
 selectTrainingError:"Veuillez sélectionner au moins une formation.",
 trainingNotice:"Ce formulaire n'est pas actuellement connecté à un système d'envoi. Veuillez nous contacter via la page de contact."
 },
+
 nl:{
-home:"Home",workers:"Werknemers",profile:"Mijn profiel",ads:"Vacatures",training:"Opleiding",contact:"Contact",
-heroTitle:"Welkom werkgevers!",heroText:"Vind gekwalificeerde werknemers, bekijk vacatures en ontdek geschikte beroepsopleidingen.",
-quickTitle:"Snelle toegang",trainingTitle:"Beroepsopleidingen",
-locksmith:"Slotenmaker / Metaalbewerker",locksmithDesc:"Beroepsopleiding in metaalbewerking, montage en de metaalindustrie.",
-welder:"Lasser",welderDesc:"Opleiding in lassen, metaalconstructies en veiligheidsprocedures.",
-pipefitter:"Pijpfitter",pipefitterDesc:"Opleiding in montage, installatie en onderhoud van leidingsystemen.",
-electrician:"Elektricien",electricianDesc:"Opleiding in elektrische installaties, onderhoud en veiligheid op het werk.",
-climate:"Airco-technicus",climateDesc:"Opleiding in installatie, onderhoud en reparatie van airconditioning en ventilatie.",
-german:"Duitse taal",germanDesc:"Duitse taalcursussen van beginnersniveau tot gevorderd niveau A1–B2.",
+home:"Home",
+workers:"Werknemers",
+profile:"Mijn profiel",
+ads:"Vacatures",
+training:"Opleiding",
+contact:"Contact",
+
+heroTitle:"Welkom werkgevers!",
+heroText:"Vind gekwalificeerde werknemers, bekijk vacatures en ontdek geschikte beroepsopleidingen.",
+
+quickTitle:"Snelle toegang",
+trainingTitle:"Beroepsopleidingen",
+
+locksmith:"Slotenmaker / Metaalbewerker",
+locksmithDesc:"Beroepsopleiding in metaalbewerking, montage en de metaalindustrie.",
+
+welder:"Lasser",
+welderDesc:"Opleiding in lassen, metaalconstructies en veiligheidsprocedures.",
+
+pipefitter:"Pijpfitter",
+pipefitterDesc:"Opleiding in montage, installatie en onderhoud van leidingsystemen.",
+
+electrician:"Elektricien",
+electricianDesc:"Opleiding in elektrische installaties, onderhoud en veiligheid op het werk.",
+
+climate:"Airco-technicus",
+climateDesc:"Opleiding in installatie, onderhoud en reparatie van airconditioning en ventilatie.",
+
+german:"Duitse taal",
+germanDesc:"Duitse taalcursussen van beginnersniveau tot gevorderd niveau A1–B2.",
+
 languageA2:"Bij de opleiding: Duits of een andere taal – niveau A2.",
 languageChoice:"Taal bij de opleiding",
-requestTitle:"Vraag een opleiding aan voor uw werknemers",company:"Bedrijfsnaam",contactPerson:"Contactpersoon",email:"E-mail",phone:"Telefoon",chooseTraining:"Kies de gewenste opleiding",message:"Extra informatie",sendRequest:"Opleidingsaanvraag versturen",
-jobTitle:"Vacatures",jobInfo:"Bekijk de vacaturepagina en gebruik het bestaande systeem om vacatures te publiceren.",viewAds:"Bekijk vacatures",
+
+instructorsTitle:"Onze deskundige medewerkers en instructeurs",
+instructorCamil:"Werkgever met ervaring op talrijke internationale projecten.",
+instructorDzemal:"Heeft zijn professionele loopbaan afgesloten bij het Lasinstituut in Tuzla.",
+instructorZihnija:"General Foreman voor het GVA-systeem; werkte eerder bij KBR in Bosnië en Herzegovina.",
+instructorNusret:"Werktuigbouwkundig ingenieur en eigenaar van DOCBIZHUB, met beroepservaring.",
+
+requestTitle:"Vraag een opleiding aan voor uw werknemers",
+company:"Bedrijfsnaam",
+contactPerson:"Contactpersoon",
+email:"E-mail",
+phone:"Telefoon",
+chooseTraining:"Kies de gewenste opleiding",
+message:"Extra informatie",
+sendRequest:"Opleidingsaanvraag versturen",
+
+jobTitle:"Vacatures",
+jobInfo:"Bekijk de vacaturepagina en gebruik het bestaande systeem om vacatures te publiceren.",
+viewAds:"Bekijk vacatures",
+
 footerText:"Wij verbinden werkgevers en werknemers.",
+
 selectTrainingError:"Selecteer minstens één opleiding.",
 trainingNotice:"Dit formulier is momenteel niet gekoppeld aan een verzendsysteem. Neem contact met ons op via de contactpagina."
 },
+
 "nl-be":{
-home:"Startpagina",workers:"Werknemers",profile:"Mijn profiel",ads:"Vacatures",training:"Opleiding",contact:"Contact",
-heroTitle:"Welkom werkgevers!",heroText:"Vind gekwalificeerde werknemers, bekijk vacatures en ontdek geschikte beroepsopleidingen.",
-quickTitle:"Snel naar",trainingTitle:"Beroepsopleidingen",
-locksmith:"Slotenmaker / Metaalbewerker",locksmithDesc:"Beroepsopleiding in metaalbewerking, montage en de metaalindustrie.",
-welder:"Lasser",welderDesc:"Opleiding in lassen, metaalconstructies en veiligheidsprocedures.",
-pipefitter:"Pijpfitter",pipefitterDesc:"Opleiding in montage, installatie en onderhoud van leidingsystemen.",
-electrician:"Elektricien",electricianDesc:"Opleiding in elektrische installaties, onderhoud en veiligheid op het werk.",
-climate:"Airco-technicus",climateDesc:"Opleiding in installatie, onderhoud en herstelling van airconditioning en ventilatie.",
-german:"Duitse taal",germanDesc:"Duitse taalcursussen van beginnersniveau tot gevorderd niveau A1–B2.",
+home:"Startpagina",
+workers:"Werknemers",
+profile:"Mijn profiel",
+ads:"Vacatures",
+training:"Opleiding",
+contact:"Contact",
+
+heroTitle:"Welkom werkgevers!",
+heroText:"Vind gekwalificeerde werknemers, bekijk vacatures en ontdek geschikte beroepsopleidingen.",
+
+quickTitle:"Snel naar",
+trainingTitle:"Beroepsopleidingen",
+
+locksmith:"Slotenmaker / Metaalbewerker",
+locksmithDesc:"Beroepsopleiding in metaalbewerking, montage en de metaalindustrie.",
+
+welder:"Lasser",
+welderDesc:"Opleiding in lassen, metaalconstructies en veiligheidsprocedures.",
+
+pipefitter:"Pijpfitter",
+pipefitterDesc:"Opleiding in montage, installatie en onderhoud van leidingsystemen.",
+
+electrician:"Elektricien",
+electricianDesc:"Opleiding in elektrische installaties, onderhoud en veiligheid op het werk.",
+
+climate:"Airco-technicus",
+climateDesc:"Opleiding in installatie, onderhoud en herstelling van airconditioning en ventilatie.",
+
+german:"Duitse taal",
+germanDesc:"Duitse taalcursussen van beginnersniveau tot gevorderd niveau A1–B2.",
+
 languageA2:"Bij de opleiding: Duits of een andere taal – niveau A2.",
 languageChoice:"Taal bij de opleiding",
-requestTitle:"Vraag een opleiding aan voor uw werknemers",company:"Bedrijfsnaam",contactPerson:"Contactpersoon",email:"E-mail",phone:"Telefoon",chooseTraining:"Kies de gewenste opleiding",message:"Bijkomende informatie",sendRequest:"Opleidingsaanvraag versturen",
-jobTitle:"Vacatures",jobInfo:"Bekijk de vacaturepagina en gebruik het bestaande systeem om vacatures te publiceren.",viewAds:"Bekijk vacatures",
+
+instructorsTitle:"Onze deskundige medewerkers en instructeurs",
+instructorCamil:"Werkgever met ervaring op talrijke internationale projecten.",
+instructorDzemal:"Heeft zijn professionele loopbaan afgesloten bij het Lasinstituut in Tuzla.",
+instructorZihnija:"General Foreman voor het GVA-systeem; werkte eerder bij KBR in Bosnië en Herzegovina.",
+instructorNusret:"Werktuigbouwkundig ingenieur en eigenaar van DOCBIZHUB, met beroepservaring.",
+
+requestTitle:"Vraag een opleiding aan voor uw werknemers",
+company:"Bedrijfsnaam",
+contactPerson:"Contactpersoon",
+email:"E-mail",
+phone:"Telefoon",
+chooseTraining:"Kies de gewenste opleiding",
+message:"Bijkomende informatie",
+sendRequest:"Opleidingsaanvraag versturen",
+
+jobTitle:"Vacatures",
+jobInfo:"Bekijk de vacaturepagina en gebruik het bestaande systeem om vacatures te publiceren.",
+viewAds:"Bekijk vacatures",
+
 footerText:"Wij verbinden werkgevers en werknemers.",
+
 selectTrainingError:"Selecteer minstens één opleiding.",
 trainingNotice:"Dit formulier is momenteel niet gekoppeld aan een verzendsysteem. Neem contact met ons op via de contactpagina."
 },
+
 "fr-be":{
-home:"Accueil",workers:"Travailleurs",profile:"Mon profil",ads:"Offres d'emploi",training:"Formation",contact:"Contact",
-heroTitle:"Bienvenue aux employeurs !",heroText:"Trouvez des travailleurs qualifiés, consultez les offres d'emploi et découvrez des formations professionnelles adaptées.",
-quickTitle:"Accès rapide",trainingTitle:"Formations professionnelles",
-locksmith:"Serrurier / métallier",locksmithDesc:"Formation professionnelle en métallurgie, assemblage et industrie métallurgique.",
-welder:"Soudeur",welderDesc:"Formation au soudage, aux structures métalliques et aux règles de sécurité.",
-pipefitter:"Tuyauteur",pipefitterDesc:"Formation à l'installation, au montage et à l'entretien des systèmes de tuyauterie.",
-electrician:"Électricien",electricianDesc:"Formation aux installations électriques, à la maintenance et à la sécurité au travail.",
-climate:"Technicien en climatisation",climateDesc:"Formation à l'installation, à l'entretien et à la réparation des systèmes de climatisation et de ventilation.",
-german:"Langue allemande",germanDesc:"Cours d'allemand du niveau débutant au niveau avancé A1–B2.",
+home:"Accueil",
+workers:"Travailleurs",
+profile:"Mon profil",
+ads:"Offres d'emploi",
+training:"Formation",
+contact:"Contact",
+
+heroTitle:"Bienvenue aux employeurs !",
+heroText:"Trouvez des travailleurs qualifiés, consultez les offres d'emploi et découvrez des formations professionnelles adaptées.",
+
+quickTitle:"Accès rapide",
+trainingTitle:"Formations professionnelles",
+
+locksmith:"Serrurier / métallier",
+locksmithDesc:"Formation professionnelle en métallurgie, assemblage et industrie métallurgique.",
+
+welder:"Soudeur",
+welderDesc:"Formation au soudage, aux structures métalliques et aux règles de sécurité.",
+
+pipefitter:"Tuyauteur",
+pipefitterDesc:"Formation à l'installation, au montage et à l'entretien des systèmes de tuyauterie.",
+
+electrician:"Électricien",
+electricianDesc:"Formation aux installations électriques, à la maintenance et à la sécurité au travail.",
+
+climate:"Technicien en climatisation",
+climateDesc:"Formation à l'installation, à l'entretien et à la réparation des systèmes de climatisation et de ventilation.",
+
+german:"Langue allemande",
+germanDesc:"Cours d'allemand du niveau débutant au niveau avancé A1–B2.",
+
 languageA2:"Avec la formation : allemand ou une autre langue – niveau A2.",
 languageChoice:"Langue avec la formation",
-requestTitle:"Demandez une formation pour vos travailleurs",company:"Nom de l'entreprise",contactPerson:"Personne de contact",email:"E-mail",phone:"Téléphone",chooseTraining:"Choisissez la formation souhaitée",message:"Informations complémentaires",sendRequest:"Envoyer la demande de formation",
-jobTitle:"Offres d'emploi",jobInfo:"Consultez la page des offres d'emploi et utilisez le système de publication existant.",viewAds:"Voir les offres d'emploi",
+
+instructorsTitle:"Nos collaborateurs spécialisés et formateurs",
+instructorCamil:"Employeur ayant de l'expérience sur de nombreux projets internationaux.",
+instructorDzemal:"A terminé sa carrière professionnelle à l'Institut de soudage de Tuzla.",
+instructorZihnija:"General Foreman pour le système GVA ; a auparavant travaillé chez KBR en Bosnie-Herzégovine.",
+instructorNusret:"Ingénieur en mécanique et propriétaire de DOCBIZHUB, avec une expérience professionnelle dans son domaine.",
+
+requestTitle:"Demandez une formation pour vos travailleurs",
+company:"Nom de l'entreprise",
+contactPerson:"Personne de contact",
+email:"E-mail",
+phone:"Téléphone",
+chooseTraining:"Choisissez la formation souhaitée",
+message:"Informations complémentaires",
+sendRequest:"Envoyer la demande de formation",
+
+jobTitle:"Offres d'emploi",
+jobInfo:"Consultez la page des offres d'emploi et utilisez le système de publication existant.",
+viewAds:"Voir les offres d'emploi",
+
 footerText:"Nous mettons en relation employeurs et travailleurs.",
+
 selectTrainingError:"Veuillez sélectionner au moins une formation.",
 trainingNotice:"Ce formulaire n'est pas actuellement connecté à un système d'envoi. Veuillez nous contacter via la page de contact."
 },
+
 it:{
-home:"Home",workers:"Lavoratori",profile:"Il mio profilo",ads:"Offerte di lavoro",training:"Formazione",contact:"Contatti",
-heroTitle:"Benvenuti, datori di lavoro!",heroText:"Trova lavoratori qualificati, consulta le offerte di lavoro e scopri programmi di formazione professionale adatti.",
-quickTitle:"Accesso rapido",trainingTitle:"Programmi di formazione professionale",
-locksmith:"Fabbro / Metalmeccanico",locksmithDesc:"Formazione professionale nella lavorazione dei metalli, nel montaggio e nell'industria metallurgica.",
-welder:"Saldatore",welderDesc:"Formazione nella saldatura, nelle strutture metalliche e nelle procedure di sicurezza.",
-pipefitter:"Tubista",pipefitterDesc:"Formazione nell'installazione, nel montaggio e nella manutenzione dei sistemi di tubazioni.",
-electrician:"Elettricista",electricianDesc:"Formazione negli impianti elettrici, nella manutenzione e nella sicurezza sul lavoro.",
-climate:"Tecnico di climatizzazione",climateDesc:"Formazione nell'installazione, nell'assistenza e nella manutenzione di impianti di climatizzazione e ventilazione.",
-german:"Lingua tedesca",germanDesc:"Corsi di tedesco dal livello principiante al livello avanzato A1–B2.",
+home:"Home",
+workers:"Lavoratori",
+profile:"Il mio profilo",
+ads:"Offerte di lavoro",
+training:"Formazione",
+contact:"Contatti",
+
+heroTitle:"Benvenuti, datori di lavoro!",
+heroText:"Trova lavoratori qualificati, consulta le offerte di lavoro e scopri programmi di formazione professionale adatti.",
+
+quickTitle:"Accesso rapido",
+trainingTitle:"Programmi di formazione professionale",
+
+locksmith:"Fabbro / Metalmeccanico",
+locksmithDesc:"Formazione professionale nella lavorazione dei metalli, nel montaggio e nell'industria metallurgica.",
+
+welder:"Saldatore",
+welderDesc:"Formazione nella saldatura, nelle strutture metalliche e nelle procedure di sicurezza.",
+
+pipefitter:"Tubista",
+pipefitterDesc:"Formazione nell'installazione, nel montaggio e nella manutenzione dei sistemi di tubazioni.",
+
+electrician:"Elettricista",
+electricianDesc:"Formazione negli impianti elettrici, nella manutenzione e nella sicurezza sul lavoro.",
+
+climate:"Tecnico di climatizzazione",
+climateDesc:"Formazione nell'installazione, nell'assistenza e nella manutenzione di impianti di climatizzazione e ventilazione.",
+
+german:"Lingua tedesca",
+germanDesc:"Corsi di tedesco dal livello principiante al livello avanzato A1–B2.",
+
 languageA2:"Con la formazione: tedesco o un'altra lingua – livello A2.",
 languageChoice:"Lingua insieme alla formazione",
-requestTitle:"Richiedi una formazione per i tuoi dipendenti",company:"Nome dell'azienda",contactPerson:"Persona di contatto",email:"E-mail",phone:"Telefono",chooseTraining:"Scegli la formazione desiderata",message:"Informazioni aggiuntive",sendRequest:"Invia richiesta di formazione",
-jobTitle:"Offerte di lavoro",jobInfo:"Consulta la pagina delle offerte di lavoro e utilizza il sistema di pubblicazione già disponibile.",viewAds:"Apri le offerte di lavoro",
+
+instructorsTitle:"I nostri collaboratori specializzati e istruttori",
+instructorCamil:"Datore di lavoro con esperienza in numerosi progetti internazionali.",
+instructorDzemal:"Ha concluso la sua carriera professionale presso l'Istituto di saldatura di Tuzla.",
+instructorZihnija:"General Foreman per il sistema GVA; in precedenza ha lavorato presso KBR in Bosnia-Erzegovina.",
+instructorNusret:"Ingegnere meccanico e proprietario di DOCBIZHUB, con esperienza professionale nel settore.",
+
+requestTitle:"Richiedi una formazione per i tuoi dipendenti",
+company:"Nome dell'azienda",
+contactPerson:"Persona di contatto",
+email:"E-mail",
+phone:"Telefono",
+chooseTraining:"Scegli la formazione desiderata",
+message:"Informazioni aggiuntive",
+sendRequest:"Invia richiesta di formazione",
+
+jobTitle:"Offerte di lavoro",
+jobInfo:"Consulta la pagina delle offerte di lavoro e utilizza il sistema di pubblicazione già disponibile.",
+viewAds:"Apri le offerte di lavoro",
+
 footerText:"Mettiamo in contatto datori di lavoro e lavoratori.",
+
 selectTrainingError:"Seleziona almeno un programma di formazione.",
 trainingNotice:"Questo modulo non è attualmente collegato a un sistema di invio. Contattaci tramite la pagina dei contatti."
 }
+
 };
 
 function setLanguage(lang){
     const dictionary=translations[lang]||translations.bs;
+
     document.documentElement.lang=lang;
 
     document.querySelectorAll("[data-t]").forEach(element=>{
         const key=element.dataset.t;
+
         if(dictionary[key]!==undefined){
             element.textContent=dictionary[key];
         }
@@ -588,13 +1007,12 @@ document.getElementById("trainingForm").addEventListener("submit",function(event
 
     const selected=document.querySelectorAll('input[name="training"]:checked');
 
+    const lang=languageSelect.value;
+
     if(selected.length===0){
-        const lang=languageSelect.value;
         alert(translations[lang].selectTrainingError);
         return;
     }
-
-    const lang=languageSelect.value;
 
     alert(translations[lang].trainingNotice);
 
