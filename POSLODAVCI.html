@@ -26,36 +26,39 @@ header {
     background: #102b46;
     color: white;
     width: 100%;
-    padding: 16px 3%;
+    padding: 12px 2%;
     display: flex;
-    flex-direction: column;
+    flex-direction: row;
     align-items: center;
-    justify-content: center;
-    gap: 14px;
+    justify-content: space-between;
+    gap: 12px;
 }
 
 .logo {
-    font-size: 25px;
+    font-size: 24px;
     font-weight: bold;
     letter-spacing: 1px;
     white-space: nowrap;
+    flex-shrink: 0;
 }
 
 header nav {
-    width: 100%;
+    flex: 1;
+    min-width: 0;
     display: flex;
-    flex-wrap: wrap;
+    flex-direction: row;
+    flex-wrap: nowrap;
     align-items: center;
-    justify-content: center;
-    gap: 8px;
+    justify-content: flex-end;
+    gap: 2px;
 }
 
 header nav a {
     color: white;
     text-decoration: none;
-    padding: 9px 12px;
+    padding: 8px 7px;
     border-radius: 6px;
-    font-size: 13px;
+    font-size: 12px;
     white-space: nowrap;
 }
 
@@ -64,13 +67,14 @@ header nav a:hover {
 }
 
 .language-select {
-    padding: 10px;
+    width: 125px;
+    min-width: 125px;
+    max-width: 125px;
+    padding: 9px 5px;
     border-radius: 6px;
     border: none;
     cursor: pointer;
-    min-width: 145px;
-    max-width: 100%;
-    font-size: 13px;
+    font-size: 12px;
     flex-shrink: 0;
 }
 
@@ -208,94 +212,6 @@ header nav a:hover {
     font-size: 14px;
 }
 
-/* FORMULAR */
-
-.form-section {
-    background: white;
-    padding: 28px;
-    border-radius: 10px;
-    margin-top: 35px;
-    box-shadow: 0 3px 12px #00000010;
-}
-
-.form-section h2 {
-    color: #12395c;
-    margin-bottom: 18px;
-}
-
-.form-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 15px;
-}
-
-.form-group {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-}
-
-.form-group.full {
-    grid-column: 1 / -1;
-}
-
-label {
-    font-weight: bold;
-    font-size: 14px;
-}
-
-input, select, textarea {
-    width: 100%;
-    padding: 12px;
-    border: 1px solid #cbd5e1;
-    border-radius: 6px;
-    font: inherit;
-    background: white;
-}
-
-textarea {
-    min-height: 110px;
-    resize: vertical;
-}
-
-.training-options {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-    gap: 10px;
-    margin: 10px 0;
-}
-
-.training-options label {
-    display: flex;
-    gap: 8px;
-    align-items: center;
-    background: #f3f6fa;
-    padding: 11px;
-    border-radius: 6px;
-    font-weight: normal;
-}
-
-.training-options input {
-    width: auto;
-}
-
-.submit-btn {
-    display: inline-block;
-    background: #176b87;
-    color: white;
-    border: 0;
-    border-radius: 6px;
-    padding: 13px 22px;
-    cursor: pointer;
-    font-weight: bold;
-    margin-top: 15px;
-    text-decoration: none;
-}
-
-.submit-btn:hover {
-    background: #102b46;
-}
-
 /* OGLASI */
 
 .publish-info {
@@ -317,6 +233,22 @@ textarea {
     margin-bottom: 18px;
 }
 
+.submit-btn {
+    display: inline-block;
+    background: #176b87;
+    color: white;
+    border: 0;
+    border-radius: 6px;
+    padding: 13px 22px;
+    cursor: pointer;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.submit-btn:hover {
+    background: #102b46;
+}
+
 /* FOOTER */
 
 footer {
@@ -327,25 +259,32 @@ footer {
     padding: 25px 15px;
 }
 
-/* TABLETI I MOBILNI TELEFONI */
+/* MANJI EKRANI */
 
-@media (max-width: 900px) {
-    header nav {
-        gap: 6px;
+@media (max-width: 1100px) {
+    header {
+        flex-wrap: wrap;
+        justify-content: center;
     }
 
-    header nav a {
-        font-size: 12px;
-        padding: 8px;
+    header nav {
+        flex: 1 1 100%;
+        justify-content: center;
+        flex-wrap: wrap;
     }
 }
 
+/* MOBILNI TELEFONI */
+
 @media (max-width: 650px) {
     header {
+        flex-direction: column;
         padding: 15px 10px;
+        gap: 10px;
     }
 
     header nav {
+        width: 100%;
         flex-direction: column;
         gap: 5px;
     }
@@ -357,9 +296,9 @@ footer {
     }
 
     .language-select {
-        width: 100%;
-        max-width: 250px;
-        margin-top: 8px;
+        width: 180px;
+        min-width: 180px;
+        max-width: 180px;
     }
 
     .hero {
@@ -374,19 +313,11 @@ footer {
         font-size: 16px;
     }
 
-    .form-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .form-group.full {
-        grid-column: auto;
-    }
-
     .section-title {
         font-size: 24px;
     }
 
-    .form-section {
+    .publish-info {
         padding: 20px;
     }
 }
@@ -405,18 +336,18 @@ footer {
         <a href="OGLASI_RANDICI_NEJMACKA.html" data-t="ads">Oglasi za radnike</a>
         <a href="OBUKA.html" data-t="training">Obuka</a>
         <a href="KONTAKT.html" data-t="contact">Kontakt</a>
-
-        <select class="language-select" id="languageSelect" aria-label="Izaberi jezik">
-            <option value="bs">Bosanski</option>
-            <option value="en">English</option>
-            <option value="de">Deutsch</option>
-            <option value="fr">Français</option>
-            <option value="nl">Nederlands</option>
-            <option value="nl-be">Nederlands (België)</option>
-            <option value="fr-be">Français (Belgique)</option>
-            <option value="it">Italiano</option>
-        </select>
     </nav>
+
+    <select class="language-select" id="languageSelect" aria-label="Izaberi jezik">
+        <option value="bs">Bosanski</option>
+        <option value="en">English</option>
+        <option value="de">Deutsch</option>
+        <option value="fr">Français</option>
+        <option value="nl">Nederlands</option>
+        <option value="nl-be">Nederlands (België)</option>
+        <option value="fr-be">Français (Belgique)</option>
+        <option value="it">Italiano</option>
+    </select>
 </header>
 
 <section class="hero">
@@ -517,70 +448,6 @@ footer {
         </div>
     </section>
 
-    <!-- ZAHTJEV ZA OBUKU -->
-
-    <section class="form-section">
-        <h2 data-t="requestTitle">Zatražite obuku za svoje radnike</h2>
-
-        <form id="trainingForm">
-            <div class="form-grid">
-
-                <div class="form-group">
-                    <label for="companyTraining" data-t="company">Naziv firme</label>
-                    <input id="companyTraining" required>
-                </div>
-
-                <div class="form-group">
-                    <label for="contactTraining" data-t="contactPerson">Kontakt osoba</label>
-                    <input id="contactTraining" required>
-                </div>
-
-                <div class="form-group">
-                    <label for="emailTraining" data-t="email">E-mail</label>
-                    <input id="emailTraining" type="email" required>
-                </div>
-
-                <div class="form-group">
-                    <label for="phoneTraining" data-t="phone">Telefon</label>
-                    <input id="phoneTraining">
-                </div>
-
-                <div class="form-group">
-                    <label for="languageTraining" data-t="languageChoice">Jezik uz obuku</label>
-                    <select id="languageTraining">
-                        <option value="Njemački A2">Njemački A2</option>
-                        <option value="Engleski A2">Engleski A2</option>
-                        <option value="Francuski A2">Francuski A2</option>
-                        <option value="Nizozemski A2">Nizozemski A2</option>
-                        <option value="Italijanski A2">Italijanski A2</option>
-                        <option value="Drugi jezik A2">Drugi jezik A2</option>
-                    </select>
-                </div>
-
-                <div class="form-group full">
-                    <label data-t="chooseTraining">Odaberite željenu obuku</label>
-
-                    <div class="training-options">
-                        <label><input type="checkbox" name="training" value="Bravar / metalac"> <span data-t="locksmith">Bravar / metalac</span></label>
-                        <label><input type="checkbox" name="training" value="Varioc"> <span data-t="welder">Varioc</span></label>
-                        <label><input type="checkbox" name="training" value="Cjevar"> <span data-t="pipefitter">Cjevar</span></label>
-                        <label><input type="checkbox" name="training" value="Električar"> <span data-t="electrician">Električar</span></label>
-                        <label><input type="checkbox" name="training" value="Klima-majstor"> <span data-t="climate">Klima-majstor</span></label>
-                        <label><input type="checkbox" name="training" value="Njemački jezik A1–B2"> <span data-t="german">Njemački jezik</span></label>
-                    </div>
-                </div>
-
-                <div class="form-group full">
-                    <label for="trainingMessage" data-t="message">Dodatne informacije</label>
-                    <textarea id="trainingMessage"></textarea>
-                </div>
-
-            </div>
-
-            <button class="submit-btn" type="submit" data-t="sendRequest">Pošalji zahtjev za obuku</button>
-        </form>
-    </section>
-
     <!-- OGLASI ZA POSAO -->
 
     <section class="publish-info">
@@ -632,7 +499,6 @@ german: "Njemački jezik",
 germanDesc: "Kursevi njemačkog jezika od početnog do naprednog nivoa A1–B2.",
 
 languageA2: "Uz obuku: njemački ili drugi jezik – nivo A2.",
-languageChoice: "Jezik uz obuku",
 
 instructorsTitle: "Naši stručni saradnici i instruktori",
 instructorCamil: "Poslodavac s iskustvom na mnogim svjetskim projektima.",
@@ -640,23 +506,11 @@ instructorDzemal: "Profesionalnu karijeru završio u Institutu za zavarivanje u 
 instructorZihnija: "General Foreman za HVAC sisteme; prethodno radio u firmi KBR u BiH.",
 instructorNusret: "Inženjer mašinstva i vlasnik DOCBIZHUB-a, s iskustvom u struci.",
 
-requestTitle: "Zatražite obuku za svoje radnike",
-company: "Naziv firme",
-contactPerson: "Kontakt osoba",
-email: "E-mail",
-phone: "Telefon",
-chooseTraining: "Odaberite željenu obuku",
-message: "Dodatne informacije",
-sendRequest: "Pošalji zahtjev za obuku",
-
 jobTitle: "Oglasi za posao",
 jobInfo: "Pregledajte stranicu s oglasima za posao i koristite postojeći sistem za objavu oglasa.",
 viewAds: "Otvori stranicu oglasa",
 
-footerText: "Povezujemo poslodavce i radnike.",
-
-selectTrainingError: "Molimo odaberite najmanje jednu obuku.",
-trainingNotice: "Ovaj formular trenutno nije povezan sa sistemom za slanje zahtjeva. Za dogovor o obuci kontaktirajte nas putem kontakt stranice."
+footerText: "Povezujemo poslodavce i radnike."
 },
 
 en: {
@@ -692,7 +546,6 @@ german: "German language",
 germanDesc: "German language courses from beginner to advanced levels A1–B2.",
 
 languageA2: "Included with training: German or another language – A2 level.",
-languageChoice: "Language with training",
 
 instructorsTitle: "Our Professional Associates and Instructors",
 instructorCamil: "Employer with experience on numerous international projects.",
@@ -700,23 +553,11 @@ instructorDzemal: "Completed his professional career at the Welding Institute in
 instructorZihnija: "General Foreman for HVAC systems; previously worked at KBR in Bosnia and Herzegovina.",
 instructorNusret: "Mechanical engineer and owner of DOCBIZHUB, with professional experience in the field.",
 
-requestTitle: "Request training for your employees",
-company: "Company name",
-contactPerson: "Contact person",
-email: "Email",
-phone: "Phone",
-chooseTraining: "Choose the desired training",
-message: "Additional information",
-sendRequest: "Send training request",
-
 jobTitle: "Job advertisements",
 jobInfo: "Visit the job advertisements page and use the existing job publication system.",
 viewAds: "Open job advertisements",
 
-footerText: "Connecting employers and workers.",
-
-selectTrainingError: "Please select at least one training programme.",
-trainingNotice: "This form is not currently connected to a request submission system. Please contact us through the contact page to arrange training."
+footerText: "Connecting employers and workers."
 },
 
 de: {
@@ -752,7 +593,6 @@ german: "Deutsch",
 germanDesc: "Deutschkurse vom Anfänger- bis zum fortgeschrittenen Niveau A1–B2.",
 
 languageA2: "Zusätzlich zur Ausbildung: Deutsch oder eine andere Sprache – Niveau A2.",
-languageChoice: "Sprache zur Ausbildung",
 
 instructorsTitle: "Unsere Fachkräfte und Ausbilder",
 instructorCamil: "Arbeitgeber mit Erfahrung bei zahlreichen internationalen Projekten.",
@@ -760,23 +600,11 @@ instructorDzemal: "Beendete seine berufliche Laufbahn am Schweißinstitut in Tuz
 instructorZihnija: "General Foreman für HVAC-Systeme; zuvor bei KBR in Bosnien und Herzegowina tätig.",
 instructorNusret: "Maschinenbauingenieur und Inhaber von DOCBIZHUB mit Berufserfahrung.",
 
-requestTitle: "Schulung für Ihre Mitarbeiter anfragen",
-company: "Firmenname",
-contactPerson: "Ansprechpartner",
-email: "E-Mail",
-phone: "Telefon",
-chooseTraining: "Gewünschte Schulung auswählen",
-message: "Zusätzliche Informationen",
-sendRequest: "Schulungsanfrage senden",
-
 jobTitle: "Stellenangebote",
 jobInfo: "Besuchen Sie die Seite mit Stellenangeboten und nutzen Sie das bestehende Veröffentlichungssystem.",
 viewAds: "Stellenangebote öffnen",
 
-footerText: "Wir verbinden Arbeitgeber und Arbeitnehmer.",
-
-selectTrainingError: "Bitte wählen Sie mindestens ein Schulungsprogramm aus.",
-trainingNotice: "Dieses Formular ist derzeit nicht mit einem Anfragesystem verbunden. Bitte kontaktieren Sie uns über die Kontaktseite."
+footerText: "Wir verbinden Arbeitgeber und Arbeitnehmer."
 },
 
 fr: {
@@ -812,7 +640,6 @@ german: "Langue allemande",
 germanDesc: "Cours d'allemand du niveau débutant au niveau avancé A1–B2.",
 
 languageA2: "Avec la formation : allemand ou une autre langue – niveau A2.",
-languageChoice: "Langue avec la formation",
 
 instructorsTitle: "Nos collaborateurs spécialisés et formateurs",
 instructorCamil: "Employeur ayant de l'expérience sur de nombreux projets internationaux.",
@@ -820,23 +647,11 @@ instructorDzemal: "A terminé sa carrière professionnelle à l'Institut de soud
 instructorZihnija: "General Foreman pour les systèmes HVAC ; a auparavant travaillé chez KBR en Bosnie-Herzégovine.",
 instructorNusret: "Ingénieur en mécanique et propriétaire de DOCBIZHUB, avec une expérience professionnelle dans son domaine.",
 
-requestTitle: "Demandez une formation pour vos employés",
-company: "Nom de l'entreprise",
-contactPerson: "Personne de contact",
-email: "E-mail",
-phone: "Téléphone",
-chooseTraining: "Choisissez la formation souhaitée",
-message: "Informations supplémentaires",
-sendRequest: "Envoyer la demande de formation",
-
 jobTitle: "Offres d'emploi",
 jobInfo: "Consultez la page des offres d'emploi et utilisez le système de publication existant.",
 viewAds: "Voir les offres d'emploi",
 
-footerText: "Nous mettons en relation employeurs et travailleurs.",
-
-selectTrainingError: "Veuillez sélectionner au moins une formation.",
-trainingNotice: "Ce formulaire n'est pas actuellement connecté à un système d'envoi. Veuillez nous contacter via la page de contact."
+footerText: "Nous mettons en relation employeurs et travailleurs."
 },
 
 nl: {
@@ -872,7 +687,6 @@ german: "Duitse taal",
 germanDesc: "Duitse taalcursussen van beginnersniveau tot gevorderd niveau A1–B2.",
 
 languageA2: "Bij de opleiding: Duits of een andere taal – niveau A2.",
-languageChoice: "Taal bij de opleiding",
 
 instructorsTitle: "Onze deskundige medewerkers en instructeurs",
 instructorCamil: "Werkgever met ervaring op talrijke internationale projecten.",
@@ -880,23 +694,11 @@ instructorDzemal: "Heeft zijn professionele loopbaan afgesloten bij het Lasinsti
 instructorZihnija: "General Foreman voor HVAC-systemen; werkte eerder bij KBR in Bosnië en Herzegovina.",
 instructorNusret: "Werktuigbouwkundig ingenieur en eigenaar van DOCBIZHUB, met beroepservaring.",
 
-requestTitle: "Vraag een opleiding aan voor uw werknemers",
-company: "Bedrijfsnaam",
-contactPerson: "Contactpersoon",
-email: "E-mail",
-phone: "Telefoon",
-chooseTraining: "Kies de gewenste opleiding",
-message: "Extra informatie",
-sendRequest: "Opleidingsaanvraag versturen",
-
 jobTitle: "Vacatures",
 jobInfo: "Bekijk de vacaturepagina en gebruik het bestaande systeem om vacatures te publiceren.",
 viewAds: "Bekijk vacatures",
 
-footerText: "Wij verbinden werkgevers en werknemers.",
-
-selectTrainingError: "Selecteer minstens één opleiding.",
-trainingNotice: "Dit formulier is momenteel niet gekoppeld aan een verzendsysteem. Neem contact met ons op via de contactpagina."
+footerText: "Wij verbinden werkgevers en werknemers."
 },
 
 "nl-be": {
@@ -932,7 +734,6 @@ german: "Duitse taal",
 germanDesc: "Duitse taalcursussen van beginnersniveau tot gevorderd niveau A1–B2.",
 
 languageA2: "Bij de opleiding: Duits of een andere taal – niveau A2.",
-languageChoice: "Taal bij de opleiding",
 
 instructorsTitle: "Onze deskundige medewerkers en instructeurs",
 instructorCamil: "Werkgever met ervaring op talrijke internationale projecten.",
@@ -940,23 +741,11 @@ instructorDzemal: "Heeft zijn professionele loopbaan afgesloten bij het Lasinsti
 instructorZihnija: "General Foreman voor HVAC-systemen; werkte eerder bij KBR in Bosnië en Herzegovina.",
 instructorNusret: "Werktuigbouwkundig ingenieur en eigenaar van DOCBIZHUB, met beroepservaring.",
 
-requestTitle: "Vraag een opleiding aan voor uw werknemers",
-company: "Bedrijfsnaam",
-contactPerson: "Contactpersoon",
-email: "E-mail",
-phone: "Telefoon",
-chooseTraining: "Kies de gewenste opleiding",
-message: "Bijkomende informatie",
-sendRequest: "Opleidingsaanvraag versturen",
-
 jobTitle: "Vacatures",
 jobInfo: "Bekijk de vacaturepagina en gebruik het bestaande systeem om vacatures te publiceren.",
 viewAds: "Bekijk vacatures",
 
-footerText: "Wij verbinden werkgevers en werknemers.",
-
-selectTrainingError: "Selecteer minstens één opleiding.",
-trainingNotice: "Dit formulier is momenteel niet gekoppeld aan een verzendsysteem. Neem contact met ons op via de contactpagina."
+footerText: "Wij verbinden werkgevers en werknemers."
 },
 
 "fr-be": {
@@ -992,7 +781,6 @@ german: "Langue allemande",
 germanDesc: "Cours d'allemand du niveau débutant au niveau avancé A1–B2.",
 
 languageA2: "Avec la formation : allemand ou une autre langue – niveau A2.",
-languageChoice: "Langue avec la formation",
 
 instructorsTitle: "Nos collaborateurs spécialisés et formateurs",
 instructorCamil: "Employeur ayant de l'expérience sur de nombreux projets internationaux.",
@@ -1000,23 +788,11 @@ instructorDzemal: "A terminé sa carrière professionnelle à l'Institut de soud
 instructorZihnija: "General Foreman pour les systèmes HVAC ; a auparavant travaillé chez KBR en Bosnie-Herzégovine.",
 instructorNusret: "Ingénieur en mécanique et propriétaire de DOCBIZHUB, avec une expérience professionnelle dans son domaine.",
 
-requestTitle: "Demandez une formation pour vos travailleurs",
-company: "Nom de l'entreprise",
-contactPerson: "Personne de contact",
-email: "E-mail",
-phone: "Téléphone",
-chooseTraining: "Choisissez la formation souhaitée",
-message: "Informations complémentaires",
-sendRequest: "Envoyer la demande de formation",
-
 jobTitle: "Offres d'emploi",
 jobInfo: "Consultez la page des offres d'emploi et utilisez le système de publication existant.",
 viewAds: "Voir les offres d'emploi",
 
-footerText: "Nous mettons en relation employeurs et travailleurs.",
-
-selectTrainingError: "Veuillez sélectionner au moins une formation.",
-trainingNotice: "Ce formulaire n'est pas actuellement connecté à un système d'envoi. Veuillez nous contacter via la page de contact."
+footerText: "Nous mettons en relation employeurs et travailleurs."
 },
 
 it: {
@@ -1052,7 +828,6 @@ german: "Lingua tedesca",
 germanDesc: "Corsi di tedesco dal livello principiante al livello avanzato A1–B2.",
 
 languageA2: "Con la formazione: tedesco o un'altra lingua – livello A2.",
-languageChoice: "Lingua insieme alla formazione",
 
 instructorsTitle: "I nostri collaboratori specializzati e istruttori",
 instructorCamil: "Datore di lavoro con esperienza in numerosi progetti internazionali.",
@@ -1060,23 +835,11 @@ instructorDzemal: "Ha concluso la sua carriera professionale presso l'Istituto d
 instructorZihnija: "General Foreman per i sistemi HVAC; in precedenza ha lavorato presso KBR in Bosnia-Erzegovina.",
 instructorNusret: "Ingegnere meccanico e proprietario di DOCBIZHUB, con esperienza professionale nel settore.",
 
-requestTitle: "Richiedi una formazione per i tuoi dipendenti",
-company: "Nome dell'azienda",
-contactPerson: "Persona di contatto",
-email: "E-mail",
-phone: "Telefono",
-chooseTraining: "Scegli la formazione desiderata",
-message: "Informazioni aggiuntive",
-sendRequest: "Invia richiesta di formazione",
-
 jobTitle: "Offerte di lavoro",
 jobInfo: "Consulta la pagina delle offerte di lavoro e utilizza il sistema di pubblicazione già disponibile.",
 viewAds: "Apri le offerte di lavoro",
 
-footerText: "Mettiamo in contatto datori di lavoro e lavoratori.",
-
-selectTrainingError: "Seleziona almeno un programma di formazione.",
-trainingNotice: "Questo modulo non è attualmente collegato a un sistema di invio. Contattaci tramite la pagina dei contatti."
+footerText: "Mettiamo in contatto datori di lavoro e lavoratori."
 }
 
 };
@@ -1104,24 +867,6 @@ languageSelect.addEventListener("change", function() {
 });
 
 setLanguage("bs");
-
-/* FORMULAR ZA OBUKU */
-
-document.getElementById("trainingForm").addEventListener("submit", function(event) {
-    event.preventDefault();
-
-    const selected = document.querySelectorAll('input[name="training"]:checked');
-    const lang = languageSelect.value;
-
-    if (selected.length === 0) {
-        alert(translations[lang].selectTrainingError);
-        return;
-    }
-
-    alert(translations[lang].trainingNotice);
-
-    window.location.href = "KONTAKT.html";
-});
 </script>
 
 </body>
