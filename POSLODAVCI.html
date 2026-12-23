@@ -1,26 +1,451 @@
+
 <!DOCTYPE html>
 <html lang="bs">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Za poslodavce | DOCBIZHUB</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DOCBIZHUB – Poslodavci</title>
+
 <style>
-:root{--navy:#172554;--blue:#2563eb;--red:#d90429;--bg:#f4f7fb;--muted:#64748b}*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:#172033}header{background:var(--navy);color:white;padding:16px max(5%,calc((100% - 1120px)/2));display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}.logo{font-size:22px;font-weight:800;color:white;text-decoration:none}.nav a{color:white;text-decoration:none;margin-left:15px;font-weight:600}.hero{background:linear-gradient(120deg,#172554,#2563eb);color:white;text-align:center;padding:58px 20px}.hero h1{font-size:clamp(30px,5vw,44px);margin:0 0 12px}.hero p{max-width:720px;margin:auto;line-height:1.6;color:#e2e8f0}.wrap{max-width:950px;margin:32px auto;padding:0 18px}.panel{background:white;padding:28px;border-radius:15px;box-shadow:0 5px 22px #0f172a10}.panel h2{margin-top:0;color:var(--navy)}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.field{display:flex;flex-direction:column;gap:7px}.full{grid-column:1/-1}label{font-weight:700;font-size:14px}input,select,textarea{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:8px;font:inherit;background:white}textarea{min-height:130px;resize:vertical}.hint{font-size:13px;color:var(--muted);line-height:1.5}.btn{border:0;border-radius:8px;padding:13px 20px;background:var(--red);color:white;font-weight:700;cursor:pointer;font-size:15px}.success{display:none;background:#dcfce7;color:#166534;padding:13px;border-radius:8px;margin:15px 0}.error{display:none;color:#b91c1c;font-size:14px;margin-top:10px}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px 0}.step{background:#eaf1ff;padding:16px;border-radius:10px;line-height:1.5}.step strong{display:block;color:var(--navy);margin-bottom:5px}footer{text-align:center;padding:28px;color:var(--muted)}@media(max-width:650px){.grid,.steps{grid-template-columns:1fr}.full{grid-column:auto}.panel{padding:20px}.nav a{margin-left:8px;font-size:14px}}
-</style></head>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f3f6fa;color:#1d2939;line-height:1.6}
+header{background:#102b46;color:white;padding:18px 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px}
+.logo{font-size:25px;font-weight:bold;letter-spacing:1px}
+nav{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+nav a{color:white;text-decoration:none;padding:9px 12px;border-radius:6px;font-size:14px}
+nav a:hover{background:#24577e}
+.language-select{padding:10px;border-radius:6px;border:none;cursor:pointer}
+.hero{background:linear-gradient(120deg,#12395c,#176b87);color:white;text-align:center;padding:65px 20px}
+.hero h1{font-size:36px;margin-bottom:15px}
+.hero p{max-width:800px;margin:auto;font-size:18px}
+.container{width:92%;max-width:1150px;margin:35px auto}
+.section-title{text-align:center;color:#12395c;font-size:28px;margin-bottom:25px}
+.quick-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px;margin-bottom:40px}
+.quick-links a{background:#176b87;color:white;padding:17px;text-align:center;border-radius:9px;text-decoration:none;font-weight:bold;transition:.2s}
+.quick-links a:hover{background:#102b46;transform:translateY(-2px)}
+.training-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.training-card{background:white;padding:22px;border-radius:10px;box-shadow:0 3px 12px #00000012;border-top:4px solid #176b87}
+.training-card h3{color:#12395c;margin-bottom:8px}
+.training-card p{color:#596579;font-size:14px}
+.form-section{background:white;padding:28px;border-radius:10px;margin-top:35px;box-shadow:0 3px 12px #00000010}
+.form-section h2{color:#12395c;margin-bottom:18px}
+.form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
+.form-group{display:flex;flex-direction:column;gap:6px}
+.form-group.full{grid-column:1/-1}
+label{font-weight:bold;font-size:14px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:6px;font:inherit;background:white}
+textarea{min-height:110px;resize:vertical}
+.training-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:10px 0}
+.training-options label{display:flex;gap:8px;align-items:center;background:#f3f6fa;padding:11px;border-radius:6px;font-weight:normal}
+.training-options input{width:auto}
+.submit-btn{background:#176b87;color:white;border:0;border-radius:6px;padding:13px 22px;cursor:pointer;font-weight:bold;margin-top:15px}
+.submit-btn:hover{background:#102b46}
+footer{margin-top:50px;background:#102b46;color:white;text-align:center;padding:25px 15px}
+@media(max-width:650px){
+header{justify-content:center}
+nav{justify-content:center}
+.hero h1{font-size:27px}
+.form-grid{grid-template-columns:1fr}
+.form-group.full{grid-column:auto}
+}
+</style>
+</head>
+
 <body>
-<header><a class="logo" href="index.html">DOCBIZHUB</a><nav class="nav"><a href="index.html">Početna</a><a href="RANDIICI.html">Za radnike</a><a href="LOGIN.html">Prijava</a></nav></header>
-<section class="hero"><h1>Pronađite kvalitetne radnike</h1><p>Objavite oglas za posao, predstavite svoju kompaniju i povežite se s kandidatima koji traže novu priliku.</p></section>
-<main class="wrap"><div class="steps"><div class="step"><strong>1. Unesite podatke</strong>Popunite informacije o kompaniji i radnom mjestu.</div><div class="step"><strong>2. Objavite oglas</strong>Oglas se prikazuje na stranici za radnike u ovom pregledniku.</div><div class="step"><strong>3. Kontaktirajte kandidate</strong>Kandidati vas mogu kontaktirati putem e-maila.</div></div>
-<section class="panel"><h2>Objavi oglas za posao</h2><p class="hint">Popunite sva obavezna polja. Uneseni oglas će biti sačuvan lokalno u ovom pregledniku.</p><div class="success" id="success">Oglas je sačuvan. Možete ga pregledati na stranici „Za radnike“.</div><div class="error" id="error"></div>
-<form id="jobForm" class="grid">
-<div class="field"><label for="company">Naziv kompanije *</label><input id="company" required maxlength="100" placeholder="Npr. ABC d.o.o."></div>
-<div class="field"><label for="email">Kontakt e-mail *</label><input id="email" type="email" required maxlength="150" placeholder="posao@firma.ba"></div>
-<div class="field"><label for="title">Naziv radnog mjesta *</label><input id="title" required maxlength="120" placeholder="Npr. Električar"></div>
-<div class="field"><label for="location">Lokacija *</label><input id="location" required maxlength="120" placeholder="Grad, država"></div>
-<div class="field"><label for="type">Vrsta zaposlenja</label><select id="type"><option value="Puno radno vrijeme">Puno radno vrijeme</option><option value="Nepuno radno vrijeme">Nepuno radno vrijeme</option><option value="Ugovor / projekat">Ugovor / projekat</option><option value="Praksa">Praksa</option><option value="Rad na daljinu">Rad na daljinu</option></select></div>
-<div class="field"><label for="salary">Plata / naknada</label><input id="salary" maxlength="80" placeholder="Npr. 1.800–2.200 KM ili po dogovoru"></div>
-<div class="field full"><label for="description">Opis posla i uslovi *</label><textarea id="description" required maxlength="3000" placeholder="Opišite zadatke, potrebne kvalifikacije, iskustvo i način prijave..."></textarea></div>
-<div class="field full"><button class="btn" type="submit">Objavi oglas</button><p class="hint">Napomena: ova verzija koristi localStorage. Oglasi nisu automatski vidljivi drugim korisnicima ili na drugim uređajima. Za javni portal potrebno je povezati obrazac sa zajedničkom bazom podataka (npr. Supabase).</p></div>
-</form></section></main><footer>© 2026 DOCBIZHUB · Vaš partner u pronalasku talenata.</footer>
+
+<header>
+<div class="logo">DOCBIZHUB</div>
+
+<nav>
+<a href="index.html" data-t="home">Početna</a>
+<a href="RANDIICI.html" data-t="workers">Radnici</a>
+<a href="PROFIL.html" data-t="profile">Moj profil</a>
+<a href="OGLASI_RANDICI_NEJMACKA.html" data-t="ads">Oglasi za radnike</a>
+<a href="OBUKA.html" data-t="training">Obuka</a>
+<a href="KONTAKT.html" data-t="contact">Kontakt</a>
+
+<select class="language-select" id="languageSelect" aria-label="Izaberi jezik">
+<option value="bs">Bosanski</option>
+<option value="en">English</option>
+<option value="de">Deutsch</option>
+<option value="fr">Français</option>
+<option value="nl">Nederlands</option>
+<option value="nl-be">Nederlands (België)</option>
+<option value="fr-be">Français (Belgique)</option>
+<option value="it">Italiano</option>
+</select>
+</nav>
+</header>
+
+<section class="hero">
+<h1 data-t="heroTitle">Dobro došli, poslodavci!</h1>
+<p data-t="heroText">Pronađite kvalifikovane radnike, objavite oglase za posao i pronađite odgovarajuće programe stručnog osposobljavanja.</p>
+</section>
+
+<main class="container">
+
+<h2 class="section-title" data-t="quickTitle">Brzi pristup</h2>
+
+<div class="quick-links">
+<a href="OGLASI_RANDICI_NEJMACKA.html" data-t="ads">OGLASI ZA RADNIKE</a>
+<a href="PROFIL.html" data-t="profile">MOJ PROFIL</a>
+<a href="OBUKA.html" data-t="training">PROGRAMI OBUKE</a>
+<a href="KONTAKT.html" data-t="contact">KONTAKT</a>
+</div>
+
+<h2 class="section-title" data-t="trainingTitle">Programi stručnog osposobljavanja</h2>
+
+<div class="training-grid">
+
+<div class="training-card">
+<h3 data-t="locksmith">Bravar / metalac</h3>
+<p data-t="locksmithDesc">Stručno osposobljavanje za obradu metala, montažu i rad u metalnoj industriji.</p>
+</div>
+
+<div class="training-card">
+<h3 data-t="welder">Varioc</h3>
+<p data-t="welderDesc">Obuka za zavarivanje, rad sa metalnim konstrukcijama i sigurnosne procedure.</p>
+</div>
+
+<div class="training-card">
+<h3 data-t="pipefitter">Cjevar</h3>
+<p data-t="pipefitterDesc">Obuka za montažu, instalaciju i održavanje cjevovodnih sistema.</p>
+</div>
+
+<div class="training-card">
+<h3 data-t="electrician">Električar</h3>
+<p data-t="electricianDesc">Osposobljavanje za elektroinstalacije, održavanje i sigurnost na radu.</p>
+</div>
+
+<div class="training-card">
+<h3 data-t="climate">Klima-majstor</h3>
+<p data-t="climateDesc">Obuka za montažu, servisiranje i održavanje klima-uređaja i ventilacije.</p>
+</div>
+
+<div class="training-card">
+<h3 data-t="german">Njemački jezik</h3>
+<p data-t="germanDesc">Kursevi njemačkog jezika od početnog do naprednog nivoa A1–B2.</p>
+</div>
+
+</div>
+
+<section class="form-section">
+<h2 data-t="requestTitle">Zatražite obuku za svoje radnike</h2>
+
+<form id="trainingForm">
+<div class="form-grid">
+
+<div class="form-group">
+<label for="companyTraining" data-t="company">Naziv firme</label>
+<input id="companyTraining" required>
+</div>
+
+<div class="form-group">
+<label for="contactTraining" data-t="contactPerson">Kontakt osoba</label>
+<input id="contactTraining" required>
+</div>
+
+<div class="form-group">
+<label for="emailTraining" data-t="email">E-mail</label>
+<input id="emailTraining" type="email" required>
+</div>
+
+<div class="form-group">
+<label for="phoneTraining" data-t="phone">Telefon</label>
+<input id="phoneTraining">
+</div>
+
+<div class="form-group full">
+<label data-t="chooseTraining">Odaberite željenu obuku</label>
+<div class="training-options">
+<label><input type="checkbox" name="training" value="Bravar / metalac"> <span data-t="locksmith">Bravar / metalac</span></label>
+<label><input type="checkbox" name="training" value="Varioc"> <span data-t="welder">Varioc</span></label>
+<label><input type="checkbox" name="training" value="Cjevar"> <span data-t="pipefitter">Cjevar</span></label>
+<label><input type="checkbox" name="training" value="Električar"> <span data-t="electrician">Električar</span></label>
+<label><input type="checkbox" name="training" value="Klima-majstor"> <span data-t="climate">Klima-majstor</span></label>
+<label><input type="checkbox" name="training" value="Njemački jezik A1–B2"> <span data-t="german">Njemački jezik</span></label>
+</div>
+</div>
+
+<div class="form-group full">
+<label for="trainingMessage" data-t="message">Dodatne informacije</label>
+<textarea id="trainingMessage"></textarea>
+</div>
+
+</div>
+<button class="submit-btn" type="submit" data-t="sendRequest">Pošalji zahtjev za obuku</button>
+</form>
+</section>
+
+<section class="form-section">
+<h2 data-t="jobTitle">Objavite oglas za posao</h2>
+
+<form id="jobForm">
+<div class="form-grid">
+
+<div class="form-group">
+<label for="companyJob" data-t="company">Naziv firme</label>
+<input id="companyJob" required>
+</div>
+
+<div class="form-group">
+<label for="jobContact" data-t="contactPerson">Kontakt osoba</label>
+<input id="jobContact" required>
+</div>
+
+<div class="form-group">
+<label for="jobEmail" data-t="email">E-mail</label>
+<input id="jobEmail" type="email" required>
+</div>
+
+<div class="form-group">
+<label for="jobPhone" data-t="phone">Telefon</label>
+<input id="jobPhone">
+</div>
+
+<div class="form-group">
+<label for="jobPosition" data-t="position">Naziv radnog mjesta</label>
+<input id="jobPosition" required>
+</div>
+
+<div class="form-group">
+<label for="jobLocation" data-t="location">Mjesto rada</label>
+<input id="jobLocation" required>
+</div>
+
+<div class="form-group">
+<label for="jobType" data-t="employmentType">Vrsta zaposlenja</label>
+<select id="jobType">
+<option value="Full-time" data-t="fullTime">Puno radno vrijeme</option>
+<option value="Part-time" data-t="partTime">Nepuno radno vrijeme</option>
+<option value="Temporary" data-t="temporary">Privremeni posao</option>
+</select>
+</div>
+
+<div class="form-group">
+<label for="jobSalary" data-t="salary">Plata</label>
+<input id="jobSalary" placeholder="npr. 2.500 €">
+</div>
+
+<div class="form-group full">
+<label for="jobDescription" data-t="description">Opis posla i uslovi</label>
+<textarea id="jobDescription" required></textarea>
+</div>
+
+</div>
+<button class="submit-btn" type="submit" data-t="publishJob">Objavi oglas</button>
+</form>
+</section>
+
+</main>
+
+<footer>
+<p>© 2026 DOCBIZHUB</p>
+<p data-t="footerText">Povezujemo poslodavce i radnike.</p>
+</footer>
+
 <script>
-const KEY='docbizhub_jobs_v1';document.getElementById('jobForm').addEventListener('submit',e=>{e.preventDefault();const error=document.getElementById('error'),success=document.getElementById('success');error.style.display='none';success.style.display='none';const job={id:Date.now(),company:val('company'),email:val('email'),title:val('title'),location:val('location'),type:val('type'),salary:val('salary'),description:val('description'),createdAt:new Date().toISOString()};try{const jobs=JSON.parse(localStorage.getItem(KEY)||'[]');jobs.push(job);localStorage.setItem(KEY,JSON.stringify(jobs));success.style.display='block';e.target.reset();window.scrollTo({top:0,behavior:'smooth'})}catch(err){error.textContent='Oglas nije moguće sačuvati u ovom pregledniku.';error.style.display='block'}});function val(id){return document.getElementById(id).value.trim()}
-</script></body></html>
+const translations = {
+bs:{
+home:"Početna",workers:"Radnici",profile:"Moj profil",ads:"Oglasi za radnike",training:"Obuka",contact:"Kontakt",
+heroTitle:"Dobro došli, poslodavci!",heroText:"Pronađite kvalifikovane radnike, objavite oglase za posao i pronađite odgovarajuće programe stručnog osposobljavanja.",
+quickTitle:"Brzi pristup",trainingTitle:"Programi stručnog osposobljavanja",
+locksmith:"Bravar / metalac",locksmithDesc:"Stručno osposobljavanje za obradu metala, montažu i rad u metalnoj industriji.",
+welder:"Varioc",welderDesc:"Obuka za zavarivanje, rad sa metalnim konstrukcijama i sigurnosne procedure.",
+pipefitter:"Cjevar",pipefitterDesc:"Obuka za montažu, instalaciju i održavanje cjevovodnih sistema.",
+electrician:"Električar",electricianDesc:"Osposobljavanje za elektroinstalacije, održavanje i sigurnost na radu.",
+climate:"Klima-majstor",climateDesc:"Obuka za montažu, servisiranje i održavanje klima-uređaja i ventilacije.",
+german:"Njemački jezik",germanDesc:"Kursevi njemačkog jezika od početnog do naprednog nivoa A1–B2.",
+requestTitle:"Zatražite obuku za svoje radnike",company:"Naziv firme",contactPerson:"Kontakt osoba",email:"E-mail",phone:"Telefon",chooseTraining:"Odaberite željenu obuku",message:"Dodatne informacije",sendRequest:"Pošalji zahtjev za obuku",
+jobTitle:"Objavite oglas za posao",position:"Naziv radnog mjesta",location:"Mjesto rada",employmentType:"Vrsta zaposlenja",fullTime:"Puno radno vrijeme",partTime:"Nepuno radno vrijeme",temporary:"Privremeni posao",salary:"Plata",description:"Opis posla i uslovi",publishJob:"Objavi oglas",footerText:"Povezujemo poslodavce i radnike.",
+selectTrainingError:"Molimo odaberite najmanje jednu obuku.",trainingSaved:"Vaš zahtjev za obuku je sačuvan.",jobSaved:"Oglas je sačuvan u ovom pregledniku."
+},
+en:{
+home:"Home",workers:"Workers",profile:"My profile",ads:"Jobs for workers",training:"Training",contact:"Contact",
+heroTitle:"Welcome, employers!",heroText:"Find qualified workers, publish job advertisements and discover suitable professional training programmes.",
+quickTitle:"Quick access",trainingTitle:"Professional training programmes",
+locksmith:"Locksmith / Metalworker",locksmithDesc:"Professional training in metalworking, assembly and the metal industry.",
+welder:"Welder",welderDesc:"Training in welding, metal structures and workplace safety procedures.",
+pipefitter:"Pipefitter",pipefitterDesc:"Training in the installation, assembly and maintenance of piping systems.",
+electrician:"Electrician",electricianDesc:"Training in electrical installations, maintenance and workplace safety.",
+climate:"HVAC Technician",climateDesc:"Training in the installation, servicing and maintenance of air conditioning and ventilation systems.",
+german:"German language",germanDesc:"German language courses from beginner to advanced levels A1–B2.",
+requestTitle:"Request training for your employees",company:"Company name",contactPerson:"Contact person",email:"Email",phone:"Phone",chooseTraining:"Choose the desired training",message:"Additional information",sendRequest:"Send training request",
+jobTitle:"Publish a job advertisement",position:"Job title",location:"Work location",employmentType:"Employment type",fullTime:"Full-time",partTime:"Part-time",temporary:"Temporary",salary:"Salary",description:"Job description and requirements",publishJob:"Publish advertisement",footerText:"Connecting employers and workers.",
+selectTrainingError:"Please select at least one training programme.",trainingSaved:"Your training request has been saved.",jobSaved:"The advertisement has been saved in this browser."
+},
+de:{
+home:"Startseite",workers:"Arbeitnehmer",profile:"Mein Profil",ads:"Stellenangebote für Arbeitnehmer",training:"Schulungen",contact:"Kontakt",
+heroTitle:"Willkommen, Arbeitgeber!",heroText:"Finden Sie qualifizierte Arbeitskräfte, veröffentlichen Sie Stellenanzeigen und entdecken Sie passende Weiterbildungsprogramme.",
+quickTitle:"Schnellzugriff",trainingTitle:"Berufliche Weiterbildungsprogramme",
+locksmith:"Schlosser / Metallbauer",locksmithDesc:"Berufliche Ausbildung in Metallbearbeitung, Montage und Metallindustrie.",
+welder:"Schweißer",welderDesc:"Schulung im Schweißen, Metallbau und Arbeitsschutz.",
+pipefitter:"Rohrleitungsbauer",pipefitterDesc:"Schulung zur Montage, Installation und Wartung von Rohrleitungssystemen.",
+electrician:"Elektriker",electricianDesc:"Ausbildung in Elektroinstallationen, Wartung und Arbeitssicherheit.",
+climate:"Klimatechniker",climateDesc:"Schulung zur Montage, Wartung und Reparatur von Klima- und Lüftungsanlagen.",
+german:"Deutsch",germanDesc:"Deutschkurse vom Anfänger- bis zum fortgeschrittenen Niveau A1–B2.",
+requestTitle:"Schulung für Ihre Mitarbeiter anfragen",company:"Firmenname",contactPerson:"Ansprechpartner",email:"E-Mail",phone:"Telefon",chooseTraining:"Gewünschte Schulung auswählen",message:"Zusätzliche Informationen",sendRequest:"Schulungsanfrage senden",
+jobTitle:"Stellenanzeige veröffentlichen",position:"Stellenbezeichnung",location:"Arbeitsort",employmentType:"Beschäftigungsart",fullTime:"Vollzeit",partTime:"Teilzeit",temporary:"Befristet",salary:"Gehalt",description:"Stellenbeschreibung und Anforderungen",publishJob:"Stellenanzeige veröffentlichen",footerText:"Wir verbinden Arbeitgeber und Arbeitnehmer.",
+selectTrainingError:"Bitte wählen Sie mindestens ein Schulungsprogramm aus.",trainingSaved:"Ihre Schulungsanfrage wurde gespeichert.",jobSaved:"Die Stellenanzeige wurde in diesem Browser gespeichert."
+},
+fr:{
+home:"Accueil",workers:"Travailleurs",profile:"Mon profil",ads:"Offres d'emploi",training:"Formation",contact:"Contact",
+heroTitle:"Bienvenue aux employeurs !",heroText:"Trouvez des travailleurs qualifiés, publiez des offres d'emploi et découvrez des programmes de formation professionnelle adaptés.",
+quickTitle:"Accès rapide",trainingTitle:"Programmes de formation professionnelle",
+locksmith:"Serrurier / métallier",locksmithDesc:"Formation professionnelle en métallurgie, assemblage et industrie métallurgique.",
+welder:"Soudeur",welderDesc:"Formation au soudage, aux structures métalliques et aux procédures de sécurité.",
+pipefitter:"Tuyauteur",pipefitterDesc:"Formation à l'installation, au montage et à l'entretien des systèmes de tuyauterie.",
+electrician:"Électricien",electricianDesc:"Formation aux installations électriques, à la maintenance et à la sécurité au travail.",
+climate:"Technicien en climatisation",climateDesc:"Formation à l'installation, à l'entretien et à la réparation des systèmes de climatisation et de ventilation.",
+german:"Langue allemande",germanDesc:"Cours d'allemand du niveau débutant au niveau avancé A1–B2.",
+requestTitle:"Demandez une formation pour vos employés",company:"Nom de l'entreprise",contactPerson:"Personne de contact",email:"E-mail",phone:"Téléphone",chooseTraining:"Choisissez la formation souhaitée",message:"Informations supplémentaires",sendRequest:"Envoyer la demande de formation",
+jobTitle:"Publier une offre d'emploi",position:"Intitulé du poste",location:"Lieu de travail",employmentType:"Type d'emploi",fullTime:"Temps plein",partTime:"Temps partiel",temporary:"Temporaire",salary:"Salaire",description:"Description du poste et exigences",publishJob:"Publier l'offre",footerText:"Nous mettons en relation employeurs et travailleurs.",
+selectTrainingError:"Veuillez sélectionner au moins une formation.",trainingSaved:"Votre demande de formation a été enregistrée.",jobSaved:"L'offre a été enregistrée dans ce navigateur."
+},
+nl:{
+home:"Home",workers:"Werknemers",profile:"Mijn profiel",ads:"Vacatures voor werknemers",training:"Opleiding",contact:"Contact",
+heroTitle:"Welkom werkgevers!",heroText:"Vind gekwalificeerde werknemers, plaats vacatures en ontdek geschikte beroepsopleidingen.",
+quickTitle:"Snelle toegang",trainingTitle:"Beroepsopleidingen",
+locksmith:"Slotenmaker / Metaalbewerker",locksmithDesc:"Beroepsopleiding in metaalbewerking, montage en de metaalindustrie.",
+welder:"Lasser",welderDesc:"Opleiding in lassen, metaalconstructies en veiligheidsprocedures.",
+pipefitter:"Pijpfitter",pipefitterDesc:"Opleiding in montage, installatie en onderhoud van leidingsystemen.",
+electrician:"Elektricien",electricianDesc:"Opleiding in elektrische installaties, onderhoud en veiligheid op het werk.",
+climate:"Airco-technicus",climateDesc:"Opleiding in installatie, onderhoud en reparatie van airconditioning en ventilatie.",
+german:"Duitse taal",germanDesc:"Duitse taalcursussen van beginnersniveau tot gevorderd niveau A1–B2.",
+requestTitle:"Vraag een opleiding aan voor uw werknemers",company:"Bedrijfsnaam",contactPerson:"Contactpersoon",email:"E-mail",phone:"Telefoon",chooseTraining:"Kies de gewenste opleiding",message:"Extra informatie",sendRequest:"Opleidingsaanvraag versturen",
+jobTitle:"Plaats een vacature",position:"Functietitel",location:"Werklocatie",employmentType:"Type dienstverband",fullTime:"Voltijds",partTime:"Deeltijds",temporary:"Tijdelijk",salary:"Salaris",description:"Functieomschrijving en vereisten",publishJob:"Vacature plaatsen",footerText:"Wij verbinden werkgevers en werknemers.",
+selectTrainingError:"Selecteer minstens één opleiding.",trainingSaved:"Uw opleidingsaanvraag is opgeslagen.",jobSaved:"De vacature is opgeslagen in deze browser."
+},
+"nl-be":{
+home:"Startpagina",workers:"Werknemers",profile:"Mijn profiel",ads:"Vacatures voor werknemers",training:"Opleiding",contact:"Contact",
+heroTitle:"Welkom werkgevers!",heroText:"Vind gekwalificeerde werknemers, plaats vacatures en ontdek geschikte beroepsopleidingen.",
+quickTitle:"Snel naar",trainingTitle:"Beroepsopleidingen",
+locksmith:"Slotenmaker / Metaalbewerker",locksmithDesc:"Beroepsopleiding in metaalbewerking, montage en de metaalindustrie.",
+welder:"Lasser",welderDesc:"Opleiding in lassen, metaalconstructies en veiligheidsprocedures.",
+pipefitter:"Pijpfitter",pipefitterDesc:"Opleiding in montage, installatie en onderhoud van leidingsystemen.",
+electrician:"Elektricien",electricianDesc:"Opleiding in elektrische installaties, onderhoud en veiligheid op het werk.",
+climate:"Airco-technicus",climateDesc:"Opleiding in installatie, onderhoud en herstelling van airconditioning en ventilatie.",
+german:"Duitse taal",germanDesc:"Duitse taalcursussen van beginnersniveau tot gevorderd niveau A1–B2.",
+requestTitle:"Vraag een opleiding aan voor uw werknemers",company:"Bedrijfsnaam",contactPerson:"Contactpersoon",email:"E-mail",phone:"Telefoon",chooseTraining:"Kies de gewenste opleiding",message:"Bijkomende informatie",sendRequest:"Opleidingsaanvraag versturen",
+jobTitle:"Plaats een vacature",position:"Functietitel",location:"Werkplaats",employmentType:"Type tewerkstelling",fullTime:"Voltijds",partTime:"Deeltijds",temporary:"Tijdelijk",salary:"Loon",description:"Functieomschrijving en vereisten",publishJob:"Vacature plaatsen",footerText:"Wij verbinden werkgevers en werknemers.",
+selectTrainingError:"Selecteer minstens één opleiding.",trainingSaved:"Uw opleidingsaanvraag is opgeslagen.",jobSaved:"De vacature is opgeslagen in deze browser."
+},
+"fr-be":{
+home:"Accueil",workers:"Travailleurs",profile:"Mon profil",ads:"Offres d'emploi",training:"Formation",contact:"Contact",
+heroTitle:"Bienvenue aux employeurs !",heroText:"Trouvez des travailleurs qualifiés, publiez des offres d'emploi et découvrez des formations professionnelles adaptées.",
+quickTitle:"Accès rapide",trainingTitle:"Formations professionnelles",
+locksmith:"Serrurier / métallier",locksmithDesc:"Formation professionnelle en métallurgie, assemblage et industrie métallurgique.",
+welder:"Soudeur",welderDesc:"Formation au soudage, aux structures métalliques et aux règles de sécurité.",
+pipefitter:"Tuyauteur",pipefitterDesc:"Formation à l'installation, au montage et à l'entretien des systèmes de tuyauterie.",
+electrician:"Électricien",electricianDesc:"Formation aux installations électriques, à la maintenance et à la sécurité au travail.",
+climate:"Technicien en climatisation",climateDesc:"Formation à l'installation, à l'entretien et à la réparation des systèmes de climatisation et de ventilation.",
+german:"Langue allemande",germanDesc:"Cours d'allemand du niveau débutant au niveau avancé A1–B2.",
+requestTitle:"Demandez une formation pour vos travailleurs",company:"Nom de l'entreprise",contactPerson:"Personne de contact",email:"E-mail",phone:"Téléphone",chooseTraining:"Choisissez la formation souhaitée",message:"Informations complémentaires",sendRequest:"Envoyer la demande de formation",
+jobTitle:"Publier une offre d'emploi",position:"Intitulé du poste",location:"Lieu de travail",employmentType:"Type de contrat",fullTime:"Temps plein",partTime:"Temps partiel",temporary:"Temporaire",salary:"Rémunération",description:"Description du poste et conditions",publishJob:"Publier l'offre",footerText:"Nous mettons en relation employeurs et travailleurs.",
+selectTrainingError:"Veuillez sélectionner au moins une formation.",trainingSaved:"Votre demande de formation a été enregistrée.",jobSaved:"L'offre a été enregistrée dans ce navigateur."
+},
+it:{
+home:"Home",workers:"Lavoratori",profile:"Il mio profilo",ads:"Offerte di lavoro",training:"Formazione",contact:"Contatti",
+heroTitle:"Benvenuti, datori di lavoro!",heroText:"Trova lavoratori qualificati, pubblica offerte di lavoro e scopri programmi di formazione professionale adatti.",
+quickTitle:"Accesso rapido",trainingTitle:"Programmi di formazione professionale",
+locksmith:"Fabbro / Metalmeccanico",locksmithDesc:"Formazione professionale nella lavorazione dei metalli, nel montaggio e nell'industria metallurgica.",
+welder:"Saldatore",welderDesc:"Formazione nella saldatura, nelle strutture metalliche e nelle procedure di sicurezza.",
+pipefitter:"Tubista",pipefitterDesc:"Formazione nell'installazione, nel montaggio e nella manutenzione dei sistemi di tubazioni.",
+electrician:"Elettricista",electricianDesc:"Formazione negli impianti elettrici, nella manutenzione e nella sicurezza sul lavoro.",
+climate:"Tecnico di climatizzazione",climateDesc:"Formazione nell'installazione, nell'assistenza e nella manutenzione di impianti di climatizzazione e ventilazione.",
+german:"Lingua tedesca",germanDesc:"Corsi di tedesco dal livello principiante al livello avanzato A1–B2.",
+requestTitle:"Richiedi una formazione per i tuoi dipendenti",company:"Nome dell'azienda",contactPerson:"Persona di contatto",email:"E-mail",phone:"Telefono",chooseTraining:"Scegli la formazione desiderata",message:"Informazioni aggiuntive",sendRequest:"Invia richiesta di formazione",
+jobTitle:"Pubblica un'offerta di lavoro",position:"Nome della posizione",location:"Luogo di lavoro",employmentType:"Tipo di impiego",fullTime:"Tempo pieno",partTime:"Part-time",temporary:"Temporaneo",salary:"Stipendio",description:"Descrizione del lavoro e requisiti",publishJob:"Pubblica offerta",footerText:"Mettiamo in contatto datori di lavoro e lavoratori.",
+selectTrainingError:"Seleziona almeno un programma di formazione.",trainingSaved:"La tua richiesta di formazione è stata salvata.",jobSaved:"L'offerta è stata salvata in questo browser."
+}
+};
+
+function setLanguage(lang){
+const dictionary=translations[lang]||translations.bs;
+document.documentElement.lang=lang;
+
+document.querySelectorAll("[data-t]").forEach(element=>{
+const key=element.dataset.t;
+if(dictionary[key]!==undefined){
+element.textContent=dictionary[key];
+}
+});
+
+document.querySelectorAll("[data-t-placeholder]").forEach(element=>{
+const key=element.dataset.tPlaceholder;
+if(dictionary[key]!==undefined){
+element.placeholder=dictionary[key];
+}
+});
+
+localStorage.setItem("docbizhub_employer_language",lang);
+}
+
+const languageSelect=document.getElementById("languageSelect");
+const savedLanguage=localStorage.getItem("docbizhub_employer_language")||"bs";
+languageSelect.value=translations[savedLanguage]?savedLanguage:"bs";
+setLanguage(languageSelect.value);
+
+languageSelect.addEventListener("change",function(){
+setLanguage(this.value);
+});
+
+document.getElementById("trainingForm").addEventListener("submit",function(event){
+event.preventDefault();
+
+const selected=[...document.querySelectorAll('input[name="training"]:checked')].map(input=>input.value);
+const lang=languageSelect.value;
+const dictionary=translations[lang];
+
+if(selected.length===0){
+alert(dictionary.selectTrainingError);
+return;
+}
+
+const request={
+company:document.getElementById("companyTraining").value,
+contactPerson:document.getElementById("contactTraining").value,
+email:document.getElementById("emailTraining").value,
+phone:document.getElementById("phoneTraining").value,
+training:selected,
+message:document.getElementById("trainingMessage").value,
+date:new Date().toISOString()
+};
+
+const key="docbizhub_training_requests_v1";
+const requests=JSON.parse(localStorage.getItem(key)||"[]");
+requests.push(request);
+localStorage.setItem(key,JSON.stringify(requests));
+
+alert(dictionary.trainingSaved);
+this.reset();
+});
+
+document.getElementById("jobForm").addEventListener("submit",function(event){
+event.preventDefault();
+
+const job={
+company:document.getElementById("companyJob").value,
+contactPerson:document.getElementById("jobContact").value,
+email:document.getElementById("jobEmail").value,
+phone:document.getElementById("jobPhone").value,
+position:document.getElementById("jobPosition").value,
+location:document.getElementById("jobLocation").value,
+employmentType:document.getElementById("jobType").value,
+salary:document.getElementById("jobSalary").value,
+description:document.getElementById("jobDescription").value,
+date:new Date().toISOString()
+};
+
+const key="docbizhub_jobs_v1";
+const jobs=JSON.parse(localStorage.getItem(key)||"[]");
+jobs.push(job);
+localStorage.setItem(key,JSON.stringify(jobs));
+
+alert(translations[languageSelect.value].jobSaved);
+this.reset();
+});
+</script>
+
+</body>
+</html>
