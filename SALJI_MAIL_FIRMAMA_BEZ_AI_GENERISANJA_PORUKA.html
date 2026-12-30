@@ -236,6 +236,17 @@ td.col-tekst.prosireno {
   vertical-align: top;
 }
 
+.prevod-oznaka {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: #ccfbf1;
+  color: #0f766e;
+  font-size: 10.5px;
+  font-weight: bold;
+}
+
 .odgovor-oznaka {
   display: inline-block;
   background: #dcfce7;
@@ -258,6 +269,21 @@ td.col-tekst.prosireno {
 .thread-stavka { background: white; border: 1px solid #dbe2ea; border-radius: 6px; padding: 7px 10px; margin-bottom: 6px; }
 .thread-meta { font-size: 11px; color: #64748b; margin-bottom: 3px; }
 .thread-tekst { white-space: pre-wrap; color: #334155; }
+
+.prevod-box {
+  display: none;
+  margin-top: 8px;
+  padding: 10px;
+  background: #f0fdfa;
+  border: 1px dashed #0f766e;
+  border-radius: 8px;
+}
+
+.prevod-box textarea {
+  min-height: 95px;
+  font-size: 13px;
+  padding: 8px;
+}
 
 .odgovor-box {
   display: none;
@@ -463,6 +489,12 @@ function jeOdgovoreno(row) {
   return svePoruke.some(r => String(r.ODGOVOR_NA_ID ?? "") === String(row.ID ?? ""));
 }
 
+function efektivniTekst(row) {
+  const prevod = String(row.SADRZAJ_PREVOD || "").trim();
+  const original = String(row.SADRZAJ || "");
+  return prevod ? prevod : original;
+}
+
 function filtriranePoruke() {
   return svePoruke.filter((row) => {
     const smjer = tipPoruke(row);
@@ -537,7 +569,12 @@ function nacrtajPoruke() {
     const posiljalac = row.EMAIL_POSILJAOCA || POSILJALAC_EMAIL;
     const adresaZaOdgovor = smjer === "PRIMLJENO" ? posiljalac : primalac;
     const subject = row.NASLOV || "(bez naslova)";
-    const tekst = row.SADRZAJ || "";
+    const imaPrevod = Boolean(String(row.SADRZAJ_PREVOD || "").trim());
+    const jezik = String(row.JEZIK_ORIGINALA || "").trim();
+    const tekst = efektivniTekst(row);
+    const prevodBedz = imaPrevod
+      ? `<span class="prevod-oznaka">Prevod${jezik ? ` · ${escapeHtml(jezik)}` : ""}</span>`
+      : "";
     const datum = row.CREATED_AT ? new Date(row.CREATED_AT).toLocaleString("bs-BA") : "";
     const odgCell = odgovoreno ? `<span class="odgovor-oznaka">#${redniOdgovorene}</span>` : "-";
 
@@ -545,10 +582,13 @@ function nacrtajPoruke() {
     const threadHtml = niz.map((item, idx) => {
       const tDatum = item.CREATED_AT ? new Date(item.CREATED_AT).toLocaleString("bs-BA") : "";
       const tSmjer = tipPoruke(item);
+      const tImaPrevod = Boolean(String(item.SADRZAJ_PREVOD || "").trim());
+      const tJezik = String(item.JEZIK_ORIGINALA || "").trim();
+      const tTekst = efektivniTekst(item);
       return `
         <div class="thread-stavka">
-          <div class="thread-meta"><strong>${idx + 1}. ${escapeHtml(tSmjer)}</strong>${tDatum ? ` • ${escapeHtml(tDatum)}` : ""} • Od: ${escapeHtml(item.EMAIL_POSILJAOCA || POSILJALAC_EMAIL)} → Za: ${escapeHtml(item.EMAIL_PRIMAOCA || "")}</div>
-          <div class="thread-tekst">${escapeHtml(item.SADRZAJ || "")}</div>
+          <div class="thread-meta"><strong>${idx + 1}. ${escapeHtml(tSmjer)}</strong>${tDatum ? ` • ${escapeHtml(tDatum)}` : ""} • Od: ${escapeHtml(item.EMAIL_POSILJAOCA || POSILJALAC_EMAIL)} → Za: ${escapeHtml(item.EMAIL_PRIMAOCA || "")}${tImaPrevod ? ` <span class="prevod-oznaka">Prevod${tJezik ? ` · ${escapeHtml(tJezik)}` : ""}</span>` : ""}</div>
+          <div class="thread-tekst">${escapeHtml(tTekst)}</div>
         </div>
       `;
     }).join("");
@@ -558,7 +598,7 @@ function nacrtajPoruke() {
     tr.innerHTML = `
       <td><strong>${redniBroj}</strong></td>
       <td class="col-naslov" title="${escapeHtml(subject)}"><strong>${escapeHtml(subject)}</strong></td>
-      <td class="col-tekst" title="${escapeHtml(tekst)}">${escapeHtml(tekst)}</td>
+      <td class="col-tekst" title="${escapeHtml(tekst)}">${escapeHtml(tekst)}${prevodBedz}</td>
       <td><strong>${escapeHtml(smjer)}</strong></td>
       <td>${escapeHtml(odgovoreno ? "Odgovoreno" : (row.STATUS || "poslano"))}</td>
       <td>${odgCell}</td>
@@ -568,6 +608,7 @@ function nacrtajPoruke() {
       <td>
         <div class="akcije-flex">
           <button type="button" class="btn-mini btn-odgovori">Odgovori</button>
+          <button type="button" class="btn-mini btn-prevod">Prevod</button>
           <button type="button" class="btn-mini btn-kopiraj-jednu">Kopiraj</button>
         </div>
       </td>
@@ -582,6 +623,14 @@ function nacrtajPoruke() {
           <div class="thread-meta"><strong>Hronološki niz prepiske (${niz.length})</strong></div>
           ${threadHtml}
         </div>
+        <div class="prevod-box">
+          <div class="thread-meta"><strong>Dodaj / uredi prevod (SADRZAJ_PREVOD)</strong></div>
+          <textarea class="prevod-tekst" placeholder="Upiši prevod poruke...">${escapeHtml(row.SADRZAJ_PREVOD || row.SADRZAJ || "")}</textarea>
+          <div class="akcije-flex" style="margin-top:8px;">
+            <button type="button" class="btn-mini btn-sacuvaj-prevod" style="background:#0f766e;color:#fff;">Sačuvaj prevod</button>
+            <button type="button" class="btn-mini btn-obrisi-prevod" style="background:#fee2e2;color:#991b1b;">Obriši prevod</button>
+          </div>
+        </div>
         <div class="odgovor-box">
           <textarea class="odgovor-tekst" placeholder="Upiši odgovor..."></textarea>
           <input type="file" class="odgovor-attach" multiple style="margin-top:8px;">
@@ -594,6 +643,8 @@ function nacrtajPoruke() {
 
     const naslovTd = tr.querySelector(".col-naslov");
     const tekstTd = tr.querySelector(".col-tekst");
+    const prevodBox = trThread.querySelector(".prevod-box");
+    const prevodTextarea = trThread.querySelector(".prevod-tekst");
     const odgovorBox = trThread.querySelector(".odgovor-box");
 
     function prebaciRed(forceExpand = null) {
@@ -607,8 +658,62 @@ function nacrtajPoruke() {
     naslovTd.addEventListener("click", () => prebaciRed());
     tekstTd.addEventListener("click", () => prebaciRed());
 
+    tr.querySelector(".btn-prevod").addEventListener("click", () => {
+      prebaciRed(true);
+      odgovorBox.style.display = "none";
+      prevodBox.style.display = prevodBox.style.display === "block" ? "none" : "block";
+    });
+
+    trThread.querySelector(".btn-sacuvaj-prevod").addEventListener("click", async (e) => {
+      const btn = e.currentTarget;
+      const noviPrevod = prevodTextarea.value.trim();
+      if (!noviPrevod) { prikaziStatus("Upiši tekst prevoda prije čuvanja.", "error"); return; }
+      if (row.ID === undefined || row.ID === null) { prikaziStatus("Nedostaje ID poruke za čuvanje prevoda.", "error"); return; }
+      btn.disabled = true;
+      try {
+        const { error } = await supabase
+          .from(TABELA_PORUKA)
+          .update({ SADRZAJ_PREVOD: noviPrevod, STATUS_PREVODA: "ručno" })
+          .eq("ID", row.ID);
+        if (error) throw error;
+        row.SADRZAJ_PREVOD = noviPrevod;
+        row.STATUS_PREVODA = "ručno";
+        prikaziStatus(`Prevod za poruku #${redniBroj} je sačuvan.`, "success");
+        prevodBox.style.display = "none";
+        nacrtajPoruke();
+      } catch (err) {
+        prikaziStatus(err.message || "Greška pri čuvanju prevoda.", "error");
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    trThread.querySelector(".btn-obrisi-prevod").addEventListener("click", async (e) => {
+      const btn = e.currentTarget;
+      if (row.ID === undefined || row.ID === null) { prikaziStatus("Nedostaje ID poruke.", "error"); return; }
+      btn.disabled = true;
+      try {
+        const { error } = await supabase
+          .from(TABELA_PORUKA)
+          .update({ SADRZAJ_PREVOD: null, STATUS_PREVODA: null })
+          .eq("ID", row.ID);
+        if (error) throw error;
+        row.SADRZAJ_PREVOD = null;
+        row.STATUS_PREVODA = null;
+        prevodTextarea.value = row.SADRZAJ || "";
+        prikaziStatus(`Prevod za poruku #${redniBroj} je obrisan (prikazuje se original).`, "success");
+        prevodBox.style.display = "none";
+        nacrtajPoruke();
+      } catch (err) {
+        prikaziStatus(err.message || "Greška pri brisanju prevoda.", "error");
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
     tr.querySelector(".btn-odgovori").addEventListener("click", () => {
       prebaciRed(true);
+      prevodBox.style.display = "none";
       odgovorBox.style.display = odgovorBox.style.display === "block" ? "none" : "block";
     });
 
@@ -701,7 +806,7 @@ filterSelect.addEventListener("change", () => {
 });
 
 function formatirajPorukeZaKopiranje(lista) {
-  return lista.map((row, i) => `#${i + 1} | ${tipPoruke(row)} | Od: ${row.EMAIL_POSILJAOCA || POSILJALAC_EMAIL} | Za: ${row.EMAIL_PRIMAOCA || ""} | Naslov: ${row.NASLOV || ""}\n${row.SADRZAJ || ""}`).join("\n\n---\n\n");
+  return lista.map((row, i) => `#${i + 1} | ${tipPoruke(row)} | Od: ${row.EMAIL_POSILJAOCA || POSILJALAC_EMAIL} | Za: ${row.EMAIL_PRIMAOCA || ""} | Naslov: ${row.NASLOV || ""}\n${efektivniTekst(row)}`).join("\n\n---\n\n");
 }
 
 function oznaciDugmeKopirano(btn, originalText, broj) {
