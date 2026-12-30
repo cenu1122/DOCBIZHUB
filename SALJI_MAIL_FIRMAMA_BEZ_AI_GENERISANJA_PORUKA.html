@@ -223,7 +223,7 @@ table.mail-table th {
 
 td.col-naslov,
 td.col-tekst {
-  max-width: 280px;
+  max-width: 320px;
   overflow: hidden;
   text-overflow: ellipsis;
   cursor: pointer;
@@ -231,7 +231,7 @@ td.col-tekst {
 
 td.col-naslov.prosireno,
 td.col-tekst.prosireno {
-  max-width: 560px;
+  max-width: 580px;
   white-space: pre-wrap;
   vertical-align: top;
 }
@@ -340,14 +340,14 @@ td.col-tekst.prosireno {
       <thead>
         <tr>
           <th>#</th>
+          <th>Naslov</th>
+          <th>Tekst poruke</th>
           <th>Smjer</th>
           <th>Status</th>
           <th>Odg. #</th>
           <th>Datum</th>
           <th>Od</th>
           <th>Za</th>
-          <th>Naslov</th>
-          <th>Tekst poruke</th>
           <th>Akcije</th>
         </tr>
       </thead>
@@ -557,14 +557,14 @@ function nacrtajPoruke() {
     tr.className = "poruka-red";
     tr.innerHTML = `
       <td><strong>${redniBroj}</strong></td>
+      <td class="col-naslov" title="${escapeHtml(subject)}"><strong>${escapeHtml(subject)}</strong></td>
+      <td class="col-tekst" title="${escapeHtml(tekst)}">${escapeHtml(tekst)}</td>
       <td><strong>${escapeHtml(smjer)}</strong></td>
       <td>${escapeHtml(odgovoreno ? "Odgovoreno" : (row.STATUS || "poslano"))}</td>
       <td>${odgCell}</td>
       <td>${escapeHtml(datum)}</td>
       <td>${escapeHtml(posiljalac)}</td>
       <td>${escapeHtml(primalac)}</td>
-      <td class="col-naslov" title="${escapeHtml(subject)}">${escapeHtml(subject)}</td>
-      <td class="col-tekst" title="${escapeHtml(tekst)}">${escapeHtml(tekst)}</td>
       <td>
         <div class="akcije-flex">
           <button type="button" class="btn-mini btn-odgovori">Odgovori</button>
@@ -614,7 +614,7 @@ function nacrtajPoruke() {
 
     tr.querySelector(".btn-kopiraj-jednu").addEventListener("click", async () => {
       try {
-        await navigator.clipboard.writeText(`#${redniBroj} | Od: ${posiljalac}\nZa: ${primalac}\nNaslov: ${subject}\n\n${tekst}`);
+        await navigator.clipboard.writeText(`#${redniBroj} | Naslov: ${subject}\nOd: ${posiljalac}\nZa: ${primalac}\n\n${tekst}`);
         prikaziStatus(`Poruka #${redniBroj} je kopirana.`, "success");
       } catch {
         prikaziStatus("Kopiranje nije uspjelo u ovom pregledniku.", "error");
