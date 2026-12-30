@@ -117,7 +117,7 @@ button:disabled {
 
 .brojaci-bar {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 6px;
   margin-bottom: 12px;
   font-size: 12px;
@@ -374,6 +374,7 @@ td.col-tekst.prosireno {
 
   <div class="brojaci-bar">
     <span>Ukupno: <strong id="brojacUkupno">0</strong></span>
+    <span>Konverzacija: <strong id="brojacKonverzacija">0</strong></span>
     <span>Odgovoreno: <strong id="brojacOdgovoreno">0</strong></span>
     <span>Poslano: <strong id="brojacPoslano">0</strong></span>
     <span>Primljeno: <strong id="brojacPrimljeno">0</strong></span>
@@ -519,11 +520,46 @@ function tipPoruke(row) {
   return "POSLANO";
 }
 
+function normalizujNaslov(s) {
+  return String(s || "")
+    .toLowerCase()
+    .replace(/^(re|aw|fwd|fw)\s*:\s*/gi, "")
+    .replace(/^(re|aw|fwd|fw)\s*:\s*/gi, "")
+    .trim();
+}
+
+function kljucKonverzacije(row) {
+  if (row.THREAD_ID) return "t:" + String(row.THREAD_ID);
+  const naslov = normalizujNaslov(row.NASLOV);
+  const smjer = tipPoruke(row);
+  const sagovornik = (smjer === "PRIMLJENO" ? row.EMAIL_POSILJAOCA : row.EMAIL_PRIMAOCA) || "";
+  return "s:" + String(sagovornik).toLowerCase().trim() + "|" + naslov;
+}
+
+function brojKonverzacija() {
+  return new Set(svePoruke.map(kljucKonverzacije)).size;
+}
+
 function jeOdgovoreno(row) {
   const st = String(row.STATUS || "").toLowerCase().trim();
   if (st.includes("odgovor") || st.includes("replied")) return true;
   if (row.ODGOVOR_NA_ID !== null && row.ODGOVOR_NA_ID !== undefined && row.ODGOVOR_NA_ID !== "") return true;
-  return svePoruke.some(r => String(r.ODGOVOR_NA_ID ?? "") === String(row.ID ?? ""));
+  if (row.IN_REPLY_TO !== null && row.IN_REPLY_TO !== undefined && row.IN_REPLY_TO !== "") return true;
+
+  const mojNaslov = String(row.NASLOV || "").trim();
+  if (/^(re|aw)\s*:/i.test(mojNaslov)) return true;
+
+  const mojId = String(row.ID ?? "");
+  const mojMsgId = String(row.MESSAGE_ID ?? "");
+  const mojThread = String(row.THREAD_ID ?? "");
+
+  return svePoruke.some((r) => {
+    if (String(r.ID ?? "") === mojId) return false;
+    if (mojId && String(r.ODGOVOR_NA_ID ?? "") === mojId) return true;
+    if (mojMsgId && String(r.IN_REPLY_TO ?? "") === mojMsgId) return true;
+    if (mojThread && String(r.THREAD_ID ?? "") === mojThread) return true;
+    return false;
+  });
 }
 
 function efektivniTekst(row) {
@@ -546,6 +582,7 @@ function filtriranePoruke() {
 
 function osvjeziBrojace() {
   document.getElementById("brojacUkupno").textContent = svePoruke.length;
+  document.getElementById("brojacKonverzacija").textContent = brojKonverzacija();
   document.getElementById("brojacOdgovoreno").textContent = svePoruke.filter(jeOdgovoreno).length;
   document.getElementById("brojacPoslano").textContent = svePoruke.filter(r => tipPoruke(r) === "POSLANO").length;
   document.getElementById("brojacPrimljeno").textContent = svePoruke.filter(r => tipPoruke(r) === "PRIMLJENO").length;
