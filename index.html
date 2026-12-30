@@ -1524,6 +1524,30 @@ document.getElementById('contactForm').addEventListener('submit',async function(
 })();
 
 </script>
+<script>
+(function() {
+  let clicks = 0;
+  let timer = null;
+
+  document.addEventListener('click', function(e) {
+    // Ne broji klikove na forme, dugmad i padajući meni za jezik
+    if (e.target.closest('select, input, textarea, button, a')) return;
+
+    clicks++;
+    clearTimeout(timer);
+
+    if (clicks === 3) {
+      clicks = 0;
+      window.open('INDFEX_TRI_KLIKA.html', '_blank', 'noopener,noreferrer');
+      return;
+    }
+
+    timer = setTimeout(function() {
+      clicks = 0;
+    }, 600);
+  });
+})();
+</script>
 
 </body>
 </html>
