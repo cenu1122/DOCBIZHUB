@@ -18,12 +18,16 @@ body {
 }
 
 .container {
-  max-width: 650px;
+  max-width: 1140px;
   margin: 30px auto;
   padding: 28px;
   background: white;
   border-radius: 14px;
   box-shadow: 0 5px 25px rgba(0,0,0,.08);
+}
+
+.form-box {
+  max-width: 650px;
 }
 
 h2 {
@@ -88,6 +92,7 @@ button:disabled {
   border-radius: 8px;
   line-height: 1.5;
   overflow-wrap: anywhere;
+  max-width: 650px;
 }
 
 .success {
@@ -122,7 +127,7 @@ button:disabled {
   border-top: 1px solid #e4e7ec;
 }
 
-/* JOŠ NIŽI I KOMPAKTNIJI BROJAČI */
+/* KOMPAKTNI BROJAČI */
 .brojaci-bar {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -171,9 +176,9 @@ button:disabled {
 .btn-mini {
   width: auto;
   margin-top: 0;
-  padding: 8px 12px;
-  font-size: 13px;
-  border-radius: 7px;
+  padding: 6px 10px;
+  font-size: 12px;
+  border-radius: 6px;
   background: #e5e7eb;
   color: #1f2937;
 }
@@ -225,107 +230,113 @@ button:disabled {
   white-space: nowrap;
 }
 
-.redni-broj {
-  display: inline-block;
-  background: #172b4d;
-  color: #fff;
-  padding: 2px 8px;
-  border-radius: 6px;
-  font-size: 12px;
-  margin-right: 6px;
+/* PRAVA TABELA SA KOLONAMA JEDNA PORED DRUGE */
+.tabela-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid #e4e7ec;
+  border-radius: 10px;
+  background: white;
+}
+
+table.mail-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 1020px;
+  font-size: 12.5px;
+}
+
+table.mail-table th,
+table.mail-table td {
+  border-bottom: 1px solid #e4e7ec;
+  border-right: 1px solid #eef2f6;
+  padding: 8px 10px;
+  text-align: left;
+  vertical-align: top;
+}
+
+table.mail-table th:last-child,
+table.mail-table td:last-child {
+  border-right: none;
+}
+
+table.mail-table th {
+  background: #f8fafc;
+  color: #172b4d;
+  font-weight: bold;
+  position: sticky;
+  top: 0;
+  white-space: nowrap;
+}
+
+.col-rb { width: 52px; text-align: center !important; font-weight: bold; }
+.col-smjer { width: 92px; white-space: nowrap; }
+.col-status { width: 105px; white-space: nowrap; }
+.col-odg { width: 78px; white-space: nowrap; text-align: center !important; }
+.col-datum { width: 132px; white-space: nowrap; }
+.col-mail { width: 165px; overflow-wrap: anywhere; }
+.col-naslov { width: 220px; cursor: pointer; }
+.col-tekst { width: 320px; cursor: pointer; }
+.col-akcije { width: 165px; white-space: nowrap; }
+
+.celija-sazeto {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  max-height: 36px;
+  line-height: 1.4;
+}
+
+.celija-prosireno {
+  display: block;
+  overflow: visible;
+  max-height: none;
+  white-space: pre-wrap;
+  line-height: 1.45;
+}
+
+.klik-hint {
+  display: block;
+  margin-top: 3px;
+  font-size: 10.5px;
+  color: #2563eb;
+  font-weight: bold;
 }
 
 .odgovor-oznaka {
   display: inline-block;
   background: #dcfce7;
   color: #166534;
-  padding: 2px 7px;
-  border-radius: 6px;
+  padding: 2px 6px;
+  border-radius: 5px;
   font-size: 11px;
   font-weight: bold;
-  margin-left: 6px;
 }
 
-.poruka-kartica {
-  border: 1px solid #e4e7ec;
-  border-radius: 10px;
-  padding: 12px 14px;
-  margin-bottom: 10px;
-  background: #fafafa;
+.akcije-flex {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
 }
 
-.poruka-meta {
-  font-size: 12px;
-  color: #475467;
-  margin-bottom: 5px;
-}
-
-.poruka-naslov {
-  font-weight: bold;
-  color: #172b4d;
-  margin-bottom: 5px;
-  font-size: 14px;
-}
-
-/* NAJVIŠE 2–3 REDA TEKSTA, ŠIRI SE NA KLIK */
-.poruka-tekst {
-  white-space: pre-line;
-  font-size: 13.5px;
-  color: #344054;
-  line-height: 1.4;
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-  max-height: 58px;
-  cursor: pointer;
-}
-
-.poruka-tekst.prosireno {
-  white-space: pre-wrap;
-  display: block;
-  overflow: visible;
-  max-height: none;
-}
-
-.poruka-toggle {
-  display: inline-block;
-  margin-top: 5px;
-  font-size: 12px;
-  font-weight: bold;
-  color: #2563eb;
-  cursor: pointer;
-  user-select: none;
-}
-
-/* HRONOLOŠKI NIZ POVEZANIH PORUKA KAD SE OTVORI */
-.thread-lista {
-  display: none;
-  margin-top: 10px;
-  padding: 10px;
-  border-radius: 8px;
+.thread-row td {
   background: #f1f5f9;
+  padding: 10px 14px;
+}
+
+.thread-box {
   border-left: 3px solid #2563eb;
-}
-
-.thread-lista.otvoreno {
-  display: block;
-}
-
-.thread-naslov {
-  font-size: 12px;
-  font-weight: bold;
-  color: #172b4d;
-  margin-bottom: 8px;
+  padding-left: 10px;
 }
 
 .thread-stavka {
   background: white;
-  border: 1px solid #e2e8f0;
-  border-radius: 7px;
-  padding: 9px 11px;
-  margin-bottom: 7px;
-  font-size: 13px;
+  border: 1px solid #dbe2ea;
+  border-radius: 6px;
+  padding: 7px 10px;
+  margin-bottom: 6px;
+  font-size: 12px;
 }
 
 .thread-stavka:last-child {
@@ -335,31 +346,28 @@ button:disabled {
 .thread-meta {
   font-size: 11px;
   color: #64748b;
-  margin-bottom: 4px;
+  margin-bottom: 3px;
 }
 
 .thread-tekst {
   white-space: pre-wrap;
   color: #334155;
-  line-height: 1.45;
-}
-
-.poruka-akcije {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 8px;
+  line-height: 1.4;
 }
 
 .odgovor-box {
   display: none;
-  margin-top: 10px;
-  padding-top: 10px;
-  border-top: 1px dashed #cbd5e1;
+  margin-top: 8px;
+  padding: 10px;
+  background: #f8fafc;
+  border: 1px dashed #cbd5e1;
+  border-radius: 8px;
 }
 
 .odgovor-box textarea {
-  min-height: 110px;
+  min-height: 95px;
+  font-size: 13px;
+  padding: 9px;
 }
 </style>
 </head>
@@ -368,89 +376,91 @@ button:disabled {
 
 <div class="container">
 
-<h2>Slanje emaila firmama</h2>
+<div class="form-box">
+  <h2>Slanje emaila firmama</h2>
 
-<p id="description">
-Provjeravamo tvoju prijavu...
-</p>
+  <p id="description">
+    Provjeravamo tvoju prijavu...
+  </p>
 
-<!-- PRIJAVA -->
+  <!-- PRIJAVA -->
 
-<form id="loginForm">
+  <form id="loginForm">
 
-<label>Email adresa</label>
-<input
-  type="email"
-  id="loginEmail"
-  placeholder="marko@docbizhub.com"
-  required
->
+    <label>Email adresa</label>
+    <input
+      type="email"
+      id="loginEmail"
+      placeholder="marko@docbizhub.com"
+      required
+    >
 
-<label>Lozinka</label>
-<input
-  type="password"
-  id="loginPassword"
-  placeholder="Unesi lozinku"
-  required
->
+    <label>Lozinka</label>
+    <input
+      type="password"
+      id="loginPassword"
+      placeholder="Unesi lozinku"
+      required
+    >
 
-<button type="submit" id="loginButton">
-PRIJAVI SE
-</button>
+    <button type="submit" id="loginButton">
+      PRIJAVI SE
+    </button>
 
-</form>
+  </form>
 
-<!-- FORMA ZA SLANJE EMAILA -->
+  <!-- FORMA ZA SLANJE EMAILA -->
 
-<form id="emailForm">
+  <form id="emailForm">
 
-<label>Email pošiljaoca</label>
+    <label>Email pošiljaoca</label>
 
-<div class="sender-info" id="senderInfo">
-info@docbizhub.com
+    <div class="sender-info" id="senderInfo">
+      info@docbizhub.com
+    </div>
+
+    <label>Email primaoca (firma)</label>
+
+    <input
+      type="email"
+      id="primalac"
+      placeholder="firma@example.com"
+      required
+    >
+
+    <label>Naslov emaila</label>
+
+    <input
+      type="text"
+      id="subject"
+      placeholder="Poslovna ponuda"
+      required
+    >
+
+    <label>Tekst emaila</label>
+
+    <textarea
+      id="tekst"
+      placeholder="Napiši tačno šta želiš poslati firmi..."
+      required
+    ></textarea>
+
+    <label>Attachment (prilog)</label>
+    <input
+      type="file"
+      id="attachmentInput"
+      multiple
+    >
+    <div class="attach-info" id="attachmentNazivi">Nema odabranih priloga.</div>
+
+    <button type="submit" id="sendButton">
+      POŠALJI EMAIL FIRMI
+    </button>
+
+  </form>
+
+  <div id="status"></div>
 </div>
-
-<label>Email primaoca (firma)</label>
-
-<input
-  type="email"
-  id="primalac"
-  placeholder="firma@example.com"
-  required
->
-
-<label>Naslov emaila</label>
-
-<input
-  type="text"
-  id="subject"
-  placeholder="Poslovna ponuda"
-  required
->
-
-<label>Tekst emaila</label>
-
-<textarea
-  id="tekst"
-  placeholder="Napiši tačno šta želiš poslati firmi..."
-  required
-></textarea>
-
-<label>Attachment (prilog)</label>
-<input
-  type="file"
-  id="attachmentInput"
-  multiple
->
-<div class="attach-info" id="attachmentNazivi">Nema odabranih priloga.</div>
-
-<button type="submit" id="sendButton">
-POŠALJI EMAIL FIRMI
-</button>
-
-</form>
-
-<div id="status"></div>
 
 <!-- DONJI DIO: PREGLED PORUKA IZ TABELE -->
 
@@ -485,7 +495,25 @@ POŠALJI EMAIL FIRMI
     <span class="klizac-oznaka" id="klizacOznaka">Poruka 0 / 0</span>
   </div>
 
-  <div id="listaPoruka"></div>
+  <div class="tabela-wrap">
+    <table class="mail-table">
+      <thead>
+        <tr>
+          <th class="col-rb">#</th>
+          <th class="col-smjer">Smjer</th>
+          <th class="col-status">Status</th>
+          <th class="col-odg">Odg. #</th>
+          <th class="col-datum">Datum</th>
+          <th class="col-mail">Od</th>
+          <th class="col-mail">Za</th>
+          <th class="col-naslov">Naslov</th>
+          <th class="col-tekst">Tekst poruke</th>
+          <th class="col-akcije">Akcije</th>
+        </tr>
+      </thead>
+      <tbody id="listaPoruka"></tbody>
+    </table>
+  </div>
 
 </div>
 
@@ -687,7 +715,7 @@ function nacrtajPoruke() {
 
   if (!lista.length) {
     klizacZona.style.display = "none";
-    listaPoruka.innerHTML = "<p>Nema poruka za ovaj filter.</p>";
+    listaPoruka.innerHTML = '<tr><td colspan="10">Nema poruka za ovaj filter.</td></tr>';
     return;
   }
 
@@ -706,9 +734,9 @@ function nacrtajPoruke() {
     const subject = row.NASLOV || "(bez naslova)";
     const tekst = row.SADRZAJ || "";
     const datum = row.CREATED_AT ? new Date(row.CREATED_AT).toLocaleString("bs-BA") : "";
-    const odgovorBedz = odgovoreno
-      ? `<span class="odgovor-oznaka">Odgovoreno #${redniOdgovorene}</span>`
-      : "";
+    const odgCell = odgovoreno
+      ? `<span class="odgovor-oznaka">#${redniOdgovorene}</span>`
+      : "-";
 
     const niz = pronadjiHronoloskiNiz(row);
     const threadHtml = niz.map((item, idx) => {
@@ -726,57 +754,78 @@ function nacrtajPoruke() {
       `;
     }).join("");
 
-    const kartica = document.createElement("div");
-    kartica.className = "poruka-kartica";
-    kartica.innerHTML = `
-      <div class="poruka-meta">
-        <strong>${escapeHtml(smjer)}</strong> | Status: <strong>${escapeHtml(odgovoreno ? "Odgovoreno" : (row.STATUS || "poslano"))}</strong>${odgovorBedz}
-        ${datum ? ` | ${escapeHtml(datum)}` : ""}<br>
-        Od: ${escapeHtml(posiljalac)} → Za: ${escapeHtml(primalac)}
-      </div>
-      <div class="poruka-naslov"><span class="redni-broj">#${redniBroj}</span> ${escapeHtml(subject)}</div>
-      <div class="poruka-tekst">${escapeHtml(tekst)}</div>
-      <span class="poruka-toggle">Proširi tekst i prepisku (${niz.length})</span>
-      <div class="thread-lista">
-        <div class="thread-naslov">Hronološki pregled prepiske (${niz.length})</div>
-        ${threadHtml}
-      </div>
-      <div class="poruka-akcije">
-        <button type="button" class="btn-mini btn-odgovori">Odgovori</button>
-        <button type="button" class="btn-mini btn-kopiraj-jednu">Kopiraj</button>
-      </div>
-      <div class="odgovor-box">
-        <textarea class="odgovor-tekst" placeholder="Upiši odgovor..."></textarea>
-        <input type="file" class="odgovor-attach" multiple style="margin-top:8px;">
-        <div class="poruka-akcije">
-          <button type="button" class="btn-mini btn-posalji-odgovor" style="background:#2563eb;color:#fff;">Pošalji odgovor</button>
+    const tr = document.createElement("tr");
+    tr.className = "poruka-red";
+    tr.innerHTML = `
+      <td class="col-rb">${redniBroj}</td>
+      <td class="col-smjer"><strong>${escapeHtml(smjer)}</strong></td>
+      <td class="col-status">${escapeHtml(odgovoreno ? "Odgovoreno" : (row.STATUS || "poslano"))}</td>
+      <td class="col-odg">${odgCell}</td>
+      <td class="col-datum">${escapeHtml(datum)}</td>
+      <td class="col-mail">${escapeHtml(posiljalac)}</td>
+      <td class="col-mail">${escapeHtml(primalac)}</td>
+      <td class="col-naslov">
+        <div class="celija-sazeto" data-expand="naslov">${escapeHtml(subject)}</div>
+        <span class="klik-hint" data-expand-btn>Proširi (${niz.length})</span>
+      </td>
+      <td class="col-tekst">
+        <div class="celija-sazeto" data-expand="tekst">${escapeHtml(tekst)}</div>
+        <span class="klik-hint" data-expand-btn>Proširi tekst</span>
+      </td>
+      <td class="col-akcije">
+        <div class="akcije-flex">
+          <button type="button" class="btn-mini btn-odgovori">Odgovori</button>
+          <button type="button" class="btn-mini btn-kopiraj-jednu">Kopiraj</button>
         </div>
-      </div>
+      </td>
     `;
 
-    const tekstEl = kartica.querySelector(".poruka-tekst");
-    const toggleEl = kartica.querySelector(".poruka-toggle");
-    const threadEl = kartica.querySelector(".thread-lista");
+    const trThread = document.createElement("tr");
+    trThread.className = "thread-row";
+    trThread.style.display = "none";
+    trThread.innerHTML = `
+      <td colspan="10">
+        <div class="thread-box">
+          <div class="thread-meta"><strong>Hronološki niz prepiske (${niz.length})</strong></div>
+          ${threadHtml}
+        </div>
+        <div class="odgovor-box">
+          <textarea class="odgovor-tekst" placeholder="Upiši odgovor..."></textarea>
+          <input type="file" class="odgovor-attach" multiple style="margin-top:8px;">
+          <div class="akcije-flex" style="margin-top:8px;">
+            <button type="button" class="btn-mini btn-posalji-odgovor" style="background:#2563eb;color:#fff;">Pošalji odgovor</button>
+          </div>
+        </div>
+      </td>
+    `;
 
-    function prebaciTekst(forceExpand = null) {
-      const trebaProsiriti = forceExpand !== null ? forceExpand : !tekstEl.classList.contains("prosireno");
-      tekstEl.classList.toggle("prosireno", trebaProsiriti);
-      threadEl.classList.toggle("otvoreno", trebaProsiriti);
-      toggleEl.textContent = trebaProsiriti
-        ? "Sakrij tekst i prepisku"
-        : `Proširi tekst i prepisku (${niz.length})`;
+    const naslovEl = tr.querySelector('[data-expand="naslov"]');
+    const tekstEl = tr.querySelector('[data-expand="tekst"]');
+    const odgovorBox = trThread.querySelector(".odgovor-box");
+
+    function prebaciRed(forceExpand = null) {
+      const jeProsireno = naslovEl.classList.contains("celija-prosireno");
+      const cilj = forceExpand !== null ? forceExpand : !jeProsireno;
+      naslovEl.classList.toggle("celija-prosireno", cilj);
+      naslovEl.classList.toggle("celija-sazeto", !cilj);
+      tekstEl.classList.toggle("celija-prosireno", cilj);
+      tekstEl.classList.toggle("celija-sazeto", !cilj);
+      trThread.style.display = cilj ? "table-row" : "none";
+      tr.querySelectorAll("[data-expand-btn]").forEach(btn => {
+        btn.textContent = cilj ? "Sakrij" : "Proširi";
+      });
     }
 
-    tekstEl.addEventListener("click", () => prebaciTekst());
-    toggleEl.addEventListener("click", () => prebaciTekst());
+    tr.querySelector(".col-naslov").addEventListener("click", () => prebaciRed());
+    tr.querySelector(".col-tekst").addEventListener("click", () => prebaciRed());
 
-    const odgovorBox = kartica.querySelector(".odgovor-box");
-    kartica.querySelector(".btn-odgovori").addEventListener("click", () => {
+    tr.querySelector(".btn-odgovori").addEventListener("click", () => {
+      prebaciRed(true);
       odgovorBox.style.display =
         odgovorBox.style.display === "block" ? "none" : "block";
     });
 
-    kartica.querySelector(".btn-kopiraj-jednu").addEventListener("click", async () => {
+    tr.querySelector(".btn-kopiraj-jednu").addEventListener("click", async () => {
       try {
         await navigator.clipboard.writeText(
           `#${redniBroj} | Od: ${posiljalac}\nZa: ${primalac}\nNaslov: ${subject}\n\n${tekst}`
@@ -787,10 +836,10 @@ function nacrtajPoruke() {
       }
     });
 
-    kartica.querySelector(".btn-posalji-odgovor").addEventListener("click", async (e) => {
+    trThread.querySelector(".btn-posalji-odgovor").addEventListener("click", async (e) => {
       const btn = e.currentTarget;
-      const odgovorTekst = kartica.querySelector(".odgovor-tekst").value.trim();
-      const odgovorFiles = kartica.querySelector(".odgovor-attach").files;
+      const odgovorTekst = trThread.querySelector(".odgovor-tekst").value.trim();
+      const odgovorFiles = trThread.querySelector(".odgovor-attach").files;
 
       if (!odgovorTekst) {
         prikaziStatus("Upiši tekst odgovora.", "error");
@@ -836,7 +885,8 @@ function nacrtajPoruke() {
       }
     });
 
-    listaPoruka.appendChild(kartica);
+    listaPoruka.appendChild(tr);
+    listaPoruka.appendChild(trThread);
   });
 
   klizacZona.style.display = "flex";
@@ -847,23 +897,27 @@ function nacrtajPoruke() {
 }
 
 function idiNaPoruku(indexJedanBased) {
-  const kartice = listaPoruka.querySelectorAll(".poruka-kartica");
-  if (!kartice.length) return;
+  const redovi = listaPoruka.querySelectorAll("tr.poruka-red");
+  if (!redovi.length) return;
 
-  const clamped = Math.max(1, Math.min(indexJedanBased, kartice.length));
+  const clamped = Math.max(1, Math.min(indexJedanBased, redovi.length));
   porukeKlizac.value = String(clamped);
-  klizacOznaka.textContent = `Poruka ${clamped} / ${kartice.length}`;
+  klizacOznaka.textContent = `Poruka ${clamped} / ${redovi.length}`;
 
-  const ciljna = kartice[clamped - 1];
-  const tekstEl = ciljna.querySelector(".poruka-tekst");
-  const threadEl = ciljna.querySelector(".thread-lista");
-  const toggleEl = ciljna.querySelector(".poruka-toggle");
-  if (tekstEl) {
-    tekstEl.classList.add("prosireno");
-    if (threadEl) threadEl.classList.add("otvoreno");
-    if (toggleEl) toggleEl.textContent = "Sakrij tekst i prepisku";
+  const ciljni = redovi[clamped - 1];
+  const naslovEl = ciljni.querySelector('[data-expand="naslov"]');
+  const tekstEl = ciljni.querySelector('[data-expand="tekst"]');
+  const threadRow = ciljni.nextElementSibling;
+  if (naslovEl && tekstEl) {
+    naslovEl.classList.add("celija-prosireno");
+    naslovEl.classList.remove("celija-sazeto");
+    tekstEl.classList.add("celija-prosireno");
+    tekstEl.classList.remove("celija-sazeto");
+    if (threadRow && threadRow.classList.contains("thread-row")) {
+      threadRow.style.display = "table-row";
+    }
   }
-  ciljna.scrollIntoView({ behavior: "smooth", block: "center" });
+  ciljni.scrollIntoView({ behavior: "smooth", block: "center" });
 }
 
 porukeKlizac.addEventListener("input", () => {
@@ -889,7 +943,7 @@ async function ucitajPoruke() {
     svePoruke = data || [];
     nacrtajPoruke();
   } catch (err) {
-    listaPoruka.innerHTML = "<p>Greška pri učitavanju poruka: " + escapeHtml(err.message || "") + "</p>";
+    listaPoruka.innerHTML = '<tr><td colspan="10">Greška pri učitavanju poruka: ' + escapeHtml(err.message || "") + '</td></tr>';
   }
 }
 
