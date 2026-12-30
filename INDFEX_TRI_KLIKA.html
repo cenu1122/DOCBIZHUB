@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Moji linkovi | DocBizHub</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #f4f6f9;
+    color: #2b2d42;
+    padding: 30px 15px;
+  }
+  .container {
+    max-width: 750px;
+    margin: 0 auto;
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+  }
+  h1 {
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+    text-align: center;
+    color: #2b2d42;
+  }
+  .add-form {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 25px;
+  }
+  .add-form input {
+    flex: 1;
+    min-width: 180px;
+    padding: 10px 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 0.95rem;
+  }
+  .add-form button {
+    padding: 10px 20px;
+    background: #d90429;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+  .add-form button:hover { background: #b50322; }
+  .link-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .link-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    padding: 12px 15px;
+    border-radius: 8px;
+    gap: 10px;
+  }
+  .link-item a {
+    color: #4f46e5;
+    text-decoration: none;
+    font-weight: 600;
+    word-break: break-all;
+  }
+  .link-item a:hover { text-decoration: underline; }
+  .btn-delete {
+    background: #ef4444;
+    color: white;
+    border: none;
+    padding: 6px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.85rem;
+  }
+  .btn-delete:hover { background: #dc2626; }
+  .back-btn {
+    display: inline-block;
+    margin-top: 20px;
+    color: #2b2d42;
+    text-decoration: none;
+    font-weight: bold;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h1>🔗 Moji sačuvani linkovi</h1>
+
+  <form class="add-form" id="linkForm">
+    <input type="text" id="linkTitle" placeholder="Naziv (npr. LinkedIn grupa)" required>
+    <input type="url" id="linkUrl" placeholder="https://..." required>
+    <button type="submit">+ Dodaj link</button>
+  </form>
+
+  <ul class="link-list" id="linkList"></ul>
+
+  <a href="index.html" class="back-btn">← Nazad na početnu</a>
+</div>
+
+<script>
+  const STORAGE_KEY = 'docbizhub_moji_linkovi';
+  const form = document.getElementById('linkForm');
+  const titleInput = document.getElementById('linkTitle');
+  const urlInput = document.getElementById('linkUrl');
+  const list = document.getElementById('linkList');
+
+  function getLinks() {
+    try {
+      return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [
+        { title: 'DocBizHub početna', url: 'https://docbizhub.com/' }
+      ];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function saveLinks(links) {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(links));
+  }
+
+  function renderLinks() {
+    const links = getLinks();
+    list.innerHTML = '';
+
+    links.forEach((item, index) => {
+      const li = document.createElement('li');
+      li.className = 'link-item';
+
+      const a = document.createElement('a');
+      a.href = item.url;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      a.textContent = item.title;
+
+      const del = document.createElement('button');
+      del.className = 'btn-delete';
+      del.textContent = 'Obriši';
+      del.onclick = function() {
+        const updated = getLinks();
+        updated.splice(index, 1);
+        saveLinks(updated);
+        renderLinks();
+      };
+
+      li.appendChild(a);
+      li.appendChild(del);
+      list.appendChild(li);
+    });
+  }
+
+  form.addEventListener('submit', function(e) {
+    e.preventDefault();
+    const title = titleInput.value.trim();
+    const url = urlInput.value.trim();
+    if (!title || !url) return;
+
+    const links = getLinks();
+    links.push({ title, url });
+    saveLinks(links);
+
+    titleInput.value = '';
+    urlInput.value = '';
+    renderLinks();
+  });
+
+  renderLinks();
+</script>
+
+</body>
+</html>
