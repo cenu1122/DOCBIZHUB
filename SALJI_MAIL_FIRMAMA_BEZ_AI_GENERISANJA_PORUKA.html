@@ -115,7 +115,6 @@ button:disabled {
   color: #475467;
 }
 
-/* DONJI PREGLED PORUKA */
 .poruke-wrap {
   margin-top: 32px;
   padding-top: 22px;
@@ -333,8 +332,6 @@ POŠALJI EMAIL FIRMI
 import { createClient } from
 "https://esm.sh/@supabase/supabase-js@2";
 
-// SUPABASE PODACI
-
 const SUPABASE_URL =
 'https://uduwpvdjmanrgpumdrfh.supabase.co';
 
@@ -346,16 +343,12 @@ const FUNCTION_NAME =
 
 const TABELA_PORUKA = "MAILOVI_RESEND";
 
-// FIKSNA EMAIL ADRESA POŠILJAOCA
-
 const POSILJALAC_EMAIL = "info@docbizhub.com";
 
 const supabase = createClient(
   SUPABASE_URL,
   SUPABASE_ANON_KEY
 );
-
-// ELEMENTI
 
 const loginForm = document.getElementById("loginForm");
 const emailForm = document.getElementById("emailForm");
@@ -375,14 +368,18 @@ const kopirajSveBtn = document.getElementById("kopirajSveBtn");
 let svePoruke = [];
 let aktivniFilter = "SVE";
 
-// STATUS PORUKE
+function escapeHtml(str) {
+  return String(str ?? "")
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;");
+}
 
 function prikaziStatus(poruka, tip) {
   status.className = tip;
   status.textContent = poruka;
 }
-
-// PRIKAZ FORME ZA PRIJAVU
 
 function prikaziPrijavu() {
   emailForm.style.display = "none";
@@ -392,8 +389,6 @@ function prikaziPrijavu() {
   description.textContent =
     "Prijavi se da bi mogao slati emailove firmama.";
 }
-
-// PRIKAZ FORME ZA SLANJE
 
 function prikaziSlanje() {
   loginForm.style.display = "none";
@@ -408,8 +403,6 @@ function prikaziSlanje() {
 
   ucitajPoruke();
 }
-
-// ČITANJE ATTACHMENTA U BASE64
 
 function fileToBase64(file) {
   return new Promise((resolve, reject) => {
@@ -444,20 +437,30 @@ attachmentInput.addEventListener("change", () => {
     : "Nema odabranih priloga.";
 });
 
-// POMOĆNE FUNKCIJE ZA DONJU LISTU
+// USKLAĐENO SA KOLONAMA: TIP, STATUS, EMAIL_POSILJAOCA, EMAIL_PRIMAOCA, ODGOVOR_NA_ID
 
 function tipPoruke(row) {
-  const raw = String(row.smjer || row.tip || row.direction || "").toUpperCase();
-  if (raw.includes("PRIM") || raw.includes("IN")) return "PRIMLJENO";
-  if (row.posiljalac && row.posiljalac.toLowerCase() !== POSILJALAC_EMAIL.toLowerCase()) {
+  const tip = String(row.TIP || "").toLowerCase().trim();
+  if (tip.includes("dolaz") || tip.includes("prim") || tip.includes("in")) {
+    return "PRIMLJENO";
+  }
+  if (tip.includes("odlaz") || tip.includes("posl") || tip.includes("out")) {
+    return "POSLANO";
+  }
+  const posiljalac = String(row.EMAIL_POSILJAOCA || "").toLowerCase().trim();
+  if (posiljalac && posiljalac !== POSILJALAC_EMAIL.toLowerCase()) {
     return "PRIMLJENO";
   }
   return "POSLANO";
 }
 
 function jeOdgovoreno(row) {
-  const st = String(row.status || "").toLowerCase();
-  return st.includes("odgovor") || st.includes("replied") || Boolean(row.odgovor);
+  const st = String(row.STATUS || "").toLowerCase().trim();
+  if (st.includes("odgovor") || st.includes("replied")) return true;
+  if (row.ODGOVOR_NA_ID !== null && row.ODGOVOR_NA_ID !== undefined && row.ODGOVOR_NA_ID !== "") {
+    return true;
+  }
+  return svePoruke.some(r => String(r.ODGOVOR_NA_ID ?? "") === String(row.ID ?? ""));
 }
 
 function filtriranePoruke() {
@@ -497,21 +500,23 @@ function nacrtajPoruke() {
   lista.forEach((row) => {
     const smjer = tipPoruke(row);
     const odgovoreno = jeOdgovoreno(row);
-    const primalac = row.primalac || "";
-    const posiljalac = row.posiljalac || POSILJALAC_EMAIL;
+    const primalac = row.EMAIL_PRIMAOCA || "";
+    const posiljalac = row.EMAIL_POSILJAOCA || POSILJALAC_EMAIL;
     const adresaZaOdgovor = smjer === "PRIMLJENO" ? posiljalac : primalac;
-    const subject = row.subject || "(bez naslova)";
-    const tekst = row.tekst || row.poruka || "";
+    const subject = row.NASLOV || "(bez naslova)";
+    const tekst = row.SADRZAJ || "";
+    const datum = row.CREATED_AT ? new Date(row.CREATED_AT).toLocaleString("bs-BA") : "";
 
     const kartica = document.createElement("div");
     kartica.className = "poruka-kartica";
     kartica.innerHTML = `
       <div class="poruka-meta">
-        <strong>${smjer}</strong> | Status: <strong>${odgovoreno ? "Odgovoreno" : (row.status || "Poslano")}</strong><br>
-        Od: ${posiljalac} → Za: ${primalac}
+        <strong>${escapeHtml(smjer)}</strong> | Status: <strong>${escapeHtml(odgovoreno ? "Odgovoreno" : (row.STATUS || "poslano"))}</strong>
+        ${datum ? ` | ${escapeHtml(datum)}` : ""}<br>
+        Od: ${escapeHtml(posiljalac)} → Za: ${escapeHtml(primalac)}
       </div>
-      <div class="poruka-naslov">${subject}</div>
-      <div class="poruka-tekst">${tekst}</div>
+      <div class="poruka-naslov">${escapeHtml(subject)}</div>
+      <div class="poruka-tekst">${escapeHtml(tekst)}</div>
       <div class="poruka-akcije">
         <button type="button" class="btn-mini btn-odgovori">Odgovori</button>
         <button type="button" class="btn-mini btn-kopiraj-jednu">Kopiraj</button>
@@ -560,6 +565,8 @@ function nacrtajPoruke() {
               posiljalac: POSILJALAC_EMAIL,
               subject: subject.startsWith("Re:") ? subject : "Re: " + subject,
               tekst: odgovorTekst,
+              odgovor_na_id: row.ID ?? null,
+              in_reply_to: row.MESSAGE_ID ?? null,
               attachments
             }
           }
@@ -568,11 +575,11 @@ function nacrtajPoruke() {
         if (error) throw new Error(data?.error || error.message);
         if (!data?.success) throw new Error(data?.error || "Odgovor nije poslan.");
 
-        if (row.id !== undefined) {
+        if (row.ID !== undefined && row.ID !== null) {
           await supabase
             .from(TABELA_PORUKA)
-            .update({ status: "odgovoreno", odgovor: odgovorTekst })
-            .eq("id", row.id);
+            .update({ STATUS: "odgovoreno" })
+            .eq("ID", row.ID);
         }
 
         prikaziStatus("Odgovor je uspješno poslan na: " + adresaZaOdgovor, "success");
@@ -594,13 +601,13 @@ async function ucitajPoruke() {
     const { data, error } = await supabase
       .from(TABELA_PORUKA)
       .select("*")
-      .order("created_at", { ascending: false });
+      .order("CREATED_AT", { ascending: false });
 
     if (error) throw error;
     svePoruke = data || [];
     nacrtajPoruke();
   } catch (err) {
-    listaPoruka.innerHTML = "<p>Greška pri učitavanju poruka: " + (err.message || "") + "</p>";
+    listaPoruka.innerHTML = "<p>Greška pri učitavanju poruka: " + escapeHtml(err.message || "") + "</p>";
   }
 }
 
@@ -621,7 +628,7 @@ kopirajSveBtn.addEventListener("click", async () => {
   }
 
   const tekstZaKopiranje = lista.map((row, i) =>
-    `#${i + 1} | ${tipPoruke(row)} | Od: ${row.posiljalac || POSILJALAC_EMAIL} | Za: ${row.primalac || ""} | Naslov: ${row.subject || ""}\n${row.tekst || row.poruka || ""}`
+    `#${i + 1} | ${tipPoruke(row)} | Od: ${row.EMAIL_POSILJAOCA || POSILJALAC_EMAIL} | Za: ${row.EMAIL_PRIMAOCA || ""} | Naslov: ${row.NASLOV || ""}\n${row.SADRZAJ || ""}`
   ).join("\n\n---\n\n");
 
   await navigator.clipboard.writeText(tekstZaKopiranje);
