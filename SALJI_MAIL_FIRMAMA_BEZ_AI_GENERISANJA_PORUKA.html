@@ -39,16 +39,17 @@ label {
   color: #344054;
 }
 
-input, textarea {
+input, textarea, select {
   width: 100%;
   padding: 13px;
   border: 1px solid #d0d5dd;
   border-radius: 8px;
   font-size: 15px;
   outline: none;
+  background: white;
 }
 
-input:focus, textarea:focus {
+input:focus, textarea:focus, select:focus {
   border-color: #2563eb;
 }
 
@@ -122,19 +123,25 @@ button:disabled {
 }
 
 .brojaci-bar {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
   gap: 10px;
   margin-bottom: 14px;
   font-size: 14px;
   font-weight: bold;
   color: #172b4d;
+  align-items: stretch;
 }
 
 .brojaci-bar span {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
   background: #f3f5f9;
-  padding: 8px 12px;
+  padding: 10px 12px;
   border-radius: 8px;
+  min-height: 58px;
 }
 
 .filteri-bar {
@@ -142,6 +149,15 @@ button:disabled {
   flex-wrap: wrap;
   gap: 8px;
   margin-bottom: 14px;
+  align-items: center;
+}
+
+.filteri-bar select {
+  width: auto;
+  min-width: 190px;
+  padding: 8px 12px;
+  font-size: 13px;
+  border-radius: 7px;
 }
 
 .btn-mini {
@@ -154,14 +170,61 @@ button:disabled {
   color: #1f2937;
 }
 
-.btn-mini.active {
-  background: #2563eb;
-  color: white;
-}
-
 .btn-kopiraj-sve {
   background: #0f766e;
   color: white;
+}
+
+.btn-kopiraj-10 {
+  background: #1d4ed8;
+  color: white;
+}
+
+.klizac-zona {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #f8fafc;
+  border: 1px solid #d0d5dd;
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin-bottom: 14px;
+}
+
+.klizac-zona button {
+  width: auto;
+  margin-top: 0;
+  padding: 7px 12px;
+  font-size: 14px;
+  border-radius: 7px;
+  background: #172b4d;
+  color: #fff;
+}
+
+.klizac-zona input[type="range"] {
+  flex: 1;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+}
+
+.klizac-oznaka {
+  min-width: 135px;
+  text-align: right;
+  font-size: 13px;
+  font-weight: bold;
+  color: #344054;
+  white-space: nowrap;
+}
+
+.redni-broj {
+  display: inline-block;
+  background: #172b4d;
+  color: #fff;
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 12px;
+  margin-right: 6px;
 }
 
 .poruka-kartica {
@@ -189,6 +252,29 @@ button:disabled {
   font-size: 14px;
   color: #344054;
   line-height: 1.5;
+  max-height: 115px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: max-height 0.2s ease;
+}
+
+.poruka-tekst.prosireno {
+  max-height: none;
+  overflow: visible;
+}
+
+.poruka-tekst::after {
+  content: "Klikni za prikaz cijelog teksta";
+  display: block;
+  margin-top: 6px;
+  font-size: 12px;
+  font-weight: bold;
+  color: #2563eb;
+}
+
+.poruka-tekst.prosireno::after {
+  content: "Klikni za sakrivanje";
+  color: #64748b;
 }
 
 .poruka-akcije {
@@ -313,12 +399,23 @@ POŠALJI EMAIL FIRMI
   </div>
 
   <div class="filteri-bar">
-    <button type="button" class="btn-mini active" data-filter="SVE">Sve</button>
-    <button type="button" class="btn-mini" data-filter="POSLANO">Poslane</button>
-    <button type="button" class="btn-mini" data-filter="PRIMLJENO">Primljene</button>
-    <button type="button" class="btn-mini" data-filter="ODGOVORENO">Odgovorene</button>
-    <button type="button" class="btn-mini" data-filter="CEKA">Bez odgovora</button>
+    <select id="filterSelect">
+      <option value="SVE">Filter: Sve</option>
+      <option value="POSLANO">Filter: Poslane</option>
+      <option value="PRIMLJENO">Filter: Primljene</option>
+      <option value="ODGOVORENO">Filter: Odgovorene</option>
+      <option value="CEKA">Filter: Bez odgovora</option>
+    </select>
+
     <button type="button" class="btn-mini btn-kopiraj-sve" id="kopirajSveBtn">Kopiraj sve poruke</button>
+    <button type="button" class="btn-mini btn-kopiraj-10" id="kopirajPrvih10Btn">Kopiraj prvih 10</button>
+  </div>
+
+  <div class="klizac-zona" id="klizacZona" style="display:none;">
+    <button type="button" id="klizacLevo">←</button>
+    <input type="range" id="porukeKlizac" min="1" max="1" value="1">
+    <button type="button" id="klizacDesno">→</button>
+    <span class="klizac-oznaka" id="klizacOznaka">Poruka 0 / 0</span>
   </div>
 
   <div id="listaPoruka"></div>
@@ -363,7 +460,15 @@ const description = document.getElementById("description");
 const attachmentInput = document.getElementById("attachmentInput");
 const attachmentNazivi = document.getElementById("attachmentNazivi");
 const listaPoruka = document.getElementById("listaPoruka");
+const filterSelect = document.getElementById("filterSelect");
 const kopirajSveBtn = document.getElementById("kopirajSveBtn");
+const kopirajPrvih10Btn = document.getElementById("kopirajPrvih10Btn");
+
+const klizacZona = document.getElementById("klizacZona");
+const porukeKlizac = document.getElementById("porukeKlizac");
+const klizacOznaka = document.getElementById("klizacOznaka");
+const klizacLevo = document.getElementById("klizacLevo");
+const klizacDesno = document.getElementById("klizacDesno");
 
 let svePoruke = [];
 let aktivniFilter = "SVE";
@@ -437,8 +542,6 @@ attachmentInput.addEventListener("change", () => {
     : "Nema odabranih priloga.";
 });
 
-// USKLAĐENO SA KOLONAMA: TIP, STATUS, EMAIL_POSILJAOCA, EMAIL_PRIMAOCA, ODGOVOR_NA_ID
-
 function tipPoruke(row) {
   const tip = String(row.TIP || "").toLowerCase().trim();
   if (tip.includes("dolaz") || tip.includes("prim") || tip.includes("in")) {
@@ -491,13 +594,15 @@ function nacrtajPoruke() {
   const lista = filtriranePoruke();
 
   if (!lista.length) {
+    klizacZona.style.display = "none";
     listaPoruka.innerHTML = "<p>Nema poruka za ovaj filter.</p>";
     return;
   }
 
   listaPoruka.innerHTML = "";
 
-  lista.forEach((row) => {
+  lista.forEach((row, index) => {
+    const redniBroj = index + 1;
     const smjer = tipPoruke(row);
     const odgovoreno = jeOdgovoreno(row);
     const primalac = row.EMAIL_PRIMAOCA || "";
@@ -515,7 +620,7 @@ function nacrtajPoruke() {
         ${datum ? ` | ${escapeHtml(datum)}` : ""}<br>
         Od: ${escapeHtml(posiljalac)} → Za: ${escapeHtml(primalac)}
       </div>
-      <div class="poruka-naslov">${escapeHtml(subject)}</div>
+      <div class="poruka-naslov"><span class="redni-broj">#${redniBroj}</span> ${escapeHtml(subject)}</div>
       <div class="poruka-tekst">${escapeHtml(tekst)}</div>
       <div class="poruka-akcije">
         <button type="button" class="btn-mini btn-odgovori">Odgovori</button>
@@ -530,6 +635,11 @@ function nacrtajPoruke() {
       </div>
     `;
 
+    const tekstEl = kartica.querySelector(".poruka-tekst");
+    tekstEl.addEventListener("click", () => {
+      tekstEl.classList.toggle("prosireno");
+    });
+
     const odgovorBox = kartica.querySelector(".odgovor-box");
     kartica.querySelector(".btn-odgovori").addEventListener("click", () => {
       odgovorBox.style.display =
@@ -537,10 +647,14 @@ function nacrtajPoruke() {
     });
 
     kartica.querySelector(".btn-kopiraj-jednu").addEventListener("click", async () => {
-      await navigator.clipboard.writeText(
-        `Od: ${posiljalac}\nZa: ${primalac}\nNaslov: ${subject}\n\n${tekst}`
-      );
-      prikaziStatus("Poruka je kopirana.", "success");
+      try {
+        await navigator.clipboard.writeText(
+          `#${redniBroj} | Od: ${posiljalac}\nZa: ${primalac}\nNaslov: ${subject}\n\n${tekst}`
+        );
+        prikaziStatus(`Poruka #${redniBroj} je kopirana.`, "success");
+      } catch {
+        prikaziStatus("Kopiranje nije uspjelo u ovom pregledniku.", "error");
+      }
     });
 
     kartica.querySelector(".btn-posalji-odgovor").addEventListener("click", async (e) => {
@@ -594,7 +708,39 @@ function nacrtajPoruke() {
 
     listaPoruka.appendChild(kartica);
   });
+
+  klizacZona.style.display = "flex";
+  porukeKlizac.max = String(lista.length);
+  const tren = Math.min(Number(porukeKlizac.value) || 1, lista.length);
+  porukeKlizac.value = String(tren);
+  klizacOznaka.textContent = `Poruka ${tren} / ${lista.length}`;
 }
+
+function idiNaPoruku(indexJedanBased) {
+  const kartice = listaPoruka.querySelectorAll(".poruka-kartica");
+  if (!kartice.length) return;
+
+  const clamped = Math.max(1, Math.min(indexJedanBased, kartice.length));
+  porukeKlizac.value = String(clamped);
+  klizacOznaka.textContent = `Poruka ${clamped} / ${kartice.length}`;
+
+  const ciljna = kartice[clamped - 1];
+  const tekstEl = ciljna.querySelector(".poruka-tekst");
+  if (tekstEl) tekstEl.classList.add("prosireno");
+  ciljna.scrollIntoView({ behavior: "smooth", block: "center" });
+}
+
+porukeKlizac.addEventListener("input", () => {
+  idiNaPoruku(Number(porukeKlizac.value));
+});
+
+klizacLevo.addEventListener("click", () => {
+  idiNaPoruku(Number(porukeKlizac.value) - 1);
+});
+
+klizacDesno.addEventListener("click", () => {
+  idiNaPoruku(Number(porukeKlizac.value) + 1);
+});
 
 async function ucitajPoruke() {
   try {
@@ -611,14 +757,24 @@ async function ucitajPoruke() {
   }
 }
 
-document.querySelectorAll(".filteri-bar [data-filter]").forEach((btn) => {
-  btn.addEventListener("click", () => {
-    document.querySelectorAll(".filteri-bar [data-filter]").forEach(b => b.classList.remove("active"));
-    btn.classList.add("active");
-    aktivniFilter = btn.dataset.filter;
-    nacrtajPoruke();
-  });
+filterSelect.addEventListener("change", () => {
+  aktivniFilter = filterSelect.value;
+  porukeKlizac.value = "1";
+  nacrtajPoruke();
 });
+
+function formatirajPorukeZaKopiranje(lista) {
+  return lista.map((row, i) =>
+    `#${i + 1} | ${tipPoruke(row)} | Od: ${row.EMAIL_POSILJAOCA || POSILJALAC_EMAIL} | Za: ${row.EMAIL_PRIMAOCA || ""} | Naslov: ${row.NASLOV || ""}\n${row.SADRZAJ || ""}`
+  ).join("\n\n---\n\n");
+}
+
+function oznaciDugmeKopirano(btn, originalText, broj) {
+  btn.textContent = `✓ Kopirano (${broj})`;
+  setTimeout(() => {
+    btn.textContent = originalText;
+  }, 2000);
+}
 
 kopirajSveBtn.addEventListener("click", async () => {
   const lista = filtriranePoruke();
@@ -627,15 +783,30 @@ kopirajSveBtn.addEventListener("click", async () => {
     return;
   }
 
-  const tekstZaKopiranje = lista.map((row, i) =>
-    `#${i + 1} | ${tipPoruke(row)} | Od: ${row.EMAIL_POSILJAOCA || POSILJALAC_EMAIL} | Za: ${row.EMAIL_PRIMAOCA || ""} | Naslov: ${row.NASLOV || ""}\n${row.SADRZAJ || ""}`
-  ).join("\n\n---\n\n");
-
-  await navigator.clipboard.writeText(tekstZaKopiranje);
-  prikaziStatus("Kopirano poruka: " + lista.length, "success");
+  try {
+    await navigator.clipboard.writeText(formatirajPorukeZaKopiranje(lista));
+    prikaziStatus(`Prekopirano je svih ${lista.length} poruka.`, "success");
+    oznaciDugmeKopirano(kopirajSveBtn, "Kopiraj sve poruke", lista.length);
+  } catch {
+    prikaziStatus("Kopiranje nije uspjelo u ovom pregledniku.", "error");
+  }
 });
 
-// AUTOMATSKA PROVJERA PRIJAVE PRI ULASKU
+kopirajPrvih10Btn.addEventListener("click", async () => {
+  const lista = filtriranePoruke().slice(0, 10);
+  if (!lista.length) {
+    prikaziStatus("Nema poruka za kopiranje.", "error");
+    return;
+  }
+
+  try {
+    await navigator.clipboard.writeText(formatirajPorukeZaKopiranje(lista));
+    prikaziStatus(`Prekopirano je prvih ${lista.length} poruka.`, "success");
+    oznaciDugmeKopirano(kopirajPrvih10Btn, "Kopiraj prvih 10", lista.length);
+  } catch {
+    prikaziStatus("Kopiranje nije uspjelo u ovom pregledniku.", "error");
+  }
+});
 
 async function provjeriPrijavu() {
   try {
@@ -661,8 +832,6 @@ async function provjeriPrijavu() {
 }
 
 provjeriPrijavu();
-
-// PRIJAVA KORISNIKA
 
 loginForm.addEventListener("submit", async (event) => {
   event.preventDefault();
@@ -695,8 +864,6 @@ loginForm.addEventListener("submit", async (event) => {
     loginButton.textContent = "PRIJAVI SE";
   }
 });
-
-// SLANJE EMAILA
 
 emailForm.addEventListener("submit", async (event) => {
   event.preventDefault();
