@@ -229,9 +229,16 @@ td.col-tekst {
   cursor: pointer;
 }
 
-td.col-naslov.prosireno,
+td.col-naslov.prosireno {
+  min-width: 260px;
+  max-width: 380px;
+  white-space: pre-wrap;
+  vertical-align: top;
+}
+
 td.col-tekst.prosireno {
-  max-width: 580px;
+  min-width: 480px;
+  max-width: 720px;
   white-space: pre-wrap;
   vertical-align: top;
 }
@@ -647,21 +654,28 @@ function nacrtajPoruke() {
     const prevodTextarea = trThread.querySelector(".prevod-tekst");
     const odgovorBox = trThread.querySelector(".odgovor-box");
 
-    function prebaciRed(forceExpand = null) {
-      const cilj = forceExpand !== null ? forceExpand : !naslovTd.classList.contains("prosireno");
-      naslovTd.classList.toggle("prosireno", cilj);
-      tekstTd.classList.toggle("prosireno", cilj);
-      trThread.style.display = cilj ? "table-row" : "none";
+    function osvjeziPrepiskuRed() {
+      const biloKojaProsirena =
+        naslovTd.classList.contains("prosireno") ||
+        tekstTd.classList.contains("prosireno") ||
+        prevodBox.style.display === "block" ||
+        odgovorBox.style.display === "block";
+      trThread.style.display = biloKojaProsirena ? "table-row" : "none";
       sinhronizujKlizac();
     }
 
-    naslovTd.addEventListener("click", () => prebaciRed());
-    tekstTd.addEventListener("click", () => prebaciRed());
+    function prebaciCeliju(td) {
+      td.classList.toggle("prosireno");
+      osvjeziPrepiskuRed();
+    }
+
+    naslovTd.addEventListener("click", () => prebaciCeliju(naslovTd));
+    tekstTd.addEventListener("click", () => prebaciCeliju(tekstTd));
 
     tr.querySelector(".btn-prevod").addEventListener("click", () => {
-      prebaciRed(true);
       odgovorBox.style.display = "none";
       prevodBox.style.display = prevodBox.style.display === "block" ? "none" : "block";
+      osvjeziPrepiskuRed();
     });
 
     trThread.querySelector(".btn-sacuvaj-prevod").addEventListener("click", async (e) => {
@@ -712,9 +726,9 @@ function nacrtajPoruke() {
     });
 
     tr.querySelector(".btn-odgovori").addEventListener("click", () => {
-      prebaciRed(true);
       prevodBox.style.display = "none";
       odgovorBox.style.display = odgovorBox.style.display === "block" ? "none" : "block";
+      osvjeziPrepiskuRed();
     });
 
     tr.querySelector(".btn-kopiraj-jednu").addEventListener("click", async () => {
