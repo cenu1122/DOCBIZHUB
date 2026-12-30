@@ -15,11 +15,10 @@ body {
   padding: 25px;
   font-family: Arial, sans-serif;
   background: #f3f5f9;
-  color: #172b4d;
 }
 
 .container {
-  max-width: 920px;
+  max-width: 650px;
   margin: 30px auto;
   padding: 28px;
   background: white;
@@ -27,7 +26,7 @@ body {
   box-shadow: 0 5px 25px rgba(0,0,0,.08);
 }
 
-h2, h3 {
+h2 {
   margin-top: 0;
   color: #172b4d;
 }
@@ -40,22 +39,16 @@ label {
   color: #344054;
 }
 
-input, textarea, select {
+input, textarea {
   width: 100%;
   padding: 13px;
   border: 1px solid #d0d5dd;
   border-radius: 8px;
   font-size: 15px;
   outline: none;
-  background: white;
 }
 
-input[type="file"] {
-  padding: 10px;
-  background: #f8fafc;
-}
-
-input:focus, textarea:focus, select:focus {
+input:focus, textarea:focus {
   border-color: #2563eb;
 }
 
@@ -83,7 +76,7 @@ button:disabled {
   cursor: not-allowed;
 }
 
-#emailForm, #loginForm, #mailArchiveSection {
+#emailForm, #loginForm, #porukeSekcija {
   display: none;
 }
 
@@ -116,253 +109,105 @@ button:disabled {
   margin-top: 12px;
 }
 
-.attachment-box {
-  margin-top: 14px;
-  padding: 12px;
-  border: 1px dashed #cbd5e1;
-  border-radius: 8px;
-  background: #f8fafc;
+.attach-info {
+  margin-top: 6px;
+  font-size: 13px;
+  color: #475467;
 }
 
-.file-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 8px;
-}
-
-.file-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 5px 10px;
-  border-radius: 999px;
-  background: #e0e7ff;
-  color: #1e3a8a;
-  font-size: 12px;
-  font-weight: bold;
-}
-
-/* DONJI DIO: STATISTIKA, FILTERI I LISTA MAILOVA */
-.archive-divider {
-  margin: 34px 0 26px;
-  border: none;
+/* DONJI PREGLED PORUKA */
+.poruke-wrap {
+  margin-top: 32px;
+  padding-top: 22px;
   border-top: 1px solid #e4e7ec;
 }
 
-.stats-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  gap: 12px;
-  margin-bottom: 18px;
-}
-
-.stat-card {
-  background: #f8fafc;
-  border: 1px solid #e4e7ec;
-  border-radius: 10px;
-  padding: 14px 16px;
-}
-
-.stat-label {
-  font-size: 12px;
-  color: #667085;
-  text-transform: uppercase;
-  font-weight: bold;
-}
-
-.stat-value {
-  font-size: 24px;
-  font-weight: bold;
-  margin-top: 4px;
-  color: #172b4d;
-}
-
-.stat-answered .stat-value {
-  color: #166534;
-}
-
-.stat-sent .stat-value {
-  color: #1d4ed8;
-}
-
-.stat-received .stat-value {
-  color: #6d28d9;
-}
-
-.toolbar {
+.brojaci-bar {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
-  align-items: center;
-  margin-bottom: 16px;
+  margin-bottom: 14px;
+  font-size: 14px;
+  font-weight: bold;
+  color: #172b4d;
 }
 
-.toolbar .filter-buttons {
+.brojaci-bar span {
+  background: #f3f5f9;
+  padding: 8px 12px;
+  border-radius: 8px;
+}
+
+.filteri-bar {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  flex: 1;
+  margin-bottom: 14px;
 }
 
-.filter-btn, .small-btn {
+.btn-mini {
   width: auto;
   margin-top: 0;
-  padding: 9px 14px;
+  padding: 8px 12px;
   font-size: 13px;
-  border-radius: 8px;
-  background: #eef2ff;
-  color: #1e40af;
-  border: 1px solid #c7d2fe;
+  border-radius: 7px;
+  background: #e5e7eb;
+  color: #1f2937;
 }
 
-.filter-btn.active {
+.btn-mini.active {
   background: #2563eb;
   color: white;
-  border-color: #2563eb;
 }
 
-.small-btn.reply {
-  background: #2563eb;
-  color: white;
-  border-color: #2563eb;
-}
-
-.small-btn.secondary {
+.btn-kopiraj-sve {
   background: #0f766e;
   color: white;
-  border-color: #0f766e;
 }
 
-.small-btn.ghost {
-  background: white;
-  color: #344054;
-  border: 1px solid #d0d5dd;
-}
-
-.search-input {
-  max-width: 260px;
-  padding: 9px 12px;
-  font-size: 14px;
-}
-
-.mail-list {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.mail-item {
+.poruka-kartica {
   border: 1px solid #e4e7ec;
   border-radius: 10px;
-  padding: 16px;
-  background: #fcfcfd;
+  padding: 14px;
+  margin-bottom: 12px;
+  background: #fafafa;
 }
 
-.mail-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 12px;
-  flex-wrap: wrap;
-  margin-bottom: 8px;
+.poruka-meta {
+  font-size: 13px;
+  color: #475467;
+  margin-bottom: 6px;
 }
 
-.mail-to {
+.poruka-naslov {
   font-weight: bold;
-  font-size: 15px;
+  color: #172b4d;
+  margin-bottom: 6px;
 }
 
-.mail-meta {
-  font-size: 12px;
-  color: #667085;
-  margin-top: 3px;
-}
-
-.badges-wrap {
-  display: flex;
-  gap: 6px;
-  flex-wrap: wrap;
-  align-items: center;
-}
-
-.badge {
-  display: inline-block;
-  padding: 4px 10px;
-  border-radius: 999px;
-  font-size: 12px;
-  font-weight: bold;
-}
-
-.badge-sent {
-  background: #dbeafe;
-  color: #1e40af;
-}
-
-.badge-received {
-  background: #ede9fe;
-  color: #5b21b6;
-}
-
-.badge-answered {
-  background: #dcfce7;
-  color: #166534;
-}
-
-.badge-pending {
-  background: #fef3c7;
-  color: #92400e;
-}
-
-.badge-error {
-  background: #fee2e2;
-  color: #991b1b;
-}
-
-.mail-body {
+.poruka-tekst {
   white-space: pre-wrap;
-  background: white;
-  border: 1px solid #eaecf0;
-  border-radius: 8px;
-  padding: 12px;
   font-size: 14px;
-  line-height: 1.5;
   color: #344054;
-  overflow-wrap: anywhere;
+  line-height: 1.5;
 }
 
-.mail-actions {
+.poruka-akcije {
   display: flex;
-  gap: 8px;
   flex-wrap: wrap;
+  gap: 8px;
   margin-top: 10px;
 }
 
-.reply-panel {
+.odgovor-box {
   display: none;
-  margin-top: 12px;
-  padding: 14px;
-  border-radius: 10px;
-  background: #f8fafc;
-  border: 1px solid #cbd5e1;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed #cbd5e1;
 }
 
-.reply-panel.open {
-  display: block;
-}
-
-.reply-panel textarea {
-  min-height: 120px;
-  margin-top: 8px;
-}
-
-.empty-state {
-  text-align: center;
-  padding: 28px;
-  background: #f8fafc;
-  border: 1px dashed #cbd5e1;
-  border-radius: 10px;
-  color: #667085;
+.odgovor-box textarea {
+  min-height: 110px;
 }
 </style>
 </head>
@@ -439,11 +284,13 @@ info@docbizhub.com
   required
 ></textarea>
 
-<div class="attachment-box">
-  <label for="attachmentsInput" style="margin-top:0;">Prilozi (attachmenti)</label>
-  <input type="file" id="attachmentsInput" multiple>
-  <div id="attachmentsPreview" class="file-chips"></div>
-</div>
+<label>Attachment (prilog)</label>
+<input
+  type="file"
+  id="attachmentInput"
+  multiple
+>
+<div class="attach-info" id="attachmentNazivi">Nema odabranih priloga.</div>
 
 <button type="submit" id="sendButton">
 POŠALJI EMAIL FIRMI
@@ -453,63 +300,31 @@ POŠALJI EMAIL FIRMI
 
 <div id="status"></div>
 
-<!-- DONJI DIO: PREGLED MAILOVA, BROJAČ, FILTERI I KOPIJA -->
+<!-- DONJI DIO: PREGLED PORUKA IZ TABELE -->
 
-<section id="mailArchiveSection">
-  <hr class="archive-divider">
+<div id="porukeSekcija" class="poruke-wrap">
 
-  <h3>Pregled emailova</h3>
+  <h3>Poslane i primljene poruke</h3>
 
-  <div class="stats-grid">
-    <div class="stat-card">
-      <div class="stat-label">Ukupno poruka</div>
-      <div class="stat-value" id="countTotal">0</div>
-    </div>
-    <div class="stat-card stat-sent">
-      <div class="stat-label">Poslane poruke</div>
-      <div class="stat-value" id="countSent">0</div>
-    </div>
-    <div class="stat-card stat-received">
-      <div class="stat-label">Primljene poruke</div>
-      <div class="stat-value" id="countReceived">0</div>
-    </div>
-    <div class="stat-card stat-answered">
-      <div class="stat-label">Odgovorene poruke</div>
-      <div class="stat-value" id="countAnswered">0</div>
-    </div>
-    <div class="stat-card">
-      <div class="stat-label">Bez odgovora / čeka</div>
-      <div class="stat-value" id="countPending">0</div>
-    </div>
-    <div class="stat-card">
-      <div class="stat-label">Prikazano filterom</div>
-      <div class="stat-value" id="countFiltered">0</div>
-    </div>
+  <div class="brojaci-bar">
+    <span>Ukupno: <strong id="brojacUkupno">0</strong></span>
+    <span>Odgovoreno: <strong id="brojacOdgovoreno">0</strong></span>
+    <span>Poslano: <strong id="brojacPoslano">0</strong></span>
+    <span>Primljeno: <strong id="brojacPrimljeno">0</strong></span>
   </div>
 
-  <div class="toolbar">
-    <div class="filter-buttons" id="statusFilters">
-      <button type="button" class="filter-btn active" data-filter="all">Sve</button>
-      <button type="button" class="filter-btn" data-filter="poslano">Poslane</button>
-      <button type="button" class="filter-btn" data-filter="primljeno">Primljene</button>
-      <button type="button" class="filter-btn" data-filter="odgovoreno">Odgovorene</button>
-      <button type="button" class="filter-btn" data-filter="ceka">Poslano / Čeka</button>
-      <button type="button" class="filter-btn" data-filter="greska">Greške</button>
-    </div>
-
-    <input
-      type="search"
-      id="mailSearch"
-      class="search-input"
-      placeholder="Pretraži adresu, naslov, tekst..."
-    >
-
-    <button type="button" class="small-btn ghost" id="refreshMailsBtn">Osvježi</button>
-    <button type="button" class="small-btn secondary" id="copyAllMessagesBtn">Kopiraj sve poruke</button>
+  <div class="filteri-bar">
+    <button type="button" class="btn-mini active" data-filter="SVE">Sve</button>
+    <button type="button" class="btn-mini" data-filter="POSLANO">Poslane</button>
+    <button type="button" class="btn-mini" data-filter="PRIMLJENO">Primljene</button>
+    <button type="button" class="btn-mini" data-filter="ODGOVORENO">Odgovorene</button>
+    <button type="button" class="btn-mini" data-filter="CEKA">Bez odgovora</button>
+    <button type="button" class="btn-mini btn-kopiraj-sve" id="kopirajSveBtn">Kopiraj sve poruke</button>
   </div>
 
-  <div id="mailList" class="mail-list"></div>
-</section>
+  <div id="listaPoruka"></div>
+
+</div>
 
 </div>
 
@@ -517,6 +332,8 @@ POŠALJI EMAIL FIRMI
 
 import { createClient } from
 "https://esm.sh/@supabase/supabase-js@2";
+
+// SUPABASE PODACI
 
 const SUPABASE_URL =
 'https://uduwpvdjmanrgpumdrfh.supabase.co';
@@ -527,9 +344,11 @@ const SUPABASE_ANON_KEY =
 const FUNCTION_NAME =
 "SALJI_MAIL-_FIRMAMA_bEZ_AI_gERNERISANJA_PORUKA";
 
-const MAIL_TABELA = "EMAIL_PORUKE";
+const TABELA_PORUKA = "EMAIL_PORUKE";
+
+// FIKSNA EMAIL ADRESA POŠILJAOCA
+
 const POSILJALAC_EMAIL = "info@docbizhub.com";
-const MAX_ATTACHMENT_MB = 8;
 
 const supabase = createClient(
   SUPABASE_URL,
@@ -537,530 +356,49 @@ const supabase = createClient(
 );
 
 // ELEMENTI
+
 const loginForm = document.getElementById("loginForm");
 const emailForm = document.getElementById("emailForm");
-const mailArchiveSection = document.getElementById("mailArchiveSection");
+const porukeSekcija = document.getElementById("porukeSekcija");
 
 const loginButton = document.getElementById("loginButton");
 const sendButton = document.getElementById("sendButton");
 
-const attachmentsInput = document.getElementById("attachmentsInput");
-const attachmentsPreview = document.getElementById("attachmentsPreview");
-
 const status = document.getElementById("status");
 const description = document.getElementById("description");
 
-const mailListEl = document.getElementById("mailList");
-const mailSearchEl = document.getElementById("mailSearch");
-const refreshMailsBtn = document.getElementById("refreshMailsBtn");
-const copyAllMessagesBtn = document.getElementById("copyAllMessagesBtn");
+const attachmentInput = document.getElementById("attachmentInput");
+const attachmentNazivi = document.getElementById("attachmentNazivi");
+const listaPoruka = document.getElementById("listaPoruka");
+const kopirajSveBtn = document.getElementById("kopirajSveBtn");
 
-const countTotalEl = document.getElementById("countTotal");
-const countSentEl = document.getElementById("countSent");
-const countReceivedEl = document.getElementById("countReceived");
-const countAnsweredEl = document.getElementById("countAnswered");
-const countPendingEl = document.getElementById("countPending");
-const countFilteredEl = document.getElementById("countFiltered");
+let svePoruke = [];
+let aktivniFilter = "SVE";
 
-let allMails = [];
-let activeFilter = "all";
-let openReplyKey = null;
+// STATUS PORUKE
 
 function prikaziStatus(poruka, tip) {
   status.className = tip;
   status.textContent = poruka;
 }
 
-function escapeHtml(str) {
-  return String(str)
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;");
-}
-
-function renderFileChips(container, files) {
-  if (!files || !files.length) {
-    container.innerHTML = "";
-    return;
-  }
-  container.innerHTML = Array.from(files).map((f) => {
-    const kb = Math.max(1, Math.round(f.size / 1024));
-    return `<span class="file-chip">${escapeHtml(f.name)} (${kb} KB)</span>`;
-  }).join("");
-}
-
-attachmentsInput.addEventListener("change", () => {
-  renderFileChips(attachmentsPreview, attachmentsInput.files);
-});
-
-async function procitajAttachmente(fileList) {
-  const files = Array.from(fileList || []);
-  const maxBytes = MAX_ATTACHMENT_MB * 1024 * 1024;
-  const result = [];
-
-  for (const file of files) {
-    if (file.size > maxBytes) {
-      throw new Error(`Fajl "${file.name}" prelazi limit od ${MAX_ATTACHMENT_MB} MB.`);
-    }
-    const base64 = await new Promise((resolve, reject) => {
-      const reader = new FileReader();
-      reader.onload = () => {
-        const out = String(reader.result || "");
-        resolve(out.includes(",") ? out.split(",")[1] : out);
-      };
-      reader.onerror = () => reject(new Error(`Greška pri čitanju fajla "${file.name}".`));
-      reader.readAsDataURL(file);
-    });
-
-    result.push({
-      name: file.name,
-      type: file.type || "application/octet-stream",
-      size: file.size,
-      base64
-    });
-  }
-  return result;
-}
-
-function normalizujSmjer(row) {
-  const raw = String(
-    row.smjer ??
-    row.direction ??
-    row.type ??
-    row.tip ??
-    row.vrsta ??
-    row.folder ??
-    ""
-  ).toLowerCase().trim();
-
-  if (["primljeno", "primljen", "inbound", "incoming", "received", "inbox"].includes(raw)) {
-    return "primljeno";
-  }
-  if (["poslano", "poslan", "outbound", "outgoing", "sent", "outbox"].includes(raw)) {
-    return "poslano";
-  }
-
-  const posiljalac = String(row.posiljalac ?? row.from_email ?? "").toLowerCase().trim();
-  if (posiljalac && posiljalac !== POSILJALAC_EMAIL.toLowerCase()) {
-    return "primljeno";
-  }
-
-  return "poslano";
-}
-
-function normalizujStatus(row) {
-  const raw = String(
-    row.status ??
-    row.stanje ??
-    row.reply_status ??
-    (row.odgovoreno || row.is_answered || row.odgovor ? "odgovoreno" : "poslano")
-  ).toLowerCase().trim();
-
-  if (["odgovoreno", "odgovoren", "answered", "replied", "reply"].includes(raw)) {
-    return "odgovoreno";
-  }
-  if (["greska", "greška", "error", "failed"].includes(raw)) {
-    return "greska";
-  }
-  return "ceka";
-}
-
-function izvuciPoljaMaila(row) {
-  return {
-    id: row.id ?? "",
-    primalac: row.primalac ?? row.to_email ?? row.email ?? row.firma_email ?? "-",
-    posiljalac: row.posiljalac ?? row.from_email ?? POSILJALAC_EMAIL,
-    subject: row.subject ?? row.naslov ?? "(bez naslova)",
-    tekst: row.tekst ?? row.poruka ?? row.body ?? row.sadrzaj ?? "",
-    odgovor: row.odgovor ?? row.reply_text ?? "",
-    createdAt: row.created_at ?? row.datum ?? "",
-    directionNorm: normalizujSmjer(row),
-    statusNorm: normalizujStatus(row)
-  };
-}
-
-function filtriraniMailovi() {
-  const q = mailSearchEl.value.trim().toLowerCase();
-
-  return allMails.filter((m) => {
-    let matchesFilter = true;
-    if (activeFilter === "poslano") {
-      matchesFilter = m.directionNorm === "poslano";
-    } else if (activeFilter === "primljeno") {
-      matchesFilter = m.directionNorm === "primljeno";
-    } else if (activeFilter !== "all") {
-      matchesFilter = m.statusNorm === activeFilter;
-    }
-
-    if (!matchesFilter) return false;
-    if (!q) return true;
-
-    return (
-      String(m.primalac).toLowerCase().includes(q) ||
-      String(m.posiljalac).toLowerCase().includes(q) ||
-      String(m.subject).toLowerCase().includes(q) ||
-      String(m.tekst).toLowerCase().includes(q) ||
-      String(m.odgovor).toLowerCase().includes(q)
-    );
-  });
-}
-
-function azurirajBrojace(filtered) {
-  const total = allMails.length;
-  const sent = allMails.filter((m) => m.directionNorm === "poslano").length;
-  const received = allMails.filter((m) => m.directionNorm === "primljeno").length;
-  const answered = allMails.filter((m) => m.statusNorm === "odgovoreno").length;
-  const pending = allMails.filter((m) => m.statusNorm === "ceka").length;
-
-  countTotalEl.textContent = String(total);
-  countSentEl.textContent = String(sent);
-  countReceivedEl.textContent = String(received);
-  countAnsweredEl.textContent = String(answered);
-  countPendingEl.textContent = String(pending);
-  countFilteredEl.textContent = String(filtered.length);
-}
-
-function bedzeviZaPoruku(m) {
-  const dirBadge =
-    m.directionNorm === "primljeno"
-      ? '<span class="badge badge-received">Primljeno</span>'
-      : '<span class="badge badge-sent">Poslano</span>';
-
-  let statusBadge = '<span class="badge badge-pending">Čeka odgovor</span>';
-  if (m.statusNorm === "odgovoreno") {
-    statusBadge = '<span class="badge badge-answered">Odgovoreno</span>';
-  } else if (m.statusNorm === "greska") {
-    statusBadge = '<span class="badge badge-error">Greška</span>';
-  }
-
-  return `<div class="badges-wrap">${dirBadge}${statusBadge}</div>`;
-}
-
-function adresaZaOdgovor(m) {
-  if (m.directionNorm === "primljeno" && m.posiljalac && m.posiljalac !== POSILJALAC_EMAIL) {
-    return m.posiljalac;
-  }
-  return m.primalac;
-}
-
-function renderMails() {
-  const filtered = filtriraniMailovi();
-  azurirajBrojace(filtered);
-
-  if (!filtered.length) {
-    mailListEl.innerHTML =
-      '<div class="empty-state">Nema poruka za odabrani filter ili pretragu.</div>';
-    return;
-  }
-
-  mailListEl.innerHTML = filtered.map((m, idx) => {
-    const key = String(m.id || idx);
-    const dateStr = m.createdAt
-      ? new Date(m.createdAt).toLocaleString("bs-BA")
-      : "";
-
-    const toggleLabel =
-      m.statusNorm === "odgovoreno"
-        ? "Označi kao bez odgovora"
-        : "Označi kao odgovoreno";
-
-    const replyBox = m.odgovor
-      ? `<div class="mail-meta" style="margin-top:8px;"><strong>Odgovor:</strong> ${escapeHtml(m.odgovor)}</div>`
-      : "";
-
-    const kontaktLabel =
-      m.directionNorm === "primljeno"
-        ? `Od: ${escapeHtml(m.posiljalac)} → Za: ${escapeHtml(m.primalac)}`
-        : `Za: ${escapeHtml(m.primalac)} • Od: ${escapeHtml(m.posiljalac)}`;
-
-    const targetEmail = adresaZaOdgovor(m);
-    const replySubject = m.subject.toLowerCase().startsWith("re:")
-      ? m.subject
-      : `Re: ${m.subject}`;
-    const isReplyOpen = openReplyKey === key;
-
-    return `
-      <div class="mail-item">
-        <div class="mail-header">
-          <div>
-            <div class="mail-to">#${idx + 1} — ${escapeHtml(m.subject)}</div>
-            <div class="mail-meta">${kontaktLabel}${dateStr ? ` • ${escapeHtml(dateStr)}` : ""}</div>
-          </div>
-          ${bedzeviZaPoruku(m)}
-        </div>
-        <div class="mail-body">${escapeHtml(m.tekst)}</div>
-        ${replyBox}
-        <div class="mail-actions">
-          <button type="button" class="small-btn reply" data-reply-toggle="${escapeHtml(key)}">
-            Odgovori
-          </button>
-          <button type="button" class="small-btn ghost" data-copy-id="${escapeHtml(key)}">
-            Kopiraj poruku
-          </button>
-          ${m.id ? `<button type="button" class="small-btn" data-toggle-id="${escapeHtml(String(m.id))}">${toggleLabel}</button>` : ""}
-        </div>
-
-        <form class="reply-panel ${isReplyOpen ? "open" : ""}" data-reply-form="${escapeHtml(key)}" data-mail-id="${escapeHtml(String(m.id))}">
-          <label style="margin-top:0;">Odgovori na: ${escapeHtml(targetEmail)}</label>
-          <input type="email" name="replyTo" value="${escapeHtml(targetEmail)}" required>
-          <label>Naslov odgovora</label>
-          <input type="text" name="replySubject" value="${escapeHtml(replySubject)}" required>
-          <label>Tekst odgovora</label>
-          <textarea name="replyText" placeholder="Napiši odgovor..." required></textarea>
-          <div class="attachment-box">
-            <label style="margin-top:0;">Prilog uz odgovor</label>
-            <input type="file" name="replyFiles" multiple>
-            <div class="file-chips" data-reply-chips></div>
-          </div>
-          <div class="mail-actions">
-            <button type="submit" class="small-btn reply">Pošalji odgovor</button>
-            <button type="button" class="small-btn ghost" data-reply-cancel>Otkaži</button>
-          </div>
-        </form>
-      </div>
-    `;
-  }).join("");
-}
-
-async function ucitajMailove() {
-  mailListEl.innerHTML =
-    '<div class="empty-state">Učitavanje poruka iz tabele...</div>';
-
-  try {
-    const { data, error } = await supabase
-      .from(MAIL_TABELA)
-      .select("*")
-      .order("created_at", { ascending: false });
-
-    if (error) {
-      throw error;
-    }
-
-    allMails = (data || []).map(izvuciPoljaMaila);
-    renderMails();
-  } catch (err) {
-    allMails = [];
-    azurirajBrojace([]);
-    mailListEl.innerHTML = `<div class="empty-state">Nije moguće učitati mailove iz tabele <strong>${escapeHtml(MAIL_TABELA)}</strong>: ${escapeHtml(err.message || "Provjeri naziv tabele ili RLS dozvole.")}</div>`;
-  }
-}
-
-async function kopirajUTekst(tekst, porukaUspjeha) {
-  try {
-    await navigator.clipboard.writeText(tekst);
-    prikaziStatus(porukaUspjeha, "success");
-  } catch {
-    prikaziStatus("Kopiranje nije uspjelo u ovom pregledniku.", "error");
-  }
-}
-
-async function posaljiEmailPrekoFunkcije({ primalac, subject, tekst, attachments, replyToId = null }) {
-  const {
-    data: { session },
-    error: sessionError
-  } = await supabase.auth.getSession();
-
-  if (sessionError || !session) {
-    prikaziPrijavu();
-    throw new Error("Moraš se prijaviti prije slanja emaila.");
-  }
-
-  const { data, error } = await supabase.functions.invoke(
-    FUNCTION_NAME,
-    {
-      body: {
-        action: replyToId ? "ODGOVORI" : "POSALJI",
-        reply_to_id: replyToId,
-        primalac,
-        posiljalac: POSILJALAC_EMAIL,
-        subject,
-        tekst,
-        attachments
-      }
-    }
-  );
-
-  if (error) {
-    throw new Error(data?.error || error.message || "Greška prilikom slanja.");
-  }
-
-  if (!data?.success) {
-    throw new Error(data?.error || "Email nije poslan.");
-  }
-
-  return data;
-}
-
-// FILTER DUGMAD
-document.getElementById("statusFilters").addEventListener("click", (e) => {
-  const btn = e.target.closest(".filter-btn");
-  if (!btn) return;
-
-  activeFilter = btn.dataset.filter;
-  document.querySelectorAll(".filter-btn").forEach((b) =>
-    b.classList.toggle("active", b === btn)
-  );
-  renderMails();
-});
-
-mailSearchEl.addEventListener("input", renderMails);
-refreshMailsBtn.addEventListener("click", ucitajMailove);
-
-copyAllMessagesBtn.addEventListener("click", async () => {
-  const filtered = filtriraniMailovi();
-  if (!filtered.length) {
-    prikaziStatus("Nema poruka za kopiranje.", "error");
-    return;
-  }
-
-  const formatted = filtered.map((m, i) =>
-    [
-      `[${i + 1}] Smjer: ${m.directionNorm} | Status: ${m.statusNorm}`,
-      `Od: ${m.posiljalac} | Za: ${m.primalac}`,
-      `Naslov: ${m.subject}`,
-      `Poruka:\n${m.tekst}`,
-      m.odgovor ? `Odgovor:\n${m.odgovor}` : ""
-    ].filter(Boolean).join("\n")
-  ).join("\n\n------------------------------\n\n");
-
-  await kopirajUTekst(
-    formatted,
-    `Kopirano ${filtered.length} poruka u clipboard.`
-  );
-});
-
-mailListEl.addEventListener("change", (e) => {
-  const fileInput = e.target.closest('input[type="file"][name="replyFiles"]');
-  if (!fileInput) return;
-  const form = fileInput.closest("[data-reply-form]");
-  const chipsEl = form?.querySelector("[data-reply-chips]");
-  if (chipsEl) renderFileChips(chipsEl, fileInput.files);
-});
-
-mailListEl.addEventListener("click", async (e) => {
-  const replyToggle = e.target.closest("[data-reply-toggle]");
-  if (replyToggle) {
-    const key = replyToggle.dataset.replyToggle;
-    openReplyKey = openReplyKey === key ? null : key;
-    renderMails();
-    return;
-  }
-
-  if (e.target.closest("[data-reply-cancel]")) {
-    openReplyKey = null;
-    renderMails();
-    return;
-  }
-
-  const copyBtn = e.target.closest("[data-copy-id]");
-  if (copyBtn) {
-    const id = copyBtn.dataset.copyId;
-    const item = allMails.find((m, i) => String(m.id || i) === id);
-    if (item) {
-      await kopirajUTekst(
-        `Smjer: ${item.directionNorm}\nOd: ${item.posiljalac}\nZa: ${item.primalac}\nNaslov: ${item.subject}\n\n${item.tekst}`,
-        "Poruka je kopirana."
-      );
-    }
-    return;
-  }
-
-  const toggleBtn = e.target.closest("[data-toggle-id]");
-  if (toggleBtn) {
-    const id = toggleBtn.dataset.toggleId;
-    const item = allMails.find((m) => String(m.id) === id);
-    if (!item) return;
-
-    const noviStatus =
-      item.statusNorm === "odgovoreno" ? "poslano" : "odgovoreno";
-
-    toggleBtn.disabled = true;
-    try {
-      const { error } = await supabase
-        .from(MAIL_TABELA)
-        .update({ status: noviStatus })
-        .eq("id", id);
-
-      if (error) throw error;
-      await ucitajMailove();
-    } catch (err) {
-      prikaziStatus(
-        "Greška pri ažuriranju statusa: " + (err.message || ""),
-        "error"
-      );
-    } finally {
-      toggleBtn.disabled = false;
-    }
-  }
-});
-
-mailListEl.addEventListener("submit", async (e) => {
-  const form = e.target.closest("[data-reply-form]");
-  if (!form) return;
-  e.preventDefault();
-
-  status.className = "";
-  const submitBtn = form.querySelector('button[type="submit"]');
-  const primalac = form.querySelector('input[name="replyTo"]').value.trim();
-  const subject = form.querySelector('input[name="replySubject"]').value.trim();
-  const tekst = form.querySelector('textarea[name="replyText"]').value;
-  const fileInput = form.querySelector('input[name="replyFiles"]');
-  const mailId = form.dataset.mailId || null;
-
-  submitBtn.disabled = true;
-  submitBtn.textContent = "Šaljem odgovor...";
-
-  try {
-    const attachments = await procitajAttachmente(fileInput?.files);
-    await posaljiEmailPrekoFunkcije({
-      primalac,
-      subject,
-      tekst,
-      attachments,
-      replyToId: mailId
-    });
-
-    if (mailId) {
-      const { error: updErr } = await supabase
-        .from(MAIL_TABELA)
-        .update({ status: "odgovoreno", odgovor: tekst })
-        .eq("id", mailId);
-
-      if (updErr) {
-        await supabase
-          .from(MAIL_TABELA)
-          .update({ status: "odgovoreno" })
-          .eq("id", mailId);
-      }
-    }
-
-    openReplyKey = null;
-    prikaziStatus(`Odgovor poslan na ${primalac}.`, "success");
-    await ucitajMailove();
-  } catch (err) {
-    prikaziStatus(err.message || "Greška pri slanju odgovora.", "error");
-  } finally {
-    submitBtn.disabled = false;
-    submitBtn.textContent = "Pošalji odgovor";
-  }
-});
-
 // PRIKAZ FORME ZA PRIJAVU
+
 function prikaziPrijavu() {
   emailForm.style.display = "none";
-  mailArchiveSection.style.display = "none";
+  porukeSekcija.style.display = "none";
   loginForm.style.display = "block";
 
   description.textContent =
     "Prijavi se da bi mogao slati emailove firmama.";
 }
 
-// PRIKAZ FORME ZA SLANJE I ARHIVE
+// PRIKAZ FORME ZA SLANJE
+
 function prikaziSlanje() {
   loginForm.style.display = "none";
   emailForm.style.display = "block";
-  mailArchiveSection.style.display = "block";
+  porukeSekcija.style.display = "block";
 
   description.textContent =
     "Prijavljen si. Sada možeš slati emailove firmama.";
@@ -1068,10 +406,230 @@ function prikaziSlanje() {
   document.getElementById("senderInfo").textContent =
     POSILJALAC_EMAIL;
 
-  ucitajMailove();
+  ucitajPoruke();
 }
 
-// AUTOMATSKA PROVJERA PRIJAVE
+// ČITANJE ATTACHMENTA U BASE64
+
+function fileToBase64(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => {
+      const res = String(reader.result || "");
+      resolve(res.includes(",") ? res.split(",")[1] : res);
+    };
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+}
+
+async function ucitajAttachmente(fileList) {
+  const files = Array.from(fileList || []);
+  const out = [];
+  for (const f of files) {
+    out.push({
+      name: f.name,
+      type: f.type || "application/octet-stream",
+      size: f.size,
+      base64: await fileToBase64(f)
+    });
+  }
+  return out;
+}
+
+attachmentInput.addEventListener("change", () => {
+  const files = Array.from(attachmentInput.files || []);
+  attachmentNazivi.textContent = files.length
+    ? "Prilozi: " + files.map(f => f.name).join(", ")
+    : "Nema odabranih priloga.";
+});
+
+// POMOĆNE FUNKCIJE ZA DONJU LISTU
+
+function tipPoruke(row) {
+  const raw = String(row.smjer || row.tip || row.direction || "").toUpperCase();
+  if (raw.includes("PRIM") || raw.includes("IN")) return "PRIMLJENO";
+  if (row.posiljalac && row.posiljalac.toLowerCase() !== POSILJALAC_EMAIL.toLowerCase()) {
+    return "PRIMLJENO";
+  }
+  return "POSLANO";
+}
+
+function jeOdgovoreno(row) {
+  const st = String(row.status || "").toLowerCase();
+  return st.includes("odgovor") || st.includes("replied") || Boolean(row.odgovor);
+}
+
+function filtriranePoruke() {
+  return svePoruke.filter((row) => {
+    const smjer = tipPoruke(row);
+    const odgovoreno = jeOdgovoreno(row);
+
+    if (aktivniFilter === "POSLANO") return smjer === "POSLANO";
+    if (aktivniFilter === "PRIMLJENO") return smjer === "PRIMLJENO";
+    if (aktivniFilter === "ODGOVORENO") return odgovoreno;
+    if (aktivniFilter === "CEKA") return !odgovoreno;
+    return true;
+  });
+}
+
+function osvjeziBrojace() {
+  document.getElementById("brojacUkupno").textContent = svePoruke.length;
+  document.getElementById("brojacOdgovoreno").textContent =
+    svePoruke.filter(jeOdgovoreno).length;
+  document.getElementById("brojacPoslano").textContent =
+    svePoruke.filter(r => tipPoruke(r) === "POSLANO").length;
+  document.getElementById("brojacPrimljeno").textContent =
+    svePoruke.filter(r => tipPoruke(r) === "PRIMLJENO").length;
+}
+
+function nacrtajPoruke() {
+  osvjeziBrojace();
+  const lista = filtriranePoruke();
+
+  if (!lista.length) {
+    listaPoruka.innerHTML = "<p>Nema poruka za ovaj filter.</p>";
+    return;
+  }
+
+  listaPoruka.innerHTML = "";
+
+  lista.forEach((row) => {
+    const smjer = tipPoruke(row);
+    const odgovoreno = jeOdgovoreno(row);
+    const primalac = row.primalac || "";
+    const posiljalac = row.posiljalac || POSILJALAC_EMAIL;
+    const adresaZaOdgovor = smjer === "PRIMLJENO" ? posiljalac : primalac;
+    const subject = row.subject || "(bez naslova)";
+    const tekst = row.tekst || row.poruka || "";
+
+    const kartica = document.createElement("div");
+    kartica.className = "poruka-kartica";
+    kartica.innerHTML = `
+      <div class="poruka-meta">
+        <strong>${smjer}</strong> | Status: <strong>${odgovoreno ? "Odgovoreno" : (row.status || "Poslano")}</strong><br>
+        Od: ${posiljalac} → Za: ${primalac}
+      </div>
+      <div class="poruka-naslov">${subject}</div>
+      <div class="poruka-tekst">${tekst}</div>
+      <div class="poruka-akcije">
+        <button type="button" class="btn-mini btn-odgovori">Odgovori</button>
+        <button type="button" class="btn-mini btn-kopiraj-jednu">Kopiraj</button>
+      </div>
+      <div class="odgovor-box">
+        <textarea class="odgovor-tekst" placeholder="Upiši odgovor..."></textarea>
+        <input type="file" class="odgovor-attach" multiple style="margin-top:8px;">
+        <div class="poruka-akcije">
+          <button type="button" class="btn-mini btn-posalji-odgovor" style="background:#2563eb;color:#fff;">Pošalji odgovor</button>
+        </div>
+      </div>
+    `;
+
+    const odgovorBox = kartica.querySelector(".odgovor-box");
+    kartica.querySelector(".btn-odgovori").addEventListener("click", () => {
+      odgovorBox.style.display =
+        odgovorBox.style.display === "block" ? "none" : "block";
+    });
+
+    kartica.querySelector(".btn-kopiraj-jednu").addEventListener("click", async () => {
+      await navigator.clipboard.writeText(
+        `Od: ${posiljalac}\nZa: ${primalac}\nNaslov: ${subject}\n\n${tekst}`
+      );
+      prikaziStatus("Poruka je kopirana.", "success");
+    });
+
+    kartica.querySelector(".btn-posalji-odgovor").addEventListener("click", async (e) => {
+      const btn = e.currentTarget;
+      const odgovorTekst = kartica.querySelector(".odgovor-tekst").value.trim();
+      const odgovorFiles = kartica.querySelector(".odgovor-attach").files;
+
+      if (!odgovorTekst) {
+        prikaziStatus("Upiši tekst odgovora.", "error");
+        return;
+      }
+
+      btn.disabled = true;
+      try {
+        const attachments = await ucitajAttachmente(odgovorFiles);
+        const { data, error } = await supabase.functions.invoke(
+          FUNCTION_NAME,
+          {
+            body: {
+              action: "POSALJI",
+              primalac: adresaZaOdgovor,
+              posiljalac: POSILJALAC_EMAIL,
+              subject: subject.startsWith("Re:") ? subject : "Re: " + subject,
+              tekst: odgovorTekst,
+              attachments
+            }
+          }
+        );
+
+        if (error) throw new Error(data?.error || error.message);
+        if (!data?.success) throw new Error(data?.error || "Odgovor nije poslan.");
+
+        if (row.id !== undefined) {
+          await supabase
+            .from(TABELA_PORUKA)
+            .update({ status: "odgovoreno", odgovor: odgovorTekst })
+            .eq("id", row.id);
+        }
+
+        prikaziStatus("Odgovor je uspješno poslan na: " + adresaZaOdgovor, "success");
+        odgovorBox.style.display = "none";
+        await ucitajPoruke();
+      } catch (err) {
+        prikaziStatus(err.message || "Greška pri slanju odgovora.", "error");
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    listaPoruka.appendChild(kartica);
+  });
+}
+
+async function ucitajPoruke() {
+  try {
+    const { data, error } = await supabase
+      .from(TABELA_PORUKA)
+      .select("*")
+      .order("created_at", { ascending: false });
+
+    if (error) throw error;
+    svePoruke = data || [];
+    nacrtajPoruke();
+  } catch (err) {
+    listaPoruka.innerHTML = "<p>Greška pri učitavanju poruka: " + (err.message || "") + "</p>";
+  }
+}
+
+document.querySelectorAll(".filteri-bar [data-filter]").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".filteri-bar [data-filter]").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    aktivniFilter = btn.dataset.filter;
+    nacrtajPoruke();
+  });
+});
+
+kopirajSveBtn.addEventListener("click", async () => {
+  const lista = filtriranePoruke();
+  if (!lista.length) {
+    prikaziStatus("Nema poruka za kopiranje.", "error");
+    return;
+  }
+
+  const tekstZaKopiranje = lista.map((row, i) =>
+    `#${i + 1} | ${tipPoruke(row)} | Od: ${row.posiljalac || POSILJALAC_EMAIL} | Za: ${row.primalac || ""} | Naslov: ${row.subject || ""}\n${row.tekst || row.poruka || ""}`
+  ).join("\n\n---\n\n");
+
+  await navigator.clipboard.writeText(tekstZaKopiranje);
+  prikaziStatus("Kopirano poruka: " + lista.length, "success");
+});
+
+// AUTOMATSKA PROVJERA PRIJAVE PRI ULASKU
+
 async function provjeriPrijavu() {
   try {
     const {
@@ -1098,6 +656,7 @@ async function provjeriPrijavu() {
 provjeriPrijavu();
 
 // PRIJAVA KORISNIKA
+
 loginForm.addEventListener("submit", async (event) => {
   event.preventDefault();
   status.className = "";
@@ -1109,8 +668,8 @@ loginForm.addEventListener("submit", async (event) => {
   loginButton.textContent = "PRIJAVA U TOKU...";
 
   try {
-    const { error } = await supabase.auth.signInWithPassword({
-      email,
+    const { data, error } = await supabase.auth.signInWithPassword({
+      email: email,
       password: lozinka
     });
 
@@ -1131,6 +690,7 @@ loginForm.addEventListener("submit", async (event) => {
 });
 
 // SLANJE EMAILA
+
 emailForm.addEventListener("submit", async (event) => {
   event.preventDefault();
   status.className = "";
@@ -1143,22 +703,49 @@ emailForm.addEventListener("submit", async (event) => {
   sendButton.textContent = "SLANJE U TOKU...";
 
   try {
-    const attachments = await procitajAttachmente(attachmentsInput.files);
-    const data = await posaljiEmailPrekoFunkcije({
-      primalac,
-      subject,
-      tekst,
-      attachments
-    });
+    const {
+      data: { session },
+      error: sessionError
+    } = await supabase.auth.getSession();
+
+    if (sessionError || !session) {
+      prikaziPrijavu();
+      throw new Error("Moraš se prijaviti prije slanja emaila.");
+    }
+
+    const posiljalac = POSILJALAC_EMAIL;
+    const attachments = await ucitajAttachmente(attachmentInput.files);
+
+    const { data, error } = await supabase.functions.invoke(
+      FUNCTION_NAME,
+      {
+        body: {
+          action: "POSALJI",
+          primalac: primalac,
+          posiljalac: posiljalac,
+          subject: subject,
+          tekst: tekst,
+          attachments: attachments
+        }
+      }
+    );
+
+    if (error) {
+      throw new Error(data?.error || error.message || "Greška prilikom slanja.");
+    }
+
+    if (!data?.success) {
+      throw new Error(data?.error || "Email nije poslan.");
+    }
 
     prikaziStatus(
-      "Email je uspješno poslan firmi: " + (data.primalac || primalac),
+      "Email je uspješno poslan firmi: " + data.primalac,
       "success"
     );
 
     emailForm.reset();
-    attachmentsPreview.innerHTML = "";
-    await ucitajMailove();
+    attachmentNazivi.textContent = "Nema odabranih priloga.";
+    await ucitajPoruke();
   } catch (error) {
     prikaziStatus(error.message || "Došlo je do greške.", "error");
   } finally {
