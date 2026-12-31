@@ -1,0 +1,169 @@
+
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DOCBIZHUB File Storage</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #f1f5f9;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  margin: 0;
+}
+.container {
+  background: white;
+  padding: 35px;
+  border-radius: 15px;
+  width: min(90%, 500px);
+  box-shadow: 0 5px 25px #0001;
+  text-align: center;
+}
+h1 { color: #153e75; }
+input { margin: 25px 0; width: 100%; }
+button {
+  background: #1769aa;
+  color: white;
+  border: 0;
+  padding: 13px 25px;
+  border-radius: 7px;
+  cursor: pointer;
+  font-size: 16px;
+}
+button:disabled { opacity: .5; cursor: not-allowed; }
+.progress {
+  height: 13px;
+  background: #e5e7eb;
+  border-radius: 10px;
+  overflow: hidden;
+  margin: 20px 0;
+}
+#bar { height: 100%; width: 0%; background: #16a34a; }
+#status { margin: 15px 0; }
+#download { display: none; overflow-wrap: anywhere; }
+small { color: #64748b; }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>DOCBIZHUB File Storage</h1>
+  <p>Upload and share your files securely.</p>
+
+  <input type="file" id="file">
+  <br>
+  <button id="uploadBtn" onclick="uploadFile()">UPLOAD FILE</button>
+
+  <div class="progress"><div id="bar"></div></div>
+  <p id="status">Maximum file size: 1 GB</p>
+
+  <div id="download">
+    <p><b>Your download link:</b></p>
+    <a id="downloadLink" href="#" target="_blank">Download file</a>
+    <p><button onclick="copyLink()">COPY LINK</button></p>
+  </div>
+</div>
+
+<script>
+const API_URL = "https://YOUR-BACKEND-DOMAIN.com";
+
+async function uploadFile() {
+  const file = document.getElementById("file").files[0];
+  const status = document.getElementById("status");
+  const bar = document.getElementById("bar");
+  const button = document.getElementById("uploadBtn");
+  const download = document.getElementById("download");
+
+  download.style.display = "none";
+  bar.style.width = "0%";
+
+  if (!file) {
+    status.textContent = "Please select a file.";
+    return;
+  }
+
+  if (file.size > 1024 * 1024 * 1024) {
+    status.textContent = "File is larger than 1 GB.";
+    return;
+  }
+
+  button.disabled = true;
+
+  try {
+    status.textContent = "Preparing upload...";
+
+    const response = await fetch(API_URL + "/api/upload-url", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({
+        filename: file.name,
+        contentType: file.type || "application/octet-stream",
+        size: file.size
+      })
+    });
+
+    if (!response.ok) throw new Error("Could not prepare upload.");
+
+    const data = await response.json();
+
+    await new Promise((resolve, reject) => {
+      const xhr = new XMLHttpRequest();
+      xhr.open("PUT", data.uploadUrl);
+      xhr.setRequestHeader(
+        "Content-Type",
+        file.type || "application/octet-stream"
+      );
+
+      xhr.upload.onprogress = event => {
+        if (event.lengthComputable) {
+          const percent = Math.round(event.loaded / event.total * 100);
+          bar.style.width = percent + "%";
+          status.textContent = "Uploading: " + percent + "%";
+        }
+      };
+
+      xhr.onload = () => {
+        if (xhr.status >= 200 && xhr.status < 300) resolve();
+        else reject(new Error("Storage upload failed: " + xhr.status));
+      };
+
+      xhr.onerror = () => reject(new Error("Network error during upload."));
+      xhr.send(file);
+    });
+
+    status.textContent = "Upload complete! Creating download link...";
+
+    const linkResponse = await fetch(API_URL + "/api/download-url", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({
+        key: data.key,
+        filename: file.name
+      })
+    });
+
+    if (!linkResponse.ok) throw new Error("Could not create download link.");
+
+    const linkData = await linkResponse.json();
+
+    document.getElementById("downloadLink").href = linkData.downloadUrl;
+    download.style.display = "block";
+    status.textContent = "File successfully uploaded!";
+  } catch (error) {
+    status.textContent = "Error: " + error.message;
+  } finally {
+    button.disabled = false;
+  }
+}
+
+function copyLink() {
+  const link = document.getElementById("downloadLink").href;
+  navigator.clipboard.writeText(link);
+  alert("Download link copied!");
+}
+</script>
+</body>
+</html>
