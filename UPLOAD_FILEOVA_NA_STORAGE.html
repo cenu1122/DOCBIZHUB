@@ -1,169 +1,189 @@
-
 <!DOCTYPE html>
 <html lang="bs">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DOCBIZHUB File Storage</title>
-<style>
-body {
-  font-family: Arial, sans-serif;
-  background: #f1f5f9;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  min-height: 100vh;
-  margin: 0;
-}
-.container {
-  background: white;
-  padding: 35px;
-  border-radius: 15px;
-  width: min(90%, 500px);
-  box-shadow: 0 5px 25px #0001;
-  text-align: center;
-}
-h1 { color: #153e75; }
-input { margin: 25px 0; width: 100%; }
-button {
-  background: #1769aa;
-  color: white;
-  border: 0;
-  padding: 13px 25px;
-  border-radius: 7px;
-  cursor: pointer;
-  font-size: 16px;
-}
-button:disabled { opacity: .5; cursor: not-allowed; }
-.progress {
-  height: 13px;
-  background: #e5e7eb;
-  border-radius: 10px;
-  overflow: hidden;
-  margin: 20px 0;
-}
-#bar { height: 100%; width: 0%; background: #16a34a; }
-#status { margin: 15px 0; }
-#download { display: none; overflow-wrap: anywhere; }
-small { color: #64748b; }
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DOCBIZHUB — Upload dokumenata</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: #f4f6f9;
+      margin: 0;
+      padding: 40px 16px;
+      color: #1f2937;
+    }
+    .card {
+      max-width: 540px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 28px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 22px;
+    }
+    p.sub {
+      margin: 0 0 20px;
+      color: #4b5563;
+      font-size: 14px;
+    }
+    label {
+      display: block;
+      font-weight: 600;
+      font-size: 14px;
+      margin: 14px 0 6px;
+    }
+    input[type="text"],
+    input[type="email"],
+    input[type="file"],
+    textarea {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 10px 12px;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+    button {
+      margin-top: 20px;
+      width: 100%;
+      padding: 12px;
+      border: 0;
+      border-radius: 8px;
+      background: #111827;
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+    #status {
+      margin-top: 16px;
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 14px;
+      display: none;
+      word-break: break-word;
+    }
+    .ok {
+      display: block !important;
+      background: #ecfdf5;
+      color: #065f46;
+      border: 1px solid #a7f3d0;
+    }
+    .err {
+      display: block !important;
+      background: #fef2f2;
+      color: #991b1b;
+      border: 1px solid #fecaca;
+    }
+  </style>
 </head>
 <body>
-<div class="container">
-  <h1>DOCBIZHUB File Storage</h1>
-  <p>Upload and share your files securely.</p>
+  <div class="card">
+    <h1>DOCBIZHUB — Upload fajlova</h1>
+    <p class="sub">Odabrani dokumenti se automatski spremaju u Google Drive folder.</p>
 
-  <input type="file" id="file">
-  <br>
-  <button id="uploadBtn" onclick="uploadFile()">UPLOAD FILE</button>
+    <form id="uploadForm">
+      <label for="company">Naziv firme / ime (opcionalno)</label>
+      <input type="text" id="company" placeholder="npr. MetalPro d.o.o." />
 
-  <div class="progress"><div id="bar"></div></div>
-  <p id="status">Maximum file size: 1 GB</p>
+      <label for="email">E-mail (opcionalno)</label>
+      <input type="email" id="email" placeholder="kontakt@firma.com" />
 
-  <div id="download">
-    <p><b>Your download link:</b></p>
-    <a id="downloadLink" href="#" target="_blank">Download file</a>
-    <p><button onclick="copyLink()">COPY LINK</button></p>
+      <label for="note">Napomena (opcionalno)</label>
+      <textarea id="note" rows="2" placeholder="Crtež, ponuda, certifikat..."></textarea>
+
+      <label for="fileInput">Fajl</label>
+      <input type="file" id="fileInput" required />
+
+      <button type="submit" id="submitBtn">Pošalji na Google Drive</button>
+    </form>
+
+    <div id="status"></div>
   </div>
-</div>
 
-<script>
-const API_URL = "https://YOUR-BACKEND-DOMAIN.com";
+  <script>
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzqWMO7pV_13D3DDYhatT0ArRKQC4CeLm3AyovCGR6Q7y5m0ZnG05wJYer6k-qKYJ0Cpw/exec";
 
-async function uploadFile() {
-  const file = document.getElementById("file").files[0];
-  const status = document.getElementById("status");
-  const bar = document.getElementById("bar");
-  const button = document.getElementById("uploadBtn");
-  const download = document.getElementById("download");
+    const form = document.getElementById("uploadForm");
+    const fileInput = document.getElementById("fileInput");
+    const submitBtn = document.getElementById("submitBtn");
+    const statusBox = document.getElementById("status");
 
-  download.style.display = "none";
-  bar.style.width = "0%";
+    function showStatus(msg, isOk) {
+      statusBox.textContent = msg;
+      statusBox.className = isOk ? "ok" : "err";
+    }
 
-  if (!file) {
-    status.textContent = "Please select a file.";
-    return;
-  }
+    function fileToBase64(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const result = String(reader.result || "");
+          const base64 = result.includes(",") ? result.split(",")[1] : result;
+          resolve(base64);
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
 
-  if (file.size > 1024 * 1024 * 1024) {
-    status.textContent = "File is larger than 1 GB.";
-    return;
-  }
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const file = fileInput.files[0];
+      if (!file) {
+        showStatus("Izaberi fajl prije slanja.", false);
+        return;
+      }
 
-  button.disabled = true;
+      submitBtn.disabled = true;
+      showStatus("Slanje u toku...", true);
 
-  try {
-    status.textContent = "Preparing upload...";
+      try {
+        const base64 = await fileToBase64(file);
+        const company = document.getElementById("company").value.trim();
+        const email = document.getElementById("email").value.trim();
+        const note = document.getElementById("note").value.trim();
 
-    const response = await fetch(API_URL + "/api/upload-url", {
-      method: "POST",
-      headers: {"Content-Type": "application/json"},
-      body: JSON.stringify({
-        filename: file.name,
-        contentType: file.type || "application/octet-stream",
-        size: file.size
-      })
+        const safePrefix = [company, note]
+          .filter(Boolean)
+          .join("_")
+          .replace(/[^a-zA-Z0-9_-]+/g, "_")
+          .slice(0, 40);
+
+        const finalName = safePrefix ? `${safePrefix}__${file.name}` : file.name;
+
+        const payload = {
+          fileName: finalName,
+          mimeType: file.type || "application/octet-stream",
+          base64,
+          company,
+          email,
+          note
+        };
+
+        // no-cors osigurava da browser ne blokira odgovor sa Apps Scripta
+        await fetch(SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+
+        showStatus(`Fajl "${finalName}" je poslan. Provjeri Google Drive folder DOCBIZHUB_UPLOAD.`, true);
+        form.reset();
+      } catch (err) {
+        showStatus("Greška pri slanju: " + err.message, false);
+      } finally {
+        submitBtn.disabled = false;
+      }
     });
-
-    if (!response.ok) throw new Error("Could not prepare upload.");
-
-    const data = await response.json();
-
-    await new Promise((resolve, reject) => {
-      const xhr = new XMLHttpRequest();
-      xhr.open("PUT", data.uploadUrl);
-      xhr.setRequestHeader(
-        "Content-Type",
-        file.type || "application/octet-stream"
-      );
-
-      xhr.upload.onprogress = event => {
-        if (event.lengthComputable) {
-          const percent = Math.round(event.loaded / event.total * 100);
-          bar.style.width = percent + "%";
-          status.textContent = "Uploading: " + percent + "%";
-        }
-      };
-
-      xhr.onload = () => {
-        if (xhr.status >= 200 && xhr.status < 300) resolve();
-        else reject(new Error("Storage upload failed: " + xhr.status));
-      };
-
-      xhr.onerror = () => reject(new Error("Network error during upload."));
-      xhr.send(file);
-    });
-
-    status.textContent = "Upload complete! Creating download link...";
-
-    const linkResponse = await fetch(API_URL + "/api/download-url", {
-      method: "POST",
-      headers: {"Content-Type": "application/json"},
-      body: JSON.stringify({
-        key: data.key,
-        filename: file.name
-      })
-    });
-
-    if (!linkResponse.ok) throw new Error("Could not create download link.");
-
-    const linkData = await linkResponse.json();
-
-    document.getElementById("downloadLink").href = linkData.downloadUrl;
-    download.style.display = "block";
-    status.textContent = "File successfully uploaded!";
-  } catch (error) {
-    status.textContent = "Error: " + error.message;
-  } finally {
-    button.disabled = false;
-  }
-}
-
-function copyLink() {
-  const link = document.getElementById("downloadLink").href;
-  navigator.clipboard.writeText(link);
-  alert("Download link copied!");
-}
-</script>
+  </script>
 </body>
 </html>
